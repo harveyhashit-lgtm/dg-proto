@@ -631,7 +631,7 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 
 <header class="dh-header"><div class="dh-header-inner">
   <h1>每日红包雨（新活动类型：每天固定时间段抢随机红包）</h1>
-  <div class="dh-meta"><span>模块：<b>营销活动 · 运营管理后台活动配置 + 前台 Bonus</b></span><span>适用：<b>菲律宾站、美国站（金额按站点币种）</b></span><span>产品经理：<b>Harvey</b></span><span>更新日期：<b>2026-11-28</b></span><span>版本：<b>v1.1（加首页满屏红包雨）</b></span></div>
+  <div class="dh-meta"><span>模块：<b>营销活动 · 运营管理后台活动配置 + 前台 Bonus</b></span><span>适用：<b>菲律宾站、美国站（金额按站点币种）</b></span><span>产品经理：<b>Harvey</b></span><span>更新日期：<b>2026-11-30</b></span></div>
 </div></header>
 
 <nav class="dh-navbar"><div class="dh-navbar-inner dh-primary">
@@ -804,14 +804,14 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 
   <div class="dh-panel active" data-panel="spec"><div class="req-block">
     <h2>改什么</h2>
-    <div class="dh-prose"><p>新增活动类型「每日红包雨」：运营配置每天的几个时间段，每个时间段是一场红包雨；会员在场次进行中到 Bonus 页点「Claim Red Envelope」，抢到一个随机金额的红包（进红利钱包、按流水倍数加打码）。</p><ul>
+    <div class="dh-prose"><p>新增活动类型「每日红包雨」：运营配置每天的几个时间段，每个时间段是一场红包雨；会员在场次进行中点首页满屏红包雨里的任一红包（或在 Bonus 详情点「Claim Red Envelope」打开红包雨再点），抢到一个随机金额的红包（进红利钱包、按流水倍数加打码）。</p><ul>
       <li>每场有彩金上限和红包数量，先到为准；每人每场、每人每日各有限抢个数。</li>
       <li>前台展示金额和实际红包金额分开配；整体派送金额围绕「期望值」上下浮动。</li>
       <li>领取条件：今日累计充值、今日累计投注、无条件，多选至少 1 个，「无条件」与另两项互斥。</li>
       <li>活动的新建、开关、排序、文案图片、账号去重等沿用现有活动配置。</li>
-      <li><b>满屏红包雨</b><span class="tag-new">v1.1 新增</span>：场次进行中玩家回到首页，满屏下红包雨，点任意一个即领取一次，可连点；Bonus 详情里的「Claim Red Envelope」也打开红包雨。</li></ul></div>
+      <li><b>满屏红包雨</b><span class="tag-new">新增</span>：场次进行中玩家回到首页，满屏下红包雨，点任意一个即领取一次，可连点；Bonus 详情里的「Claim Red Envelope」也打开红包雨。</li></ul></div>
 
-    <h3>满屏红包雨<span class="tag-new">v1.1 新增</span></h3>
+    <h3>满屏红包雨<span class="tag-new">新增</span></h3>
     <div class="dh-flow">
       <div class="flow-diagram"><span class="flow-step">场次进行中</span><span class="flow-arrow">→</span><span class="flow-step">玩家回到首页<span class="sub">或在 Bonus 详情点 Claim Red Envelope</span></span><span class="flow-arrow">→</span><span class="flow-step">满屏下红包雨<span class="sub">一直下，顶部显示场次和倒计时</span></span><span class="flow-arrow">→</span><span class="flow-step">点中任意一个红包</span><span class="flow-arrow">→</span><span class="flow-step">按下方领取流程判断</span></div>
       <div class="flow-branches">
@@ -833,7 +833,7 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 
     <h3>领取流程</h3>
     <div class="dh-flow">
-      <div class="flow-diagram"><span class="flow-step">会员打开 Bonus 页 / 红包雨详情</span><span class="flow-arrow">→</span><span class="flow-step">已登录？</span><span class="flow-arrow">→</span><span class="flow-step">在时间段内？</span><span class="flow-arrow">→</span><span class="flow-step">本场还有红包？<span class="sub">数量和彩金都没发完</span></span><span class="flow-arrow">→</span><span class="flow-step">满足领取条件？<span class="sub">今日充值、今日投注</span></span><span class="flow-arrow">→</span><span class="flow-step">个数没满？<span class="sub">每日、每场</span></span><span class="flow-arrow">→</span><span class="flow-step">点 Claim Red Envelope</span></div>
+      <div class="flow-diagram"><span class="flow-step">会员打开 Bonus 页 / 红包雨详情</span><span class="flow-arrow">→</span><span class="flow-step">已登录？</span><span class="flow-arrow">→</span><span class="flow-step">在时间段内？</span><span class="flow-arrow">→</span><span class="flow-step">本场还有红包？<span class="sub">数量和彩金都没发完</span></span><span class="flow-arrow">→</span><span class="flow-step">满足领取条件？<span class="sub">今日充值、今日投注</span></span><span class="flow-arrow">→</span><span class="flow-step">个数没满？<span class="sub">每日、每场</span></span><span class="flow-arrow">→</span><span class="flow-step">点中红包雨里的红包</span></div>
       <div class="flow-branches">
         <div class="flow-branch"><span>未登录</span><span class="arr">→</span><span class="result neutral">按钮「Log In」，点了打开登录弹窗</span></div>
         <div class="flow-branch"><span>不在时间段</span><span class="arr">→</span><span class="result neutral">按钮不可点，显示下一场开始时间和倒计时；今天场次都结束时显示明天第一场</span></div>
@@ -901,7 +901,7 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
       <tr><td><b>充值够、投注不够</b></td><td>View</td><td>按钮「Play to unlock」，提示「Bet 240 more today to claim」，点了进游戏大厅</td></tr>
       <tr><td><b>今日个数已满</b></td><td>View</td><td>按钮不可点「Daily limit reached」，提示「You've claimed 3 / 3 today. Come back tomorrow」</td></tr>
       <tr><td><b>本场个数已满</b></td><td>View</td><td>按钮不可点「Claimed this round」，提示「Next round 18:00」</td></tr>
-      <tr><td><b>可抢</b></td><td>Claim</td><td>按钮「Claim Red Envelope」，提示「Round 1 is live! Ends in 00:20:00」；点了打开满屏红包雨（v1.1）</td></tr>
+      <tr><td><b>可抢</b></td><td>Claim</td><td>按钮「Claim Red Envelope」，提示「Round 1 is live! Ends in 00:20:00」；点了打开满屏红包雨</td></tr>
     </table></div>
     <div class="dh-prose"><p>倒计时按服务器时间每秒走，到点自动刷新状态。</p></div>
 
@@ -923,7 +923,8 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
       <li>改配置保存后立即生效，进行中的场次也按新值算。</li>
       <li>前台英文文案按上表。</li>
       <li>活动订单类型筛选加「每日红包雨」，报表归活动奖励。</li>
-      <li>（v1.1）满屏红包雨在场次结束时自动消失；结果卡打开时其它点击无效；不能领的提示卡文案和按钮按上表；同一屏红包数量 PC 约 18 个、H5 约 12 个，大小和速度随机。</li>
+      <li>满屏红包雨在场次结束时自动消失；结果卡打开时其它点击无效；不能领的提示卡文案和按钮按上表；同一屏红包数量 PC 约 18 个、H5 约 12 个，大小和速度随机。</li>
+      <li>不能领但还能补救（未登录 / 充值不够 / 投注不够）时，提示卡按钮下方加小字「Close red envelope rain」，点了直接关闭红包雨。</li>
     </ol></div>
     <h3>上线前</h3>
     <div class="dh-callout warn">正式的时间段、金额、数量、条件由运营在后台填写。前台展示最高金额远高于实际最高时，规则文案里建议写明「金额随机」。</div>
@@ -940,7 +941,7 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
       <tr><td>A4</td><td>期望值填 3 / 每场每人填 5、每日填 3</td><td>分别提示「期望值须在实际红包金额的最小和最大之间」「每场每人限抢个数不能大于每人每日限抢个数」</td></tr>
       <tr><td>A5</td><td>勾「今日累计充值」后再勾「无条件」；再三项都不勾保存</td><td>充值取消勾选且不能勾；提示「请至少勾选 1 个领取条件」</td></tr>
       <tr><td>A6</td><td>11:50 打开 Bonus</td><td>卡片「Next round 12:00」按钮 View；详情按钮不可点，倒计时 00:10:00</td></tr>
-      <tr><td>A7</td><td>12:10，今日充值 300 的会员点 Claim Red Envelope</td><td>弹出 You got X（1.88–2.40）；红利钱包 +X；活动订单「已到账」；打码 +3X</td></tr>
+      <tr><td>A7</td><td>12:10，今日充值 300 的会员点 Claim Red Envelope 打开红包雨，点中一个红包</td><td>弹出 You got X（1.88–2.40）；红利钱包 +X；活动订单「已到账」；打码 +3X</td></tr>
       <tr><td>A8</td><td>同一会员 12:15 再打开</td><td>「Claimed this round」，提示 Next round 18:00</td></tr>
       <tr><td>A9</td><td>同一会员 18:10、21:10 各抢 1 个后再看</td><td>「Daily limit reached」，Today 3 / 3</td></tr>
       <tr><td>A10</td><td>今日只充值 60 的会员 12:10 打开</td><td>「Deposit to unlock」，提示还差 40，点了打开充值弹窗</td></tr>
