@@ -613,9 +613,9 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 .fx .rr-rain{position:absolute;inset:0;z-index:22;overflow:hidden;display:none;background:radial-gradient(ellipse 90% 60% at 50% 0%,rgba(190,24,32,.55),rgba(3,4,7,.5) 75%)}
 .fx .rr-rain.on{display:block}
 .fx .rr-title{position:absolute;top:0;left:0;right:0;height:118px;z-index:3;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;padding:0 120px;text-align:center;background:linear-gradient(180deg,rgba(40,6,10,.92),rgba(40,6,10,.55) 75%,rgba(40,6,10,0));cursor:default}
-.fx .rr-title h3{margin:0;font-size:30px;line-height:1.1;font-weight:900;letter-spacing:.5px;color:#ffd45d;background:linear-gradient(180deg,#fff3b0,#ffc531 55%,#e8901a);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;filter:drop-shadow(0 2px 0 #7a1010) drop-shadow(0 4px 10px rgba(0,0,0,.5))}
-.fx .rr-title p{margin:0;font-size:14px;font-weight:700;color:#fff}
-.fx .rr-bar{display:flex;align-items:center;gap:6px;white-space:nowrap;background:rgba(0,0,0,.45);border:1px solid rgba(255,212,93,.45);border-radius:999px;padding:4px 14px;font-size:13.5px;color:#ffe3a3;font-weight:700}
+.fx .rr-title h3{margin:0;font-size:30px;line-height:1.1;font-weight:900;letter-spacing:.5px;color:#ffd45d;background:linear-gradient(180deg,#fff3b0,#ffc531 55%,#e8901a);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;-webkit-text-stroke:1px #c8141e;filter:drop-shadow(0 2px 0 #8f0c14) drop-shadow(0 0 10px rgba(230,30,40,.55)) drop-shadow(0 4px 10px rgba(0,0,0,.5))}
+.fx .rr-title p{margin:0;font-size:14px;font-weight:800;color:#ffe08a;text-shadow:0 1px 0 #8f0c14,0 0 8px rgba(230,30,40,.6)}
+.fx .rr-bar{display:flex;align-items:center;gap:6px;white-space:nowrap;background:linear-gradient(180deg,#e2242e,#9a0d16);border:1px solid #ffcf4a;border-radius:999px;padding:4px 14px;font-size:13.5px;color:#fff3c4;font-weight:700;box-shadow:0 2px 8px rgba(0,0,0,.4),inset 0 1px 0 rgba(255,255,255,.25)}
 .fx .rr-bar i{font-style:normal;font-family:Menlo,monospace;color:#ffd45d;font-size:15px}
 .fx .rr-field{position:absolute;left:0;right:0;top:118px;bottom:0;overflow:hidden;z-index:2}
 .fx [data-rain="h5"] .rr-title{height:156px;padding:0 16px;justify-content:flex-end;padding-bottom:12px}
@@ -836,7 +836,7 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
       <tr><th>项</th><th>规则</th></tr>
       <tr><td><b>出现</b></td><td>场次进行中，玩家每次进入 / 回到首页（PC、H5）都满屏下；关掉后再回首页也会再下。Bonus 详情场次内点「Claim Red Envelope」也打开。<br>以下情况首页不下：不在时间段；本场已抢完；本人今日 / 本场个数已满；不符合参加条件（被账号去重挡住）；活动开了「需登录展示」时的未登录访客。低于最低 VIP 的会员沿用现有规则，看不到这个活动，也不下。<br>首页有其它自动弹窗（公告、首充弹窗等）时先弹现有弹窗，全部关掉后再下红包雨</td></tr>
       <tr><td><b>下落</b></td><td>一直下到玩家关掉、场次结束或本场抢完（自动消失）；右上角白底胶囊按钮「✕ Close」关闭（深色遮罩上要醒目）</td></tr>
-      <tr><td><b>标题区</b></td><td>屏幕上方居中：主标题「Red Envelope Rain」（大号金色字）、副标题「Tap any envelope to claim」、本场倒计时「Round 1 · Ends in 00:20:00」（每秒走）。标题区不能点，点它不算领取；红包从标题区下方落下</td></tr>
+      <tr><td><b>标题区</b></td><td>屏幕上方居中：主标题「Red Envelope Rain」（大号金色渐变字 + 红色描边和红光）、副标题「Tap any envelope to claim」（浅金色字）、本场倒计时「Round 1 · Ends in 00:20:00」（红底金边胶囊，数字金色，每秒走）。标题区不能点，点它不算领取；红包从标题区下方落下</td></tr>
       <tr><td><b>点中</b></td><td>点任意一个 = 一次领取请求；结果卡打开时其它点击无效，等这次结果回来才能再点（防重复请求）</td></tr>
       <tr><td><b>能领</b></td><td>结果卡：You got 2.13 / Added to your bonus wallet / OK；点 OK 继续</td></tr>
       <tr><td><b>不能领</b></td><td>照样下，点了弹提示卡，引导关闭：<br>· 还能补救的——未登录「Log in to claim red envelopes」+ Log In；充值不够「Deposit 40 more today to claim」+ Deposit；投注不够「Bet 240 more today to claim」+ Play。点按钮关闭红包雨并打开登录弹窗 / 充值弹窗 / 游戏大厅；下方小字「Close red envelope rain」直接关闭<br>· 本场已没得抢的——今日已满「You've claimed 3 / 3 today. Come back tomorrow」、本场已满「You've claimed 1 / 1 this round. Next round 18:00」、本场抢完「This round is over. Next round 18:00」，按钮都是 Close，点了关闭红包雨</td></tr>
