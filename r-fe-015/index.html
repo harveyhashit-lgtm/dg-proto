@@ -646,8 +646,9 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
     <label>页面 <span class="seg" id="viewSeg"><button type="button" data-v="adm">后台 · 活动配置</button><button type="button" class="on" data-v="pc">前台 · PC</button><button type="button" data-v="h5">前台 · H5</button></span></label>
     <label>前台页面 <span class="seg" id="pgSeg"><button type="button" class="on" data-pg="home">首页</button><button type="button" data-pg="bonus">Bonus 页</button></span></label>
     <label>演示时间 <select id="selTime"><option value="11:50">11:50（第 1 场未开始）</option><option value="12:10" selected>12:10（第 1 场进行中）</option><option value="12:40">12:40（场次之间）</option><option value="18:10">18:10（第 2 场进行中）</option><option value="21:10">21:10（第 3 场进行中）</option><option value="22:00">22:00（今日场次已结束）</option></select></label>
-    <label>演示玩家 <select id="selUser"><option value="ok">今日充值 300、投注 1,200</option><option value="no">今日充值 60、投注 1,200</option><option value="bet">今日充值 300、投注 260</option><option value="guest">未登录</option></select></label>
+    <label>演示玩家 <select id="selUser"><option value="ok">今日充值 300、投注 1,200</option><option value="no">今日充值 60、投注 1,200</option><option value="bet">今日充值 300、投注 260</option><option value="dup">同设备已有账号参加（被账号去重挡住）</option><option value="guest">未登录</option></select></label>
     <label><input type="checkbox" id="ckSold"> 本场已抢完</label>
+    <label><input type="checkbox" id="ckLogin"> 活动开了「需登录展示」</label>
     <button class="doc-btn" id="resetAll" type="button">重置演示</button>
     <label><input type="checkbox" id="mkT" checked> 显示改动标注</label>
     <div class="hint" id="hint"></div>
@@ -817,15 +818,16 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
       <div class="flow-branches">
         <div class="flow-branch"><span>能领</span><span class="arr">→</span><span class="result good">弹结果卡「You got X」，已到账；点 OK 继续下，可再点</span></div>
         <div class="flow-branch"><span>未登录 / 充值不够 / 投注不够</span><span class="arr">→</span><span class="result bad">弹提示卡，不领取；点 Log In / Deposit / Play 关闭红包雨并去登录 / 充值 / 游戏大厅；点「Close red envelope rain」直接关闭</span></div>
-        <div class="flow-branch"><span>本场抢完 / 个数已满</span><span class="arr">→</span><span class="result neutral">弹提示卡，按钮 Close，点了关闭红包雨</span></div>
+        <div class="flow-branch"><span>红包雨里抢到个数已满</span><span class="arr">→</span><span class="result neutral">弹提示卡，按钮 Close，点了关闭红包雨；之后本场回首页不再下</span></div>
+        <div class="flow-branch"><span>本场抢完 / 个数已满 / 不符合参加条件</span><span class="arr">→</span><span class="result neutral">首页不下红包雨；正在下的本场抢完时自动消失</span></div>
         <div class="flow-branch"><span>点右上角「✕ Close」</span><span class="arr">→</span><span class="result neutral">红包雨关闭；本场内再回到首页会重新下</span></div>
         <div class="flow-branch"><span>场次结束</span><span class="arr">→</span><span class="result neutral">红包雨自动消失</span></div>
       </div>
     </div>
     <div class="tbl-wrap"><table class="dh-table-simple">
       <tr><th>项</th><th>规则</th></tr>
-      <tr><td><b>出现</b></td><td>场次进行中，玩家每次进入 / 回到首页（PC、H5）都满屏下；关掉后再回首页也会再下。Bonus 详情场次内点「Claim Red Envelope」也打开。不在时间段不下</td></tr>
-      <tr><td><b>下落</b></td><td>一直下到玩家关掉或场次结束；顶部条「Red Envelope Rain · Round 1 · Ends in 00:20:00」；右上角白底胶囊按钮「✕ Close」关闭（深色遮罩上要醒目）</td></tr>
+      <tr><td><b>出现</b></td><td>场次进行中，玩家每次进入 / 回到首页（PC、H5）都满屏下；关掉后再回首页也会再下。Bonus 详情场次内点「Claim Red Envelope」也打开。<br>以下情况首页不下：不在时间段；本场已抢完；本人今日 / 本场个数已满；不符合参加条件（被账号去重挡住）；活动开了「需登录展示」时的未登录访客。低于最低 VIP 的会员沿用现有规则，看不到这个活动，也不下。<br>首页有其它自动弹窗（公告、首充弹窗等）时先弹现有弹窗，全部关掉后再下红包雨</td></tr>
+      <tr><td><b>下落</b></td><td>一直下到玩家关掉、场次结束或本场抢完（自动消失）；顶部条「Red Envelope Rain · Round 1 · Ends in 00:20:00」；右上角白底胶囊按钮「✕ Close」关闭（深色遮罩上要醒目）</td></tr>
       <tr><td><b>点中</b></td><td>点任意一个 = 一次领取请求；结果卡打开时其它点击无效，等这次结果回来才能再点（防重复请求）</td></tr>
       <tr><td><b>能领</b></td><td>结果卡：You got 2.13 / Added to your bonus wallet / OK；点 OK 继续</td></tr>
       <tr><td><b>不能领</b></td><td>照样下，点了弹提示卡，引导关闭：<br>· 还能补救的——未登录「Log in to claim red envelopes」+ Log In；充值不够「Deposit 40 more today to claim」+ Deposit；投注不够「Bet 240 more today to claim」+ Play。点按钮关闭红包雨并打开登录弹窗 / 充值弹窗 / 游戏大厅；下方小字「Close red envelope rain」直接关闭<br>· 本场已没得抢的——今日已满「You've claimed 3 / 3 today. Come back tomorrow」、本场已满「You've claimed 1 / 1 this round. Next round 18:00」、本场抢完「This round is over. Next round 18:00」，按钮都是 Close，点了关闭红包雨</td></tr>
@@ -833,9 +835,10 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 
     <h3>领取流程</h3>
     <div class="dh-flow">
-      <div class="flow-diagram"><span class="flow-step">会员打开 Bonus 页 / 红包雨详情</span><span class="flow-arrow">→</span><span class="flow-step">已登录？</span><span class="flow-arrow">→</span><span class="flow-step">在时间段内？</span><span class="flow-arrow">→</span><span class="flow-step">本场还有红包？<span class="sub">数量和彩金都没发完</span></span><span class="flow-arrow">→</span><span class="flow-step">满足领取条件？<span class="sub">今日充值、今日投注</span></span><span class="flow-arrow">→</span><span class="flow-step">个数没满？<span class="sub">每日、每场</span></span><span class="flow-arrow">→</span><span class="flow-step">点中红包雨里的红包</span></div>
+      <div class="flow-diagram"><span class="flow-step">会员打开 Bonus 页 / 红包雨详情</span><span class="flow-arrow">→</span><span class="flow-step">已登录？</span><span class="flow-arrow">→</span><span class="flow-step">符合参加条件？<span class="sub">账号去重</span></span><span class="flow-arrow">→</span><span class="flow-step">在时间段内？</span><span class="flow-arrow">→</span><span class="flow-step">本场还有红包？<span class="sub">数量和彩金都没发完</span></span><span class="flow-arrow">→</span><span class="flow-step">满足领取条件？<span class="sub">今日充值、今日投注</span></span><span class="flow-arrow">→</span><span class="flow-step">个数没满？<span class="sub">每日、每场</span></span><span class="flow-arrow">→</span><span class="flow-step">点中红包雨里的红包</span></div>
       <div class="flow-branches">
         <div class="flow-branch"><span>未登录</span><span class="arr">→</span><span class="result neutral">按钮「Log In」，点了打开登录弹窗</span></div>
+        <div class="flow-branch"><span>不符合参加条件</span><span class="arr">→</span><span class="result neutral">按钮不可点「Not eligible」，提示「Not eligible for this event」</span></div>
         <div class="flow-branch"><span>不在时间段</span><span class="arr">→</span><span class="result neutral">按钮不可点，显示下一场开始时间和倒计时；今天场次都结束时显示明天第一场</span></div>
         <div class="flow-branch"><span>本场已抢完</span><span class="arr">→</span><span class="result neutral">按钮不可点「All envelopes claimed」，显示下一场</span></div>
         <div class="flow-branch"><span>今日充值不够</span><span class="arr">→</span><span class="result bad">按钮「Deposit to unlock」，提示还差多少，点了打开充值弹窗</span></div>
@@ -873,6 +876,7 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
       <tr><td>期望值不在实际范围内</td><td>提示「期望值须在实际红包金额的最小和最大之间」</td></tr>
       <tr><td>限抢个数不是正整数 / 每场大于每日</td><td>提示「限抢个数须为正整数」「每场每人限抢个数不能大于每人每日限抢个数」</td></tr>
       <tr><td>领取条件都没勾 / 勾了没填金额</td><td>提示「请至少勾选 1 个领取条件」「请填写今日累计充值 / 今日累计投注金额（大于 0）」</td></tr>
+      <tr><td>已有开启中的每日红包雨活动，再开启 / 保存为开启另一个</td><td>提示「已有开启中的每日红包雨活动，请先关闭后再开启」，不能开启</td></tr>
       <tr><td>保存成功</td><td>提示「保存成功」；保存后生效，已到账的订单不变</td></tr>
     </table></div>
 
@@ -895,6 +899,7 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
     <div class="tbl-wrap"><table class="dh-table-simple">
       <tr><th>状态（从上到下判断）</th><th>卡片按钮</th><th>详情弹窗底部</th></tr>
       <tr><td><b>未登录</b></td><td>View</td><td>按钮「Log In」，提示「Log in to claim red envelopes」，点了打开登录弹窗</td></tr>
+      <tr><td><b>不符合参加条件</b>（被账号去重挡住）</td><td>View</td><td>按钮不可点「Not eligible」，提示「Not eligible for this event」</td></tr>
       <tr><td><b>不在时间段</b></td><td>View</td><td>按钮不可点「Next round 18:00」，提示「Not in red envelope time. Starts in 05:20:00」；今天都结束时「Next round tomorrow 12:00」「Today's rounds are over」</td></tr>
       <tr><td><b>本场已抢完</b></td><td>View</td><td>按钮不可点「All envelopes claimed」，提示「This round is over. Next round 18:00」</td></tr>
       <tr><td><b>今日充值不够</b></td><td>View</td><td>按钮「Deposit to unlock」，提示「Deposit 40 more today to claim」，点了打开充值弹窗</td></tr>
@@ -909,7 +914,7 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
     <div class="tbl-wrap"><table class="dh-table-simple">
       <tr><th>接口</th><th>说明</th></tr>
       <tr><td>后台活动保存 / 查询</td><td><code>type = red_envelope_rain</code>，<code>config { sessions:[{start:"12:00",end:"12:30"}], sessionCap, sessionCount, displayMin, displayMax, actualMin, actualMax, expectedAvg, perSessionLimit, perDayLimit, condNone, condDeposit, depositMin, condBet, betMin }</code></td></tr>
-      <tr><td>前台活动列表 / 详情</td><td>只下发 <code>displayMin, displayMax, sessions, serverTime, currentSession, nextSessionStart, perSessionLimit, perDayLimit, mySessionCount, myDayCount, sessionStates: ended | live | upcoming | sold_out, claimState: login | not_in_session | sold_out | need_deposit | need_bet | day_limit | session_limit | available</code>；勾了充值时下发 <code>depositMin, depositTotal</code>；勾了投注时下发 <code>betMin, betTotal</code></td></tr>
+      <tr><td>前台活动列表 / 详情</td><td>只下发 <code>displayMin, displayMax, sessions, serverTime, currentSession, nextSessionStart, perSessionLimit, perDayLimit, mySessionCount, myDayCount, sessionStates: ended | live | upcoming | sold_out, claimState: login | not_eligible | not_in_session | sold_out | need_deposit | need_bet | day_limit | session_limit | available</code>；勾了充值时下发 <code>depositMin, depositTotal</code>；勾了投注时下发 <code>betMin, betTotal</code></td></tr>
       <tr><td>前台领取</td><td>沿用活动领取接口，返回 <code>amount</code>；服务端再校验时间段、本场剩余数量和彩金、每场 / 每日个数、资格</td></tr>
     </table></div>
 
@@ -917,7 +922,7 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
     <div class="dh-prose"><p>按当日充值 / 打码分档的次数；前台显示本场剩余红包数；跨 0 点的场次；场次开始推送提醒。</p></div>
     <h3>待确认（运营原文没写，按此先做）</h3>
     <div class="dh-callout warn"><ol style="margin:0;padding-left:1.3em">
-      <li>底部按钮判断顺序：未登录 → 不在时间段 → 本场已抢完 → 领取条件 → 每日个数 → 每场个数。</li>
+      <li>底部按钮判断顺序：未登录 → 不符合参加条件 → 不在时间段 → 本场已抢完 → 领取条件 → 每日个数 → 每场个数。</li>
       <li>时间段含开始、不含结束；勾选的条件金额须大于 0。</li>
       <li>账号去重沿用现有含义（同 IP / 同设备的其他账号不能参加本活动）。</li>
       <li>改配置保存后立即生效，进行中的场次也按新值算。</li>
@@ -961,6 +966,12 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
       <tr><td>A24</td><td>12:29 停在首页到 12:30</td><td>红包雨自动消失；11:50、12:40 进首页不下</td></tr>
       <tr><td>A25</td><td>Bonus 详情点「Claim Red Envelope」</td><td>打开满屏红包雨</td></tr>
       <tr><td>A26</td><td>结果卡没关时快速连点其它红包</td><td>只发一次领取请求</td></tr>
+      <tr><td>A27</td><td>同设备已有账号参加过，另一账号 12:10 打开 Bonus 详情、进首页</td><td>详情按钮不可点「Not eligible」，提示「Not eligible for this event」；首页不下红包雨</td></tr>
+      <tr><td>A28</td><td>12:10 首页正在下，本场发完 2500 个</td><td>红包雨自动消失；之后进首页不下</td></tr>
+      <tr><td>A29</td><td>每场每人 1 个，会员 12:10 抢到 1 个后关掉红包雨，再回首页</td><td>不再下；Bonus 详情显示「Claimed this round」</td></tr>
+      <tr><td>A30</td><td>活动开「需登录展示」，未登录访客 12:10 进首页</td><td>不下红包雨，Bonus 页也看不到这张卡片</td></tr>
+      <tr><td>A31</td><td>首页有公告弹窗，12:10 进首页</td><td>先弹公告，关掉后再下红包雨</td></tr>
+      <tr><td>A32</td><td>已开启一个每日红包雨活动，再开启第二个</td><td>提示「已有开启中的每日红包雨活动，请先关闭后再开启」，第二个保持关闭</td></tr>
     </table></div>
     <h3>开发测试重点</h3>
     <div class="dh-prose"><ul>
@@ -969,7 +980,7 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
       <li><b>时区</b>：时间段和「今日」都按站点业务时区（菲律宾站 UTC+8），业务日 00:00 换天。</li>
       <li><b>双条件</b>：都不够时先判充值（need_deposit），充值够了再判投注（need_bet）。</li>
       <li><b>保密字段</b>：实际范围、期望值、每场彩金上限、每场红包数量只在后台和服务端使用。</li>
-      <li><b>满屏红包雨</b>：动画只是前端效果，金额和能不能领都以领取接口返回为准；首页挂场次判断，到点出现 / 消失；长时间下落注意性能（复用节点，不无限新增）。</li>
+      <li><b>满屏红包雨</b>：动画只是前端效果，金额和能不能领都以领取接口返回为准；首页挂场次和 claimState 判断，到点出现 / 消失，本场抢完也消失；和首页其它自动弹窗排队，现有弹窗先弹；长时间下落注意性能（复用节点，不无限新增）。</li>
     </ul></div>
   </div></div>
 </section>
@@ -1006,6 +1017,7 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
   function nextText(){var n=nextIdx();return n>=0?'Next round '+cfg.ses[n][0]:'Next round tomorrow '+cfg.ses[0][0];}
   function state(){
     if(user()==='guest')return 'login';
+    if(user()==='dup')return 'not_eligible';
     var c=curIdx();if(c<0)return 'not_in_session';
     if($('ckSold').checked)return 'sold_out';
     if(!cfg.cNone){if(cfg.cDep&&depTotal()<cfg.dep)return 'need_deposit';if(cfg.cBet&&betTotal()<cfg.bet)return 'need_bet';}
@@ -1018,7 +1030,7 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
   function cardSub(){var c=curIdx();if(c>=0)return 'Live now · ends '+cfg.ses[c][1];return nextText();}
   function renderCard(){
     $('card-name').textContent=cfg.title;$('card-amt').textContent=m0(cfg.dmin)+' – '+m0(cfg.dmax);$('card-sub').textContent=cardSub();
-    $('card-btn').textContent=state()==='available'?'Claim':'View';$('pc-bal').textContent=user()==='guest'?'Log In':money(st.bal);
+    $('card-btn').textContent=state()==='available'?'Claim':'View';$('card-rr').style.display=hiddenAct()?'none':'';$('pc-bal').textContent=user()==='guest'?'Log In':money(st.bal);
   }
   function sessionsHTML(){var t=now(),c=curIdx(),h='';
     cfg.ses.forEach(function(s,i){var cls='',lb,stc;
@@ -1041,6 +1053,7 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
   function dialogHTML(){
     var s=state(),c=curIdx(),btn,tip='',dis=false,act='';
     if(s==='login'){btn='Log In';tip='Log in to claim red envelopes';act='login';}
+    else if(s==='not_eligible'){btn='Not eligible';dis=true;tip='Not eligible for this event';}
     else if(s==='not_in_session'){var n=nextIdx();btn=nextText();dis=true;tip=n>=0?'Not in red envelope time. Starts in '+hms(tm(cfg.ses[n][0])-now()).join(':'):'Today’s rounds are over';}
     else if(s==='sold_out'){btn='All envelopes claimed';dis=true;tip='This round is over. '+nextText();}
     else if(s==='need_deposit'){btn='Deposit to unlock';tip='Deposit '+m0(cfg.dep-depTotal())+' more today to claim';act='deposit';}
@@ -1073,7 +1086,7 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
       h+='<button type="button" class="rr-drop" data-act="drop" aria-label="Red envelope" style="left:calc('+l.toFixed(1)+'% - '+w/2+'px);width:'+w+'px;animation-duration:'+d+'s;animation-delay:'+dl+'s;--r0:'+r0+'deg;--r1:'+r1+'deg"><img alt="" src="'+ENV+'"></button>';}
     r.innerHTML='<div class="rr-bar" data-rbar>'+rainBar()+'</div><button type="button" class="rr-x" data-act="rclose" aria-label="关闭红包雨"><b>✕</b>Close</button>'+h+
       '<div class="rr-win" data-rwin><div class="rr-env"><div class="coin" data-rcoin>★</div><p data-rp>You got</p><strong data-win></strong><small data-rs></small><button type="button" data-ract>OK</button><button type="button" class="lnk2" data-ract2 hidden>Close red envelope rain</button></div></div>'+
-      '<span class="mk pk tip" style="left:12px;top:14px" title="原：无。现：场次进行中回到首页自动满屏下红包雨，一直下、可连点，点中任意一个 = 领取一次并弹结果卡；× 可关，每次回首页都重新下；不能领时照样下，点了弹提示">新增满屏红包雨</span>';
+      '<span class="mk pk tip" style="left:12px;top:14px" title="原：无。现：场次进行中回到首页自动满屏下红包雨，一直下、可连点，点中任意一个 = 领取一次并弹结果卡；× 可关，每次回首页都重新下；充值 / 投注不够、未登录时照样下，点了弹提示；本场抢完、个数已满、不符合参加条件时首页不下">新增满屏红包雨</span>';
     r.classList.add('on');}
   function closeRain(host){var r=rainEl(host);if(r){r.classList.remove('on');r.innerHTML='';}}
   function rainCard(host,o){var r=rainEl(host),w=r.querySelector('[data-rwin]'),e=w.querySelector('.rr-env');e.classList.toggle('msg',!o.amount);
@@ -1083,13 +1096,17 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
   function rainClick(host){var r=rainEl(host);if(r.querySelector('[data-rwin]').classList.contains('on'))return;var s=state(),c=curIdx();
     if(s==='available'){var a=pick();st.claims[c]=(st.claims[c]||0)+1;st.bal+=a;renderAll();rainCard(host,{amount:a});return;}
     var m={login:{title:'Log in first',text:'Log in to claim red envelopes',btn:'Log In',act:'login',close2:true},
+      not_eligible:{title:'Not eligible',text:'Not eligible for this event',btn:'Close',act:'close'},
       sold_out:{title:'All claimed',text:'This round is over. '+nextText(),btn:'Close',act:'close'},
       need_deposit:{title:'Deposit to unlock',text:'Deposit '+m0(cfg.dep-depTotal())+' more today to claim',btn:'Deposit',act:'deposit',close2:true},
       need_bet:{title:'Play to unlock',text:'Bet '+m0(cfg.bet-betTotal())+' more today to claim',btn:'Play',act:'play',close2:true},
       day_limit:{title:'Daily limit reached',text:'You’ve claimed '+dayCount()+' / '+cfg.pd+' today. Come back tomorrow',btn:'Close',act:'close'},
       session_limit:{title:'Claimed this round',text:'You’ve claimed '+(st.claims[c]||0)+' / '+cfg.pr+' this round. '+nextText(),btn:'Close',act:'close'}}[s]||{title:'Not in red envelope time',text:nextText(),btn:'Close',act:'close'};
     rainCard(host,m);}
-  function syncRain(){['pc','h5'].forEach(function(h){var r=rainEl(h),live=page==='home'&&curIdx()>=0;if(live&&!r.classList.contains('on'))openRain(h);if(curIdx()<0)closeRain(h);var b=r.querySelector('[data-rbar]');if(b)b.innerHTML=rainBar();});}
+  function hiddenAct(){return user()==='guest'&&$('ckLogin').checked;}
+  function rainStop(){var s=state();return curIdx()<0||hiddenAct()||s==='not_eligible'||s==='sold_out';}
+  function rainAllow(){var s=state();return page==='home'&&!rainStop()&&s!=='day_limit'&&s!=='session_limit';}
+  function syncRain(){['pc','h5'].forEach(function(h){var r=rainEl(h);if(rainAllow()&&!r.classList.contains('on'))openRain(h);if(rainStop())closeRain(h);var b=r.querySelector('[data-rbar]');if(b)b.innerHTML=rainBar();});}
   function setPage(p){page=p;document.querySelectorAll('#pgSeg button').forEach(function(x){x.classList.toggle('on',x.dataset.pg===p);});
     document.querySelectorAll('.fx .pg').forEach(function(x){x.classList.toggle('on',x.dataset.pg===p);});
     var hm=$('pc-home'),bn=$('pc-bonus');if(hm)hm.classList.toggle('on',p==='home');if(bn)bn.classList.toggle('on',p==='bonus');
@@ -1154,12 +1171,12 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
   var seg=document.querySelectorAll('#viewSeg button');
   function show(v){view=v;seg.forEach(function(x){x.classList.toggle('on',x.dataset.v===v);});['adm','pc','h5'].forEach(function(k){$('v-'+k).classList.toggle('on',k===v);});if(v==='adm'&&!$('dlg').classList.contains('on')){fill();$('dlg').classList.add('on');}}
   seg.forEach(function(b){b.addEventListener('click',function(){show(b.dataset.v);});});
-  ['selTime','selUser','ckSold'].forEach(function(id){$(id).addEventListener('change',renderAll);});
-  function hint(){var s={login:'未登录',not_in_session:'不在时间段',sold_out:'本场已抢完',need_deposit:'今日充值不够',need_bet:'今日投注不够',day_limit:'今日个数已满',session_limit:'本场个数已满',available:'可抢'}[state()];
+  ['selTime','selUser','ckSold','ckLogin'].forEach(function(id){$(id).addEventListener('change',renderAll);});
+  function hint(){var s={login:'未登录',not_eligible:'被账号去重挡住',not_in_session:'不在时间段',sold_out:'本场已抢完',need_deposit:'今日充值不够',need_bet:'今日投注不够',day_limit:'今日个数已满',session_limit:'本场个数已满',available:'可抢'}[state()];
     var cond=cfg.cNone?'无条件':[cfg.cDep?'今日充值 ≥ '+n0(cfg.dep):'',cfg.cBet?'今日投注 ≥ '+n0(cfg.bet):''].filter(Boolean).join(' 且 ');
     $('hint').textContent='当前已保存：时间段 '+cfg.ses.map(function(x){return x[0]+'–'+x[1];}).join('、')+' · 每场上限 '+n0(cfg.cap)+' / '+n0(cfg.cnt)+' 个 · 展示 '+n0(cfg.dmin)+'–'+n0(cfg.dmax)+' · 实际 '+n0(cfg.amin)+'–'+n0(cfg.amax)+' · 期望值 '+n0(cfg.avg)+' · 每场每人 '+cfg.pr+' 个、每日 '+cfg.pd+' 个 · 条件 '+cond+' · 流水 '+cfg.wm+' 倍　｜　今日已抢 '+dayCount()+' 个　｜　演示状态：'+s;}
   function renderAll(){$('l-name').textContent=cfg.name;$('l-cname').textContent=cfg.cname;$('l-wm').textContent=cfg.wm;renderCard();renderDlg();hint();syncRain();}
-  function init(){cfg=clone(DEF);st={claims:{},bal:1280.5};$('selTime').value='12:10';$('selUser').value='ok';$('ckSold').checked=false;fill();renderAll();setPage('home');}
+  function init(){cfg=clone(DEF);st={claims:{},bal:1280.5};$('selTime').value='12:10';$('selUser').value='ok';$('ckSold').checked=false;$('ckLogin').checked=false;fill();renderAll();setPage('home');}
   $('resetAll').addEventListener('click',function(){init();show('pc');});
   init();show('pc');
 })();
