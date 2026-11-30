@@ -612,9 +612,17 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 .fx .ftop span.on{color:#5cf27a}
 .fx .rr-rain{position:absolute;inset:0;z-index:22;overflow:hidden;display:none;background:radial-gradient(ellipse 90% 60% at 50% 0%,rgba(190,24,32,.55),rgba(3,4,7,.5) 75%)}
 .fx .rr-rain.on{display:block}
-.fx .rr-bar{position:absolute;top:12px;left:50%;transform:translateX(-50%);z-index:3;display:flex;align-items:center;gap:8px;white-space:nowrap;background:rgba(20,10,12,.82);border:1px solid #7a2a2a;border-radius:999px;padding:6px 14px;font-size:12.5px;color:#ffe3a3;font-weight:700}
-.fx .rr-bar i{font-style:normal;font-family:Menlo,monospace;color:#ffd45d}
-.fx .rr-x{position:absolute;top:56px;right:14px;z-index:3;height:34px;padding:0 14px 0 10px;border-radius:999px;border:0;background:rgba(255,255,255,.94);color:#20212b;font-size:13px;font-weight:800;cursor:pointer;display:flex;align-items:center;gap:6px;box-shadow:0 4px 14px rgba(0,0,0,.45)}
+.fx .rr-title{position:absolute;top:0;left:0;right:0;height:118px;z-index:3;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;padding:0 120px;text-align:center;background:linear-gradient(180deg,rgba(40,6,10,.92),rgba(40,6,10,.55) 75%,rgba(40,6,10,0));cursor:default}
+.fx .rr-title h3{margin:0;font-size:30px;line-height:1.1;font-weight:900;letter-spacing:.5px;color:#ffd45d;background:linear-gradient(180deg,#fff3b0,#ffc531 55%,#e8901a);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;filter:drop-shadow(0 2px 0 #7a1010) drop-shadow(0 4px 10px rgba(0,0,0,.5))}
+.fx .rr-title p{margin:0;font-size:14px;font-weight:700;color:#fff}
+.fx .rr-bar{display:flex;align-items:center;gap:6px;white-space:nowrap;background:rgba(0,0,0,.45);border:1px solid rgba(255,212,93,.45);border-radius:999px;padding:4px 14px;font-size:13.5px;color:#ffe3a3;font-weight:700}
+.fx .rr-bar i{font-style:normal;font-family:Menlo,monospace;color:#ffd45d;font-size:15px}
+.fx .rr-field{position:absolute;left:0;right:0;top:118px;bottom:0;overflow:hidden;z-index:2}
+.fx [data-rain="h5"] .rr-title{height:156px;padding:0 16px;justify-content:flex-end;padding-bottom:12px}
+.fx [data-rain="h5"] .rr-title h3{font-size:26px}
+.fx [data-rain="h5"] .rr-title p{font-size:13px}
+.fx [data-rain="h5"] .rr-field{top:156px}
+.fx .rr-x{position:absolute;top:14px;right:14px;z-index:4;height:34px;padding:0 14px 0 10px;border-radius:999px;border:0;background:rgba(255,255,255,.94);color:#20212b;font-size:13px;font-weight:800;cursor:pointer;display:flex;align-items:center;gap:6px;box-shadow:0 4px 14px rgba(0,0,0,.45)}
 .fx .rr-x b{width:20px;height:20px;border-radius:50%;background:#20212b;color:#fff;font-size:13px;line-height:20px;text-align:center}
 .fx .rr-env .lnk2{display:block;margin:10px auto 0;background:none;border:0;color:#ffe3a3;font-size:12.5px;text-decoration:underline;cursor:pointer}
 .fx .rr-env .lnk2[hidden]{display:none}
@@ -814,7 +822,7 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 
     <h3>满屏红包雨<span class="tag-new">新增</span></h3>
     <div class="dh-flow">
-      <div class="flow-diagram"><span class="flow-step">场次进行中</span><span class="flow-arrow">→</span><span class="flow-step">玩家回到首页<span class="sub">或在 Bonus 详情点 Claim Red Envelope</span></span><span class="flow-arrow">→</span><span class="flow-step">满屏下红包雨<span class="sub">一直下，顶部显示场次和倒计时</span></span><span class="flow-arrow">→</span><span class="flow-step">点中任意一个红包</span><span class="flow-arrow">→</span><span class="flow-step">按下方领取流程判断</span></div>
+      <div class="flow-diagram"><span class="flow-step">场次进行中</span><span class="flow-arrow">→</span><span class="flow-step">玩家回到首页<span class="sub">或在 Bonus 详情点 Claim Red Envelope</span></span><span class="flow-arrow">→</span><span class="flow-step">满屏下红包雨<span class="sub">一直下，顶部标题区显示「Red Envelope Rain」、「Tap any envelope to claim」和本场倒计时</span></span><span class="flow-arrow">→</span><span class="flow-step">点中任意一个红包</span><span class="flow-arrow">→</span><span class="flow-step">按下方领取流程判断</span></div>
       <div class="flow-branches">
         <div class="flow-branch"><span>能领</span><span class="arr">→</span><span class="result good">弹结果卡「You got X」，已到账；点 OK 继续下，可再点</span></div>
         <div class="flow-branch"><span>未登录 / 充值不够 / 投注不够</span><span class="arr">→</span><span class="result bad">弹提示卡，不领取；点 Log In / Deposit / Play 关闭红包雨并去登录 / 充值 / 游戏大厅；点「Close red envelope rain」直接关闭</span></div>
@@ -827,7 +835,8 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
     <div class="tbl-wrap"><table class="dh-table-simple">
       <tr><th>项</th><th>规则</th></tr>
       <tr><td><b>出现</b></td><td>场次进行中，玩家每次进入 / 回到首页（PC、H5）都满屏下；关掉后再回首页也会再下。Bonus 详情场次内点「Claim Red Envelope」也打开。<br>以下情况首页不下：不在时间段；本场已抢完；本人今日 / 本场个数已满；不符合参加条件（被账号去重挡住）；活动开了「需登录展示」时的未登录访客。低于最低 VIP 的会员沿用现有规则，看不到这个活动，也不下。<br>首页有其它自动弹窗（公告、首充弹窗等）时先弹现有弹窗，全部关掉后再下红包雨</td></tr>
-      <tr><td><b>下落</b></td><td>一直下到玩家关掉、场次结束或本场抢完（自动消失）；顶部条「Red Envelope Rain · Round 1 · Ends in 00:20:00」；右上角白底胶囊按钮「✕ Close」关闭（深色遮罩上要醒目）</td></tr>
+      <tr><td><b>下落</b></td><td>一直下到玩家关掉、场次结束或本场抢完（自动消失）；右上角白底胶囊按钮「✕ Close」关闭（深色遮罩上要醒目）</td></tr>
+      <tr><td><b>标题区</b></td><td>屏幕上方居中：主标题「Red Envelope Rain」（大号金色字）、副标题「Tap any envelope to claim」、本场倒计时「Round 1 · Ends in 00:20:00」（每秒走）。标题区不能点，点它不算领取；红包从标题区下方落下</td></tr>
       <tr><td><b>点中</b></td><td>点任意一个 = 一次领取请求；结果卡打开时其它点击无效，等这次结果回来才能再点（防重复请求）</td></tr>
       <tr><td><b>能领</b></td><td>结果卡：You got 2.13 / Added to your bonus wallet / OK；点 OK 继续</td></tr>
       <tr><td><b>不能领</b></td><td>照样下，点了弹提示卡，引导关闭：<br>· 还能补救的——未登录「Log in to claim red envelopes」+ Log In；充值不够「Deposit 40 more today to claim」+ Deposit；投注不够「Bet 240 more today to claim」+ Play。点按钮关闭红包雨并打开登录弹窗 / 充值弹窗 / 游戏大厅；下方小字「Close red envelope rain」直接关闭<br>· 本场已没得抢的——今日已满「You've claimed 3 / 3 today. Come back tomorrow」、本场已满「You've claimed 1 / 1 this round. Next round 18:00」、本场抢完「This round is over. Next round 18:00」，按钮都是 Close，点了关闭红包雨</td></tr>
@@ -958,7 +967,7 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
       <tr><td>A16</td><td>抓前台接口</td><td>没有实际红包金额、期望值、每场彩金上限、每场红包数量</td></tr>
       <tr><td>A17</td><td>领取条件选「无条件」</td><td>详情不显示条件进度，场次内直接可抢</td></tr>
       <tr><td>A18</td><td>菲律宾站 00:05（菲律宾时间）</td><td>今日累计充值从当天 00:00 重新算，Today 0 / 3</td></tr>
-      <tr><td>A19</td><td>12:10 进入首页（PC、H5）</td><td>满屏下红包雨，顶部显示 Round 1 和倒计时</td></tr>
+      <tr><td>A19</td><td>12:10 进入首页（PC、H5）</td><td>满屏下红包雨，顶部标题区显示「Red Envelope Rain」「Tap any envelope to claim」和「Round 1 · Ends in」倒计时；点标题区不算领取</td></tr>
       <tr><td>A20</td><td>每场每人 2 个，今日充值 300 的会员连点两个红包</td><td>各弹一次结果卡，钱包两次到账；第三次点弹「Claimed this round」+ Close，点了红包雨关闭</td></tr>
       <tr><td>A21</td><td>今日只充值 60 的会员点红包</td><td>弹提示「Deposit 40 more today to claim」+ Deposit + 小字 Close red envelope rain，不到账；点 Deposit 红包雨关闭并打开充值弹窗</td></tr>
       <tr><td>A22</td><td>未登录访客 12:10 进首页点红包</td><td>照样下，点了弹「Log in to claim red envelopes」+ Log In</td></tr>
@@ -1080,13 +1089,13 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
   /* ---------- 新增：首页满屏红包雨 ---------- */
   var page='home';
   function rainEl(host){return document.querySelector('[data-rain="'+host+'"]');}
-  function rainBar(){var c=curIdx();if(c<0)return '';return 'Red Envelope Rain · Round '+(c+1)+' · Ends in <i>'+hms(tm(cfg.ses[c][1])-now()).join(':')+'</i>';}
+  function rainBar(){var c=curIdx();if(c<0)return '';return 'Round '+(c+1)+' · Ends in <i>'+hms(tm(cfg.ses[c][1])-now()).join(':')+'</i>';}
   function openRain(host){var r=rainEl(host);if(!r)return;var n=host==='pc'?18:12,h='',i;
     for(i=0;i<n;i++){var w=Math.round(44+Math.random()*28),l=(i+Math.random())/n*100,d=(3.6+Math.random()*3).toFixed(2),dl=(-Math.random()*6).toFixed(2),r0=Math.round(-25+Math.random()*50),r1=r0+Math.round(-40+Math.random()*80);
       h+='<button type="button" class="rr-drop" data-act="drop" aria-label="Red envelope" style="left:calc('+l.toFixed(1)+'% - '+w/2+'px);width:'+w+'px;animation-duration:'+d+'s;animation-delay:'+dl+'s;--r0:'+r0+'deg;--r1:'+r1+'deg"><img alt="" src="'+ENV+'"></button>';}
-    r.innerHTML='<div class="rr-bar" data-rbar>'+rainBar()+'</div><button type="button" class="rr-x" data-act="rclose" aria-label="关闭红包雨"><b>✕</b>Close</button>'+h+
+    r.innerHTML='<div class="rr-title"><h3>Red Envelope Rain</h3><p>Tap any envelope to claim</p><div class="rr-bar" data-rbar>'+rainBar()+'</div><span class="mk pk tip" style="left:12px;bottom:6px" title="原：无。现：红包雨顶部标题区：主标题 Red Envelope Rain、副标题 Tap any envelope to claim、本场倒计时 Round 1 · Ends in 00:20:00；标题区不能点，红包从标题区下方落下">新增标题区</span></div><button type="button" class="rr-x" data-act="rclose" aria-label="关闭红包雨"><b>✕</b>Close</button><div class="rr-field">'+h+'</div>'+
       '<div class="rr-win" data-rwin><div class="rr-env"><div class="coin" data-rcoin>★</div><p data-rp>You got</p><strong data-win></strong><small data-rs></small><button type="button" data-ract>OK</button><button type="button" class="lnk2" data-ract2 hidden>Close red envelope rain</button></div></div>'+
-      '<span class="mk pk tip" style="left:12px;top:14px" title="原：无。现：场次进行中回到首页自动满屏下红包雨，一直下、可连点，点中任意一个 = 领取一次并弹结果卡；× 可关，每次回首页都重新下；充值 / 投注不够、未登录时照样下，点了弹提示；本场抢完、个数已满、不符合参加条件时首页不下">新增满屏红包雨</span>';
+      '<span class="mk pk tip" style="left:12px;bottom:14px" title="原：无。现：场次进行中回到首页自动满屏下红包雨，一直下、可连点，点中任意一个 = 领取一次并弹结果卡；× 可关，每次回首页都重新下；充值 / 投注不够、未登录时照样下，点了弹提示；本场抢完、个数已满、不符合参加条件时首页不下">新增满屏红包雨</span>';
     r.classList.add('on');}
   function closeRain(host){var r=rainEl(host);if(r){r.classList.remove('on');r.innerHTML='';}}
   function rainCard(host,o){var r=rainEl(host),w=r.querySelector('[data-rwin]'),e=w.querySelector('.rr-env');e.classList.toggle('msg',!o.amount);
