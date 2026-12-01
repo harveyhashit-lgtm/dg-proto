@@ -919,6 +919,42 @@ img{-webkit-user-drag:none;}
 .rb-t td{padding:7px 3px;border-top:1px solid #F2F2F5;}
 .rb-t tr.tot td{font-weight:700;}
 .rb-go{display:block;width:100%;height:46px;margin-top:6px;border-radius:90px;border:0;background:linear-gradient(180deg,#C4164C,#A6103E);color:#fff;font:800 15px var(--font);cursor:pointer;}
+
+/* 记录类：History / Bets / Sessions */
+.rc-tabs{display:flex;gap:8px;padding:12px 12px 0;}
+.rc-tabs button{height:32px;padding:0 14px;border-radius:8px;border:1px solid #EBEDF0;background:#fff;font:600 12px var(--font);color:#606266;cursor:pointer;}
+.rc-tabs button.on{border-color:var(--primary);color:var(--primary);background:rgba(172,17,64,.05);}
+.rc-bar{display:flex;align-items:center;justify-content:space-between;padding:10px 12px;}
+.rc-date,.rc-st{display:inline-flex;align-items:center;gap:4px;height:30px;padding:0 10px;border-radius:8px;border:0;background:#fff;font:600 12px var(--font);color:#303133;cursor:pointer;box-shadow:var(--shadow-card);}
+.rc-date svg,.rc-st svg{width:14px;height:14px;color:#909399;}
+.rc-list{padding:0 12px 24px;display:flex;flex-direction:column;gap:8px;}
+.rc-tabs+.rc-list{padding-top:12px;}
+.rc-it{background:#fff;border-radius:12px;padding:12px 14px;box-shadow:var(--shadow-card);}
+.rc-it .r{display:flex;align-items:center;justify-content:space-between;gap:8px;}
+.rc-it .r+.r{margin-top:5px;}
+.rc-it b{font:700 13px var(--font-title);color:#303133;}
+.rc-it .amt{font:800 14px var(--font-num);color:#1F9D55;}
+.rc-it .amt.neg{color:#303133;}
+.rc-it small{font:400 11px var(--font);color:#909399;}
+.rc-it code{font:400 11px var(--font);color:#909399;word-break:break-all;}
+.rc-it .cp{border:0;background:none;padding:0;color:#C0C4CC;cursor:pointer;width:16px;height:16px;flex:none;}
+.rc-it .cp svg{width:14px;height:14px;}
+.rc-it .st{font:600 10px var(--font);padding:2px 8px;border-radius:6px;white-space:nowrap;}
+.st.ok{background:#E8F7EE;color:#1F9D55;}
+.st.wait{background:#FFF4E0;color:#D48806;}
+.st.out{background:#F2F3F5;color:#909399;}
+.rc-it .kv{display:flex;gap:16px;margin-top:8px;padding-top:8px;border-top:1px solid #F2F2F5;}
+.rc-it .kv span{font:500 11px var(--font);color:#909399;}
+.rc-it .kv span em{display:block;font:700 13px var(--font-num);font-style:normal;color:#303133;margin-top:2px;}
+.rc-it .kv span em.win{color:#1F9D55;}
+.ss-it{display:flex;align-items:center;gap:10px;}
+.ss-it .ic{width:38px;height:38px;border-radius:10px;background:#FBEFF3;color:var(--primary);display:flex;align-items:center;justify-content:center;flex:none;}
+.ss-it .ic svg{width:20px;height:20px;}
+.ss-it>div{flex:1;min-width:0;}
+.ss-it .cur{font:700 11px var(--font);color:#1F9D55;background:#E8F7EE;padding:5px 10px;border-radius:8px;white-space:nowrap;}
+.ss-it .cur::before{content:"● ";}
+.ss-it .rv{height:30px;padding:0 12px;border-radius:8px;border:1px solid var(--primary);background:#fff;color:var(--primary);font:600 12px var(--font);cursor:pointer;}
+.ss-it .off{font:600 11px var(--font);color:#909399;}
 </style></head><body>
 <div class="app-col" id="app">
       <!-- ================= 首页 #/home ================= -->
@@ -1417,6 +1453,37 @@ img{-webkit-user-drag:none;}
         <div class="app-scroll"><article class="doc js-docbody"></article></div>
       </section>
 
+      <!-- ===== History #/history：照现网钱包 History（Deposit / Withdraw / Bets / Bonus，日期，状态筛选） ===== -->
+      <section class="pg pg-sub" data-pg="history">
+        <div class="sub-hd"><button type="button" data-act="back" aria-label="Back"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button><h3>History</h3></div>
+        <div class="app-scroll">
+          <div class="rc-tabs js-hstabs"><button type="button" class="on" data-ht="dep">Deposit</button><button type="button" data-ht="wd">Withdraw</button><button type="button" data-ht="bet">Bets</button><button type="button" data-ht="bonus">Bonus</button></div>
+          <div class="rc-bar"><button type="button" class="rc-date">11/01/2026 - 12/01/2026<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 9l6 6 6-6"/></svg></button><button type="button" class="rc-st js-hsst" data-act="hsfilter"><span class="js-hsstv">All</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"><path d="M4 5h16l-6 7.5V19l-4 1.5v-8z"/></svg></button></div>
+          <div class="rc-list js-hslist"></div>
+          <div class="empty js-hsempty" style="display:none">Oops! There is no data yet!</div>
+        </div>
+      </section>
+
+      <!-- ===== Bets #/bets：照现网 Personal › Bets（日期 + 注单）；Sports 本期不做 ===== -->
+      <section class="pg pg-sub" data-pg="bets">
+        <div class="sub-hd"><button type="button" data-act="back" aria-label="Back"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button><h3>Bets</h3></div>
+        <div class="app-scroll">
+          <div class="rc-tabs"><button type="button" class="on">Casino</button></div>
+          <div class="rc-bar"><button type="button" class="rc-date">11/01/2026 - 12/01/2026<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 9l6 6 6-6"/></svg></button></div>
+          <div class="rc-list js-betlist"></div>
+        </div>
+      </section>
+
+      <!-- ===== Sessions #/sessions：照现网 Personal › Sessions（All / Active / Inactive，当前设备，Revoke） ===== -->
+      <section class="pg pg-sub" data-pg="sessions">
+        <div class="sub-hd"><button type="button" data-act="back" aria-label="Back"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button><h3>Sessions</h3></div>
+        <div class="app-scroll">
+          <div class="rc-tabs js-sstabs"><button type="button" class="on" data-ss="all">All</button><button type="button" data-ss="active">Active</button><button type="button" data-ss="inactive">Inactive</button></div>
+          <div class="rc-list js-sslist"></div>
+          <div class="empty js-ssempty" style="display:none">Oops! There is no data yet!</div>
+        </div>
+      </section>
+
       <section class="pg pg-games" data-pg="games">
         <div class="app-head">
           <div class="dl-bar"><button class="x" data-x="dl" type="button" aria-label="Close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M7 7l10 10M17 7L7 17"/></svg></button><img src="https://77slot.com/pwa-icon-v2-192x192.png" alt=""><span>Download The APP</span><button class="go" data-act="app" type="button">APP</button></div>
@@ -1551,6 +1618,14 @@ img{-webkit-user-drag:none;}
             <table class="rb-t"><tr><th>Date</th><th>Bet Amount</th><th>Cashback</th><th>Status</th></tr></table>
             <div class="empty" style="padding:20px 0">Oops! There is no data yet!</div>
             <button class="rb-go" type="button" data-go="games">Play</button>
+          </div>
+        </div>
+
+        <!-- History 状态筛选（现网 All / Submitted / Completed / Timed out） -->
+        <div class="sheet-mask" id="hsMask">
+          <div class="sheet">
+            <div class="sheet-hd"><h3 style="text-align:center">Status</h3><button id="hsClose" type="button" aria-label="Close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+            <div id="hsGrid"></div>
           </div>
         </div>
 
@@ -1724,9 +1799,9 @@ img{-webkit-user-drag:none;}
   }
 
   /* 路由：#/home #/promos #/games #/account #/account-info #/login #/register */
-  var PAGES=['home','promos','games','account','account-info','login','register','deposit','withdraw','bonus','bonus-detail','vip','refer','spin','search','notice','list','doc'];
-  var NEED=['account','account-info','deposit','withdraw','bonus-detail','vip','refer','spin','notice'], AUTH=['login','register'];
-  var TITLE={home:'Home',promos:'Promos',games:'Games',account:'Account','account-info':'Account',login:'Sign In',register:'Register',deposit:'Deposit',withdraw:'Withdrawal',bonus:'Bonus','bonus-detail':'Bonus Detail',vip:'VIP',refer:'Refer & Earn',spin:'Spin',search:'Search',notice:'Notifications',list:'Games',doc:'Terms'};
+  var PAGES=['home','promos','games','account','account-info','login','register','deposit','withdraw','bonus','bonus-detail','vip','refer','spin','search','notice','list','doc','history','bets','sessions'];
+  var NEED=['account','account-info','deposit','withdraw','bonus-detail','vip','refer','spin','notice','history','bets','sessions'], AUTH=['login','register'];
+  var TITLE={home:'Home',promos:'Promos',games:'Games',account:'Account','account-info':'Account',login:'Sign In',register:'Register',deposit:'Deposit',withdraw:'Withdrawal',bonus:'Bonus','bonus-detail':'Bonus Detail',vip:'VIP',refer:'Refer & Earn',spin:'Spin',search:'Search',notice:'Notifications',list:'Games',doc:'Terms',history:'History',bets:'Bets',sessions:'Sessions'};
   var afterLogin='home';
   function curPage(){ var m=location.hash.match(/^#\/([\w-]+)/); return m&&PAGES.indexOf(m[1])>=0?m[1]:'home'; }
   function route(){
@@ -1863,6 +1938,10 @@ img{-webkit-user-drag:none;}
     if(act==='promos'){ go('promos'); return; }
     if(act==='deposit'||act==='wallet'){ if(needLogin('deposit')) return; go('deposit'); return; }
     if(act==='withdraw'){ if(needLogin('withdraw')) return; go('withdraw'); return; }
+    if(act==='history'){ if(needLogin('history')) return; go('history'); return; }
+    if(act==='bets'){ if(needLogin('bets')) return; go('bets'); return; }
+    if(act==='sessions'){ if(needLogin('sessions')) return; go('sessions'); return; }
+    if(act==='hsfilter'){ $('hsMask').classList.add('open'); return; }
     if(act==='rebate'){ rbTick(); $('rbMask').classList.add('open'); return; }
     if(act==='viewall'){ var sh=a.closest('.sec-hd'), t=sh.querySelector('h3').textContent, c=sh.querySelector('.cnt'), k=t.toLowerCase().replace(/[^a-z]+/g,'-'); LST[k]={t:t,n:c?c.textContent:'',g:/popular/i.test(t)?'pop':'all'}; go('list/'+k); return; }
     if(act==='terms'||act==='privacy'||act==='gamble'||act==='aml'||act==='responsible'){ go('doc/'+act); return; }
@@ -1977,6 +2056,40 @@ img{-webkit-user-drag:none;}
   setInterval(function(){ if($('rbMask').classList.contains('open')) rbTick(); },1000);
   $('rbClose').addEventListener('click',function(){ $('rbMask').classList.remove('open'); });
   $('rbMask').addEventListener('click',function(e){ if(e.target===this||e.target.closest('[data-go]')) this.classList.remove('open'); });
+
+  /* ===== 记录类（示例数据，正式取现有接口；单号为示例） ===== */
+  var CP='<button class="cp" type="button" data-act="copyid" aria-label="Copy"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h3"/></svg></button>';
+  var STC={'Completed':'ok','Submitted':'wait','Timed out':'out'};
+  var HS={
+    dep:[['GCash','+300.00','Nov 28, 2026, 9:12 PM','DEP2128110920431201','Completed'],['Maya','+200.00','Nov 25, 2026, 3:40 PM','DEP2125154011207785','Submitted'],['GCash','+100.00','Nov 20, 2026, 11:05 AM','DEP2120110533019542','Timed out']],
+    wd:[['GCash','-500.00','Nov 29, 2026, 8:30 PM','WDR2129203011450067','Completed'],['GCash','-200.00','Nov 30, 2026, 10:16 AM','WDR2130101622870315','Submitted']],
+    bet:[['Super Ace · JILI','-10.00','Nov 30, 2026, 9:41 PM','BET2130214118820037',''],['Fortune Tiger · PG','+25.00','Nov 30, 2026, 9:38 PM','BET2130213802216644','']],
+    bonus:[['Register Bonus','+30.00','Nov 19, 2026, 7:40 PM','BON2123310681423028224',''],['Bonus','+200.00','Nov 19, 2026, 7:24 PM','2123376978722635776','']]
+  }, hsTab='dep', hsSt='All';
+  function rcCard(r){ return '<div class="rc-it"><div class="r"><b>'+esc(r[0])+'</b><span class="amt'+(r[1].charAt(0)==='-'?' neg':'')+'">'+r[1]+'</span></div><div class="r"><small>'+r[2]+'</small>'+(r[4]?'<span class="st '+STC[r[4]]+'">'+r[4]+'</span>':'')+'</div><div class="r"><code>'+r[3]+'</code>'+CP+'</div></div>'; }
+  function hsDraw(){ var rows=HS[hsTab].filter(function(r){ return hsSt==='All'||!r[4]||r[4]===hsSt; });
+    qa(app,'.js-hslist').forEach(function(x){ x.innerHTML=rows.map(rcCard).join(''); });
+    qa(app,'.js-hsempty').forEach(function(x){ x.style.display=rows.length?'none':'block'; });
+    qa(app,'.js-hsst').forEach(function(x){ x.style.visibility=(hsTab==='dep'||hsTab==='wd')?'visible':'hidden'; });
+    qa(app,'.js-hsstv').forEach(function(x){ x.textContent=hsSt; }); }
+  qa(app,'.js-hstabs').forEach(function(t){ t.addEventListener('click',function(e){ var b=e.target.closest('[data-ht]'); if(!b) return; hsTab=b.getAttribute('data-ht'); hsSt='All'; qa(t,'[data-ht]').forEach(function(x){ x.classList.toggle('on',x===b); }); hsDraw(); }); });
+  $('hsGrid').innerHTML=['All','Submitted','Completed','Timed out'].map(function(t,k){ return '<button type="button" class="bd-opt'+(k===0?' on':'')+'" data-hs="'+t+'">'+t+'</button>'; }).join('');
+  $('hsGrid').addEventListener('click',function(e){ var b=e.target.closest('[data-hs]'); if(!b) return; hsSt=b.getAttribute('data-hs'); qa($('hsGrid'),'[data-hs]').forEach(function(x){ x.classList.toggle('on',x===b); }); $('hsMask').classList.remove('open'); hsDraw(); });
+  $('hsClose').addEventListener('click',function(){ $('hsMask').classList.remove('open'); });
+  $('hsMask').addEventListener('click',function(e){ if(e.target===this) this.classList.remove('open'); });
+  hsDraw();
+  /* Bets：注单（游戏、厂商、下注、派彩、时间、单号） */
+  var BETS=[['Super Ace','JILI','10.00','0.00','Nov 30, 2026, 9:41 PM','BET2130214118820037'],['Fortune Tiger','PG','5.00','30.00','Nov 30, 2026, 9:38 PM','BET2130213802216644'],['Gates of Olympus','PP','20.00','12.40','Nov 29, 2026, 10:02 PM','BET2129220244718020'],['Mines','Spribe','2.00','4.70','Nov 28, 2026, 8:15 PM','BET2128201539922471']];
+  qa(app,'.js-betlist').forEach(function(x){ x.innerHTML=BETS.map(function(b){ var w=parseFloat(b[3])>0; return '<div class="rc-it"><div class="r"><b>'+esc(b[0])+'</b><span class="st ok">Settled</span></div><div class="r"><small>'+b[1]+' · '+b[4]+'</small></div><div class="kv"><span>Bet<em>'+b[2]+'</em></span><span>Win<em'+(w?' class="win"':'')+'>'+b[3]+'</em></span></div><div class="r" style="margin-top:8px"><code>'+b[5]+'</code>'+CP+'</div></div>'; }).join(''); });
+  /* Sessions：当前设备不能踢；其它活跃设备可 Revoke，Revoke 后转入 Inactive */
+  var SS=[['Chrome 158.0.0.0','Just now','Philippines, Manila','203.0.113.24','cur'],['Chrome 156.0.8078.100','3 hours ago','Philippines, Manila','203.0.113.24','active'],['Safari 18.2 · iPhone','Nov 27, 2026','Philippines, Cebu','198.51.100.7','inactive']], ssTab='all';
+  var DEV='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg>';
+  function ssDraw(){ var rows=SS.map(function(r,i){ return [r,i]; }).filter(function(p){ var st=p[0][4]; return ssTab==='all'||(ssTab==='active'?st!=='inactive':st==='inactive'); });
+    qa(app,'.js-sslist').forEach(function(x){ x.innerHTML=rows.map(function(p){ var r=p[0]; return '<div class="rc-it ss-it"><span class="ic">'+DEV+'</span><div><b>'+r[0]+'</b><div class="r" style="margin-top:3px"><small>'+r[1]+'</small></div><small>'+r[2]+' · '+r[3]+'</small></div>'+(r[4]==='cur'?'<span class="cur">Current</span>':r[4]==='active'?'<button class="rv" type="button" data-ssrv="'+p[1]+'">Revoke</button>':'<span class="off">Inactive</span>')+'</div>'; }).join(''); });
+    qa(app,'.js-ssempty').forEach(function(x){ x.style.display=rows.length?'none':'block'; }); }
+  qa(app,'.js-sstabs').forEach(function(t){ t.addEventListener('click',function(e){ var b=e.target.closest('[data-ss]'); if(!b) return; ssTab=b.getAttribute('data-ss'); qa(t,'[data-ss]').forEach(function(x){ x.classList.toggle('on',x===b); }); ssDraw(); }); });
+  qa(app,'.js-sslist').forEach(function(x){ x.addEventListener('click',function(e){ var b=e.target.closest('[data-ssrv]'); if(!b) return; SS[+b.getAttribute('data-ssrv')][4]='inactive'; ssDraw(); toast('Session revoked'); }); });
+  ssDraw();
 
   route(); render(); maybePop();
 })();
