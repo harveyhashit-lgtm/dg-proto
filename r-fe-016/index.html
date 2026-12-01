@@ -893,6 +893,32 @@ img{-webkit-user-drag:none;}
 .nt-it b{font:700 13px var(--font-title);color:#303133;}
 .nt-it em{font:400 10px var(--font);font-style:normal;color:#909399;}
 .nt-it p{margin:4px 0 0;font:400 12px/1.5 var(--font);color:#606266;}
+
+/* View All 列表 / 条款页 / Daily Rebate 详情 */
+.lst-cnt{padding:12px 15px 8px;font:500 12px var(--font);color:#909399;}
+.lst-end{text-align:center;font:400 11px var(--font);color:#C0C4CC;padding:14px 0 24px;}
+.doc{display:block;margin:12px;background:#fff;border-radius:12px;box-shadow:var(--shadow-card);padding:16px 16px 8px;font:400 13px/1.65 var(--font);color:#606266;}
+.doc h4{margin:14px 0 6px;font:700 14px var(--font-title);color:#303133;}
+.doc h4:first-child{margin-top:0;}
+.doc p{margin:0 0 10px;}
+.doc .upd{font-size:11px;color:#909399;}
+.rb-top{position:relative;height:96px;border-radius:12px;overflow:hidden;background:linear-gradient(115deg,#8E0C34,#C4164C 45%,#FF5A5F);}
+.rb-top img{position:absolute;right:0;top:0;height:100%;}
+.rb-top .cd{position:absolute;left:12px;top:12px;}
+.rb-top em{font:800 9px var(--font);font-style:normal;color:#fff;background:#E8245A;padding:2px 6px;border-radius:4px;}
+.rb-top .cd div{display:flex;gap:4px;margin-top:6px;}
+.rb-top b{width:36px;height:30px;border-radius:6px;background:#fff;color:#303133;font:800 15px/30px var(--font-num);text-align:center;}
+.rb-top .u span{width:36px;text-align:center;font:600 8px var(--font);color:#fff;}
+.rb-tip{margin:10px 0;font:500 12px var(--font);color:#1F9D55;}
+.rb-day{display:flex;align-items:center;gap:8px;margin-bottom:8px;}
+.rb-day button{width:28px;height:28px;border-radius:8px;border:1px solid #EBEDF0;background:#fff;font:700 16px var(--font);color:#606266;cursor:pointer;}
+.rb-day span{flex:1;text-align:center;font:600 13px var(--font);color:#303133;}
+.rb-day em{font:600 11px var(--font);font-style:normal;color:var(--primary);background:rgba(172,17,64,.06);padding:5px 10px;border-radius:8px;}
+.rb-t{width:100%;border-collapse:collapse;margin-bottom:8px;font:500 11px var(--font);color:#303133;text-align:center;}
+.rb-t th{background:#F7F2F4;color:#606266;font-weight:600;padding:7px 3px;}
+.rb-t td{padding:7px 3px;border-top:1px solid #F2F2F5;}
+.rb-t tr.tot td{font-weight:700;}
+.rb-go{display:block;width:100%;height:46px;margin-top:6px;border-radius:90px;border:0;background:linear-gradient(180deg,#C4164C,#A6103E);color:#fff;font:800 15px var(--font);cursor:pointer;}
 </style></head><body>
 <div class="app-col" id="app">
       <!-- ================= 首页 #/home ================= -->
@@ -935,11 +961,11 @@ img{-webkit-user-drag:none;}
           <div class="js-lobby">
             <div class="banner rel">
               <div class="bn-view"><div class="bn-track">
-                <div class="bn-slide real full" style="background:#141226"><img class="bimg full" src="https://api.ph.dg58.com/api/v1/common/banners/BN50ef4e46bd6b/image/h5" alt="">
+                <div class="bn-slide real full" data-act="spin" style="background:#141226"><img class="bimg full" src="https://api.ph.dg58.com/api/v1/common/banners/BN50ef4e46bd6b/image/h5" alt="">
                   <div class="bn-copy"><span class="k">FREE SPIN</span><b>Free <em>Spin</em></b><small>Easy Spin Easy 500₱ Win!</small><span class="go">View Details</span></div></div>
-                <div class="bn-slide real" style="background:linear-gradient(115deg,#8E0C34 0%,#C4164C 45%,#FF5A5F 100%)"><img class="bimg" src="https://api.ph.dg58.com/api/v1/common/banners/BN82599cc61333/image/h5" alt="">
+                <div class="bn-slide real" data-act="rebate" style="background:linear-gradient(115deg,#8E0C34 0%,#C4164C 45%,#FF5A5F 100%)"><img class="bimg" src="https://api.ph.dg58.com/api/v1/common/banners/BN82599cc61333/image/h5" alt="">
                   <div class="bn-copy"><span class="k">DAILY REBATE</span><b>Daily <em>Rebate</em></b><small>1% of Your Wager!</small><span class="go">Claim now</span></div></div>
-                <div class="bn-slide real" style="background:linear-gradient(115deg,#1B2A8F 0%,#3B4FE0 50%,#8E4DFF 100%)"><img class="bimg" src="https://api.ph.dg58.com/api/v1/common/banners/BNbc09683abc3d/image/h5" alt="">
+                <div class="bn-slide real" data-act="rank" style="background:linear-gradient(115deg,#1B2A8F 0%,#3B4FE0 50%,#8E4DFF 100%)"><img class="bimg" src="https://api.ph.dg58.com/api/v1/common/banners/BNbc09683abc3d/image/h5" alt="">
                   <div class="bn-copy"><span class="k">LEADERBOARD</span><b>Betting <em>leaderboard</em></b><small>Daily and weekly betting participation</small><span class="go">Claim now</span></div></div>
               </div><div class="bn-dots"><i class="on"></i><i></i><i></i></div></div>
             </div>
@@ -1379,6 +1405,18 @@ img{-webkit-user-drag:none;}
         </div>
       </section>
 
+      <!-- ===== View All 分区列表 #/list/<分区>：标题、数量、三列游戏格 ===== -->
+      <section class="pg pg-sub" data-pg="list">
+        <div class="sub-hd"><button type="button" data-act="back" aria-label="Back"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button><h3 class="js-lsttitle">Popular</h3></div>
+        <div class="app-scroll"><div class="lst-cnt js-lstcnt"></div><div class="g3 js-lstgrid"></div><div class="lst-end">— No more —</div></div>
+      </section>
+
+      <!-- ===== 条款类静态页 #/doc/<页面>：标题 + 正文，通用文案前端写死 ===== -->
+      <section class="pg pg-sub" data-pg="doc">
+        <div class="sub-hd"><button type="button" data-act="back" aria-label="Back"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button><h3 class="js-doctitle">Terms of Service</h3></div>
+        <div class="app-scroll"><article class="doc js-docbody"></article></div>
+      </section>
+
       <section class="pg pg-games" data-pg="games">
         <div class="app-head">
           <div class="dl-bar"><button class="x" data-x="dl" type="button" aria-label="Close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M7 7l10 10M17 7L7 17"/></svg></button><img src="https://77slot.com/pwa-icon-v2-192x192.png" alt=""><span>Download The APP</span><button class="go" data-act="app" type="button">APP</button></div>
@@ -1499,6 +1537,20 @@ img{-webkit-user-drag:none;}
           <div class="sheet">
             <div class="sheet-hd"><h3 style="text-align:center">Select Bonus Type</h3><button id="bdClose" type="button" aria-label="Close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
             <div id="bdGrid"></div>
+          </div>
+        </div>
+
+        <!-- Daily Rebate 活动详情（现网活动详情弹层：倒计时、各游戏类型返水比例、领取记录） -->
+        <div class="sheet-mask" id="rbMask">
+          <div class="sheet rb-sheet">
+            <div class="sheet-hd"><h3 style="text-align:center">Daily Rebate 1%</h3><button id="rbClose" type="button" aria-label="Close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+            <div class="rb-top"><img src="https://api.ph.dg58.com/api/v1/common/banners/BN82599cc61333/image/h5" alt=""><div class="cd"><em>THIS ROUND</em><div><b class="js-rbh">00</b><b class="js-rbm">00</b><b class="js-rbs">00</b></div><div class="u"><span>HOURS</span><span>MINS</span><span>SECS</span></div></div></div>
+            <p class="rb-tip">Daily bets offer bonuses at a fixed rate.</p>
+            <div class="rb-day"><button type="button" aria-label="Previous day">‹</button><span>12 01 2026</span><button type="button" aria-label="Next day">›</button><em>Today</em></div>
+            <table class="rb-t"><tr><th>Game Type</th><th>Rates</th><th>Bet Amount</th><th>Expected</th></tr><tbody class="js-rbrows"></tbody></table>
+            <table class="rb-t"><tr><th>Date</th><th>Bet Amount</th><th>Cashback</th><th>Status</th></tr></table>
+            <div class="empty" style="padding:20px 0">Oops! There is no data yet!</div>
+            <button class="rb-go" type="button" data-go="games">Play</button>
           </div>
         </div>
 
@@ -1647,7 +1699,7 @@ img{-webkit-user-drag:none;}
     function auto(){ clearInterval(timer); timer=setInterval(function(){ if(view.offsetParent) go(bi+1); },4000); }
     auto();
     view.addEventListener('pointerdown',function(e){ sx=e.clientX; });
-    view.addEventListener('pointerup',function(e){ if(sx===null) return; var dx=e.clientX-sx; sx=null; if(Math.abs(dx)>30){ go(bi+(dx<0?1:-1)); auto(); } });
+    view.addEventListener('pointerup',function(e){ if(sx===null) return; var dx=e.clientX-sx; sx=null; if(Math.abs(dx)>30){ view.dataset.drag='1'; setTimeout(function(){ view.dataset.drag=''; },50); go(bi+(dx<0?1:-1)); auto(); } });
   });
 
   /* 登录页活动轮播（照参考站 351 × 94，下一张露边） */
@@ -1672,9 +1724,9 @@ img{-webkit-user-drag:none;}
   }
 
   /* 路由：#/home #/promos #/games #/account #/account-info #/login #/register */
-  var PAGES=['home','promos','games','account','account-info','login','register','deposit','withdraw','bonus','bonus-detail','vip','refer','spin','search','notice'];
+  var PAGES=['home','promos','games','account','account-info','login','register','deposit','withdraw','bonus','bonus-detail','vip','refer','spin','search','notice','list','doc'];
   var NEED=['account','account-info','deposit','withdraw','bonus-detail','vip','refer','spin','notice'], AUTH=['login','register'];
-  var TITLE={home:'Home',promos:'Promos',games:'Games',account:'Account','account-info':'Account',login:'Sign In',register:'Register',deposit:'Deposit',withdraw:'Withdrawal',bonus:'Bonus','bonus-detail':'Bonus Detail',vip:'VIP',refer:'Refer & Earn',spin:'Spin',search:'Search',notice:'Notifications'};
+  var TITLE={home:'Home',promos:'Promos',games:'Games',account:'Account','account-info':'Account',login:'Sign In',register:'Register',deposit:'Deposit',withdraw:'Withdrawal',bonus:'Bonus','bonus-detail':'Bonus Detail',vip:'VIP',refer:'Refer & Earn',spin:'Spin',search:'Search',notice:'Notifications',list:'Games',doc:'Terms'};
   var afterLogin='home';
   function curPage(){ var m=location.hash.match(/^#\/([\w-]+)/); return m&&PAGES.indexOf(m[1])>=0?m[1]:'home'; }
   function route(){
@@ -1685,6 +1737,7 @@ img{-webkit-user-drag:none;}
     qa(app,'.pg').forEach(function(x){ x.classList.toggle('on',x.getAttribute('data-pg')===pgk); });
     if(p==='deposit'||p==='withdraw') wSetTab(p);
     app.setAttribute('data-page',p);
+    if(p==='list') lstDraw(); if(p==='doc') docDraw();
     var on=app.querySelector('.pg.on'); app.classList.toggle('subpg',!!(on&&on.classList.contains('pg-sub')));
     var tabp=p==='account-info'?'account':p;
     qa(app,'.tbi:not(.mid)').forEach(function(x){ x.classList.toggle('on',x.getAttribute('data-tab2')===tabp); });
@@ -1799,7 +1852,9 @@ img{-webkit-user-drag:none;}
       if(k2==='account'){ if(needLogin('account')) return; }
       go(k2); return; }
     var g=e.target.closest('[data-go]'); if(g){ var gp=g.getAttribute('data-go'); if(AUTH.indexOf(gp)>=0){ location.replace('#/'+gp); return; } go(gp); return; }
+    var gc=e.target.closest('.gcard'); if(gc&&!e.target.closest('[data-fav]')){ toast('Opening '+gc.getAttribute('data-game')+'…'); return; }
     var a=e.target.closest('[data-act]'); if(!a) return;
+    var bv=a.closest('.bn-view'); if(bv&&bv.dataset.drag==='1') return;
     var act=a.getAttribute('data-act');
     if(act==='reglogin'){ needLogin(); return; }
     if(act==='refresh'){ e.stopPropagation(); if(needLogin()) return; a.classList.remove('spin'); void a.offsetWidth; a.classList.add('spin'); return; }
@@ -1808,6 +1863,12 @@ img{-webkit-user-drag:none;}
     if(act==='promos'){ go('promos'); return; }
     if(act==='deposit'||act==='wallet'){ if(needLogin('deposit')) return; go('deposit'); return; }
     if(act==='withdraw'){ if(needLogin('withdraw')) return; go('withdraw'); return; }
+    if(act==='rebate'){ rbTick(); $('rbMask').classList.add('open'); return; }
+    if(act==='viewall'){ var sh=a.closest('.sec-hd'), t=sh.querySelector('h3').textContent, c=sh.querySelector('.cnt'), k=t.toLowerCase().replace(/[^a-z]+/g,'-'); LST[k]={t:t,n:c?c.textContent:'',g:/popular/i.test(t)?'pop':'all'}; go('list/'+k); return; }
+    if(act==='terms'||act==='privacy'||act==='gamble'||act==='aml'||act==='responsible'){ go('doc/'+act); return; }
+    if(act==='support'){ toast('Opening Live Support…'); return; }
+    if(act==='app'){ toast('Opening APP download…'); return; }
+    if(act==='social'){ toast('Opening '+(a.getAttribute('aria-label')||'link')+'…'); return; }
     if(act==='notice'){ if(needLogin('notice')) return; go('notice'); return; }
     if(act==='bonus'){ go('bonus'); return; }
     if(act==='bonusdetail'){ if(needLogin('bonus-detail')) return; go('bonus-detail'); return; }
@@ -1889,6 +1950,33 @@ img{-webkit-user-drag:none;}
     qa(app,'.js-srgrid').forEach(function(x){ x.innerHTML=list(arr); }); qa(app,'.js-srempty').forEach(function(x){ x.style.display=arr.length?'none':'block'; }); }
   qa(app,'.js-srq').forEach(function(i){ i.addEventListener('input',function(){ SR.q=i.value.trim(); srDraw(); }); });
   srDraw();
+
+  /* View All：#/list/<分区>，标题取点击的分区标题，游戏取该分区完整列表（示例数据，正式走现有分区接口） */
+  var LST={};
+  function lstKey(){ var m=location.hash.match(/^#\/list\/([\w-]+)/); return m?m[1]:''; }
+  function lstDraw(){ var k=lstKey(), d=LST[k]||{t:'All Games',n:'',g:'all'}; var arr=d.g==='pop'?GAMES:SRG;
+    qa(app,'.js-lsttitle').forEach(function(x){ x.textContent=d.t; });
+    qa(app,'.js-lstcnt').forEach(function(x){ x.textContent=(d.n||arr.length)+' Games'; });
+    qa(app,'.js-lstgrid').forEach(function(x){ x.innerHTML=list(arr); }); }
+  /* 条款类页面：通用文案前端写死 */
+  var DOCS={
+    terms:['Terms of Service',[['Acceptance','By registering or using this site you agree to these terms. If you do not agree, please do not use the site.'],['Eligibility','You must be at least 21 years old, not listed in the PAGCOR NDRP, not a GEL license holder and not a government employee.'],['Your Account','One account per person. Keep your login details safe; activity on your account is your responsibility.'],['Deposits & Withdrawals','Deposits and withdrawals are processed through the payment methods shown in the Wallet. Withdrawals may require identity verification and must meet the wagering requirements of any bonus received.'],['Bonuses','Each promotion has its own rules. Bonuses obtained through abuse, duplicate accounts or irregular play may be cancelled.'],['Changes','These terms may be updated at any time. Continued use of the site means you accept the updated terms.']]],
+    privacy:['Privacy Policy',[['What We Collect','Account details (phone, email), transaction records, device and log information needed to run the service.'],['How We Use It','To operate your account, process payments, prevent fraud, meet regulatory requirements and send service notices.'],['Sharing','Data is shared only with payment providers, game providers and regulators as needed, and is never sold.'],['Your Rights','You may request access, correction or deletion of your data by contacting Live Support.']]],
+    gamble:['Gamble Aware',[['Play for Fun','Gaming is entertainment, not a way to make money. Only play with money you can afford to lose.'],['Warning Signs','Chasing losses, borrowing to play, hiding play from family or spending more time than planned.'],['Get Help','Contact the PAGCOR helpline or email RGD@pagcor.ph for free, confidential support.']]],
+    aml:['AML Policy',[['Our Commitment','We follow anti-money-laundering and counter-terrorist-financing rules.'],['Verification','Identity documents may be requested before withdrawals or when account activity requires it.'],['Monitoring','Transactions are monitored. Suspicious activity may lead to account suspension and reporting to the authorities.']]],
+    responsible:['Responsible Gaming',[['Set Limits','Decide in advance how much time and money you will spend, and stick to it.'],['Take Breaks','Step away regularly. Never play when upset, tired or under the influence.'],['Self-Exclusion','If you need a break, contact Live Support to close your account for a period of time.'],['21+ Only','Gaming is for players aged 21 and above.']]]
+  };
+  function docDraw(){ var m=location.hash.match(/^#\/doc\/([\w-]+)/), d=DOCS[m?m[1]:'terms']||DOCS.terms;
+    qa(app,'.js-doctitle').forEach(function(x){ x.textContent=d[0]; });
+    qa(app,'.js-docbody').forEach(function(x){ x.innerHTML=d[1].map(function(p){ return '<h4>'+p[0]+'</h4><p>'+p[1]+'</p>'; }).join('')+'<p class="upd">Last updated: Dec 1, 2026</p>'; }); }
+  /* Daily Rebate 详情：各游戏类型返水比例照现网；倒计时到当天结束 */
+  var RBR=[['Slot','0.8%'],['Live Casino','0.3%'],['Sport','0.3%'],['Fishing','0.6%'],['Mini Game','0.6%'],['Table Game','0.6%'],['Crash','0%'],['Scratch-Offs','0%']];
+  $('rbMask').querySelector('.js-rbrows').innerHTML=RBR.map(function(r){ return '<tr><td>'+r[0]+'</td><td>'+r[1]+'</td><td>0.00</td><td>0.00</td></tr>'; }).join('')+'<tr class="tot"><td>Total</td><td></td><td>-</td><td>-</td></tr>';
+  function rbTick(){ var n=new Date(), e=new Date(n); e.setHours(24,0,0,0); var t=Math.floor((e-n)/1000), p=function(v){ return (v<10?'0':'')+v; };
+    $('rbMask').querySelector('.js-rbh').textContent=p(Math.floor(t/3600)); $('rbMask').querySelector('.js-rbm').textContent=p(Math.floor(t%3600/60)); $('rbMask').querySelector('.js-rbs').textContent=p(t%60); }
+  setInterval(function(){ if($('rbMask').classList.contains('open')) rbTick(); },1000);
+  $('rbClose').addEventListener('click',function(){ $('rbMask').classList.remove('open'); });
+  $('rbMask').addEventListener('click',function(e){ if(e.target===this||e.target.closest('[data-go]')) this.classList.remove('open'); });
 
   route(); render(); maybePop();
 })();
