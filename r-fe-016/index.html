@@ -573,6 +573,52 @@ img{-webkit-user-drag:none;}
 .pop-mask label input{width:16px;height:16px;margin:0;accent-color:var(--primary);}
 .pop-mask .px{margin-top:14px;width:40px;height:40px;border-radius:50%;border:1.5px solid rgba(255,255,255,.8);background:rgba(0,0,0,.2);color:#fff;display:flex;align-items:center;justify-content:center;cursor:pointer;}
 .pop-mask .px svg{width:20px;height:20px;}
+
+/* ===== 登录 / 注册：样式照参考站登录页（上浅粉渐变、居中 Logo、活动轮播 351 × 94、下划线输入、48 高圆角主按钮、紫色文字链、圆形第三方登录、监管标识条、合规声明） ===== */
+.pg-auth{z-index:20;overflow-y:auto;background:linear-gradient(180deg,#F6DDE8 0%,#FBEFF4 26%,#FFFFFF 48%,#E9DCE6 70%,#4A3A4E 86%,#2E2433 100%);}
+.lg-page{position:relative;min-height:100%;padding:calc(18px + env(safe-area-inset-top,0px)) 12px 28px;}
+.lg-back{position:absolute;left:12px;top:calc(16px + env(safe-area-inset-top,0px));width:32px;height:32px;border:0;background:none;padding:4px;color:#AC1140;cursor:pointer;}
+.lg-logo{display:block;height:54px;margin:44px auto 20px;}
+.lg-sw{position:relative;height:94px;overflow:hidden;border-radius:10px;}
+.lg-tr{display:flex;gap:12px;height:100%;transition:transform .45s ease;}
+.lg-tr img{flex:none;width:351px;height:94px;object-fit:cover;border-radius:10px;}
+.lg-dots{position:absolute;left:0;right:0;bottom:6px;display:flex;justify-content:center;gap:4px;}
+.lg-dots i{width:4px;height:3px;border-radius:3px;background:rgba(255,255,255,.55);}
+.lg-dots i.on{width:12px;background:#fff;}
+.lg-t{margin:18px 16px 0;font:700 18px var(--font-title);color:#303133;}
+.lf{display:flex;align-items:center;gap:8px;height:46px;margin:4px 16px 0;border-bottom:1px solid #DCDFE6;}
+.lf input{flex:1;min-width:0;border:0;outline:0;background:none;font:700 18px var(--font);color:#AC1140;}
+.lf input::placeholder{font:500 16px var(--font);color:#C0C4CC;}
+.lf .cc{font:600 18px var(--font);color:#303133;padding-right:8px;border-right:1px solid #DCDFE6;line-height:16px;}
+.lf .eye{width:26px;height:26px;border:0;background:none;padding:2px;color:#B0B3B8;cursor:pointer;}
+.lf .eye svg{width:20px;height:20px;}
+.lf .cty{flex:1;display:flex;align-items:center;gap:8px;font:600 16px var(--font);color:#303133;}
+.lf .cty img{width:22px;height:16px;object-fit:cover;border-radius:2px;}
+.lf em{font-style:normal;font:500 14px var(--font);color:#606266;}
+.forgot{display:block;text-align:right;margin:10px 16px 0;font:600 14px var(--font);color:#606266;cursor:pointer;}
+.ref{display:flex;align-items:center;gap:4px;margin:12px 16px 0;background:none;border:0;padding:0;font:600 14px var(--font);color:#606266;cursor:pointer;}
+.ref svg{width:14px;height:14px;transition:transform .2s;}
+.ref.open svg{transform:rotate(180deg);}
+.lg-btn{position:relative;display:block;width:100%;height:48px;margin-top:28px;border:0;border-radius:24px;background:#AC1140;color:#fff;font:400 20px var(--font);cursor:pointer;}
+.bn{display:inline-block;background:linear-gradient(90deg,#FFD43B,#FFB02E);color:#7A1A00;font:800 10px/1 var(--font);padding:3px 6px;border-radius:8px 8px 8px 0;vertical-align:middle;}
+.lg-btn .bn{position:absolute;right:14px;top:-10px;}
+.lk{display:flex;align-items:center;justify-content:center;gap:4px;margin-top:16px;font:600 14px var(--font);color:#5E2178;cursor:pointer;}
+.lk.sub{margin-top:12px;font-weight:500;color:#606266;}
+.guest{display:flex;align-items:center;justify-content:center;position:relative;width:100%;height:46px;margin-top:14px;border-radius:24px;border:1px solid rgba(172,17,64,.35);background:rgba(255,255,255,.7);font:600 16px var(--font);color:#AC1140;cursor:pointer;}
+.guest i{position:absolute;right:14px;font-style:normal;font:600 10px var(--font);color:#1F9D55;background:#E8F7EE;padding:3px 7px;border-radius:6px;}
+.or{display:flex;align-items:center;justify-content:center;gap:10px;margin:20px 0 14px;font:400 12px var(--font);color:#848484;}
+.or::before,.or::after{content:"";flex:none;width:40px;height:1px;background:rgba(132,132,132,.5);}
+.soc{display:flex;justify-content:center;gap:41px;}
+.soc button{width:40px;height:40px;border:0;background:none;padding:0;border-radius:50%;cursor:pointer;}
+.rg{display:flex;align-items:center;justify-content:center;gap:4px;overflow:hidden;height:48px;margin:30px 11px 0;padding:0 10px;border-radius:999px;background:rgba(255,255,255,.5);}
+.rg img{height:28px;width:auto;max-width:92px;object-fit:contain;}
+.agree{display:flex;gap:6px;margin:18px 8px 0;font:400 12px/1.4 var(--font);color:rgba(255,255,255,.9);cursor:pointer;}
+.agree input{width:16px;height:16px;margin:1px 0 0;accent-color:#AC1140;flex:none;}
+.agree a{color:#fff;font-weight:700;}
+.help{margin:12px 8px 0;}
+.help p{margin:0 0 6px;font:400 12px/1.4 var(--font);color:rgba(255,255,255,.8);}
+.help b{color:#fff;font-weight:700;word-break:break-all;}
+.ver{margin:10px 8px 0;font:400 12px var(--font);color:rgba(241,230,195,.6);}
 </style></head><body>
 <div class="app-col" id="app">
       <!-- ================= 首页 #/home ================= -->
@@ -743,39 +789,59 @@ img{-webkit-user-drag:none;}
         </div>
       </section>
 
-      <!-- ================= 登录 #/login（按现网字段） ================= -->
+      <!-- ================= 登录 #/login（样式照参考站登录页，字段照现网） ================= -->
       <section class="pg pg-auth" data-pg="login">
-        <div class="au-top"><img src="https://77slot.com/77slot.1.png" alt="77slot"><button type="button" data-act="authclose" aria-label="Close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
-        <div class="au-tabs"><a class="on" data-go="login">Sign In</a><a  data-go="register">Register<span class="au-badge">+145.00 Bonus</span></a></div>
-        <form class="au-body js-auth" autocomplete="off">
-          <div class="seg"><button class="on" type="button" data-by="phone">Phone</button><button type="button" data-by="email">Email</button></div>
-          <div class="js-by-phone"><div class="fld"><span class="cc"><img src="https://77slot.com/assets/ph-BDe2Rlx5.svg" alt="">+63</span><input type="tel" placeholder="Phone"></div><div class="fld"><input type="password" placeholder="Password"><button class="eye" type="button" data-eye aria-label="Show password"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/><path d="M4 4l16 16"/></svg></button></div></div>
-          <div class="js-by-email" style="display:none"><div class="fld"><input type="email" placeholder="Email"></div><div class="fld"><input type="password" placeholder="Password"><button class="eye" type="button" data-eye aria-label="Show password"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/><path d="M4 4l16 16"/></svg></button></div></div>
-          <a class="forgot" data-act="forgot">Forgot password?</a>
-          <button class="au-go" type="submit">Sign In</button>
-          <label class="agree"><input type="checkbox" checked><span>I have read and agree to the <a data-act="terms">Terms &amp; Conditions</a> and <a data-act="privacy">Privacy Policy</a> and confirm I am at least 21 years old.</span></label>
-          <button class="guest-btn" type="button" data-act="guestlogin">Guest<i>Last Used</i></button>
-          <div class="or">OR</div>
-          <div class="soc"><button type="button" data-act="tglogin" aria-label="Continue with Telegram"><svg viewBox="0 0 24 24" width="24" height="24"><circle cx="12" cy="12" r="11" fill="#2AA3E0"/><path d="M5.5 11.6l11-4.3c.5-.2 1 .1.8.9l-1.9 8.9c-.1.6-.5.8-1 .5l-2.8-2.1-1.4 1.3c-.2.2-.3.3-.6.3l.2-2.9 5.2-4.7c.2-.2 0-.3-.3-.1l-6.4 4-2.8-.9c-.6-.2-.6-.6.1-.9z" fill="#fff"/></svg></button><button type="button" data-act="gglogin" aria-label="Continue with Google"><svg viewBox="0 0 24 24" width="24" height="24"><path d="M21.6 12.2c0-.7-.1-1.4-.2-2H12v3.8h5.4a4.6 4.6 0 0 1-2 3v2.5h3.2c1.9-1.7 3-4.3 3-7.3z" fill="#4285F4"/><path d="M12 22c2.7 0 5-.9 6.6-2.4l-3.2-2.5c-.9.6-2 1-3.4 1-2.6 0-4.8-1.8-5.6-4.1H3.1v2.6A10 10 0 0 0 12 22z" fill="#34A853"/><path d="M6.4 14c-.2-.6-.3-1.3-.3-2s.1-1.4.3-2V7.4H3.1A10 10 0 0 0 2 12c0 1.6.4 3.1 1.1 4.6z" fill="#FBBC05"/><path d="M12 6c1.5 0 2.8.5 3.8 1.5l2.9-2.9A10 10 0 0 0 3.1 7.4L6.4 10C7.2 7.8 9.4 6 12 6z" fill="#EA4335"/></svg></button></div>
+        <form class="lg-page js-auth" autocomplete="off">
+          <button class="lg-back" type="button" data-act="authclose" aria-label="Back"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button>
+          <img class="lg-logo" src="https://77slot.com/77slot.1.png" alt="77slot">
+          <div class="lg-sw"><div class="lg-tr"><img src="https://api.ph.dg58.com/api/v1/bonus/activities/ACT10002/cover/promoH5" alt=""><img src="https://api.ph.dg58.com/api/v1/bonus/activities/ACT10005/cover/promoH5" alt=""><img src="https://api.ph.dg58.com/api/v1/bonus/activities/ACT10009/cover/promoH5" alt=""></div><div class="lg-dots"><i class="on"></i><i></i><i></i></div></div>
+          <h2 class="lg-t">Log in</h2>
+          <div class="js-by-phone"><div class="lf"><span class="cc">+63</span><input type="tel" placeholder="Enter Your Phone Number"></div><div class="lf"><input type="password" placeholder="Enter Your Password"><button class="eye" type="button" data-eye aria-label="Show password"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/><path d="M4 4l16 16"/></svg></button></div></div>
+          <div class="js-by-email" style="display:none"><div class="lf"><input type="email" placeholder="Enter Your Email"></div><div class="lf"><input type="password" placeholder="Enter Your Password"><button class="eye" type="button" data-eye aria-label="Show password"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/><path d="M4 4l16 16"/></svg></button></div></div>
+          <a class="forgot" data-act="forgot">Forgot ?</a>
+          <button class="lg-btn" type="submit">Log in</button>
+          <a class="lk js-lk-email" data-by="email">Login With Email <svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M9 5l7 7-7 7"/></svg></a><a class="lk js-lk-phone" data-by="phone" style="display:none">Login With Phone <svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M9 5l7 7-7 7"/></svg></a>
+          <button class="guest" type="button" data-act="guestlogin">Guest<i>Last Used</i></button>
+          <a class="lk sub" data-go="register">No account? Register <span class="bn">+145.00 Bonus</span> <svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M9 5l7 7-7 7"/></svg></a>
+          <div class="or"><span>OR</span></div>
+          <div class="soc"><button type="button" data-act="tglogin" aria-label="Continue with Telegram"><svg viewBox="0 0 24 24" width="40" height="40"><circle cx="12" cy="12" r="12" fill="#2AA3E0"/><path d="M5.5 11.6l11-4.3c.5-.2 1 .1.8.9l-1.9 8.9c-.1.6-.5.8-1 .5l-2.8-2.1-1.4 1.3c-.2.2-.3.3-.6.3l.2-2.9 5.2-4.7c.2-.2 0-.3-.3-.1l-6.4 4-2.8-.9c-.6-.2-.6-.6.1-.9z" fill="#fff"/></svg></button><button type="button" data-act="gglogin" aria-label="Continue with Google"><svg viewBox="0 0 24 24" width="40" height="40"><path d="M21.6 12.2c0-.7-.1-1.4-.2-2H12v3.8h5.4a4.6 4.6 0 0 1-2 3v2.5h3.2c1.9-1.7 3-4.3 3-7.3z" fill="#4285F4"/><path d="M12 22c2.7 0 5-.9 6.6-2.4l-3.2-2.5c-.9.6-2 1-3.4 1-2.6 0-4.8-1.8-5.6-4.1H3.1v2.6A10 10 0 0 0 12 22z" fill="#34A853"/><path d="M6.4 14c-.2-.6-.3-1.3-.3-2s.1-1.4.3-2V7.4H3.1A10 10 0 0 0 2 12c0 1.6.4 3.1 1.1 4.6z" fill="#FBBC05"/><path d="M12 6c1.5 0 2.8.5 3.8 1.5l2.9-2.9A10 10 0 0 0 3.1 7.4L6.4 10C7.2 7.8 9.4 6 12 6z" fill="#EA4335"/></svg></button></div>
+          <div class="rg"><img src="r-fe-016-img/pagcor-new-4-ka8ss0iC.png" alt="PAGCOR"><img src="r-fe-016-img/pagcor-new-1-CAHqL734.png" alt="21+"><img src="r-fe-016-img/pagcor-new-2-azSoEbv7.png" alt="NPGH"><img src="r-fe-016-img/pagcor-new-5-C8-LXeUs.png" alt="RGD@pagcor.ph"></div>
+          <label class="agree"><input type="checkbox" checked><span>By logging in or registering, you confirm that you are over 21 years old, not listed in the PAGCOR NDRP, not a GEL license holder, and not a government employee. You also agree with the <a data-act="terms">Terms of use</a> and <a data-act="privacy">Privacy Notice</a>.</span></label>
+          <div class="help">
+            <p>24/7 National Problem Gambling Helpline (NPGH) at (02) 8248-9568 or visit: <b>https://npgh.ph</b></p>
+            <p>PAGCOR's Online Self-Exclusion Application (OSEA): <b>https://osea.pagcor.ph</b></p>
+            <p>PAGCOR's Responsible Gaming Support email at <b>RGD@pagcor.ph</b></p>
+            <p>Bridges of Hope Drugs and Alcohol Rehabilitation Foundation, Inc. · Mobile: <b>0917 509 8826</b> · Email: <b>help@bridgesofhope.com.ph</b></p>
+          </div>
+          <div class="ver">Version : 1.0.0</div>
         </form>
-        <div class="au-tip">21+ · Play responsibly</div>
       </section>
 
-      <!-- ================= 注册 #/register（按现网字段） ================= -->
+      <!-- ================= 注册 #/register（样式照参考站登录页，字段照现网） ================= -->
       <section class="pg pg-auth" data-pg="register">
-        <div class="au-top"><img src="https://77slot.com/77slot.1.png" alt="77slot"><button type="button" data-act="authclose" aria-label="Close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
-        <div class="au-tabs"><a  data-go="login">Sign In</a><a class="on" data-go="register">Register<span class="au-badge">+145.00 Bonus</span></a></div>
-        <form class="au-body js-auth" autocomplete="off">
-          <div class="seg"><button class="on" type="button" data-by="phone">Phone</button><button type="button" data-by="email">Email</button></div>
-          <div class="js-by-phone"><div class="fld"><span class="cc"><img src="https://77slot.com/assets/ph-BDe2Rlx5.svg" alt="">+63</span><input type="tel" placeholder="Phone"></div><div class="fld"><input type="password" placeholder="Password"><button class="eye" type="button" data-eye aria-label="Show password"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/><path d="M4 4l16 16"/></svg></button></div></div>
-          <div class="js-by-email" style="display:none"><div class="fld"><input type="email" placeholder="Email"></div><div class="fld"><input type="password" placeholder="Password"><button class="eye" type="button" data-eye aria-label="Show password"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/><path d="M4 4l16 16"/></svg></button></div><div class="fld country"><label>Country</label><span><img src="https://77slot.com/assets/ph-BDe2Rlx5.svg" alt="">Philippines</span><em>+63</em></div></div>
-          <button class="ref" type="button" data-ref>Referral Code (Optional)<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 9l6 6 6-6"/></svg></button><div class="fld js-refbox" style="display:none"><input type="text" placeholder="Referral Code"></div>
-          <button class="au-go" type="submit">Register<span class="au-badge">+145.00 Bonus</span></button>
-          <label class="agree"><input type="checkbox" checked><span>I have read and agree to the <a data-act="terms">Terms &amp; Conditions</a> and <a data-act="privacy">Privacy Policy</a> and confirm I am at least 21 years old.</span></label>
-          <div class="or">OR</div>
-          <div class="soc"><button type="button" data-act="tglogin" aria-label="Continue with Telegram"><svg viewBox="0 0 24 24" width="24" height="24"><circle cx="12" cy="12" r="11" fill="#2AA3E0"/><path d="M5.5 11.6l11-4.3c.5-.2 1 .1.8.9l-1.9 8.9c-.1.6-.5.8-1 .5l-2.8-2.1-1.4 1.3c-.2.2-.3.3-.6.3l.2-2.9 5.2-4.7c.2-.2 0-.3-.3-.1l-6.4 4-2.8-.9c-.6-.2-.6-.6.1-.9z" fill="#fff"/></svg></button><button type="button" data-act="gglogin" aria-label="Continue with Google"><svg viewBox="0 0 24 24" width="24" height="24"><path d="M21.6 12.2c0-.7-.1-1.4-.2-2H12v3.8h5.4a4.6 4.6 0 0 1-2 3v2.5h3.2c1.9-1.7 3-4.3 3-7.3z" fill="#4285F4"/><path d="M12 22c2.7 0 5-.9 6.6-2.4l-3.2-2.5c-.9.6-2 1-3.4 1-2.6 0-4.8-1.8-5.6-4.1H3.1v2.6A10 10 0 0 0 12 22z" fill="#34A853"/><path d="M6.4 14c-.2-.6-.3-1.3-.3-2s.1-1.4.3-2V7.4H3.1A10 10 0 0 0 2 12c0 1.6.4 3.1 1.1 4.6z" fill="#FBBC05"/><path d="M12 6c1.5 0 2.8.5 3.8 1.5l2.9-2.9A10 10 0 0 0 3.1 7.4L6.4 10C7.2 7.8 9.4 6 12 6z" fill="#EA4335"/></svg></button></div>
+        <form class="lg-page js-auth" autocomplete="off">
+          <button class="lg-back" type="button" data-act="authclose" aria-label="Back"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button>
+          <img class="lg-logo" src="https://77slot.com/77slot.1.png" alt="77slot">
+          <div class="lg-sw"><div class="lg-tr"><img src="https://api.ph.dg58.com/api/v1/bonus/activities/ACT10002/cover/promoH5" alt=""><img src="https://api.ph.dg58.com/api/v1/bonus/activities/ACT10005/cover/promoH5" alt=""><img src="https://api.ph.dg58.com/api/v1/bonus/activities/ACT10009/cover/promoH5" alt=""></div><div class="lg-dots"><i class="on"></i><i></i><i></i></div></div>
+          <h2 class="lg-t">Register</h2>
+          <div class="js-by-phone"><div class="lf"><span class="cc">+63</span><input type="tel" placeholder="Enter Your Phone Number"></div><div class="lf"><input type="password" placeholder="Enter Your Password"><button class="eye" type="button" data-eye aria-label="Show password"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/><path d="M4 4l16 16"/></svg></button></div></div>
+          <div class="js-by-email" style="display:none"><div class="lf"><input type="email" placeholder="Enter Your Email"></div><div class="lf"><input type="password" placeholder="Enter Your Password"><button class="eye" type="button" data-eye aria-label="Show password"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/><path d="M4 4l16 16"/></svg></button></div><div class="lf"><span class="cty"><img src="https://77slot.com/assets/ph-BDe2Rlx5.svg" alt="">Philippines</span><em>+63</em></div></div>
+          <button class="ref" type="button" data-ref>Referral Code (Optional)<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 9l6 6 6-6"/></svg></button><div class="lf js-refbox" style="display:none"><input type="text" placeholder="Enter Referral Code"></div>
+          <button class="lg-btn" type="submit">Register<span class="bn">+145.00 Bonus</span></button>
+          <a class="lk js-lk-email" data-by="email">Register With Email <svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M9 5l7 7-7 7"/></svg></a><a class="lk js-lk-phone" data-by="phone" style="display:none">Register With Phone <svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M9 5l7 7-7 7"/></svg></a>
+          <a class="lk sub" data-go="login">Already have an account? Log in <svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M9 5l7 7-7 7"/></svg></a>
+          <div class="or"><span>OR</span></div>
+          <div class="soc"><button type="button" data-act="tglogin" aria-label="Continue with Telegram"><svg viewBox="0 0 24 24" width="40" height="40"><circle cx="12" cy="12" r="12" fill="#2AA3E0"/><path d="M5.5 11.6l11-4.3c.5-.2 1 .1.8.9l-1.9 8.9c-.1.6-.5.8-1 .5l-2.8-2.1-1.4 1.3c-.2.2-.3.3-.6.3l.2-2.9 5.2-4.7c.2-.2 0-.3-.3-.1l-6.4 4-2.8-.9c-.6-.2-.6-.6.1-.9z" fill="#fff"/></svg></button><button type="button" data-act="gglogin" aria-label="Continue with Google"><svg viewBox="0 0 24 24" width="40" height="40"><path d="M21.6 12.2c0-.7-.1-1.4-.2-2H12v3.8h5.4a4.6 4.6 0 0 1-2 3v2.5h3.2c1.9-1.7 3-4.3 3-7.3z" fill="#4285F4"/><path d="M12 22c2.7 0 5-.9 6.6-2.4l-3.2-2.5c-.9.6-2 1-3.4 1-2.6 0-4.8-1.8-5.6-4.1H3.1v2.6A10 10 0 0 0 12 22z" fill="#34A853"/><path d="M6.4 14c-.2-.6-.3-1.3-.3-2s.1-1.4.3-2V7.4H3.1A10 10 0 0 0 2 12c0 1.6.4 3.1 1.1 4.6z" fill="#FBBC05"/><path d="M12 6c1.5 0 2.8.5 3.8 1.5l2.9-2.9A10 10 0 0 0 3.1 7.4L6.4 10C7.2 7.8 9.4 6 12 6z" fill="#EA4335"/></svg></button></div>
+          <div class="rg"><img src="r-fe-016-img/pagcor-new-4-ka8ss0iC.png" alt="PAGCOR"><img src="r-fe-016-img/pagcor-new-1-CAHqL734.png" alt="21+"><img src="r-fe-016-img/pagcor-new-2-azSoEbv7.png" alt="NPGH"><img src="r-fe-016-img/pagcor-new-5-C8-LXeUs.png" alt="RGD@pagcor.ph"></div>
+          <label class="agree"><input type="checkbox" checked><span>By logging in or registering, you confirm that you are over 21 years old, not listed in the PAGCOR NDRP, not a GEL license holder, and not a government employee. You also agree with the <a data-act="terms">Terms of use</a> and <a data-act="privacy">Privacy Notice</a>.</span></label>
+          <div class="help">
+            <p>24/7 National Problem Gambling Helpline (NPGH) at (02) 8248-9568 or visit: <b>https://npgh.ph</b></p>
+            <p>PAGCOR's Online Self-Exclusion Application (OSEA): <b>https://osea.pagcor.ph</b></p>
+            <p>PAGCOR's Responsible Gaming Support email at <b>RGD@pagcor.ph</b></p>
+            <p>Bridges of Hope Drugs and Alcohol Rehabilitation Foundation, Inc. · Mobile: <b>0917 509 8826</b> · Email: <b>help@bridgesofhope.com.ph</b></p>
+          </div>
+          <div class="ver">Version : 1.0.0</div>
         </form>
-        <div class="au-tip">21+ · Play responsibly</div>
       </section>
 
       <!-- ================= 钱包 #/deposit #/withdraw（需登录；样式照参考站，字段和数据照现网 Wallet） ================= -->
@@ -1095,6 +1161,9 @@ img{-webkit-user-drag:none;}
     view.addEventListener('pointerup',function(e){ if(sx===null) return; var dx=e.clientX-sx; sx=null; if(Math.abs(dx)>30){ go(bi+(dx<0?1:-1)); auto(); } });
   });
 
+  /* 登录页活动轮播（照参考站 351 × 94，下一张露边） */
+  qa(app,'.lg-sw').forEach(function(sw){ var tr=sw.querySelector('.lg-tr'),ds=qa(sw,'.lg-dots i'),i=0; setInterval(function(){ if(!sw.offsetParent) return; i=(i+1)%ds.length; tr.style.transform='translateX(-'+(i*363)+'px)'; ds.forEach(function(d,k){ d.classList.toggle('on',k===i); }); },3500); });
+
   /* 排行榜（示例数据，正式取现有排行榜接口） */
   var RK=[['us***dH','12,300.00'],['Gf***ty','8,750.00'],['Bi***bu','5,120.00'],['Ma***07','2,480.00'],['Jo***88','1,960.00']];
   qa(app,'.js-rankbody').forEach(function(tb){ tb.innerHTML=RK.map(function(r,i){ return '<tr><td><b>'+(i+1)+'</b></td><td>'+r[0]+'</td><td class="amt">'+r[1]+'</td></tr>'; }).join(''); });
@@ -1140,7 +1209,7 @@ img{-webkit-user-drag:none;}
   qa(app,'.js-auth').forEach(function(f){
     f.addEventListener('submit',function(e){ e.preventDefault(); var ag=f.querySelector('.agree input'); if(ag&&!ag.checked){ toast('Please agree to the Terms & Conditions'); return; } doLogin(); });
     f.addEventListener('click',function(e){
-      var b=e.target.closest('[data-by]'); if(b){ var by=b.getAttribute('data-by'); qa(f,'[data-by]').forEach(function(x){ x.classList.toggle('on',x===b); }); f.querySelector('.js-by-phone').style.display=by==='phone'?'block':'none'; f.querySelector('.js-by-email').style.display=by==='email'?'block':'none'; return; }
+      var b=e.target.closest('[data-by]'); if(b){ var by=b.getAttribute('data-by'); f.querySelector('.js-by-phone').style.display=by==='phone'?'block':'none'; f.querySelector('.js-by-email').style.display=by==='email'?'block':'none'; f.querySelector('.js-lk-email').style.display=by==='phone'?'flex':'none'; f.querySelector('.js-lk-phone').style.display=by==='email'?'flex':'none'; return; }
       var ey=e.target.closest('[data-eye]'); if(ey){ var ip=ey.parentNode.querySelector('input'); ip.type=ip.type==='password'?'text':'password'; return; }
       var r=e.target.closest('[data-ref]'); if(r){ r.classList.toggle('open'); var bx=f.querySelector('.js-refbox'); bx.style.display=bx.style.display==='none'?'flex':'none'; return; }
     });
