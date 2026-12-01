@@ -626,6 +626,271 @@ img{-webkit-user-drag:none;}
 .ac-empty{padding:22px 0 20px;text-align:center;}
 .empty{text-align:center;}
 .ac-empty::before,.empty::before{content:"";display:block;width:72px;height:72px;margin:0 auto 10px;background:url("https://77slot.com/assets/no_data-dXrKXgDl.webp") center/contain no-repeat;}
+
+/* ===== 首页入口二级页：Bonus / Bonus Detail / VIP / Refer & Earn / Spin / 搜索 / 站内信（内容照现网，浅色主题） ===== */
+.app-col.subpg .tabbar,.app-col.subpg .float-act{display:none;}
+.inf{display:inline-flex;align-items:center;justify-content:center;width:15px;height:15px;margin-left:5px;border-radius:50%;background:#E4E7ED;color:#909399;font:700 10px var(--font);font-style:normal;vertical-align:1px;cursor:pointer;}
+/* Bonus */
+.bo-bn{padding:12px 12px 0;}
+.bo-bn .bn-view{height:150px;}
+.bo-bn .bn-copy{top:20px;width:180px;}
+.bo-bn .bn-copy b{font-size:20px;}
+.bo-bn .bn-copy .go{cursor:pointer;}
+.bo-h{padding:16px 12px 10px;font:600 16px var(--font-title);color:#303133;}
+.bo-dep{margin:0 12px;background:#fff;border-radius:14px;padding:14px 12px 12px;box-shadow:var(--shadow-card);}
+.bo-dep .top{display:flex;align-items:center;gap:10px;}
+.bo-dep .top img{width:52px;height:52px;border-radius:10px;object-fit:cover;flex:none;}
+.bo-dep .tx{flex:1;min-width:0;}
+.bo-dep .tx b{display:block;font:700 14px/1.25 var(--font-title);color:#303133;}
+.bo-dep .tx span{display:block;margin-top:3px;font:400 11px/1.35 var(--font);color:#909399;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;}
+.bo-dep .top button,.bo-it button{flex:none;height:30px;padding:0 14px;border-radius:90px;border:1px solid var(--primary);background:#fff;color:var(--primary);font:600 12px var(--font);cursor:pointer;}
+.bo-dep .top button{background:var(--primary);color:#fff;}
+.bo-dep .tiers{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin-top:12px;}
+.bo-dep .tiers div{position:relative;border-radius:10px;background:#F7F2F4;padding:6px 0 7px;text-align:center;}
+.bo-dep .tiers div.on{background:linear-gradient(180deg,#FBE3EA,#F7F2F4);box-shadow:inset 0 0 0 1px rgba(172,17,64,.35);}
+.bo-dep .tiers img{width:40px;height:40px;object-fit:contain;display:block;margin:0 auto;}
+.bo-dep .tiers em{position:absolute;left:50%;top:3px;transform:translateX(-50%);font:700 9px var(--font);font-style:normal;color:#fff;background:var(--primary);padding:0 6px;border-radius:6px;}
+.bo-dep .tiers b{display:block;margin-top:2px;font:800 12px var(--font-num);color:var(--primary);}
+.bo-list{margin:0 12px 24px;display:flex;flex-direction:column;gap:8px;}
+.bo-it{position:relative;display:flex;align-items:center;gap:10px;background:#fff;border-radius:12px;padding:10px 12px;box-shadow:var(--shadow-card);overflow:hidden;}
+.bo-it img{width:46px;height:46px;border-radius:10px;object-fit:cover;flex:none;}
+.bo-it .tx{flex:1;min-width:0;}
+.bo-it .tx b{display:flex;align-items:center;font:600 13px var(--font-title);color:#303133;}
+.bo-it .tx span{display:block;margin-top:3px;font:400 11px var(--font);color:#909399;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.bo-it .tx .amt{font:800 13px var(--font-num);color:#E2A100;}
+.bo-it .new{position:absolute;left:0;top:0;background:linear-gradient(90deg,#FF6A3D,#E8245A);color:#fff;font:700 9px var(--font);padding:1px 7px;border-radius:12px 0 8px 0;z-index:1;}
+/* Bonus Detail */
+.bd-top{position:relative;margin:12px;border-radius:14px;padding:16px;min-height:104px;color:#fff;background:url("https://77slot.com/assets/detail_banner_h5-Chz6ml5F.webp") right center/cover no-repeat,linear-gradient(115deg,#8E0C34,#C4164C);}
+.bd-top span{display:block;font:600 12px var(--font);opacity:.9;}
+.bd-top b{display:block;margin:4px 0 10px;font:800 24px var(--font-num);}
+.bd-top em{display:inline-block;font:600 11px var(--font);font-style:normal;background:rgba(0,0,0,.28);padding:4px 9px;border-radius:6px;}
+.bd-flt{display:flex;justify-content:space-between;padding:0 12px 8px;}
+.bd-flt button{display:flex;align-items:center;gap:4px;height:30px;padding:0 10px;border-radius:8px;border:0;background:#fff;color:#303133;font:600 12px var(--font);cursor:pointer;box-shadow:var(--shadow-card);}
+.bd-flt svg{width:14px;height:14px;color:#909399;}
+.bd-list{margin:0 12px 20px;background:#fff;border-radius:12px;box-shadow:var(--shadow-card);overflow:hidden;}
+.bd-row{display:flex;align-items:center;padding:12px 14px;gap:10px;}
+.bd-row+.bd-row{border-top:1px solid #F2F2F5;}
+.bd-row div{flex:1;min-width:0;}
+.bd-row b{display:block;font:600 13px var(--font-title);color:#303133;}
+.bd-row small{display:block;margin-top:3px;font:400 11px var(--font);color:#909399;}
+.bd-row .v{text-align:right;flex:none;}
+.bd-row .v b{font:700 14px var(--font-num);color:var(--primary);}
+.bd-row .v small{color:#1F9D55;font-weight:600;}
+.bd-opt{display:block;width:100%;height:44px;border:0;border-bottom:1px solid #F2F2F5;background:none;text-align:left;font:500 14px var(--font);color:#303133;cursor:pointer;}
+.bd-opt.on{color:var(--primary);font-weight:700;}
+/* VIP */
+.vp-hero{position:relative;margin:12px 12px 0;border-radius:16px;padding:14px 0 12px;background:radial-gradient(circle at 50% 30%,#3A1A2A 0%,#1C0E16 70%);overflow:hidden;}
+.vp-sw{display:flex;transition:transform .35s ease;}
+.vp-sw div{flex:none;width:100%;text-align:center;opacity:.45;transform:scale(.85);transition:.35s;}
+.vp-sw div.on{opacity:1;transform:none;}
+.vp-sw img{width:150px;height:150px;object-fit:contain;display:block;margin:0 auto;}
+.vp-sw b{display:block;font:800 20px var(--font-title);color:#F2B58B;margin-top:-6px;}
+.vp-sw small{display:block;font:500 11px var(--font);color:rgba(255,255,255,.6);margin-top:2px;}
+.vp-dots{display:flex;justify-content:center;gap:5px;margin-top:8px;}
+.vp-dots i{width:6px;height:6px;border-radius:6px;background:rgba(255,255,255,.3);cursor:pointer;}
+.vp-dots i.on{width:14px;background:#F2B58B;}
+.vp-tabs,.sp-tabs,.nt-tabs{display:flex;margin:12px;padding:3px;border-radius:12px;background:#EDEEF2;}
+.vp-tabs button,.sp-tabs button,.nt-tabs button{flex:1;height:34px;border:0;border-radius:10px;background:none;font:600 13px var(--font);color:#909399;cursor:pointer;}
+.vp-tabs button.on,.sp-tabs button.on,.nt-tabs button.on{background:#fff;color:var(--primary);box-shadow:0 1px 4px rgba(0,0,0,.08);}
+.vp-tl{position:relative;margin:0 12px 24px;padding-left:18px;}
+.vp-tl::before{content:"";position:absolute;left:4px;top:10px;bottom:30px;width:2px;background:#E4E7ED;}
+.vp-row{position:relative;margin-bottom:14px;}
+.vp-row::before{content:"";position:absolute;left:-18px;top:7px;width:10px;height:10px;border-radius:50%;background:#C0C4CC;border:2px solid var(--bg);}
+.vp-lh{display:flex;align-items:center;justify-content:space-between;margin-bottom:6px;}
+.vp-lh b{font:800 italic 15px var(--font-title);color:#303133;}
+.vp-lh .lock{display:flex;align-items:center;gap:4px;height:26px;padding:0 10px;border-radius:8px;border:0;background:#EDEEF2;color:#909399;font:600 11px var(--font);cursor:pointer;}
+.vp-lh .lock svg{width:12px;height:12px;}
+.vp-exp{display:flex;align-items:center;font:600 11px var(--font);color:#606266;margin-bottom:6px;}
+.vp-bar{height:5px;border-radius:5px;background:#E4E7ED;margin-bottom:8px;overflow:hidden;}
+.vp-bar i{display:block;height:100%;background:var(--primary);}
+.vp-card{display:flex;background:#fff;border-radius:12px;box-shadow:var(--shadow-card);padding:12px 8px;}
+.vp-card>div{flex:1;text-align:center;}
+.vp-card .c1 img{width:54px;height:54px;object-fit:contain;display:block;margin:0 auto 4px;}
+.vp-card .c1 b{font:800 14px var(--font-num);color:#303133;}
+.vp-card .bx{position:relative;display:block;width:60px;margin:0 auto;}
+.vp-card .bx img{width:56px;height:50px;object-fit:contain;display:block;margin:0 auto;}
+.vp-card .bx em{position:absolute;left:50%;bottom:-2px;transform:translateX(-50%);font:700 10px var(--font);font-style:normal;color:#fff;background:rgba(0,0,0,.65);padding:1px 6px;border-radius:8px;}
+.vp-card .c2 small{display:block;margin-top:6px;font:500 10px var(--font);color:#909399;}
+.vp-card .c2 b{font:800 13px var(--font-num);color:var(--primary);}
+.vp-box{margin:0 12px 12px;background:#fff;border-radius:12px;box-shadow:var(--shadow-card);padding:14px;}
+.vp-box h4{margin:0 0 10px;font:700 14px var(--font-title);color:#303133;}
+.vp-box p{margin:0 0 8px;font:400 12px/1.55 var(--font);color:#606266;}
+.vp-mp{display:flex;align-items:center;gap:10px;padding:10px 0;}
+.vp-mp+.vp-mp{border-top:1px solid #F2F2F5;}
+.vp-mp .ic{width:40px;height:40px;border-radius:10px;background:#FBEFF3;display:flex;align-items:center;justify-content:center;flex:none;}
+.vp-mp .ic img{width:30px;height:30px;object-fit:contain;}
+.vp-mp>div{flex:1;}
+.vp-mp b{display:block;font:600 13px var(--font-title);color:#303133;}
+.vp-mp small{display:block;margin-top:2px;font:400 11px var(--font);color:#909399;}
+.vp-mp em{font:600 10px var(--font);font-style:normal;color:#909399;background:#F2F3F5;padding:4px 8px;border-radius:6px;}
+.vp-cc{display:flex;align-items:center;gap:10px;margin:0 12px 12px;padding:12px 14px;border-radius:12px;background:linear-gradient(115deg,#2A1420,#5A1A33);color:#fff;}
+.vp-cc>span{font-size:26px;color:#F2B58B;}
+.vp-cc div{flex:1;}
+.vp-cc b{display:block;font:700 14px var(--font-title);}
+.vp-cc small{font:400 11px var(--font);opacity:.75;}
+.vp-cc button{height:30px;padding:0 12px;border-radius:90px;border:0;background:linear-gradient(180deg,#F6CFA6,#E2A06E);color:#3A1A10;font:700 11px var(--font);cursor:pointer;}
+.acc{border-top:1px solid #F2F2F5;}
+.vp-box h4+.acc{border-top:0;}
+.acc .q{position:relative;padding:12px 24px 12px 0;font:600 13px var(--font-title);color:#303133;cursor:pointer;}
+.acc .q::after{content:"";position:absolute;right:4px;top:50%;width:7px;height:7px;border-right:2px solid #C0C4CC;border-bottom:2px solid #C0C4CC;transform:translateY(-70%) rotate(45deg);transition:transform .2s;}
+.acc.on .q::after{transform:translateY(-30%) rotate(-135deg);}
+.acc .a{display:none;padding:0 0 12px;font:400 12px/1.55 var(--font);color:#606266;}
+.acc.on .a{display:block;}
+.vp-t,.re-t{width:100%;border-collapse:collapse;font:500 11px var(--font);color:#303133;text-align:center;}
+.vp-t th,.re-t th{background:#F7F2F4;color:#606266;font-weight:600;padding:7px 4px;}
+.vp-t td,.re-t td{padding:7px 4px;border-top:1px solid #F2F2F5;}
+/* Refer & Earn */
+.re-tabs{position:sticky;top:0;z-index:3;display:flex;gap:18px;overflow-x:auto;padding:0 14px;background:#fff;scrollbar-width:none;box-shadow:0 2px 4px rgba(0,0,0,.04);}
+.re-tabs::-webkit-scrollbar{display:none;}
+.re-tabs button{position:relative;flex:none;height:42px;border:0;background:none;padding:0;font:600 13px var(--font);color:#909399;cursor:pointer;}
+.re-tabs button.on{color:var(--primary);}
+.re-tabs button.on::after{content:"";position:absolute;left:20%;right:20%;bottom:0;height:3px;border-radius:3px;background:var(--primary);}
+.re-avail{display:flex;align-items:center;margin:12px;padding:14px 16px;border-radius:14px;background:#fff;box-shadow:var(--shadow-card);}
+.re-avail div{flex:1;}
+.re-avail span{display:block;font:500 12px var(--font);color:#909399;}
+.re-avail b{display:block;margin-top:4px;font:800 22px var(--font-num);color:#303133;}
+.re-avail button{height:36px;padding:0 22px;border-radius:90px;border:0;background:var(--primary);color:#fff;font:700 13px var(--font);cursor:pointer;}
+.re-lv{margin:0 12px;padding:14px 12px;border-radius:14px;background:linear-gradient(160deg,#FFF5F8,#fff 60%);box-shadow:var(--shadow-card);}
+.re-lvsw{display:flex;gap:8px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;}
+.re-lvsw::-webkit-scrollbar{display:none;}
+.re-lvc{position:relative;flex:none;width:100%;scroll-snap-align:start;display:flex;align-items:center;gap:12px;padding:12px;border-radius:12px;background:#fff;border:1px solid #F0E2E7;}
+.re-lvc img{width:56px;height:56px;object-fit:contain;flex:none;}
+.re-lvc>div{flex:1;}
+.re-lvc b{display:block;font:700 14px var(--font-title);color:#303133;}
+.re-lvc .r{display:flex;justify-content:space-between;margin-top:8px;font:600 11px var(--font);color:#606266;}
+.re-lvc .bar{height:6px;border-radius:6px;background:#EDEEF2;margin:4px 0;overflow:hidden;}
+.re-lvc .bar i{display:block;height:100%;width:0;background:var(--primary);}
+.re-lvc small{font:500 10px var(--font);color:#909399;}
+.re-lvc .cur{position:absolute;right:0;top:0;font:700 9px var(--font);color:#fff;background:#1F9D55;padding:2px 8px;border-radius:0 11px 0 8px;}
+.re-ft{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:12px;text-align:center;}
+.re-ft img{width:64px;height:64px;object-fit:contain;display:block;margin:0 auto;}
+.re-ft span{display:block;margin-top:4px;font:500 10px/1.35 var(--font);color:#606266;}
+.re-ft em{font-style:normal;font-weight:800;color:var(--primary);}
+.re-inv,.sp-inv{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;height:46px;margin-top:12px;border-radius:90px;border:0;background:linear-gradient(180deg,#C4164C,#A6103E);color:#fff;font:800 15px var(--font);cursor:pointer;box-shadow:0 4px 12px rgba(172,17,64,.3);}
+.re-inv svg,.sp-inv svg{width:18px;height:18px;}
+.re-h{padding:18px 12px 4px;font:700 16px var(--font-title);color:#303133;}
+.re-p{margin:0 12px 10px;font:400 12px/1.5 var(--font);color:#909399;}
+.re-team{margin:0 12px;display:flex;flex-direction:column;gap:14px;}
+.re-team .m,.re-team .you{display:flex;gap:8px;background:#fff;border-radius:12px;padding:10px;box-shadow:var(--shadow-card);}
+.re-team .you{border:1px solid rgba(172,17,64,.25);}
+.re-team .tr{display:flex;gap:8px;position:relative;}
+.re-team .tr::before{content:"";position:absolute;left:50%;top:-12px;width:2px;height:10px;background:#E8C4CF;}
+.re-team .tr .m{flex:1;min-width:0;}
+.re-team .av{position:relative;flex:none;width:40px;height:40px;}
+.re-team .av img{width:40px;height:40px;border-radius:50%;object-fit:cover;background:#F2F3F5;}
+.re-team .av i{position:absolute;left:50%;bottom:-6px;transform:translateX(-50%);font:800 9px var(--font);font-style:normal;color:#fff;background:var(--primary);padding:0 6px;border-radius:6px;white-space:nowrap;}
+.re-team b{display:block;font:700 11px/1.3 var(--font-title);color:#303133;}
+.re-team small{display:block;margin-top:3px;font:500 10px/1.45 var(--font);color:#606266;}
+.re-team em{font-style:normal;font-weight:800;color:#1F9D55;}
+.re-team .inf2{align-items:center;}
+.re-team .col{flex:1.3;display:flex;flex-direction:column;gap:6px;min-width:0;}
+.re-team ul{margin:0;padding-left:14px;font:500 9.5px/1.4 var(--font);color:#909399;}
+.re-team .sum{flex:1;font:600 10px/1.4 var(--font);color:#606266;border-left:2px solid #E8C4CF;padding-left:8px;}
+.re-team .sum b{margin-top:4px;color:#1F9D55;font-size:11px;}
+.re-ul{margin:14px 12px 0;padding-left:18px;font:400 12px/1.55 var(--font);color:#606266;}
+.re-ul em,.re-note em{font-style:normal;font-weight:700;color:var(--primary);}
+.re-card{margin:0 12px 12px;background:#fff;border-radius:12px;box-shadow:var(--shadow-card);padding:12px;overflow:hidden;}
+.re-card.acc{padding:0 14px;}
+.re-t img{width:20px;height:20px;object-fit:contain;vertical-align:middle;margin-right:4px;}
+.re-t tr.on td{background:#FBEFF3;color:var(--primary);font-weight:700;}
+.re-t.lf td:first-child{text-align:left;color:#606266;}
+.re-t.lf td:last-child{text-align:right;font-weight:700;}
+.re-ct{font:700 13px var(--font-title);color:#303133;margin-bottom:10px;}
+.re-chips,.re-per,.sr-chips{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;margin-bottom:10px;}
+.re-chips::-webkit-scrollbar,.re-per::-webkit-scrollbar,.sr-chips::-webkit-scrollbar{display:none;}
+.re-chips button,.re-per button,.sr-chips button{flex:none;height:30px;padding:0 12px;border-radius:8px;border:1px solid #EBEDF0;background:#fff;font:600 12px var(--font);color:#606266;cursor:pointer;}
+.re-chips button.on,.re-per button.on,.sr-chips button.on{border-color:var(--primary);color:var(--primary);background:rgba(172,17,64,.05);}
+.re-per{margin:12px 12px 10px;}
+.re-note{margin:0 12px 6px;font:400 11px/1.5 var(--font);color:#909399;}
+.re-note.c{text-align:center;margin-bottom:20px;}
+.re-kv{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;}
+.re-kv div{background:#F7F8FA;border-radius:8px;padding:8px 6px;text-align:center;}
+.re-kv span{display:block;font:500 10px var(--font);color:#909399;}
+.re-kv b{display:block;margin-top:3px;font:700 13px var(--font-num);color:#303133;}
+.re-ds{padding:8px 0;}
+.re-ds+.re-ds{border-top:1px solid #F2F2F5;}
+.re-ds h5{margin:0 0 6px;font:600 12px var(--font);color:#606266;}
+.re-ds div{display:flex;}
+.re-ds span{flex:1;font:500 10px var(--font);color:#909399;text-align:center;}
+.re-ds span b{display:block;margin-top:3px;font:700 13px var(--font-num);color:#303133;}
+.re-date{display:inline-flex;align-items:center;gap:4px;margin:12px 12px 0;height:30px;padding:0 10px;border-radius:8px;background:#fff;font:600 12px var(--font);color:#303133;box-shadow:var(--shadow-card);}
+.re-date svg{width:14px;height:14px;color:#909399;}
+.pg-refer .re-pn{padding-bottom:20px;}
+/* Spin */
+.pg-spin .app-scroll{background:linear-gradient(180deg,#3B0F3A 0%,#7A1450 340px,var(--bg) 340px);}
+.pg-spin>.sub-hd{background:#3B0F3A;box-shadow:none;}
+.pg-spin>.sub-hd button,.pg-spin>.sub-hd h3{color:#fff;}
+.pg-spin>.sub-hd h3{padding-right:0;}
+.sp-ic{display:flex;gap:4px;}
+.sp-ic button{width:32px !important;height:32px !important;border-radius:50%;background:rgba(255,255,255,.12) !important;padding:6px !important;}
+.sp-stage{position:relative;padding:14px 0 16px;}
+.sp-more{position:absolute;right:10px;top:8px;z-index:2;display:flex;align-items:center;gap:4px;height:26px;padding:0 10px 0 4px;border-radius:90px;border:0;background:rgba(0,0,0,.35);color:#fff;font:700 11px var(--font);cursor:pointer;}
+.sp-more img{width:20px;height:20px;}
+.sp-more span{font-size:14px;}
+.sp-wheel{position:relative;width:270px;height:270px;margin:22px auto 0;border-radius:50%;padding:12px;background:radial-gradient(circle,#F7D58B 0%,#C98A2E 70%,#8A5A14 100%);box-shadow:0 0 0 4px #5A1240,0 10px 30px rgba(0,0,0,.45),0 0 40px rgba(255,120,200,.35);}
+.sp-disc{position:relative;width:100%;height:100%;border-radius:50%;background:conic-gradient(from -30deg,#5B1E8C 0 60deg,#8A2BB8 60deg 120deg,#5B1E8C 120deg 180deg,#8A2BB8 180deg 240deg,#5B1E8C 240deg 300deg,#8A2BB8 300deg 360deg);transition:transform 3.2s cubic-bezier(.17,.67,.2,1);box-shadow:inset 0 0 0 3px rgba(255,255,255,.25);}
+.sp-disc span{position:absolute;left:50%;top:0;width:70px;height:50%;margin-left:-35px;transform-origin:50% 100%;transform:rotate(var(--a));text-align:center;padding-top:16px;}
+.sp-disc img{width:34px;height:34px;object-fit:contain;display:block;margin:0 auto;}
+.sp-disc b{display:block;margin-top:2px;font:800 11px var(--font-num);color:#FFE9A8;text-shadow:0 1px 2px rgba(0,0,0,.5);}
+.sp-ptr{position:absolute;left:50%;top:-6px;width:0;height:0;margin-left:-12px;border:12px solid transparent;border-top:24px solid #FFD24A;border-bottom:0;filter:drop-shadow(0 2px 2px rgba(0,0,0,.4));z-index:2;}
+.sp-go{position:absolute;left:50%;top:50%;width:78px;height:78px;margin:-39px 0 0 -39px;border-radius:50%;border:4px solid #FFE9A8;background:radial-gradient(circle at 50% 35%,#FF5A8A,#AC1140 70%);color:#fff;font:900 16px var(--font-title);cursor:pointer;box-shadow:0 4px 12px rgba(0,0,0,.4);z-index:2;}
+.sp-cnt{width:170px;margin:14px auto 0;height:36px;border-radius:10px;background:linear-gradient(180deg,#FF4FA0,#B0167A);border:2px solid #FFB3DA;color:#fff;font:900 italic 17px/32px var(--font-title);text-align:center;box-shadow:0 0 16px rgba(255,80,170,.6);}
+.sp-card{margin:0 12px;padding:14px;border-radius:14px;background:#fff;box-shadow:var(--shadow-card);}
+.sp-card .r1{display:flex;align-items:center;}
+.sp-card .r1 div{flex:1;}
+.sp-card .r1 span{display:block;font:500 12px var(--font);color:#909399;}
+.sp-card .r1 b{display:block;margin-top:2px;font:800 22px var(--font-num);color:#303133;}
+.sp-card .r1 button{height:32px;padding:0 14px;border-radius:8px;border:0;background:#EDEEF2;color:#909399;font:700 12px var(--font);cursor:pointer;}
+.sp-bar{position:relative;height:8px;border-radius:8px;background:#EDEEF2;margin:26px 0 6px;}
+.sp-bar i{display:block;height:100%;border-radius:8px;background:linear-gradient(90deg,#FF6A3D,#E8245A);}
+.sp-bar em{position:absolute;left:0;top:-18px;font:700 9px var(--font);font-style:normal;color:#fff;background:#E2A100;padding:0 5px;border-radius:6px;}
+.sp-card p{margin:0;font:600 12px var(--font);color:#606266;}
+.sp-card p b{color:#1F9D55;}
+.sp-rec{margin:4px 0 24px;}
+.sp-row{display:flex;align-items:center;gap:10px;margin:0 12px;padding:10px 12px;background:#fff;}
+.sp-row:first-child{border-radius:12px 12px 0 0;}
+.sp-row:last-child{border-radius:0 0 12px 12px;}
+.sp-row+.sp-row{border-top:1px solid #F2F2F5;}
+.sp-row img{width:32px;height:32px;border-radius:50%;}
+.sp-row div{flex:1;}
+.sp-row b{display:block;font:600 12px var(--font);color:#303133;}
+.sp-row small{font:400 10px var(--font);color:#909399;}
+.sp-row em{font:800 13px var(--font-num);font-style:normal;color:#1F9D55;}
+.sp-rule{position:absolute;inset:0;z-index:20;background:#fff;display:none;}
+.sp-rule.open{display:block;}
+.sp-rule ul{position:absolute;top:52px;left:0;right:0;bottom:0;overflow-y:auto;margin:0;padding:16px 18px 24px 34px;font:400 13px/1.6 var(--font);color:#606266;}
+.sp-rule li{margin-bottom:10px;}
+/* 搜索 */
+.sr-hd{gap:4px;padding-right:12px;}
+.sr-in{flex:1;display:flex;align-items:center;gap:6px;height:36px;border-radius:10px;background:#F2F3F5;padding:0 10px;}
+.sr-in span{font:700 12px var(--font);color:#303133;padding-right:8px;border-right:1px solid #DCDFE6;}
+.sr-in svg{width:16px;height:16px;color:#909399;flex:none;}
+.sr-in input{flex:1;min-width:0;border:0;background:none;outline:0;font:500 13px var(--font);color:#303133;}
+.sr-chips{padding:12px 12px 0;margin-bottom:6px;}
+.sr-body{display:flex;gap:8px;padding:6px 12px 20px;}
+.sr-body h5{margin:0 0 8px;font:600 11px var(--font);color:#909399;}
+.sr-pv{flex:none;width:76px;}
+.sr-pv button{display:flex;align-items:center;justify-content:center;width:100%;height:40px;margin-bottom:6px;border-radius:8px;border:1px solid #EBEDF0;background:#fff;font:700 12px var(--font);color:#606266;cursor:pointer;padding:0 6px;}
+.sr-pv button.on{border-color:var(--primary);color:var(--primary);background:rgba(172,17,64,.05);}
+.sr-pv button img{max-width:100%;max-height:22px;object-fit:contain;}
+.sr-gm{flex:1;min-width:0;}
+.sr-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;}
+.sr-grid .gname{font-size:10px;padding:0 4px;}
+.sr-grid .vendor{font-size:8px;padding:1px 5px;}
+.sr-grid .fav{width:26px;height:20px;}
+.sr-grid .gimg .rb{height:14px;font-size:7.5px;}
+/* 站内信 */
+.nt-tabs button{position:relative;}
+.nt-tabs i{display:inline-block;min-width:16px;height:16px;margin-left:4px;border-radius:8px;background:#F56C6C;color:#fff;font:700 10px/16px var(--font);font-style:normal;vertical-align:1px;}
+.nt-it{position:relative;display:flex;gap:10px;margin:0 12px 8px;padding:12px;border-radius:12px;background:#fff;box-shadow:var(--shadow-card);}
+.nt-it.unread::after{content:"";position:absolute;right:10px;top:10px;width:7px;height:7px;border-radius:50%;background:#F56C6C;}
+.nt-it .ic{width:40px;height:40px;border-radius:10px;background:#FBEFF3;display:flex;align-items:center;justify-content:center;flex:none;}
+.nt-it .ic img{width:32px;height:32px;object-fit:contain;}
+.nt-it>div{flex:1;min-width:0;}
+.nt-it .r{display:flex;justify-content:space-between;align-items:center;padding-right:12px;}
+.nt-it b{font:700 13px var(--font-title);color:#303133;}
+.nt-it em{font:400 10px var(--font);font-style:normal;color:#909399;}
+.nt-it p{margin:4px 0 0;font:400 12px/1.5 var(--font);color:#606266;}
 </style></head><body>
 <div class="app-col" id="app">
       <!-- ================= 首页 #/home ================= -->
@@ -905,6 +1170,213 @@ img{-webkit-user-drag:none;}
       </section>
 
       <!-- ================= 游戏页 #/games（现网 Casino 页结构） ================= -->
+      <!-- ===== Bonus #/bonus：内容照现网 Bonus 页，样式浅色主题 ===== -->
+      <section class="pg pg-sub pg-bonus" data-pg="bonus">
+        <div class="sub-hd"><button type="button" data-act="back" aria-label="Back"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button><h3>Bonus</h3><button class="hist" type="button" data-act="bonusdetail"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><rect x="4" y="4" width="16" height="16" rx="2"/><path d="M8 9h8M8 13h8M8 17h5"/></svg>Details</button></div>
+        <div class="app-scroll">
+          <div class="bo-bn"><div class="bn-view"><div class="bn-track">
+            <div class="bn-slide real" style="background:linear-gradient(115deg,#5A0A2A 0%,#AC1140 55%,#E0466E 100%)"><img class="bimg" src="https://api.ph.dg58.com/api/v1/common/banners/BN2c92290020bb/image/h5" alt=""><div class="bn-copy"><b>119% Extra First 5 Deposits</b><small>5 DEPOSITS, BIGGER REWARDS</small><span class="go" data-act="deposit">Deposit Now</span></div></div>
+            <div class="bn-slide real" style="background:linear-gradient(115deg,#2B1260 0%,#6B2BB8 55%,#C04AD8 100%)"><img class="bimg" src="https://api.ph.dg58.com/api/v1/common/banners/BN57d7c8aa2a3c/image/h5" alt=""><div class="bn-copy"><b>Free Spin</b><small>Easy Spin Easy 500₱ Win!</small><span class="go" data-act="spin">Spin Now</span></div></div>
+            <div class="bn-slide real" style="background:linear-gradient(115deg,#8E0C34 0%,#C4164C 45%,#FF5A5F 100%)"><img class="bimg" src="https://api.ph.dg58.com/api/v1/common/banners/BN5b54c6d59237/image/h5" alt=""><div class="bn-copy"><b>Daily Rebate</b><small>1% of Your Wager!</small><span class="go" data-act="promos">Claim now</span></div></div>
+          </div><div class="bn-dots"><i class="on"></i><i></i><i></i></div></div></div>
+          <div class="bo-h">Deposit Bonus</div>
+          <div class="bo-dep">
+            <div class="top"><img src="https://api.ph.dg58.com/api/v1/bonus/activities/ACT10002/cover/icon" alt=""><div class="tx"><b>119% Extra First 5 Deposits</b><span>Each deposit earns you a higher bonus percentage and a higher maximum limit than the last.</span></div><button type="button" data-act="deposit">Deposit</button></div>
+            <div class="tiers">
+              <div class="on"><img src="https://77slot.com/assets/push_first_to_nth_recharge_1-DrlWxAvh.webp" alt=""><em>1st</em><b>+100%</b></div>
+              <div><img src="https://77slot.com/assets/push_first_to_nth_recharge_2-CgIMS_L4.webp" alt=""><em>2nd</em><b>+10%</b></div>
+              <div><img src="https://77slot.com/assets/push_first_to_nth_recharge_3-wtMTpitF.webp" alt=""><em>3rd</em><b>+5%</b></div>
+              <div><img src="https://77slot.com/assets/push_first_to_nth_recharge_4-Cbn6QKzC.webp" alt=""><em>4th</em><b>+3%</b></div>
+              <div><img src="https://77slot.com/assets/push_first_to_nth_recharge_5-CwhgJYuf.webp" alt=""><em>5th</em><b>+1%</b></div>
+            </div>
+          </div>
+          <div class="bo-h">Free Bonus</div>
+          <div class="bo-list">
+            <div class="bo-it"><span class="new">New</span><img src="https://api.ph.dg58.com/api/v1/bonus/activities/ACT10008/cover/icon" alt=""><div class="tx"><b>Bind Email</b><span class="amt">+8.00</span></div><button type="button" data-go="account-info">Bind</button></div>
+            <div class="bo-it"><span class="new">New</span><img src="https://api.ph.dg58.com/api/v1/bonus/activities/ACT10003/cover/icon" alt=""><div class="tx"><b>Bind Phone</b><span class="amt">+8.00</span></div><button type="button" data-go="account-info">Verify</button></div>
+            <div class="bo-it"><span class="new">New</span><img src="https://api.ph.dg58.com/api/v1/bonus/activities/ACT10004/cover/icon" alt=""><div class="tx"><b>APP Download</b><span class="amt">+8.00</span></div><button type="button" data-act="app">View</button></div>
+            <div class="bo-it"><img src="https://api.ph.dg58.com/api/v1/bonus/activities/ACT10011/cover/icon" alt=""><div class="tx"><b>Refer &amp; Earn</b><span>Invite Friends &amp; Earn Money</span></div><button type="button" data-act="refer">View</button></div>
+            <div class="bo-it"><img src="https://api.ph.dg58.com/api/v1/bonus/activities/ACT10007/cover/icon" alt=""><div class="tx"><b>Daily Login Bonus<i class="inf" data-act="promos">i</i></b><span>Daily rewards – don’t miss out!</span></div><button type="button" data-go="games">Play</button></div>
+            <div class="bo-it"><img src="https://api.ph.dg58.com/api/v1/bonus/activities/ACT10005/cover/icon" alt=""><div class="tx"><b>Daily Rebate 1%<i class="inf" data-act="promos">i</i></b><span>Daily bets offer bonuses at a fixed rate.</span></div><button type="button" data-go="games">Play</button></div>
+            <div class="bo-it"><img src="https://api.ph.dg58.com/api/v1/bonus/activities/ACT10009/cover/icon" alt=""><div class="tx"><b>Free Spin</b><span class="amt">+500.00</span></div><button type="button" data-act="spin">View</button></div>
+            <div class="bo-it"><img src="https://api.ph.dg58.com/api/v1/bonus/activities/ACT10006/cover/icon" alt=""><div class="tx"><b>Loss Rescue 30%<i class="inf" data-act="promos">i</i></b><span>New user Cashback on slot losses</span></div><button type="button" data-act="deposit">Deposit</button></div>
+            <div class="bo-it"><img src="https://api.ph.dg58.com/api/v1/bonus/activities/ACT10010/cover/icon" alt=""><div class="tx"><b>VIP Bonus</b><span class="amt">+8.00</span></div><button type="button" data-act="vip">View</button></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===== Bonus 领取明细 #/bonus-detail ===== -->
+      <section class="pg pg-sub" data-pg="bonus-detail">
+        <div class="sub-hd"><button type="button" data-act="back" aria-label="Back"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button><h3>Bonus Detail</h3></div>
+        <div class="app-scroll">
+          <div class="bd-top"><span>Total bonus claimed:</span><b class="js-bdtotal">230.00</b><em>Locked Bonus: 0.00</em></div>
+          <div class="bd-flt"><button type="button" data-act="bdtype"><span class="js-bdtype">All Bonus Type</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 9l6 6 6-6"/></svg></button><button type="button" class="dt">11/17/2026 - 12/01/2026<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 9l6 6 6-6"/></svg></button></div>
+          <div class="bd-list js-bdlist"></div>
+          <div class="empty js-bdempty" style="display:none">Oops! There is no data yet!</div>
+        </div>
+      </section>
+
+      <!-- ===== VIP #/vip：内容照现网 VIP 页（Level Bonus / Monthly Perks / FAQ） ===== -->
+      <section class="pg pg-sub pg-vip" data-pg="vip">
+        <div class="sub-hd"><button type="button" data-act="back" aria-label="Back"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button><h3>VIP</h3></div>
+        <div class="app-scroll">
+          <div class="vp-hero">
+            <div class="vp-sw js-vpsw">
+              <div class="on"><img src="https://77slot.com/assets/big_level_1--Nb3a2wL.webp" alt=""><b>Bronze</b><small>VIP 1-5</small></div>
+              <div><img src="https://77slot.com/assets/big_level_2-SCtba_qF.webp" alt=""><b>Silver</b><small>VIP 6-10</small></div>
+              <div><img src="https://77slot.com/assets/big_level_3-Cl48qB-3.webp" alt=""><b>Gold</b><small>VIP 11-15</small></div>
+            </div>
+            <div class="vp-dots js-vpdots"><i class="on"></i><i></i><i></i></div>
+          </div>
+          <div class="vp-tabs js-vptabs"><button type="button" class="on" data-vt="lv">Level Bonus</button><button type="button" data-vt="mp">Monthly Perks</button><button type="button" data-vt="faq">FAQ</button></div>
+          <div class="vp-pn" data-vp="lv">
+            <div class="vp-tl">
+              <div class="vp-row">
+                <div class="vp-lh"><b>VIP 1</b><button type="button" class="lock" data-act="vipup"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>Upgrade</button></div>
+                <div class="vp-exp">500.00 EXP until VIP 1 <i class="inf" data-act="vipfaq">?</i></div><div class="vp-bar"><i style="width:0%"></i></div>
+                <div class="vp-card"><div class="c1"><img src="https://77slot.com/assets/vip_money-Bx4U25m-.webp" alt=""><b>8.00</b></div><div class="c2"><span class="bx"><img src="https://77slot.com/assets/home_bonus_box-CDxC2HWU.webp" alt=""><em>0/9999</em></span><small>Deposit Bonus:</small><b>+1%</b></div></div>
+              </div>
+              <div class="vp-row"><div class="vp-lh"><b>VIP 2</b><button type="button" class="lock" data-act="vipup"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>Upgrade</button></div>
+                <div class="vp-card"><div class="c1"><img src="https://77slot.com/assets/vip_money-Bx4U25m-.webp" alt=""><b>18.00</b></div><div class="c2"><span class="bx"><img src="https://77slot.com/assets/home_bonus_box-CDxC2HWU.webp" alt=""><em>0/9999</em></span><small>Deposit Bonus:</small><b>+1%</b></div></div></div>
+              <div class="vp-row"><div class="vp-lh"><b>VIP 3</b><button type="button" class="lock" data-act="vipup"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>Upgrade</button></div>
+                <div class="vp-card"><div class="c1"><img src="https://77slot.com/assets/vip_money-Bx4U25m-.webp" alt=""><b>38.00</b></div><div class="c2"><span class="bx"><img src="https://77slot.com/assets/home_bonus_box-CDxC2HWU.webp" alt=""><em>0/9999</em></span><small>Deposit Bonus:</small><b>+1%</b></div></div></div>
+              <div class="vp-row"><div class="vp-lh"><b>VIP 4</b><button type="button" class="lock" data-act="vipup"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>Upgrade</button></div>
+                <div class="vp-card"><div class="c1"><img src="https://77slot.com/assets/vip_money-Bx4U25m-.webp" alt=""><b>88.00</b></div><div class="c2"><span class="bx"><img src="https://77slot.com/assets/home_bonus_box-CDxC2HWU.webp" alt=""><em>0/9999</em></span><small>Deposit Bonus:</small><b>+1%</b></div></div></div>
+              <div class="vp-row"><div class="vp-lh"><b>VIP 5</b><button type="button" class="lock" data-act="vipup"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>Upgrade</button></div>
+                <div class="vp-card"><div class="c1"><img src="https://77slot.com/assets/vip_money-Bx4U25m-.webp" alt=""><b>188.00</b></div><div class="c2"><span class="bx"><img src="https://77slot.com/assets/home_bonus_box-CDxC2HWU.webp" alt=""><em>0/9999</em></span><small>Deposit Bonus:</small><b>+1%</b></div></div></div>
+            </div>
+          </div>
+          <div class="vp-pn" data-vp="mp" hidden>
+            <div class="vp-box"><h4>Monthly Benefits</h4>
+              <div class="vp-mp"><span class="ic"><img src="https://77slot.com/assets/vip_money-Bx4U25m-.webp" alt=""></span><div><b>Deposit Bonus</b><small>Single deposit bonus 1%</small></div><em>Unlock at VIP 1</em></div>
+              <div class="vp-mp"><span class="ic"><img src="https://77slot.com/assets/vip_money-Bx4U25m-.webp" alt=""></span><div><b>Monthly Rebate</b></div><em>Unlock at VIP 1</em></div>
+              <div class="vp-mp"><span class="ic"><img src="https://77slot.com/assets/vip_money-Bx4U25m-.webp" alt=""></span><div><b>Accelerated upgrade</b><small>Deposit to get up to 50000 EXP</small></div><em>Unlock at VIP 1</em></div>
+            </div>
+            <div class="vp-box"><h4>Bonus Details</h4><p>Benefits are distributed on day 1 of every month, don’t miss it!</p><p>Monthly Rebate: This month’s bets after bonuses at a fixed rate. Bonuses are automatically calculated and distributed.</p><p>Accelerated upgrade: Earn extra EXP on cumulative deposits, credited instantly.</p></div>
+          </div>
+          <div class="vp-pn" data-vp="faq" hidden>
+            <div class="vp-cc"><span>♔</span><div><b>VIP Concierge</b><small>24H VIP Concierge</small></div><button type="button" data-act="support">Start consultation</button></div>
+            <div class="vp-box"><h4>FAQ</h4>
+              <div class="acc on"><div class="q">How do I upgrade VIP?</div><div class="a">VIP level rises with cumulative EXP earned from valid wagers, cumulative deposit milestones, and other EXP rewards.</div></div>
+              <div class="acc"><div class="q">What is Level Bonus?</div><div class="a">A one-time bonus for reaching each VIP level. Rewards go to bonus balance. Manual mode needs Claim; auto mode is Issued.</div></div>
+              <div class="acc"><div class="q">What are Monthly Perks?</div><div class="a">Daily / weekly / monthly rewards based on your bet turnover in that closed period. Settled after the period ends — not on every bet.</div></div>
+              <div class="acc"><div class="q">Bet turnover vs deposit EXP?</div><div class="a">Bet turnover adds EXP (1:1 floor). Hitting cumulative deposit milestones grants bonus EXP once per tier. Period perks still use bet turnover.</div></div>
+              <div class="acc"><div class="q">Cumulative Deposit EXP</div><div class="a"><table class="vp-t"><tr><th>Large Level</th><th>Cumulative Deposit</th><th>EXP Reward</th></tr><tr><td rowspan="3">Bronze</td><td>500.00</td><td>+500.00</td></tr><tr><td>1,000.00</td><td>+1000.00</td></tr><tr><td>5,000.00</td><td>+5000.00</td></tr><tr><td rowspan="3">Silver</td><td>10,000.00</td><td>+10000.00</td></tr><tr><td>50,000.00</td><td>+50000.00</td></tr><tr><td>100,000.00</td><td>+80000.00</td></tr><tr><td rowspan="3">Gold</td><td>200,000.00</td><td>+160000.00</td></tr><tr><td>500,000.00</td><td>+400000.00</td></tr><tr><td>1,000,000.00</td><td>+800000.00</td></tr><tr><td rowspan="3">Platinum</td><td>2,000,000.00</td><td>+1400000.00</td></tr><tr><td>5,000,000.00</td><td>+3500000.00</td></tr><tr><td>10,000,000.00</td><td>+7000000.00</td></tr><tr><td rowspan="3">Master</td><td>20,000,000.00</td><td>+14000000.00</td></tr><tr><td>50,000,000.00</td><td>+30000000.00</td></tr><tr><td>100,000,000.00</td><td>+60000000.00</td></tr></table></div></div>
+              <div class="acc"><div class="q">Free Quota</div><div class="a"><table class="vp-t"><tr><th>Large Level</th><th>Free Quota</th></tr><tr><td>Bronze</td><td>0.00</td></tr><tr><td>Silver</td><td>0.00</td></tr><tr><td>Gold</td><td>0.00</td></tr></table></div></div>
+              <div class="acc"><div class="q">Bronze VIP 1-5</div><div class="a"><table class="vp-t"><tr><th>Level</th><th>Required EXP</th></tr><tr><td>VIP 1</td><td>500.00</td></tr><tr><td>VIP 2</td><td>1000.00</td></tr><tr><td>VIP 3</td><td>5000.00</td></tr><tr><td>VIP 4</td><td>10000.00</td></tr><tr><td>VIP 5</td><td>50000.00</td></tr></table></div></div>
+              <div class="acc"><div class="q">Silver VIP 6-10</div><div class="a">Same table format as Bronze, values from the VIP level settings.</div></div>
+              <div class="acc"><div class="q">Gold VIP 11-15</div><div class="a">Same table format as Bronze, values from the VIP level settings.</div></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===== Refer & Earn #/refer：内容照现网 8 个 Tab ===== -->
+      <section class="pg pg-sub pg-refer" data-pg="refer">
+        <div class="sub-hd"><button type="button" data-act="back" aria-label="Back"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button><h3>Refer &amp; Earn</h3></div>
+        <div class="app-scroll">
+          <div class="re-tabs js-retabs"><button type="button" class="on" data-rt="inv">Invitation</button><button type="button" data-rt="my">My Data</button><button type="button" data-rt="all">All Data</button><button type="button" data-rt="direct">Direct Referral Data</button><button type="button" data-rt="rbonus">Referral Bonus</button><button type="button" data-rt="dbonus">Deposit Bonus</button><button type="button" data-rt="comm">Commission</button><button type="button" data-rt="rec">Record</button></div>
+          <div class="re-pn" data-rp="inv">
+            <div class="re-avail"><div><span>Available Amount</span><b>0.00</b></div><button type="button" data-act="reclaim">Claim</button></div>
+            <div class="re-lv">
+              <div class="re-lvsw js-relv"></div>
+              <div class="re-ft"><div><img src="https://77slot.com/assets/swipe_icon1-C37Zhoq-.webp" alt=""><span>Invite friends to earn</span></div><div><img src="https://77slot.com/assets/swipe_icon2-CNy3aFEG.webp" alt=""><span>Earn Up to <em>0.3%</em> on referral deposits</span></div><div><img src="https://77slot.com/assets/swipe_icon3-CylgBEet.webp" alt=""><span><em>30.00</em> per 10k referral bets</span></div></div>
+              <button class="re-inv" type="button" data-act="invite"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="18" cy="5" r="2.5"/><circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="19" r="2.5"/><path d="M8.2 10.8l7.6-4.4M8.2 13.2l7.6 4.4"/></svg>INVITE NOW</button>
+            </div>
+            <div class="re-h">Referral Team</div><p class="re-p">Earn more rewards as your referral network expands.</p>
+            <div class="re-team">
+              <div class="you"><span class="av"><img src="https://77slot.com/assets/user_img1-CQKC-uI6.webp" alt=""><i>YOU</i></span><div><b>Agent Level: Lv 1</b><small>Team A, B, C, D Rebates based on game type.<br>Slot (per 10k) = (40、30、20、10)<br>Fish (per 10k) = (50、30、15、10)<br>Total Commission: 20+75+30+100+3+0.5 = <em>228.5</em><br>Total Agent EXP: 5,000+15,000+10,000+50,000+2,000+500+113,000 = <em>195,500</em></small></div></div>
+              <div class="tr"><div class="m"><span class="av"><img src="https://77slot.com/assets/user_img2-QOYdcnR7.webp" alt=""><i>A1</i></span><div><b>Bet Amounts (slot only) 5,000</b><small>Commissions Generated: (5k/10k)*40 = <em>20</em><br>Agent EXP Earned: <em>5,000</em></small></div></div><div class="m"><span class="av"><img src="https://77slot.com/assets/user_img3-DCk5BFCx.webp" alt=""><i>A2</i></span><div><b>Bet Amounts (fish only) 15,000</b><small>Commissions Generated: (15k/10k)*50 = <em>75</em><br>Agent EXP Earned: <em>15,000</em></small></div></div></div>
+              <div class="tr"><div class="m"><span class="av"><img src="https://77slot.com/assets/user_img4-CQ7Bk8oM.webp" alt=""><i>B1</i></span><div><b>Bet Amounts (slot only) 10,000</b><small>Commissions Generated: (10k/10k)*30 = <em>30</em><br>Agent EXP Earned: <em>10,000</em></small></div></div></div>
+              <div class="tr"><div class="m"><span class="av"><img src="https://77slot.com/assets/user_img5-MB9BOFQP.webp" alt=""><i>C1</i></span><div><b>Bet Amounts (slot only) 50,000</b><small>Commissions Generated: (50k/10k)*20 = <em>100</em><br>Agent EXP Earned: <em>50,000</em></small></div></div><div class="m"><span class="av"><img src="https://77slot.com/assets/user_img6-CRD49UE9.webp" alt=""><i>C2</i></span><div><b>Bet Amounts (fish only) 2,000</b><small>Commissions Generated: (2k/10k)*15 = <em>3</em><br>Agent EXP Earned: <em>2,000</em></small></div></div></div>
+              <div class="tr"><div class="m"><span class="av"><img src="https://77slot.com/assets/user_img7-B5mTc2Ux.webp" alt=""><i>D1</i></span><div><b>Bet Amounts (slot only) 500</b><small>Commissions Generated: (500/10k)*10 = <em>0.5</em><br>Agent EXP Earned: <em>500</em></small></div></div></div>
+              <div class="tr inf2"><div class="col"><div class="m"><span class="av"><img src="https://77slot.com/assets/user_img8-D4BDoOkj.webp" alt=""><i>E1</i></span><div><b>Bet Amounts (All) 10,000</b><small>Agent EXP Earned: <em>10,000</em></small></div></div><ul><li>From Team E to Infinite Team, earn 1 Agent EXP for every 1.00 bet.</li><li>bet amounts: 100,000</li><li>Total Contribute Agent EXP for you: 100,000</li></ul><div class="m"><span class="av"><img src="https://77slot.com/assets/user_img9-B1AVGp9m.webp" alt=""><i>∞</i></span><div><b>Bet Amounts (All) 3,000</b><small>Agent EXP Earned: <em>3,000</em></small></div></div></div><div class="sum">Agent EXP Earned from Team E - Infinite Team<b>10,000+100,000+3,000 = 113,000</b></div></div>
+            </div>
+            <ul class="re-ul"><li>Your direct subordinates will comprise <em>Team A</em>.</li><li>When members of <em>Team A</em> invite their friends, these friends will comprise your <em>Team B</em>. The composition rules for Team B and the Infinite Team are the same.</li><li>Earn commission from your referral teams (Teams A–D). The more they bet, the more you earn.</li><li>Additionally, you can upgrade your agent level based on the performance of your entire team (Team A through Infinite Team). The higher your agent level, the greater your rebate amount.</li><li>Commission is calculated from eligible referral bets.</li></ul>
+            <div class="re-h">Deposit Bonus</div><p class="re-p">Earn a percentage of every deposit made by your referrals. The higher your Agent Level, the higher your earning percentage.</p>
+            <div class="re-card"><table class="re-t js-redep"><tr><th>Agent Level</th><th>Bonus Ratio</th></tr></table></div>
+            <div class="re-h">Bet Commission</div><p class="re-p">Grow your referral network and unlock higher reward rates. The higher your Agent Level, the more referral rewards you can earn.</p>
+            <div class="re-card"><div class="re-ct">Referral Commission Rate</div><div class="re-chips js-rechips"><button type="button" class="on">Slot</button><button type="button">Live Casino</button><button type="button">Sport</button><button type="button">Fishing</button><button type="button">Table Game</button><button type="button">Mini Game</button><button type="button">Lottery</button><button type="button">Bingo</button><button type="button">Cock Fighting</button></div><table class="re-t js-recom"></table></div>
+            <p class="re-note">● All eligible bets from your referral network count toward Agent Level progression. The higher your Agent Level, the higher your referral commission rate.</p>
+            <div class="re-h">FAQ</div>
+            <div class="re-card acc"><div class="q">How does the referral system work</div><div class="a">Share your invitation link. Friends who register through it join your Team A; the friends they invite join Team B, and so on. You earn deposit bonus and bet commission from your teams as shown above.</div></div>
+          </div>
+          <div class="re-pn" data-rp="my" hidden>
+            <div class="re-per js-reper"><button type="button">Yesterday</button><button type="button" class="on">Today</button><button type="button">This Week</button><button type="button">Last Week</button><button type="button">This Month</button><button type="button">Last Month</button></div>
+            <div class="re-card"><div class="re-ct">Team A Data:</div><div class="re-kv"><div><span>Members</span><b>0</b></div><div><span>New Depositors</span><b>0</b></div><div><span>Depositors</span><b>0</b></div><div><span>Deposit Amount</span><b>0.00</b></div><div><span>Withdrawals</span><b>0.00</b></div><div><span>Referral Bonus</span><b>0.00</b></div><div><span>Deposit Bonus</span><b>0.00</b></div><div><span>Bet Amounts</span><b>0.00</b></div><div><span>Commission</span><b>0.00</b></div></div></div>
+            <div class="re-card"><div class="re-ct">Data Dashboard:</div>
+              <div class="re-ds"><h5>My Team Members</h5><div><span>All Team<b>0</b></span><span>Team A<b>0</b></span><span>Other Team<b>0</b></span></div></div>
+              <div class="re-ds"><h5>Bonus</h5><div><span>All Bonus<b>0.00</b></span><span>Referral Bonus<b>0.00</b></span><span>Deposit Bonus<b>0.00</b></span></div></div>
+              <div class="re-ds"><h5>Bet Amounts</h5><div><span>All Team<b>0.00</b></span><span>Team A<b>0.00</b></span><span>Other Team<b>0.00</b></span></div></div>
+              <div class="re-ds"><h5>Bet Commission</h5><div><span>All Team<b>0.00</b></span><span>Team A<b>0.00</b></span><span>Other Team<b>0.00</b></span></div></div>
+            </div>
+            <p class="re-note c">Data is calculated based on GMT+8</p>
+          </div>
+          <div class="re-pn" data-rp="all" hidden>
+            <div class="re-date">12/01/2026 - 12/01/2026<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 9l6 6 6-6"/></svg></div>
+            <div class="re-card"><table class="re-t lf"><tr><th>Metric</th><th>Value</th></tr><tr><td>Agent Level</td><td>1</td></tr><tr><td>Agent EXP</td><td>0.00</td></tr><tr><td>Next Level EXP</td><td>3000.00</td></tr><tr><td>Direct Members</td><td>0</td></tr><tr><td>Team Members</td><td>0</td></tr><tr><td>Available</td><td>0.00</td></tr><tr><td>Claimed Total</td><td>0.00</td></tr><tr><td>Deposit Bonus</td><td>0.00</td></tr><tr><td>Bet Commission</td><td>0.00</td></tr><tr><td>Total Bet</td><td>0.00</td></tr></table></div>
+          </div>
+          <div class="re-pn" data-rp="direct" hidden><div class="re-avail"><div><span>Available Amount</span><b>0.00</b></div><button type="button" data-act="reclaim">Claim</button></div><div class="empty">Oops! There is no data yet!</div></div>
+          <div class="re-pn" data-rp="rbonus" hidden><div class="re-avail"><div><span>Available Amount</span><b>0.00</b></div><button type="button" data-act="reclaim">Claim</button></div><div class="re-date">12/01/2026 - 12/01/2026<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 9l6 6 6-6"/></svg></div><div class="empty">Oops! There is no data yet!</div></div>
+          <div class="re-pn" data-rp="dbonus" hidden><div class="re-date">12/01/2026 - 12/01/2026<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 9l6 6 6-6"/></svg></div><div class="empty">Oops! There is no data yet!</div></div>
+          <div class="re-pn" data-rp="comm" hidden><div class="re-date">12/01/2026 - 12/01/2026<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 9l6 6 6-6"/></svg></div><div class="empty">Oops! There is no data yet!</div></div>
+          <div class="re-pn" data-rp="rec" hidden><div class="re-date">12/01/2026 - 12/01/2026<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 9l6 6 6-6"/></svg></div><div class="empty">Oops! There is no data yet!</div></div>
+        </div>
+      </section>
+
+      <!-- ===== Spin #/spin：内容照现网转盘页 ===== -->
+      <section class="pg pg-sub pg-spin" data-pg="spin">
+        <div class="sub-hd"><button type="button" data-act="back" aria-label="Back"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button><h3>Get 500.00 Free Spin</h3><span class="sp-ic"><button type="button" data-act="sprule" aria-label="Rule"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .8-1 1.5V14M12 17.2v.1"/></svg></button><button type="button" data-act="sprecord" aria-label="Record"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><rect x="5" y="3.5" width="14" height="17" rx="2"/><path d="M9 8h6M9 12h6M9 16h4"/></svg></button></span></div>
+        <div class="app-scroll">
+          <div class="sp-stage">
+            <button class="sp-more" type="button" data-act="bonus"><img src="https://77slot.com/assets/coin-BJkWBMzm.webp" alt="">More Bonus<span>›</span></button>
+            <div class="sp-wheel"><div class="sp-disc js-spdisc">
+              <span style="--a:0deg"><img src="https://77slot.com/assets/coin2-BDkK_tfQ.png" alt=""><b>8888</b></span>
+              <span style="--a:60deg"><img src="https://77slot.com/assets/coin3-CKaaJL0W.png" alt=""><b>0-5</b></span>
+              <span style="--a:120deg"><img src="https://77slot.com/assets/coin1-BNNZJDFj.png" alt=""><b>1xSpin</b></span>
+              <span style="--a:180deg"><img src="https://77slot.com/assets/coin5-C170wm4s.png" alt=""><b>0.5</b></span>
+              <span style="--a:240deg"><img src="https://77slot.com/assets/coin1-BNNZJDFj.png" alt=""><b>1xSpin</b></span>
+              <span style="--a:300deg"><img src="https://77slot.com/assets/coin2-BDkK_tfQ.png" alt=""><b>Cash Out</b></span>
+            </div><i class="sp-ptr"></i><button class="sp-go" type="button" data-act="spgo">SPIN</button></div>
+            <div class="sp-cnt"><b class="js-spn">0</b> X Spin</div>
+          </div>
+          <div class="sp-card">
+            <div class="r1"><div><span>My Amount:</span><b>0.00</b></div><button type="button" data-act="spcash">Cash Out</button></div>
+            <div class="sp-bar"><i style="width:0%"></i><em>0%</em></div>
+            <p>Only <b>500.00</b> to cash out <b>500.00</b></p>
+            <button class="sp-inv" type="button" data-act="invite"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="18" cy="5" r="2.5"/><circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="19" r="2.5"/><path d="M8.2 10.8l7.6-4.4M8.2 13.2l7.6 4.4"/></svg>Invite Friends To Get Spin</button>
+          </div>
+          <div class="sp-rec">
+            <div class="sp-tabs js-sptabs"><button type="button" class="on" data-st="rec">Record</button><button type="button" data-st="help">Helper</button></div>
+            <div data-sp="rec" class="js-sprec"></div>
+            <div data-sp="help" hidden><div class="empty">Invite friends to increase the number of spins.</div></div>
+          </div>
+        </div>
+        <div class="sp-rule" id="spRule">
+          <div class="sub-hd"><button type="button" data-act="spruleclose" aria-label="Back"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button><h3>Rule</h3></div>
+          <ul><li>You can apply for a cash withdrawal reward when the accumulated amount reaches 500.</li><li>Successfully invite a helper, and the helper must enter the rotation page through your invitation link.</li><li>Every time you successfully invite a friend to register on the website, you will be successful and you can get 1 free spin.</li><li>The event lasts for 7 days. After the event ends, the accumulated bonus will be reset and the event will start again, so please withdraw as soon as possible after the collection is full.</li><li>Each user can enjoy 1 free spin opportunity per round, and the number of spins will be reset at the beginning of each round.</li><li>After the application is approved, the reward will be directly deposited into your wallet.</li><li>The reward needs to be successfully bet once in any game before it can be withdrawn.</li><li>This site reserves the right to interpret the final event. If you have any questions, please contact customer service.</li></ul>
+        </div>
+      </section>
+
+      <!-- ===== 搜索 #/search：照现网 Casino Search（类型标签 + 左侧厂商 + 右侧游戏） ===== -->
+      <section class="pg pg-sub pg-search" data-pg="search">
+        <div class="sub-hd sr-hd"><button type="button" data-act="back" aria-label="Back"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button><label class="sr-in"><span>Casino</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg><input type="search" class="js-srq" placeholder="Games/Providers/Theme"></label></div>
+        <div class="app-scroll">
+          <div class="sr-chips js-srchips"></div>
+          <div class="sr-body"><div class="sr-pv"><h5>Providers</h5><div class="js-srpv"></div></div><div class="sr-gm"><h5>Game</h5><div class="sr-grid js-srgrid"></div><div class="empty js-srempty" style="display:none">No data</div></div></div>
+        </div>
+      </section>
+
+      <!-- ===== 站内信 #/notice：Notice / Messages ===== -->
+      <section class="pg pg-sub pg-notice" data-pg="notice">
+        <div class="sub-hd"><button type="button" data-act="back" aria-label="Back"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button><h3>Notifications</h3><button class="hist" type="button" data-act="markread"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"/></svg>Mark As Read</button></div>
+        <div class="app-scroll">
+          <div class="nt-tabs js-nttabs"><button type="button" class="on" data-nt="notice">Notice<i class="js-ntbadge">1</i></button><button type="button" data-nt="msg">Messages</button></div>
+          <div data-ntp="notice"><div class="nt-it unread"><span class="ic"><img src="https://77slot.com/assets/bonus_img-DvkVylzQ.webp" alt=""></span><div><div class="r"><b>Register Bonus</b><em>12 days ago</em></div><p>You received 30.00 activity bonus.</p></div></div></div>
+          <div data-ntp="msg" hidden><div class="empty">Oops! There is no data yet!</div></div>
+        </div>
+      </section>
+
       <section class="pg pg-games" data-pg="games">
         <div class="app-head">
           <div class="dl-bar"><button class="x" data-x="dl" type="button" aria-label="Close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M7 7l10 10M17 7L7 17"/></svg></button><img src="https://77slot.com/pwa-icon-v2-192x192.png" alt=""><span>Download The APP</span><button class="go" data-act="app" type="button">APP</button></div>
@@ -1017,6 +1489,14 @@ img{-webkit-user-drag:none;}
             <div class="sheet-hd"><h3 style="text-align:center">Select Currency</h3><button id="curClose" type="button" aria-label="Close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
             <div class="cur-row on" data-cur="PHP"><img src="https://77slot.com/assets/ph-BDe2Rlx5.svg" alt=""><span>PHP</span><em>1,280.00</em></div>
             <div class="cur-row" data-cur="USDT"><img src="https://77slot.com/assets/usdt-DTY3iVeE.svg" alt=""><span>USDT</span><em>≈ 20.10</em></div>
+          </div>
+        </div>
+
+        <!-- Bonus Detail 类型筛选（现网 Select Bonus Type） -->
+        <div class="sheet-mask" id="bdMask">
+          <div class="sheet">
+            <div class="sheet-hd"><h3 style="text-align:center">Select Bonus Type</h3><button id="bdClose" type="button" aria-label="Close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+            <div id="bdGrid"></div>
           </div>
         </div>
 
@@ -1185,13 +1665,14 @@ img{-webkit-user-drag:none;}
     qa(app,'.balp.light').forEach(function(x){ x.querySelector('.js-amt').textContent=L?CUR[curNow()].amt:'****'; x.querySelector('.js-sub').style.visibility=L?'visible':'hidden'; });
     qa(app,'[data-grid]').forEach(function(x){ x.innerHTML=GRIDS[x.getAttribute('data-grid')](); });
     Object.keys(LOB).forEach(function(k){ LOB[k].draw(); });
+    if(SRG) srDraw();
     var nf=GAMES.filter(function(g){ return favs[g[1]]; }).length; qa(app,'.js-favempty').forEach(function(x){ x.style.display=nf?'none':'block'; });
   }
 
   /* 路由：#/home #/promos #/games #/account #/account-info #/login #/register */
-  var PAGES=['home','promos','games','account','account-info','login','register','deposit','withdraw'];
-  var NEED=['account','account-info','deposit','withdraw'], AUTH=['login','register'];
-  var TITLE={home:'Home',promos:'Promos',games:'Games',account:'Account','account-info':'Account',login:'Sign In',register:'Register',deposit:'Deposit',withdraw:'Withdrawal'};
+  var PAGES=['home','promos','games','account','account-info','login','register','deposit','withdraw','bonus','bonus-detail','vip','refer','spin','search','notice'];
+  var NEED=['account','account-info','deposit','withdraw','bonus-detail','vip','refer','spin','notice'], AUTH=['login','register'];
+  var TITLE={home:'Home',promos:'Promos',games:'Games',account:'Account','account-info':'Account',login:'Sign In',register:'Register',deposit:'Deposit',withdraw:'Withdrawal',bonus:'Bonus','bonus-detail':'Bonus Detail',vip:'VIP',refer:'Refer & Earn',spin:'Spin',search:'Search',notice:'Notifications'};
   var afterLogin='home';
   function curPage(){ var m=location.hash.match(/^#\/([\w-]+)/); return m&&PAGES.indexOf(m[1])>=0?m[1]:'home'; }
   function route(){
@@ -1202,6 +1683,7 @@ img{-webkit-user-drag:none;}
     qa(app,'.pg').forEach(function(x){ x.classList.toggle('on',x.getAttribute('data-pg')===pgk); });
     if(p==='deposit'||p==='withdraw') wSetTab(p);
     app.setAttribute('data-page',p);
+    var on=app.querySelector('.pg.on'); app.classList.toggle('subpg',!!(on&&on.classList.contains('pg-sub')));
     var tabp=p==='account-info'?'account':p;
     qa(app,'.tbi:not(.mid)').forEach(function(x){ x.classList.toggle('on',x.getAttribute('data-tab2')===tabp); });
     document.title='77slot · '+TITLE[p];
@@ -1324,7 +1806,24 @@ img{-webkit-user-drag:none;}
     if(act==='promos'){ go('promos'); return; }
     if(act==='deposit'||act==='wallet'){ if(needLogin('deposit')) return; go('deposit'); return; }
     if(act==='withdraw'){ if(needLogin('withdraw')) return; go('withdraw'); return; }
-    if(act==='notice'){ if(needLogin()) return; return; }
+    if(act==='notice'){ if(needLogin('notice')) return; go('notice'); return; }
+    if(act==='bonus'){ go('bonus'); return; }
+    if(act==='bonusdetail'){ if(needLogin('bonus-detail')) return; go('bonus-detail'); return; }
+    if(act==='vip'||act==='vipfaq'){ if(needLogin('vip')) return; go('vip'); return; }
+    if(act==='refer'){ if(needLogin('refer')) return; go('refer'); return; }
+    if(act==='spin'){ if(needLogin('spin')) return; go('spin'); return; }
+    if(act==='search'){ go('search'); return; }
+    if(act==='rank'){ go('games'); setTimeout(function(){ var r=app.querySelector('.pg-games .js-ranktabs'); if(r) r.scrollIntoView({block:'start',behavior:'smooth'}); },60); return; }
+    if(act==='bdtype'){ $('bdMask').classList.add('open'); return; }
+    if(act==='vipup'){ toast('Reach the required EXP to upgrade'); return; }
+    if(act==='reclaim'){ toast('No amount available to claim'); return; }
+    if(act==='invite'){ toast('Invitation link copied'); return; }
+    if(act==='sprule'){ $('spRule').classList.add('open'); return; }
+    if(act==='spruleclose'){ $('spRule').classList.remove('open'); return; }
+    if(act==='sprecord'){ var rc=app.querySelector('.pg-spin .sp-rec'); if(rc) rc.scrollIntoView({behavior:'smooth'}); return; }
+    if(act==='spgo'){ toast('No spins left. Invite friends to get spins'); return; }
+    if(act==='spcash'){ toast('Reach 500.00 to cash out'); return; }
+    if(act==='markread'){ qa(app,'.nt-it.unread').forEach(function(x){ x.classList.remove('unread'); }); qa(app,'.js-ntbadge,.tb-ic .rd').forEach(function(x){ x.style.display='none'; }); toast('All marked as read'); return; }
     if(act==='authclose'||act==='back'){ if(history.length>1) history.back(); else go('home'); return; }
     if(act==='guestlogin'||act==='tglogin'||act==='gglogin'){ doLogin(); return; }
     if(act==='logout'){ sessionStorage.removeItem('logged'); render(); location.replace('#/home'); toast('Logged out'); return; }
@@ -1332,6 +1831,62 @@ img{-webkit-user-drag:none;}
     if(act==='recent'){ go('games'); setTimeout(function(){ LOB.games.pick('recent'); },0); return; }
   });
   $('faqBack').addEventListener('click',function(){ $('faqPage').classList.remove('open'); });
+
+
+  /* ===== 首页入口二级页 ===== */
+  /* Bonus Detail：示例记录（正式取现有领取明细接口），类型筛选照现网 */
+  var BD=[['Register Bonus','Nov 19, 2026, 3:01 PM','30.00','Other Bonus'],['First to Nth Deposits Activity','Nov 20, 2026, 10:12 AM','100.00','First to Nth Deposits Activity'],['Betting Rebate','Nov 22, 2026, 12:00 AM','12.40','Betting Rebate'],['Check-in Bonus','Nov 25, 2026, 9:30 AM','5.00','Check-in Bonus'],['Free Spins','Nov 27, 2026, 8:45 PM','82.60','Free Spins']];
+  var BDT=['All Bonus Type','Other Bonus','First to Nth Deposits Activity','Betting Rebate','Loss Compensation','Check-in Bonus','Free Spins','APP Download','VIP Check-in Bonus'], bdNow='All Bonus Type';
+  function bdDraw(){
+    var rows=BD.filter(function(r){ return bdNow==='All Bonus Type'||r[3]===bdNow; });
+    qa(app,'.js-bdlist').forEach(function(x){ x.innerHTML=rows.map(function(r){ return '<div class="bd-row"><div><b>'+esc(r[0])+'</b><small>'+r[1]+'</small></div><div class="v"><b>'+r[2]+'</b><small>Credited</small></div></div>'; }).join(''); x.style.display=rows.length?'block':'none'; });
+    qa(app,'.js-bdempty').forEach(function(x){ x.style.display=rows.length?'none':'block'; });
+    qa(app,'.js-bdtype').forEach(function(x){ x.textContent=bdNow; });
+  }
+  bdDraw();
+  $('bdGrid').innerHTML=BDT.map(function(t){ return '<button type="button" class="bd-opt" data-bdt="'+esc(t)+'">'+esc(t)+'</button>'; }).join('');
+  $('bdGrid').addEventListener('click',function(e){ var b=e.target.closest('[data-bdt]'); if(!b) return; bdNow=b.getAttribute('data-bdt'); qa($('bdGrid'),'.bd-opt').forEach(function(x){ x.classList.toggle('on',x===b); }); $('bdMask').classList.remove('open'); bdDraw(); });
+  $('bdClose').addEventListener('click',function(){ $('bdMask').classList.remove('open'); });
+  $('bdMask').addEventListener('click',function(e){ if(e.target===this) this.classList.remove('open'); });
+
+  /* 通用：分段 Tab（按钮 data-k → 面板 data-p） */
+  function segTabs(sel,bk,pk){ qa(app,sel).forEach(function(t){ var root=t.closest('.pg'); t.addEventListener('click',function(e){ var b=e.target.closest('['+bk+']'); if(!b) return; var k=b.getAttribute(bk); qa(t,'['+bk+']').forEach(function(x){ x.classList.toggle('on',x===b); }); qa(root,'['+pk+']').forEach(function(p){ p.hidden=p.getAttribute(pk)!==k; }); }); }); }
+  segTabs('.js-vptabs','data-vt','data-vp'); segTabs('.js-retabs','data-rt','data-rp'); segTabs('.js-sptabs','data-st','data-sp'); segTabs('.js-nttabs','data-nt','data-ntp');
+  /* 折叠问答 */
+  app.addEventListener('click',function(e){ var q=e.target.closest('.acc .q'); if(q) q.parentNode.classList.toggle('on'); });
+  /* 单选标签（只切选中态） */
+  qa(app,'.js-rechips,.js-reper').forEach(function(t){ t.addEventListener('click',function(e){ var b=e.target.closest('button'); if(!b) return; qa(t,'button').forEach(function(x){ x.classList.toggle('on',x===b); }); }); });
+
+  /* VIP 大段位轮播：点圆点或左右滑 */
+  qa(app,'.js-vpsw').forEach(function(sw){ var ds=qa(sw.parentNode,'.js-vpdots i'),ss=qa(sw,'div'),i=0,sx=null;
+    function to(n){ i=Math.max(0,Math.min(ss.length-1,n)); sw.style.transform='translateX(-'+(i*100)+'%)'; ss.forEach(function(s,k){ s.classList.toggle('on',k===i); }); ds.forEach(function(d,k){ d.classList.toggle('on',k===i); }); }
+    ds.forEach(function(d,k){ d.addEventListener('click',function(){ to(k); }); });
+    sw.addEventListener('pointerdown',function(e){ sx=e.clientX; }); sw.addEventListener('pointerup',function(e){ if(sx===null) return; var dx=e.clientX-sx; sx=null; if(Math.abs(dx)>30) to(i+(dx<0?1:-1)); });
+  });
+
+  /* Refer & Earn：代理等级 1–9（门槛、存款返佣比例、下注返佣表照现网） */
+  var RLV=['level_1-BM1-BM1__HTx','level_1-BM2-b9LQ-biu','level_1-BM3-BuhchTgl','level_1-BM4-D9OkpLaJ','level_1-BM5-BiIocItA','level_1-BM6-C1e2MdJt','level_1-BM7-CaukCBoH','level_1-BM8-BJBBZvEr','level_1-BM9-kyIm1I9o'].map(function(n){ return 'https://77slot.com/assets/'+n+'.webp'; });
+  var REXP=['3,000.00','10,000.00','30,000.00','50,000.00','100,000.00','200,000.00','6,000,000.00','15,000,000.00','15,000,000.00'];
+  var RDEP=['0.3%','0.6%','0.8%','1%','1.5%','2%','2.5%','4%','5%'];
+  var RCOM=[[30,10,3,1],[30,10,3,1],[40,13,4,1],[50,17,6,2],[60,20,7,2],[70,23,8,3],[80,26,9,3],[90,30,10,3],[100,33,11,4]];
+  qa(app,'.js-relv').forEach(function(x){ x.innerHTML=RLV.map(function(src,k){ var nx=k<8?'Lv '+(k+2):'Lv 9'; return '<div class="re-lvc">'+(k===0?'<span class="cur">Current</span>':'')+'<img src="'+src+'" alt=""><div><b>Level '+(k+1)+'</b><div class="r"><span>Lv '+(k+1)+'</span><span>'+nx+'</span></div><div class="bar"><i></i></div><small>0.00 / '+REXP[k]+' EXP</small></div></div>'; }).join(''); });
+  qa(app,'.js-redep').forEach(function(t){ t.innerHTML+=RDEP.map(function(r,k){ return '<tr'+(k===0?' class="on"':'')+'><td><img src="'+RLV[k]+'" alt="">Lv '+(k+1)+'</td><td>'+r+'</td></tr>'; }).join(''); });
+  qa(app,'.js-recom').forEach(function(t){ t.innerHTML='<tr><th>Agent Level</th><th>Team A (/10k)</th><th>Team B (/10k)</th><th>Team C (/10k)</th><th>Team D (/10k)</th></tr>'+RCOM.map(function(r,k){ return '<tr'+(k===0?' class="on"':'')+'><td><img src="'+RLV[k]+'" alt="">Lv '+(k+1)+'</td><td>'+r.join('</td><td>')+'</td></tr>'; }).join(''); });
+
+  /* Spin：示例记录（名字打码）；次数为 0 时点 SPIN 提示去邀请 */
+  var SPR=[['us***dH','11/19/2026 18:43:41','684.09'],['Gf***ty','11/19/2026 17:02:10','120.50'],['Ma***07','11/18/2026 21:15:33','58.00']];
+  qa(app,'.js-sprec').forEach(function(x){ x.innerHTML=SPR.map(function(r){ return '<div class="sp-row"><img src="https://77slot.com/avator/ab.webp" alt=""><div><b>'+r[0]+'</b><small>'+r[1]+'</small></div><em>+'+r[2]+'</em></div>'; }).join(''); });
+
+  /* 搜索：类型标签 + 左侧厂商 + 右侧游戏，输入即筛 */
+  var SR={pv:'All',q:''}, SRG=(function(){ var seen={},out=[]; GAMES.concat.apply(GAMES,Object.keys(VG).map(function(k){ return VG[k]; })).forEach(function(g){ if(!seen[g[1]]){ seen[g[1]]=1; out.push(g); } }); return out; })();
+  qa(app,'.js-srchips').forEach(function(x){ x.innerHTML=CHIPS.map(function(c,k){ return '<button type="button"'+(k===0?' class="on"':'')+'>'+c+'</button>'; }).join(''); x.addEventListener('click',function(e){ var b=e.target.closest('button'); if(!b) return; qa(x,'button').forEach(function(y){ y.classList.toggle('on',y===b); }); }); });
+  qa(app,'.js-srpv').forEach(function(x){ x.innerHTML='<button type="button" class="on" data-srpv="All">All</button>'+ALLV.map(function(v){ return '<button type="button" data-srpv="'+esc(v[0])+'"><img class="'+tone(v[0]).trim()+'" src="'+PIMG+v[1]+'" alt="'+esc(v[0])+'"></button>'; }).join('');
+    x.addEventListener('click',function(e){ var b=e.target.closest('[data-srpv]'); if(!b) return; SR.pv=b.getAttribute('data-srpv'); qa(x,'[data-srpv]').forEach(function(y){ y.classList.toggle('on',y===b); }); srDraw(); }); });
+  function srDraw(){ var q=SR.q.toLowerCase(), pv=SR.pv.toLowerCase().replace(/\s/g,'');
+    var arr=SRG.filter(function(g){ return (SR.pv==='All'||g[2].toLowerCase().replace(/\s/g,'')===pv)&&(!q||g[1].toLowerCase().indexOf(q)>=0||g[2].toLowerCase().indexOf(q)>=0); });
+    qa(app,'.js-srgrid').forEach(function(x){ x.innerHTML=list(arr); }); qa(app,'.js-srempty').forEach(function(x){ x.style.display=arr.length?'none':'block'; }); }
+  qa(app,'.js-srq').forEach(function(i){ i.addEventListener('input',function(){ SR.q=i.value.trim(); srDraw(); }); });
+  srDraw();
 
   route(); render(); maybePop();
 })();
