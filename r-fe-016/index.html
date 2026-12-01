@@ -448,7 +448,7 @@ img{-webkit-user-drag:none;}
 .info .row .ok{background:#E8F7EE;color:#1F9D55;}
 .info .row .add{background:var(--primary);color:#fff;}
 .logout{display:block;margin:20px 12px;width:calc(100% - 24px);height:46px;border-radius:90px;border:1px solid var(--primary);background:#fff;color:var(--primary);font:600 15px var(--font);cursor:pointer;}
-.toast{position:absolute;left:50%;top:45%;transform:translate(-50%,-50%);z-index:90;background:rgba(0,0,0,.78);color:#fff;font:500 13px var(--font);padding:10px 16px;border-radius:10px;opacity:0;pointer-events:none;transition:opacity .2s;white-space:nowrap;}
+.toast{position:absolute;left:50%;top:45%;transform:translate(-50%,-50%);z-index:90;background:rgba(0,0,0,.78);color:#fff;font:500 13px var(--font);padding:10px 16px;border-radius:10px;opacity:0;pointer-events:none;transition:opacity .2s;white-space:normal;width:max-content;max-width:300px;text-align:center;line-height:1.5;}
 .toast.show{opacity:1;}
 .app-col[data-page="login"] .tabbar,.app-col[data-page="register"] .tabbar,.app-col[data-page="account-info"] .tabbar{display:none;}
 .app-col[data-page="account"] .float-act,.app-col[data-page="login"] .float-act,.app-col[data-page="register"] .float-act,.app-col[data-page="account-info"] .float-act{display:none;}
@@ -1328,8 +1328,8 @@ img{-webkit-user-drag:none;}
               <div class="acc"><div class="q">Cumulative Deposit EXP</div><div class="a"><table class="vp-t"><tr><th>Large Level</th><th>Cumulative Deposit</th><th>EXP Reward</th></tr><tr><td rowspan="3">Bronze</td><td>500.00</td><td>+500.00</td></tr><tr><td>1,000.00</td><td>+1000.00</td></tr><tr><td>5,000.00</td><td>+5000.00</td></tr><tr><td rowspan="3">Silver</td><td>10,000.00</td><td>+10000.00</td></tr><tr><td>50,000.00</td><td>+50000.00</td></tr><tr><td>100,000.00</td><td>+80000.00</td></tr><tr><td rowspan="3">Gold</td><td>200,000.00</td><td>+160000.00</td></tr><tr><td>500,000.00</td><td>+400000.00</td></tr><tr><td>1,000,000.00</td><td>+800000.00</td></tr><tr><td rowspan="3">Platinum</td><td>2,000,000.00</td><td>+1400000.00</td></tr><tr><td>5,000,000.00</td><td>+3500000.00</td></tr><tr><td>10,000,000.00</td><td>+7000000.00</td></tr><tr><td rowspan="3">Master</td><td>20,000,000.00</td><td>+14000000.00</td></tr><tr><td>50,000,000.00</td><td>+30000000.00</td></tr><tr><td>100,000,000.00</td><td>+60000000.00</td></tr></table></div></div>
               <div class="acc"><div class="q">Free Quota</div><div class="a"><table class="vp-t"><tr><th>Large Level</th><th>Free Quota</th></tr><tr><td>Bronze</td><td>0.00</td></tr><tr><td>Silver</td><td>0.00</td></tr><tr><td>Gold</td><td>0.00</td></tr></table></div></div>
               <div class="acc"><div class="q">Bronze VIP 1-5</div><div class="a"><table class="vp-t"><tr><th>Level</th><th>Required EXP</th></tr><tr><td>VIP 1</td><td>500.00</td></tr><tr><td>VIP 2</td><td>1000.00</td></tr><tr><td>VIP 3</td><td>5000.00</td></tr><tr><td>VIP 4</td><td>10000.00</td></tr><tr><td>VIP 5</td><td>50000.00</td></tr></table></div></div>
-              <div class="acc"><div class="q">Silver VIP 6-10</div><div class="a">Same table format as Bronze, values from the VIP level settings.</div></div>
-              <div class="acc"><div class="q">Gold VIP 11-15</div><div class="a">Same table format as Bronze, values from the VIP level settings.</div></div>
+              <div class="acc"><div class="q">Silver VIP 6-10</div><div class="a">（开发说明：表格同 Bronze，数值取 VIP 等级配置；现网这两段原型未取到数值）</div></div>
+              <div class="acc"><div class="q">Gold VIP 11-15</div><div class="a">（开发说明：表格同 Bronze，数值取 VIP 等级配置；现网这两段原型未取到数值）</div></div>
             </div>
           </div>
         </div>
@@ -1820,7 +1820,7 @@ img{-webkit-user-drag:none;}
   }
   function go(p){ if(location.hash!=='#/'+p) location.hash='#/'+p; else { var s=app.querySelector('.pg.on .app-scroll'); if(s) s.scrollTop=0; } }
   window.addEventListener('hashchange',route);
-  var tt=null; function toast(m){ var t=$('toast'); t.textContent=m; t.classList.add('show'); clearTimeout(tt); tt=setTimeout(function(){ t.classList.remove('show'); },1500); }
+  var tt=null; function toast(m){ var t=$('toast'); t.textContent=m; t.classList.add('show'); clearTimeout(tt); tt=setTimeout(function(){ t.classList.remove('show'); },m.length>24?3200:1500); }
 
   /* 需要登录：记住要去的地方，进登录页；登录成功回到原页面 */
   function needLogin(target){ if(logged()) return false; afterLogin=target||curPage(); if(AUTH.indexOf(afterLogin)>=0) afterLogin='home'; go('login'); return true; }
@@ -1898,7 +1898,7 @@ img{-webkit-user-drag:none;}
     if(act==='wrefresh'){ a.classList.remove('spin'); void a.offsetWidth; a.classList.add('spin'); e.stopPropagation(); return; }
   });
   wal.addEventListener('input',function(e){ if(e.target.classList.contains('js-damt')){ W.amt=parseInt(e.target.value.replace(/\D/g,''),10)||0; wDraw(); e.target.focus(); } else if(e.target.classList.contains('js-wamt')||e.target.classList.contains('js-wphone')||e.target.classList.contains('js-wname')){ var el=e.target,pos=el.selectionStart; wDraw(); el.focus(); try{ el.setSelectionRange(pos,pos); }catch(x){} } });
-  wal.querySelector('.js-dgo').addEventListener('click',function(){ var m=PMS.filter(function(x){ return x.k===W.pm; })[0]; toast('Redirecting to '+m.n+'…'); });
+  wal.querySelector('.js-dgo').addEventListener('click',function(){ var m=PMS.filter(function(x){ return x.k===W.pm; })[0]; toast('原型示意：跳转 '+m.n+' 第三方支付页（沿用现有）'); });
   wal.querySelector('.js-wgo').addEventListener('click',function(){ toast('Withdrawal submitted'); });
   wDraw();
 
@@ -1927,7 +1927,7 @@ img{-webkit-user-drag:none;}
       if(k2==='account'){ if(needLogin('account')) return; }
       go(k2); return; }
     var g=e.target.closest('[data-go]'); if(g){ var gp=g.getAttribute('data-go'); if(AUTH.indexOf(gp)>=0){ location.replace('#/'+gp); return; } go(gp); return; }
-    var gc=e.target.closest('.gcard'); if(gc&&!e.target.closest('[data-fav]')){ toast('Opening '+gc.getAttribute('data-game')+'…'); return; }
+    var gc=e.target.closest('.gcard'); if(gc&&!e.target.closest('[data-fav]')){ toast('原型示意：进入游戏「'+gc.getAttribute('data-game')+'」（正式沿用现有进游戏逻辑，游客先登录）'); return; }
     var a=e.target.closest('[data-act]'); if(!a) return;
     var bv=a.closest('.bn-view'); if(bv&&bv.dataset.drag==='1') return;
     var act=a.getAttribute('data-act');
@@ -1945,9 +1945,9 @@ img{-webkit-user-drag:none;}
     if(act==='rebate'){ rbTick(); $('rbMask').classList.add('open'); return; }
     if(act==='viewall'){ var sh=a.closest('.sec-hd'), t=sh.querySelector('h3').textContent, c=sh.querySelector('.cnt'), k=t.toLowerCase().replace(/[^a-z]+/g,'-'); LST[k]={t:t,n:c?c.textContent:'',g:/popular/i.test(t)?'pop':'all'}; go('list/'+k); return; }
     if(act==='terms'||act==='privacy'||act==='gamble'||act==='aml'||act==='responsible'){ go('doc/'+act); return; }
-    if(act==='support'){ toast('Opening Live Support…'); return; }
-    if(act==='app'){ toast('Opening APP download…'); return; }
-    if(act==='social'){ toast('Opening '+(a.getAttribute('aria-label')||'link')+'…'); return; }
+    if(act==='support'){ toast('原型示意：打开在线客服（沿用现有第三方客服）'); return; }
+    if(act==='app'){ toast('原型示意：打开 APP 下载 / 安装引导（沿用现有）'); return; }
+    if(act==='social'){ toast('原型示意：打开 '+(a.getAttribute('aria-label')||'')+' 社群链接（正式取后台配置的外链）'); return; }
     if(act==='notice'){ if(needLogin('notice')) return; go('notice'); return; }
     if(act==='bonus'){ go('bonus'); return; }
     if(act==='bonusdetail'){ if(needLogin('bonus-detail')) return; go('bonus-detail'); return; }
@@ -1959,7 +1959,7 @@ img{-webkit-user-drag:none;}
     if(act==='bdtype'){ $('bdMask').classList.add('open'); return; }
     if(act==='vipup'){ toast('Reach the required EXP to upgrade'); return; }
     if(act==='reclaim'){ toast('No amount available to claim'); return; }
-    if(act==='invite'){ toast('Invitation link copied'); return; }
+    if(act==='invite'){ toast('原型示意：打开邀请分享（沿用现有邀请链接 / 分享面板）'); return; }
     if(act==='sprule'){ $('spRule').classList.add('open'); return; }
     if(act==='spruleclose'){ $('spRule').classList.remove('open'); return; }
     if(act==='sprecord'){ var rc=app.querySelector('.pg-spin .sp-rec'); if(rc) rc.scrollIntoView({behavior:'smooth'}); return; }
