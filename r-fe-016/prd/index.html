@@ -1,0 +1,1039 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="robots" content="noindex,nofollow"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>前台改版：全局框架与首页（浅色主题）</title>
+<!--
+  ============================================================
+  需求原型 HTML 交付骨架（交互原型 + 需求文档一体化）
+  设计标准：06_AI知识库/K-UI-004_需求原型HTML交付设计规范_v1.0.md
+  内容标准：06_AI知识库/K-UI-006_原型PRD十一章与Axure交付规范_v1.0.md 第 7 节
+  用法：
+    1. 复制本文件，改名为「<需求名>_v1.html」。
+    2. <title> 与页头只写需求主题，不写内部编号、版本号。
+    3. 交互原型区：把 .proto-window 内部换成真实走查后的后台复刻；外壳走查不到就只保留「面包屑 + 目标模块」。
+    4. 需求文档区：按模块增删 .dh-tab / .dh-panel；第 0 个固定「总览」，最后一个固定「验收与开发测试」。
+    5. 每个本期改动角标（.mk / .tag-new / .tag）都加 data-tip="key" tabindex="0"，并在页尾 TIPS 对象里写「原：现网 / 现：本期」。
+    6. 不引入任何外部 JS / CSS（不用 Mermaid、CDN）。如本项目允许外链 Web 字体，可在此处加字体 <link>，否则用下方回退字体栈。
+    7. 改完把每个 script 块拆出来跑 node --check，并在浏览器里试：Tab 切换、流程图放大、角标悬停、弹窗、批量与分页。
+  ============================================================
+-->
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&family=Montserrat:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+/* ===================== 1. 交付文档层令牌（dh-*，通用，不随被复刻的后台变化） ===================== */
+:root{
+  color-scheme:light;
+  --doc-paper:#faf8f4;--doc-paper-raised:#ffffff;--doc-ink:#211f1a;--doc-ink-soft:#5c584e;--doc-ink-faint:#8b8677;
+  --doc-line:#e4ded1;--doc-line-soft:#eee9de;--doc-accent:#a8481f;--doc-accent-soft:#f4e2d3;
+  --doc-teal:#0d6d66;--doc-teal-soft:#dcefec;--doc-p0:#b3261e;--doc-p1:#a8481f;--doc-p1-soft:#f4e2d3;--doc-p2:#6b6a5f;
+  --doc-status-done-fg:#0d6d66;--doc-status-done-bg:#dcefec;--doc-status-open-fg:#8a7f5f;--doc-status-open-bg:#f1ecdc;
+  --shadow-card:0 1px 2px rgba(33,31,26,.06),0 4px 14px rgba(33,31,26,.06);
+  --f-serif:'Source Serif 4',Georgia,'Songti SC',serif;
+  --f-sans:'IBM Plex Sans',-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;
+  --f-mono:'IBM Plex Mono',Consolas,Menlo,monospace;
+}
+/* 深色令牌：跟随系统 + 显式切换两处都写（K-UI-004 第 2.3 节） */
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  color-scheme:dark;--doc-paper:#18160f;--doc-paper-raised:#221f17;--doc-ink:#f1ece0;--doc-ink-soft:#c2bba8;--doc-ink-faint:#8f8877;
+  --doc-line:#3b3627;--doc-line-soft:#2c2919;--doc-accent:#e2925e;--doc-accent-soft:#3c2a1a;--doc-teal:#63c2b8;--doc-teal-soft:#183430;
+  --doc-p0:#f2766d;--doc-p1:#e2925e;--doc-p1-soft:#3c2a1a;--doc-p2:#a8a693;
+  --doc-status-done-fg:#63c2b8;--doc-status-done-bg:#183430;--doc-status-open-fg:#cfc29a;--doc-status-open-bg:#2e2a1c;
+  --shadow-card:0 1px 2px rgba(0,0,0,.3),0 4px 14px rgba(0,0,0,.35);}}
+:root[data-theme="dark"]{
+  color-scheme:dark;--doc-paper:#18160f;--doc-paper-raised:#221f17;--doc-ink:#f1ece0;--doc-ink-soft:#c2bba8;--doc-ink-faint:#8f8877;
+  --doc-line:#3b3627;--doc-line-soft:#2c2919;--doc-accent:#e2925e;--doc-accent-soft:#3c2a1a;--doc-teal:#63c2b8;--doc-teal-soft:#183430;
+  --doc-p0:#f2766d;--doc-p1:#e2925e;--doc-p1-soft:#3c2a1a;--doc-p2:#a8a693;
+  --doc-status-done-fg:#63c2b8;--doc-status-done-bg:#183430;--doc-status-open-fg:#cfc29a;--doc-status-open-bg:#2e2a1c;
+  --shadow-card:0 1px 2px rgba(0,0,0,.3),0 4px 14px rgba(0,0,0,.35);}
+
+/* ===================== 2. 基础重置与页头 / 导航 / 模块 Tab ===================== */
+*{box-sizing:border-box;}
+img{max-width:100%;}
+body{margin:0;background:var(--doc-paper);color:var(--doc-ink);font-family:var(--f-sans);font-size:14.5px;line-height:1.6;}
+h1,h2,h3{font-family:var(--f-serif);font-weight:600;text-wrap:balance;margin:0;}
+.mono{font-family:var(--f-mono);}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--doc-paper-raised);}
+.dh-header{background:var(--doc-paper-raised);border-bottom:1px solid var(--doc-line);}
+.dh-header-inner,.dh-navbar-inner{max-width:1600px;margin:0 auto;padding-left:max(20px,env(safe-area-inset-left,0px));padding-right:max(20px,env(safe-area-inset-right,0px));}
+.dh-header-inner{padding-block:22px 16px;}
+.dh-header h1{font-size:26px;letter-spacing:.01em;}
+.dh-meta{display:flex;flex-wrap:wrap;gap:6px 18px;margin-top:6px;font-size:12.5px;color:var(--doc-ink-faint);}
+.dh-meta b{color:var(--doc-ink-soft);font-weight:500;}
+.dh-navbar{position:sticky;top:env(safe-area-inset-top,0px);z-index:30;background:var(--doc-paper-raised);border-bottom:1px solid var(--doc-line);}
+.dh-primary{display:flex;gap:4px;overflow-x:auto;}
+.dh-primary-btn{appearance:none;border:0;background:none;padding:12px 16px 10px;font:inherit;font-weight:600;color:var(--doc-ink-soft);border-bottom:2px solid transparent;cursor:pointer;white-space:nowrap;}
+.dh-primary-btn small{font-weight:400;color:var(--doc-ink-faint);margin-left:6px;font-size:12px;}
+.dh-primary-btn.active{color:var(--doc-ink);border-bottom-color:var(--doc-accent);}
+.dh-primary-btn:focus-visible,.dh-tab:focus-visible,.proto-jump:focus-visible,.sub-btn:focus-visible{outline:2px solid var(--doc-teal);outline-offset:2px;}
+.dh-wrap{max-width:1600px;margin:0 auto;padding-left:max(20px,env(safe-area-inset-left,0px));padding-right:max(20px,env(safe-area-inset-right,0px));padding-block:20px 64px;}
+.dh-primary-panel{display:none;}
+.dh-primary-panel.active{display:block;}
+.dh-tabs{position:sticky;top:calc(env(safe-area-inset-top,0px) + 47px);z-index:20;display:flex;gap:2px;overflow-x:auto;background:var(--doc-paper);border-bottom:1px solid var(--doc-line);margin-bottom:22px;}
+.dh-tab{appearance:none;border:0;background:none;font:inherit;font-size:14px;padding:10px 14px;color:var(--doc-ink-soft);cursor:pointer;border-bottom:2px solid transparent;white-space:nowrap;}
+.dh-tab .n{font-family:var(--f-mono);color:var(--doc-accent);margin-right:6px;font-size:12px;}
+.dh-tab.active{color:var(--doc-ink);border-bottom-color:var(--doc-accent);font-weight:600;}
+.dh-panel{display:none;}
+.dh-panel.active{display:block;}
+
+/* ===================== 3. 正文排版、提示框、表格 ===================== */
+.dh-prose{max-width:92ch;color:var(--doc-ink-soft);}
+.dh-prose p{margin:0 0 10px;}
+.dh-prose strong{color:var(--doc-ink);}
+.dh-prose ul,.dh-prose ol{margin:0 0 10px;padding-left:1.4em;}
+.dh-prose li{margin-bottom:4px;}
+.req-block{max-width:1200px;margin:0 0 30px;}
+.req-block h2{font-size:22px;margin-bottom:12px;}
+.req-block h3{font-size:17px;margin:22px 0 10px;}
+.dh-callout{max-width:1200px;border-left:3px solid var(--doc-teal);background:var(--doc-paper-raised);padding:10px 14px;margin:12px 0;font-size:13.5px;color:var(--doc-ink-soft);border-radius:0 6px 6px 0;}
+.dh-callout.warn{border-left-color:var(--doc-p1);}
+.tag-new{display:inline-block;font-size:11px;background:var(--doc-accent);color:#fff;border-radius:3px;padding:0 5px;margin-left:6px;vertical-align:1px;font-weight:500;white-space:nowrap;}
+.tbl-wrap{overflow-x:auto;max-width:1200px;margin:10px 0 16px;}
+.dh-table-simple{width:100%;max-width:1200px;min-width:560px;border-collapse:separate;border-spacing:0;background:var(--doc-paper-raised);border:1px solid var(--doc-line);border-radius:8px;overflow:hidden;font-size:13.5px;box-shadow:var(--shadow-card);}
+.dh-table-simple th,.dh-table-simple td{padding:9px 12px;text-align:left;vertical-align:top;border-bottom:1px solid var(--doc-line-soft);overflow-wrap:anywhere;}
+.dh-table-simple th{background:var(--doc-line-soft);font-weight:600;color:var(--doc-ink);}
+.dh-table-simple tr:last-child td{border-bottom:0;}
+/* 首列允许换行，禁止 white-space:nowrap（K-UI-004 红线第 9 条） */
+.dh-table-simple td:first-child,.dh-table-simple th:first-child{min-width:7em;max-width:34em;}
+.dh-table-simple td{color:var(--doc-ink-soft);}
+.dh-table-simple td b{color:var(--doc-ink);}
+
+/* ===================== 4. 真实截图 ===================== */
+.dh-figure{max-width:520px;background:var(--doc-paper-raised);border:1px solid var(--doc-line);border-radius:6px;padding:10px;box-shadow:var(--shadow-card);margin:12px 0 16px;}
+.dh-figure img{display:block;cursor:zoom-in;border-radius:4px;}
+.dh-figure .cap::before{content:"🔍 ";}
+
+/* ===================== 5. 流程图（只用于有先后 / 因果关系的过程） ===================== */
+.dh-flow{max-width:1200px;background:var(--doc-paper-raised);border:1px solid var(--doc-line);border-radius:8px;padding:14px;margin:12px 0 16px;box-shadow:var(--shadow-card);cursor:zoom-in;}
+.flow-diagram{display:flex;flex-wrap:wrap;align-items:center;gap:2px;}
+.flow-step{background:var(--doc-paper);border:1px solid var(--doc-line);border-radius:6px;padding:8px 12px;font-size:12.5px;line-height:1.45;text-align:center;max-width:220px;color:var(--doc-ink);}
+.flow-step .sub{display:block;font-size:11px;color:var(--doc-ink-faint);margin-top:2px;}
+.flow-arrow{color:var(--doc-ink-faint);font-size:15px;padding:0 4px;}
+.flow-branches{display:flex;flex-direction:column;gap:7px;margin-top:10px;padding-left:10px;border-left:2px solid var(--doc-line);}
+.flow-branches.first{margin-top:0;margin-bottom:12px;}
+.flow-branch{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:12.5px;color:var(--doc-ink-soft);}
+.flow-branch .arr{color:var(--doc-ink-faint);}
+.flow-branch .result{font-weight:600;padding:2px 10px;border-radius:100px;font-size:12px;}
+.flow-branch .result.good{color:var(--doc-status-done-fg);background:var(--doc-status-done-bg);}
+.flow-branch .result.bad{color:var(--doc-p1);background:var(--doc-p1-soft);}
+.flow-branch .result.neutral{color:var(--doc-ink-soft);background:var(--doc-line-soft);}
+.cap{font-size:12px;color:var(--doc-ink-faint);margin-top:10px;}
+
+/* ===================== 6. 示意图（静态结构 / 位置 / 组成，不画箭头） ===================== */
+.dh-illustration{margin:14px 0;max-width:1200px;}
+.illus-list{display:flex;flex-wrap:wrap;align-items:center;gap:6px 0;}
+.illus-item{background:var(--doc-paper);border:1px solid var(--doc-line);border-radius:6px;padding:8px 14px;font-size:12.5px;color:var(--doc-ink-soft);white-space:nowrap;}
+.illus-item.new{border-color:var(--doc-accent);color:var(--doc-accent);background:var(--doc-accent-soft);font-weight:600;}
+.illus-item .tag{display:inline-block;margin-left:6px;font-size:10px;background:var(--doc-accent);color:#fff;border-radius:3px;padding:0 4px;vertical-align:1px;}
+.illus-sep{width:16px;height:1px;background:var(--doc-line);margin:0 2px;flex:none;}
+.illus-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px;max-width:1200px;margin:14px 0;}
+.illus-col{background:var(--doc-paper-raised);border:1px solid var(--doc-line);border-radius:8px;padding:12px;box-shadow:var(--shadow-card);min-width:0;}
+.illus-col h4{margin:0 0 8px;font-family:var(--f-serif);font-size:15px;}
+.illus-col .illus-item{display:block;white-space:normal;margin-bottom:6px;}
+
+/* ===================== 7. 功能结构图 / 脑图（只表达组成关系，不画箭头） ===================== */
+.dh-mind{max-width:1200px;background:var(--doc-paper-raised);border:1px solid var(--doc-line);border-radius:8px;padding:16px;margin:12px 0 16px;box-shadow:var(--shadow-card);cursor:zoom-in;}
+.mm{display:flex;align-items:center;overflow-x:auto;padding:4px 2px;}
+.mm-root{flex:none;background:var(--doc-ink);color:var(--doc-paper);padding:10px 16px;border-radius:8px;font-weight:600;font-size:14.5px;position:relative;margin-right:26px;font-family:var(--f-serif);}
+.mm-root::after{content:"";position:absolute;right:-26px;top:50%;width:26px;border-top:1.5px solid var(--doc-ink-faint);}
+.mm-branches{display:flex;flex-direction:column;}
+.mm-b{position:relative;display:flex;align-items:center;padding:6px 0 6px 22px;}
+.mm-b::before{content:"";position:absolute;left:0;top:50%;width:22px;border-top:1.5px solid var(--doc-ink-faint);}
+.mm-b::after{content:"";position:absolute;left:0;top:0;bottom:0;border-left:1.5px solid var(--doc-ink-faint);}
+.mm-b:first-child::after{top:50%;}
+.mm-b:last-child::after{bottom:50%;}
+.mm-b:only-child::after{display:none;}
+.mm-node{flex:none;min-width:96px;border:1.5px solid var(--doc-line);border-radius:6px;padding:5px 10px;background:var(--doc-paper);font-weight:600;font-size:13px;color:var(--doc-ink);position:relative;margin-right:20px;white-space:nowrap;display:inline-flex;align-items:center;gap:5px;}
+.mm-node::after{content:"";position:absolute;right:-21px;top:50%;width:20px;border-top:1.5px solid var(--doc-line);}
+.mm-leaves{display:flex;flex-direction:column;}
+.mm-leaf{position:relative;display:inline-flex;align-items:center;gap:5px;padding:3px 0 3px 16px;font-size:12.5px;color:var(--doc-ink-soft);white-space:nowrap;}
+.mm-leaf::before{content:"";position:absolute;left:0;top:50%;width:12px;border-top:1px solid var(--doc-line);}
+.mm-leaf::after{content:"";position:absolute;left:0;top:0;bottom:0;border-left:1px solid var(--doc-line);}
+.mm-leaf:first-child::after{top:50%;}
+.mm-leaf:last-child::after{bottom:50%;}
+.mm-leaf:only-child::after{display:none;}
+.mm-leaf .tag-new{margin-left:2px;}
+
+/* ===================== 8. 点击放大 lightbox（图片 / 流程图 / 脑图） ===================== */
+.dh-lightbox{position:fixed;inset:0;background:rgba(20,18,12,.72);display:none;align-items:center;justify-content:center;z-index:300;padding:32px;}
+.dh-lightbox.open{display:flex;}
+.dh-lightbox-body img{max-width:92vw;max-height:calc(100vh - 64px);border-radius:6px;box-shadow:0 12px 40px rgba(0,0,0,.4);background:#fff;}
+.dh-lightbox-body .dh-flow{max-width:min(92vw,920px);max-height:calc(100vh - 64px);overflow:auto;box-shadow:0 12px 40px rgba(0,0,0,.4);cursor:default;}
+.dh-lightbox-body .dh-flow .flow-step{font-size:16px;padding:12px 18px;max-width:260px;}
+.dh-lightbox-body .dh-flow .flow-arrow{font-size:20px;}
+.dh-lightbox-body .dh-flow .flow-branch{font-size:15px;}
+.dh-lightbox-body .dh-mind{max-width:min(94vw,1300px);max-height:calc(100vh - 64px);overflow:auto;cursor:default;font-size:115%;}
+.dh-lightbox-body .mm-leaf{font-size:14px;}
+.dh-lightbox-body .mm-node{font-size:15px;}
+
+/* ===================== 9. 交互原型区外围（文档层） ===================== */
+.proto-intro{display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px;margin-bottom:14px;font-size:13px;color:var(--doc-ink-soft);}
+.proto-intro .grow{flex:1 1 320px;min-width:0;}
+.doc-btn{appearance:none;border:1px solid var(--doc-line);background:var(--doc-paper-raised);color:var(--doc-ink);border-radius:6px;padding:5px 12px;font:inherit;font-size:13px;cursor:pointer;}
+.doc-btn:hover{border-color:var(--doc-accent);color:var(--doc-accent);}
+.doc-check{display:inline-flex;align-items:center;gap:6px;font-size:13px;cursor:pointer;}
+.proto-jump{display:inline-flex;align-items:center;gap:6px;appearance:none;border:1px solid var(--doc-teal);color:var(--doc-teal);background:var(--doc-teal-soft);border-radius:100px;padding:5px 14px;font:inherit;font-size:13px;cursor:pointer;margin:4px 0 14px;}
+.proto-tip{font-size:12.5px;color:var(--doc-ink-faint);margin:8px 2px 0;}
+
+/* ===================== 10. 前台复刻令牌（改版主题：浅色 + 玫红，按 375 稿取值） =====================
+   选择器同时覆盖 .proto-window 和脱离它的浮层（红线第 7 条）。 */
+.proto-window,.modal-mask{
+  --bg:#F5F6FA;--card:#FFFFFF;--tabbar:#FFFFFF;
+  --fill-1:#F6F6F6;--fill-2:#EEEEEE;--placeholder:#E3E3E3;
+  --mask:rgba(0,0,0,.7);--marquee:rgba(0,0,0,.5);
+  --primary:#AC1140;--primary-deep:#A6103E;--primary-soft:rgba(172,17,64,.05);--on-primary:#FFFFFF;
+  --dot:#FF1E00;
+  --text:#303133;--text-2:#666666;--text-3:#848484;--text-4:#999999;--text-tab-off:#C6C6C6;
+  --r-xs:4px;--r-sm:11px;--r-card:12px;--r-panel:16px;--r-top:22px;--r-pill:999px;
+  --shadow-card:0 2px 16px rgba(216,160,165,.25);
+  --shadow-tabbar:0 -15px 18px rgba(0,0,0,.1);
+  --font:"Montserrat","PingFang SC","Microsoft YaHei",-apple-system,"Helvetica Neue",sans-serif;
+  --font-title:"Inter","Montserrat","PingFang SC",-apple-system,sans-serif;
+  --font-num:"Montserrat","Inter",-apple-system,sans-serif;
+  color-scheme:light;
+}
+
+/* 演示控制 */
+.seg{display:inline-flex;border:1px solid var(--doc-line);border-radius:6px;overflow:hidden;}
+.seg button{appearance:none;border:0;background:var(--doc-paper-raised);color:var(--doc-ink-soft);padding:5px 12px;font:inherit;font-size:13px;cursor:pointer;}
+.seg button+button{border-left:1px solid var(--doc-line);}
+.seg button.on{background:var(--doc-accent);color:#fff;}
+.ctl-lab{font-size:12.5px;color:var(--doc-ink-faint);}
+
+/* 舞台：H5 为手机框；电脑端为宽屏，中间 480 宽 */
+.stage{display:flex;justify-content:center;}
+.proto-window{position:relative;overflow:hidden;font-family:var(--font);color:var(--text);background:#fff;border:1px solid var(--doc-line);box-shadow:0 2px 4px rgba(33,31,26,.08),0 12px 32px rgba(33,31,26,.10);}
+.proto-window.h5{width:375px;height:780px;border-radius:28px;}
+.proto-window.pc{width:min(100%,1200px);height:820px;border-radius:10px;background:#FFFFFF;}
+.pc-bar{height:30px;background:#ECECEC;display:flex;align-items:center;gap:6px;padding:0 12px;font-size:11px;color:#888;}
+.pc-bar i{width:10px;height:10px;border-radius:50%;background:#d0d0d0;display:inline-block;}
+.pc-bar span{margin-left:12px;background:#fff;border-radius:10px;padding:2px 14px;}
+.app-col{position:relative;height:100%;width:375px;margin:0 auto;background:var(--bg);overflow:hidden;}
+.proto-window.pc .app-col{zoom:1.28;height:calc((820px - 30px)/1.28);}
+.pc-note{position:absolute;top:44px;font-size:12px;color:#9a9a9a;line-height:1.6;width:200px;}
+.pc-note.l{left:24px;}.pc-note.r{right:24px;text-align:right;}
+.proto-window.h5 .pc-bar,.proto-window.h5 .pc-note,.proto-window.h5 .pc-mk{display:none;}
+
+.app-head{position:absolute;left:0;right:0;top:0;z-index:6;}
+.app-scroll{position:absolute;inset:195px 0 68px 0;overflow-y:auto;overflow-x:hidden;scrollbar-width:none;}
+.app-scroll::-webkit-scrollbar{display:none;}
+
+/* 顶栏（82 = 58 + 24 跑马灯）：整条一张背景图，可换节日版 */
+.topbar{position:relative;height:82px;color:#fff;overflow:hidden;
+  background:
+    radial-gradient(120px 60px at 88% 18%,rgba(255,214,120,.35),transparent 70%),
+    radial-gradient(90px 90px at 62% 110%,rgba(255,120,160,.35),transparent 70%),
+    linear-gradient(118deg,#D2265B 0%,#AC1140 46%,#7A0A2C 100%);}
+.topbar .deco{position:absolute;inset:0;pointer-events:none;
+  background:
+    radial-gradient(circle,rgba(255,255,255,.9) 0 1px,transparent 1.6px) 230px 8px/34px 22px,
+    radial-gradient(circle,rgba(255,236,190,.7) 0 1.2px,transparent 2px) 250px 18px/46px 30px;
+  -webkit-mask:linear-gradient(90deg,transparent 45%,#000 75%);mask:linear-gradient(90deg,transparent 45%,#000 75%);opacity:.8;}
+.tb-row{height:58px;display:flex;align-items:center;padding:12px;gap:10px;position:relative;}
+.tb-sp{flex:1;}
+.btn-reglogin{height:34px;padding:0 10px;border-radius:var(--r-pill);border:0;background:var(--primary);color:#fff;font:400 12px var(--font);cursor:pointer;box-shadow:0 2px 6px rgba(80,0,20,.35),inset 0 0 0 1px rgba(255,255,255,.18);}
+.user-cap{height:38px;display:flex;align-items:center;gap:6px;padding:2px 3px 2px 2px;border-radius:var(--r-pill);background:rgba(255,255,255,.82);color:#191919;box-shadow:0 2px 8px rgba(80,0,20,.25);}
+.avatar{width:34px;height:34px;border-radius:50%;position:relative;flex:none;background:linear-gradient(160deg,#FFE3EA,#F7A3BC);display:flex;align-items:flex-end;justify-content:center;overflow:visible;}
+.avatar svg{width:30px;height:30px;}
+.avatar .vip{position:absolute;left:50%;bottom:-4px;transform:translateX(-50%);background:linear-gradient(90deg,#3B3B3B,#1E1E1E);color:#FFD37A;font:800 7px/11px var(--font);border-radius:6px;padding:0 4px;white-space:nowrap;border:1px solid #FFD37A;}
+.bal{display:flex;flex-direction:column;gap:1px;font:700 12px/15px var(--font-num);min-width:50px;}
+.bal span{display:flex;align-items:center;gap:3px;}
+.bal img,.bal i{width:12px;height:12px;flex:none;}
+.bal .b i{display:inline-block;background:#4AA8FF;border-radius:2px;transform:rotate(45deg) scale(.75);}
+.btn-dep{height:30px;padding:0 11px;border-radius:18px;border:0;background:linear-gradient(180deg,#C4164C,#A6103E);color:#fff;font:700 11px var(--font);cursor:pointer;white-space:nowrap;}
+.tb-ic{width:22px;height:22px;display:flex;align-items:center;justify-content:center;color:#fff;cursor:pointer;background:none;border:0;padding:0;position:relative;}
+.tb-ic svg{width:20px;height:20px;}
+.tb-ic .rd{position:absolute;top:-1px;right:-1px;width:7px;height:7px;border-radius:50%;background:var(--dot);border:1px solid #fff;}
+.marquee{height:24px;background:rgba(0,0,0,.28);display:flex;align-items:center;gap:6px;padding:0 12px;font:500 11px var(--font);color:#fff;overflow:hidden;white-space:nowrap;position:relative;}
+.marquee .spk{flex:none;width:18px;height:18px;}
+.marquee .track{display:inline-block;animation:mq 22s linear infinite;padding-left:100%;}
+.marquee .track b{color:#FFD37A;font-weight:700;}
+@keyframes mq{to{transform:translateX(-100%);}}
+
+/* 四个入口方块（81×43，圆角 10） */
+.entries{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;padding:12px 12px 6px;background:#fff;}
+.entry{position:relative;height:44px;border-radius:10px;color:#fff;cursor:pointer;overflow:hidden;display:flex;align-items:center;justify-content:flex-end;padding-right:6px;box-shadow:inset 0 -2px 0 rgba(0,0,0,.12);}
+.entry img{position:absolute;left:-5px;bottom:-4px;width:36px;height:36px;object-fit:contain;filter:drop-shadow(0 2px 2px rgba(0,0,0,.25));}
+.entry .tx{position:relative;text-align:right;line-height:1;font-family:var(--font-num);text-shadow:0 1px 2px rgba(0,0,0,.25);}
+.entry .t{display:block;font-size:14px;font-weight:900;letter-spacing:-.2px;}
+.entry .s{display:block;font-size:7px;font-weight:800;margin-top:2px;opacity:.95;letter-spacing:.2px;}
+.entry.e1{background:linear-gradient(150deg,#4C8DFF,#1A46D6 70%);}
+.entry.e2{background:linear-gradient(150deg,#E8336A,#A30D3C 70%);}
+.entry.e3{background:linear-gradient(150deg,#2CCB7F,#0A8A4D 70%);}
+.entry.e4{background:linear-gradient(150deg,#9D63FF,#5B22D6 70%);}
+
+/* 分类 Tab（51，随顶部固定） */
+.cats{position:relative;z-index:5;background:#fff;box-shadow:0 2px 4px rgba(0,0,0,.06);display:flex;overflow-x:auto;scrollbar-width:none;padding:5px 4px 0;height:51px;box-sizing:border-box;}
+.cats::-webkit-scrollbar{display:none;}
+.cat{flex:none;min-width:58px;padding:0 7px 6px!important;display:flex;flex-direction:column;align-items:center;gap:2px;padding:0 0 6px;cursor:pointer;background:none;border:0;font:700 11px var(--font);color:var(--text);position:relative;white-space:nowrap;}
+.cat svg{width:24px;height:24px;}
+.cat.on{color:#AD113F;}
+.cats-wrap{position:relative;z-index:5;}
+.cats-wrap .cats{padding-right:56px;}
+.cat .vlogo{height:24px;width:auto;max-width:54px;object-fit:contain;}
+.mono{filter:brightness(0) opacity(.85);}
+.inv{filter:invert(1) hue-rotate(180deg) saturate(1.4);}
+.dk{filter:brightness(.8) saturate(1.5);}
+.dk2{filter:brightness(.35) saturate(3);}
+.cat .ico{width:24px;height:24px;object-fit:contain;}
+.cat-more{position:absolute;z-index:6;right:0;top:0;height:51px;width:52px;padding:5px 0 6px;display:flex;flex-direction:column;align-items:center;gap:2px;background:#fff;border:0;font:700 11px var(--font);color:var(--text);cursor:pointer;box-shadow:-8px 0 8px -4px rgba(0,0,0,.08);}
+.cat-more svg{width:24px;height:24px;}
+.empty{padding:48px 0;text-align:center;font:500 13px var(--font);color:#909399;}
+.chips{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;padding:12px 12px 12px;}
+.chips::-webkit-scrollbar{display:none;}
+.chip{flex:none;height:32px;padding:0 14px;border-radius:8px;border:1px solid transparent;background:#F2F3F5;font:500 12px var(--font);color:var(--text);cursor:pointer;white-space:nowrap;}
+.chip.on{border-color:var(--primary);color:var(--primary);background:rgba(172,17,64,.05);}
+#catView .chips + .g3{padding-top:3px;}
+.sheet-mask{position:absolute;inset:0;z-index:50;background:rgba(0,0,0,.5);display:none;}
+.sheet-mask.open{display:block;}
+.sheet{position:absolute;left:0;right:0;bottom:0;max-height:78%;overflow-y:auto;background:#fff;border-radius:16px 16px 0 0;padding:16px 16px calc(16px + env(safe-area-inset-bottom,0px));}
+.sheet-hd{display:flex;align-items:center;margin-bottom:14px;}
+.sheet-hd h3{flex:1;margin:0;font:600 16px var(--font-title);color:#303133;}
+.sheet-hd button{width:28px;height:28px;border:0;background:none;padding:0;cursor:pointer;color:#909399;}
+.pgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;}
+.pgrid button{height:64px;border-radius:10px;border:2px solid transparent;background:#F5F6F8;display:flex;align-items:center;justify-content:center;cursor:pointer;padding:0 10px;}
+.pgrid button.on{border-color:var(--primary);}
+.pgrid img{max-width:100%;max-height:30px;object-fit:contain;}
+.cat.on::after{content:"";position:absolute;left:3px;right:3px;bottom:0;height:2px;background:#AD113F;}
+
+/* Banner（355×170，圆角 12） */
+.banner{padding:10px;background:rgba(255,255,255,.6);}
+.bn-view{position:relative;height:170px;border-radius:12px;overflow:hidden;box-shadow:0 2px 10px rgba(120,10,40,.12);}
+.bn-track{display:flex;height:100%;transition:transform .45s ease;}
+.bn-slide{flex:none;width:100%;height:100%;position:relative;overflow:hidden;color:#fff;}
+.bn-copy{position:absolute;left:16px;top:22px;width:190px;font-family:var(--font-num);}
+.bn-copy .k{display:inline-block;font-size:10px;font-weight:800;letter-spacing:.4px;padding:3px 9px;border-radius:999px;background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.5);}
+.bn-copy b{display:block;font-size:30px;font-weight:900;line-height:1;margin-top:9px;letter-spacing:-.5px;text-shadow:0 3px 0 rgba(0,0,0,.18);}
+.bn-copy b em{font-style:normal;color:#FFD84A;}
+.bn-copy small{display:block;font-size:11px;font-weight:700;margin-top:7px;opacity:.92;}
+.bn-copy .go{display:inline-block;margin-top:10px;font-size:11px;font-weight:800;color:#A6103E;background:linear-gradient(180deg,#FFF3B0,#FFD24A);padding:5px 14px;border-radius:999px;box-shadow:0 2px 0 #C98A00;}
+.bn-art{position:absolute;right:-6px;bottom:-14px;width:150px;height:190px;}
+.bn-art img{position:absolute;width:86px;height:120px;object-fit:cover;border-radius:10px;box-shadow:0 6px 14px rgba(0,0,0,.35);border:2px solid rgba(255,255,255,.85);}
+.bn-art img:nth-child(1){left:6px;top:46px;transform:rotate(-10deg);}
+.bn-art img:nth-child(2){left:58px;top:24px;transform:rotate(8deg);z-index:1;}
+.bn-glow{position:absolute;right:20px;top:-30px;width:200px;height:200px;border-radius:50%;background:radial-gradient(circle,rgba(255,255,255,.35),transparent 65%);}
+.bn-dots{position:absolute;left:0;right:0;bottom:8px;display:flex;justify-content:center;gap:5px;z-index:2;}
+.bn-dots i{width:6px;height:6px;border-radius:6px;background:rgba(255,255,255,.55);transition:width .3s;}
+.bn-dots i.on{width:14px;background:#fff;}
+
+/* 区块与游戏卡 */
+.sec{padding:0 0 4px;}
+.sec-hd{display:flex;align-items:center;padding:16px 12px 10px;}
+.sec-hd h3{margin:0;font:600 16px var(--font-title);letter-spacing:0;color:#303133;flex:1;}
+.view-all{display:flex;align-items:center;gap:3px;font:400 12px var(--font-title);color:var(--primary);cursor:pointer;background:none;border:0;padding:0;}
+.view-all::after{content:"";border-left:5px solid currentColor;border-top:4px solid transparent;border-bottom:4px solid transparent;}
+.g3{display:grid;grid-template-columns:repeat(3,108px);column-gap:9px;row-gap:12px;padding:3px 12px 6px 15px;}
+#catView .g3{padding-top:12px;}
+.g4{display:grid;grid-template-columns:repeat(4,81px);column-gap:8px;row-gap:12px;padding:2px 12px 6px 14px;}
+.gcard{position:relative;background:#fff;border-radius:13px;box-shadow:var(--shadow-card);padding-bottom:6px;cursor:pointer;overflow:hidden;}
+.gimg{position:relative;width:100%;aspect-ratio:324/450;background:#EDE7EA;overflow:hidden;}
+.gimg img{width:100%;height:100%;object-fit:cover;display:block;}
+.gname{font:600 12px var(--font-title);color:#2F2F2F;margin-top:6px;padding:0 8px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-align:center;}
+.g4 .gname{text-align:left;font-size:11px;padding:0 6px;}
+.vendor{position:absolute;left:0;bottom:0;background:rgba(0,0,0,.3);color:#fff;font:700 11px var(--font-title);padding:2px 8px;border-radius:0 13px 0 0;letter-spacing:.3px;}
+.g4 .vendor{font-size:9px;padding:2px 6px;}
+.fav{position:absolute;right:0;bottom:0;width:40px;height:29px;border-radius:13px 0 0 0;background:rgba(255,255,255,.55);display:flex;align-items:center;justify-content:center;cursor:pointer;border:0;padding:0;color:#4A4A4A;-webkit-backdrop-filter:blur(2px);backdrop-filter:blur(2px);}
+.g4 .fav{width:30px;height:22px;}
+.fav svg{width:16px;height:16px;}.g4 .fav svg{width:13px;height:13px;}
+.fav.on{color:#E8336A;}
+.gtag{position:absolute;left:0;top:0;z-index:1;background:linear-gradient(90deg,#FF5A1F,#FF2E63);color:#fff;font:800 9px var(--font-title);padding:2px 7px;border-radius:0 0 9px 0;}
+.recent .hs{display:flex;gap:8px;overflow-x:auto;padding:2px 12px 6px;scrollbar-width:none;}
+.recent .hs::-webkit-scrollbar{display:none;}
+.recent .gcard{flex:none;width:64px;padding:0;border-radius:10px;}
+.all-games{display:block;width:310px;height:40px;margin:18px auto 4px;border:0;border-radius:90px;background:#A6103E;color:#fff;font:600 18px var(--font-title);cursor:pointer;box-shadow:0 4px 10px rgba(166,16,62,.25);}
+
+/* 页脚：牌照 / 厂商 / 条款 */
+.foot{background:#fff;margin-top:14px;padding:16px 16px 22px;}
+.foot .brand{display:flex;justify-content:center;margin-bottom:12px;}
+.foot .brand img{height:30px;}
+.lic{display:flex;justify-content:center;align-items:center;gap:14px;flex-wrap:wrap;margin-bottom:14px;}
+.lic img{height:26px;object-fit:contain;}
+.prov{display:grid;grid-template-columns:repeat(4,78px);gap:9px 9px;justify-content:center;}
+.prov button{height:36px;border-radius:4px;background:#F2F2F5;border:0;cursor:pointer;display:flex;align-items:center;justify-content:center;padding:0 8px;}
+.prov img{max-width:60px;max-height:22px;}
+.foot-btns{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:16px;}
+.foot-btns button{height:33px;border-radius:90px;border:0;background:var(--primary-soft);color:var(--primary);font:400 11px var(--font);cursor:pointer;}
+.foot-links{text-align:center;margin-top:12px;font:400 12px var(--font);color:var(--primary);}
+.foot-links a{color:var(--primary);text-decoration:underline;margin:0 7px;cursor:pointer;}
+.foot-note{text-align:center;color:var(--text-4);font:400 10px/1.6 var(--font);margin-top:12px;}
+
+/* 底部导航（68），Deposit 在正中间凸起 */
+.tabbar{position:absolute;left:0;right:0;bottom:0;height:68px;background:#fff;box-shadow:0 -16px 20px rgba(0,0,0,.08);display:flex;z-index:8;padding-bottom:4px;box-sizing:border-box;}
+.tbi{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;background:none;border:0;cursor:pointer;font:400 12px var(--font);color:var(--text-tab-off);position:relative;}
+.tbi svg{width:24px;height:24px;}
+.tbi .a{display:none;}.tbi.on .a{display:block;}.tbi.on .o{display:none;}
+.tbi.on{color:var(--primary);}
+.tbi.mid .ring{width:50px;height:50px;margin-top:-24px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#E23A6E,#AC1140 60%,#8E0C34);color:#fff;display:flex;align-items:center;justify-content:center;box-shadow:0 5px 12px rgba(172,17,64,.4);border:4px solid #fff;}
+.tbi.mid .ring svg{width:24px;height:24px;}
+.tbi.mid{color:var(--primary);font-weight:600;}
+
+/* 原型内提示 */
+.ptoast{position:absolute;left:50%;top:45%;transform:translate(-50%,-50%);background:rgba(0,0,0,.7);color:#fff;font-size:12px;border-radius:8px;padding:9px 14px;max-width:80%;text-align:center;z-index:20;display:none;line-height:1.5;}
+.ptoast.show{display:block;}
+
+/* 本期改动角标 */
+.mk{position:absolute;z-index:9;background:#ff8a00;color:#fff;font:600 10px/16px -apple-system,"PingFang SC",sans-serif;padding:0 5px;border-radius:3px;box-shadow:0 1px 3px rgba(0,0,0,.25);white-space:nowrap;}
+.mk.n{background:#19be6b;}
+body.hide-marks .mk{display:none;}
+.rel{position:relative;}
+
+
+/* 顶部 APP 下载条（38，可关闭） */
+.dl-bar{height:38px;display:flex;align-items:center;gap:8px;padding:0 10px 0 6px;background:#fff;border-bottom:1px solid #F0E6EA;}
+.dl-bar .x{width:22px;height:22px;border:0;background:none;padding:0;color:#909399;cursor:pointer;}
+.dl-bar img{width:26px;height:26px;border-radius:6px;}
+.dl-bar span{flex:1;font:600 12px var(--font);color:#303133;}
+.dl-bar .go{height:24px;padding:0 12px;border-radius:90px;border:0;background:var(--primary);color:#fff;font:700 11px var(--font);cursor:pointer;}
+.app-col.no-dl .dl-bar{display:none;}
+.app-col:not(.no-dl) .app-scroll{top:233px;}
+/* Deposit 首充角标 */
+.btn-dep{position:relative;}
+.btn-dep .dep-badge{position:absolute;right:-6px;top:-8px;background:#FFD43B;color:#7A1A00;font:800 9px/1 var(--font);padding:2px 4px;border-radius:6px 6px 6px 0;}
+/* 游戏卡顶部返水条 */
+.gimg .rb{position:absolute;left:0;right:0;top:0;z-index:1;height:18px;display:flex;align-items:center;justify-content:center;background:linear-gradient(90deg,#FF6A3D,#E8245A);color:#fff;font:800 10px var(--font-title);letter-spacing:.2px;}
+.gimg .rb ~ .gtag{top:18px;border-radius:0 0 9px 0;}
+.g4 .gimg .rb{height:15px;font-size:8px;}
+.g4 .gimg .rb ~ .gtag{top:15px;}
+/* 右侧悬浮活动入口 */
+.float-act{position:absolute;right:6px;bottom:150px;z-index:7;width:64px;border:0;background:none;padding:0;cursor:pointer;display:flex;flex-direction:column;align-items:center;}
+.float-act img{width:58px;height:58px;object-fit:contain;filter:drop-shadow(0 4px 6px rgba(0,0,0,.25));}
+.float-act b{margin-top:-10px;background:linear-gradient(180deg,#C4164C,#A6103E);color:#FFE27A;font:800 9px var(--font-title);padding:2px 6px;border-radius:8px;border:1px solid #FFE27A;white-space:nowrap;}
+.float-act .fx{position:absolute;right:-2px;top:-4px;width:16px;height:16px;border-radius:50%;background:rgba(0,0,0,.35);color:#fff;font:700 10px/16px var(--font);text-align:center;}
+.app-col.no-float .float-act{display:none;}
+/* 页脚补充 */
+.foot-sec{margin-top:18px;text-align:center;}
+.foot-sec h4{margin:0 0 8px;font:600 13px var(--font-title);color:#303133;}
+.foot-sec .lk{font:400 12px var(--font);color:#606266;}
+.foot-sec .lk a{color:#606266;cursor:pointer;}
+.social{display:flex;justify-content:center;gap:14px;}
+.social a{width:34px;height:34px;border-radius:50%;background:#F2F2F5;display:flex;align-items:center;justify-content:center;color:#606266;cursor:pointer;}
+.social svg{width:18px;height:18px;}
+.rate{display:inline-flex;align-items:center;gap:6px;height:28px;padding:0 12px;border-radius:90px;background:#F5F6F8;font:600 12px var(--font);color:#303133;}
+.rate i{width:16px;height:16px;border-radius:50%;background:#26A17B;color:#fff;font:800 10px/16px var(--font);font-style:normal;}
+.about{margin-top:16px;font:400 11px/1.6 var(--font);color:#909399;text-align:center;}
+.age{margin-top:10px;text-align:center;font:600 11px var(--font);color:#909399;}
+
+/* FAQ 页（全屏，在 480 列内） */
+.faq-page{position:absolute;inset:0;z-index:60;background:var(--bg);display:none;flex-direction:column;}
+.faq-page.open{display:flex;}
+.faq-hd{height:52px;flex:none;display:flex;align-items:center;padding:env(safe-area-inset-top,0px) 8px 0;background:#fff;box-shadow:0 2px 4px rgba(0,0,0,.06);}
+.faq-hd button{width:36px;height:36px;border:0;background:none;padding:6px;color:#303133;cursor:pointer;}
+.faq-hd h3{flex:1;margin:0;text-align:center;font:600 16px var(--font-title);color:#303133;}
+.faq-hd span{width:36px;}
+.faq-body{flex:1;overflow-y:auto;padding:6px 12px calc(24px + env(safe-area-inset-bottom,0px));}
+.faq-body h4{margin:16px 4px 8px;font:600 14px var(--font-title);color:#303133;}
+.faq-body details{background:#fff;border-radius:10px;margin-bottom:8px;box-shadow:0 2px 16px rgba(216,160,165,.18);}
+.faq-body summary{list-style:none;cursor:pointer;padding:12px 36px 12px 14px;font:600 13px var(--font);color:#303133;position:relative;}
+.faq-body summary::-webkit-details-marker{display:none;}
+.faq-body summary::after{content:"";position:absolute;right:16px;top:50%;width:7px;height:7px;border-right:2px solid #909399;border-bottom:2px solid #909399;transform:translateY(-70%) rotate(45deg);transition:transform .2s;}
+.faq-body details[open] summary::after{transform:translateY(-30%) rotate(225deg);}
+.faq-body p{margin:0;padding:0 14px 12px;font:400 12px/1.6 var(--font);color:#606266;}
+.lic a{display:inline-flex;}
+.prov button.ptile{padding:0;background:none;overflow:hidden;}
+.prov button.ptile img{width:78px;height:36px;max-width:none;max-height:none;object-fit:cover;}
+</style></head><body>
+
+<header class="dh-header"><div class="dh-header-inner">
+  <h1>前台改版：全局框架与首页（浅色主题）</h1>
+  <div class="dh-meta"><span>模块：<b>前台-通用 / 首页</b></span><span>产品经理：<b>Harvey</b></span><span>更新日期：<b>2026-11-30</b></span></div>
+</div></header>
+
+<nav class="dh-navbar" id="dhNavbar"><div class="dh-navbar-inner dh-primary" id="dhPrimary">
+  <button class="dh-primary-btn active" data-primary="proto" type="button">交互原型 <small>新主题首页，可点击操作</small></button>
+  <button class="dh-primary-btn" data-primary="docs" type="button">需求文档 <small>框架、首页规则与验收</small></button>
+</div></nav>
+
+<div class="dh-wrap"><main class="dh-main">
+
+<!-- ================= 交互原型 ================= -->
+<section class="dh-primary-panel active" data-primary-panel="proto" id="protoSec">
+  <div class="proto-intro">
+    <div class="grow">新主题下的全局框架和首页。游戏名、金额、跑马灯内容、图片都是示例，正式内容取现有接口和运营配置。</div>
+    <span class="ctl-lab">端</span>
+    <div class="seg" id="segView"><button class="on" data-v="h5" type="button">H5</button><button data-v="pc" type="button">电脑端</button></div>
+    <span class="ctl-lab">登录状态</span>
+    <div class="seg" id="segLogin"><button class="on" data-l="out" type="button">未登录</button><button data-l="in" type="button">已登录</button></div>
+    <label class="doc-check" for="markToggle"><input type="checkbox" id="markToggle" checked> 显示本期改动标注</label>
+  </div>
+
+  <div class="stage">
+    <div class="proto-window h5" id="pw">
+      <div class="pc-bar"><i></i><i></i><i></i><span>电脑浏览器 · 宽屏</span></div>
+      <div class="pc-note l">电脑端不再单独排版：<br>H5 页面居中显示，最宽 480，两侧留白。</div>
+      <div class="pc-note r">窗口变窄时页面跟着变窄，<br>375 以下按手机处理。</div>
+      <span class="mk pc-mk" style="left:50%;top:7px;transform:translateX(-50%)" data-tip="pc" tabindex="0">电脑端改</span>
+
+      <div class="app-col" id="app">
+        <div class="app-head" id="head">
+          <!-- APP 下载条（可关闭） -->
+          <div class="dl-bar"><button class="x" id="dlClose" type="button" aria-label="Close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M7 7l10 10M17 7L7 17"/></svg></button><img src="https://77slot.com/pwa-icon-v2-192x192.png" alt=""><span>Download The APP</span><button class="go" data-act="app" type="button">APP</button></div>
+          <!-- 顶栏 -->
+          <div class="topbar rel">
+            <span class="mk" style="left:50%;top:2px;transform:translateX(-50%)" data-tip="top" tabindex="0">改</span>
+            <div class="deco"></div>
+            <div class="tb-row" id="tbGuest">
+              <button class="btn-reglogin" data-act="reglogin" type="button">Register / Login</button>
+              <div class="tb-sp"></div>
+              <button class="tb-ic" data-act="search" type="button" aria-label="搜索"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg></button>
+              <button class="tb-ic" data-act="notice" type="button" aria-label="站内信"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"><path d="M6 17V11a6 6 0 0 1 12 0v6l1.5 2h-15z"/><path d="M10 21.5h4" stroke-linecap="round"/></svg></button>
+              <button class="tb-ic" data-act="support" type="button" aria-label="在线客服"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 14v-2a8 8 0 0 1 16 0v2"/><rect x="3" y="13" width="4" height="6" rx="1.5" fill="currentColor"/><rect x="17" y="13" width="4" height="6" rx="1.5" fill="currentColor"/><path d="M19 19c0 1.5-2 2.5-5 2.5"/></svg></button>
+            </div>
+            <div class="tb-row" id="tbUser" style="display:none">
+              <div class="user-cap">
+                <div class="avatar"><svg viewBox="0 0 32 32"><circle cx="16" cy="12.5" r="6" fill="#D0577C"/><path d="M5 32c1.5-6.5 5.6-9.4 11-9.4S25.5 25.5 27 32z" fill="#D0577C"/></svg><span class="vip">VIP 3</span></div>
+                <div class="bal"><span class="c"><svg viewBox="0 0 12 12" width="12" height="12"><circle cx="6" cy="6" r="5.5" fill="#F5A623"/><circle cx="6" cy="6" r="3.8" fill="none" stroke="#FFE08A" stroke-width="1"/><path d="M6 3.6v4.8M4.6 4.8h2.2a.9.9 0 0 1 0 1.8H5.2a.9.9 0 0 0 0 1.8h2.2" stroke="#fff" stroke-width=".9" fill="none"/></svg>1,280.00</span><span class="b"><i></i>35.00</span></div>
+                <button class="btn-dep" data-act="deposit" type="button">Deposit<span class="dep-badge">+100%</span></button>
+              </div>
+              <div class="tb-sp"></div>
+              <button class="tb-ic" data-act="search" type="button" aria-label="搜索"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg></button>
+              <button class="tb-ic" data-act="notice" type="button" aria-label="站内信"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"><path d="M6 17V11a6 6 0 0 1 12 0v6l1.5 2h-15z"/><path d="M10 21.5h4" stroke-linecap="round"/></svg><span class="rd"></span></button>
+              <button class="tb-ic" data-act="support" type="button" aria-label="在线客服"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 14v-2a8 8 0 0 1 16 0v2"/><rect x="3" y="13" width="4" height="6" rx="1.5" fill="currentColor"/><rect x="17" y="13" width="4" height="6" rx="1.5" fill="currentColor"/><path d="M19 19c0 1.5-2 2.5-5 2.5"/></svg></button>
+            </div>
+            <div class="marquee rel" id="marquee">
+              <span class="mk" style="right:4px;top:4px" data-tip="marquee" tabindex="0">新增</span>
+              <svg class="spk" viewBox="0 0 24 24" fill="#fff"><path d="M3 9.5h4l5-4v13l-5-4H3z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18 6a8.5 8.5 0 0 1 0 12" stroke="#fff" stroke-width="1.8" fill="none" stroke-linecap="round"/></svg>
+              <span style="overflow:hidden;flex:1"><span class="track">Gf***ty won <b>1,750.00</b> in Super Ace　　Bi***bu won <b>12,300.00</b> in Fortune Gems 3　　us***dH won <b>860.00</b> in Gates of Olympus　　Ma***07 won <b>3,480.00</b> in Mahjong Ways 2</span></span>
+            </div>
+          </div>
+
+          <!-- 四个入口方块 -->
+          <div class="entries rel">
+            <span class="mk n" style="right:4px;top:-2px" data-tip="entries" tabindex="0">新增</span>
+            <div class="entry e1" data-act="bonus"><img src="https://77slot.com/assets/bonus_img-DvkVylzQ.webp" alt=""><span class="tx"><span class="t">BONUS</span><span class="s">CLAIM NOW</span></span></div>
+            <div class="entry e2" data-act="vip"><img src="https://77slot.com/assets/jackpot_img-B2sTy4cQ.webp" alt=""><span class="tx"><span class="t">VIP</span><span class="s">LEVEL UP</span></span></div>
+            <div class="entry e3" data-act="refer"><img src="https://77slot.com/assets/no_compression-C676W8_x.png" alt=""><span class="tx"><span class="t" style="font-size:11px">REFER</span><span class="s" style="font-size:8px">&amp; EARN</span></span></div>
+            <div class="entry e4" data-act="spin"><img src="https://77slot.com/assets/casino_img-WZbile8Y.webp" alt=""><span class="tx"><span class="t">SPIN</span><span class="s">FREE SPIN</span></span></div>
+          </div>
+
+          <!-- 分类 Tab（随顶部固定） -->
+          <div class="cats-wrap">
+            <div class="cats" id="cats"></div>
+            <button class="cat-more" id="catMore" type="button"><svg viewBox="0 0 24 24" fill="currentColor"><rect x="3" y="3" width="8" height="8" rx="2"/><rect x="13" y="3" width="8" height="8" rx="2"/><rect x="3" y="13" width="8" height="8" rx="2"/><rect x="13" y="13" width="8" height="8" rx="2"/></svg>More</button>
+          </div>
+          <span class="mk" style="right:58px;top:136px" data-tip="cats" tabindex="0">改</span>
+        </div>
+        <div class="app-scroll" id="scroll">
+
+          <!-- Lobby：首页内容 -->
+          <div id="hotView">
+            <div class="banner rel">
+              <span class="mk" style="right:14px;top:14px;z-index:10" data-tip="banner" tabindex="0">改</span>
+              <div class="bn-view"><div class="bn-track" id="bnTrack">
+                <div class="bn-slide" style="background:linear-gradient(115deg,#8E0C34 0%,#C4164C 45%,#FF5A5F 100%)"><div class="bn-glow"></div>
+                  <div class="bn-copy"><span class="k">FIRST 5 DEPOSITS</span><b>119% <em>EXTRA</em></b><small>A higher bonus on every deposit</small><span class="go">Deposit Now</span></div>
+                  <div class="bn-art"><img src="https://77slot.com/game-assets/tada-6/TADA-6_40300.jpg" alt=""><img src="https://77slot.com/game-assets/tada-6/TADA-6_40049.jpg" alt=""></div></div>
+                <div class="bn-slide" style="background:linear-gradient(115deg,#1B2A8F 0%,#3B4FE0 50%,#8E4DFF 100%)"><div class="bn-glow"></div>
+                  <div class="bn-copy"><span class="k">DAILY REBATE</span><b>1% <em>BACK</em></b><small>1% of your wager, every day</small><span class="go">Claim now</span></div>
+                  <div class="bn-art"><img src="https://77slot.com/game-assets/pp-6/PP-6_20005.jpg" alt=""><img src="https://77slot.com/game-assets/pp-6/PP-6_20001.jpg" alt=""></div></div>
+                <div class="bn-slide" style="background:linear-gradient(115deg,#B63A00 0%,#F2631C 50%,#FFB02E 100%)"><div class="bn-glow"></div>
+                  <div class="bn-copy"><span class="k">FREE SPIN</span><b>WIN <em>500</em></b><small>Easy spin, easy win</small><span class="go">View Details</span></div>
+                  <div class="bn-art"><img src="https://77slot.com/game-assets/pg-6/PG-6_126.jpg" alt=""><img src="https://77slot.com/game-assets/pg-6/PG-6_74.jpg" alt=""></div></div>
+              </div><div class="bn-dots" id="bnDots"><i class="on"></i><i></i><i></i></div></div>
+            </div>
+
+            <div class="sec recent" id="secRecent" style="display:none">
+              <div class="sec-hd"><h3>Recently Played</h3></div>
+              <div class="hs" id="hsRecent"></div>
+            </div>
+
+            <div class="sec rel">
+              <span class="mk" style="right:84px;top:16px" data-tip="card" tabindex="0">改</span>
+              <div class="sec-hd"><h3>Popular</h3><button class="view-all" data-act="viewall" data-name="Popular" type="button">View All</button></div>
+              <div class="g3" id="hsPopular"></div>
+            </div>
+            <div class="sec">
+              <div class="sec-hd"><h3>Featured Slot</h3><button class="view-all" data-act="viewall" data-name="Featured Slot" type="button">View All</button></div>
+              <div class="g4" id="hsFeatured"></div>
+            </div>
+            <button class="all-games" data-act="allgames" type="button">All Games</button>
+            <div class="foot">
+              <div class="brand"><img src="https://77slot.com/77slot.1.png" alt="77slot"></div>
+              <div class="lic">
+                <a href="https://www.pagcor.ph/regulatory/responsible-gaming.php" target="_blank" rel="noopener"><img src="https://nustargame.ph/assets/images/pagcor-new-4-ka8ss0iC.png" alt="PAGCOR" style="height:36px"></a>
+                <a href="https://npgh.ph/" target="_blank" rel="noopener"><img src="https://nustargame.ph/assets/images/pagcor-new-2-azSoEbv7.png" alt="NPGH - National Problem Gambling Helpline" style="height:36px"></a>
+              </div>
+              <div class="lic">
+                <a href="https://www.pagcor.ph/regulatory/responsible-gaming.php" target="_blank" rel="noopener"><img src="https://nustargame.ph/assets/images/pagcor-new-1-CAHqL734.png" alt="21 and above - Gambling can be addictive. Know when to stop." style="height:36px"></a>
+                <a href="mailto:RGD@pagcor.ph"><img src="https://nustargame.ph/assets/images/pagcor-new-5-C8-LXeUs.png" alt="RGD@pagcor.ph" style="height:36px"></a>
+              </div>
+              <div class="lic">
+                <img src="https://77slot.com/assets/footer-bridges-of-hope-DMsyke5S.png" alt="Bridges of Hope">
+                <img src="https://77slot.com/assets/footer-milestone-DNeaqh2h.png" alt="Milestone">
+                <img src="https://77slot.com/assets/footer-ga-pilipinas-BEYgor-W.png" alt="GA Pilipinas">
+              </div>
+              <div class="prov" id="prov"></div>
+              <div class="foot-btns"><button data-act="terms" type="button">Terms of Service</button><button data-act="privacy" type="button">Privacy Policy</button></div>
+              <div class="foot-links"><a data-act="gamble">Gamble Aware</a><a data-act="aml">AML Policy</a><a data-act="responsible">Responsible</a><a id="faqLink">FAQ</a></div>
+              <div class="foot-sec"><h4>Events &amp; Promos</h4><div class="lk"><a data-act="bonus">Bonus</a> · <a data-act="promos">Promotion</a> · <a data-act="vip">VIP</a> · <a data-act="refer">Refer &amp; Earn</a></div></div>
+              <div class="foot-sec"><h4>Join Our Community</h4><div class="social"><a data-act="social" aria-label="Telegram"><svg viewBox="0 0 24 24"><path d="M21 4L3 11l5 2 2 6 3-4 5 4z" fill="currentColor"/></svg></a><a data-act="social" aria-label="Facebook"><svg viewBox="0 0 24 24"><path d="M14 8h3V4h-3c-2.8 0-4 1.8-4 4.5V11H7v4h3v6h4v-6h3l1-4h-4V9c0-.6.4-1 1-1z" fill="currentColor"/></svg></a><a data-act="social" aria-label="X"><svg viewBox="0 0 24 24"><path d="M4 4l16 16M20 4L4 20" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg></a><a data-act="social" aria-label="Instagram"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="3.6" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="17" cy="7" r="1.2" fill="currentColor"/></svg></a><a data-act="social" aria-label="YouTube"><svg viewBox="0 0 24 24"><rect x="2.5" y="6" width="19" height="12" rx="4" fill="currentColor"/><path d="M10 9.2l5 2.8-5 2.8z" fill="#F2F2F5"/></svg></a></div></div>
+              <div class="foot-sec"><h4>Supported Virtual Currency</h4><span class="rate"><i>₮</i>1 PHP = 0.0157 USDT</span></div>
+              <div class="about">77 SLOT is a SiGMA award-winning casino operator offering exciting fishing games, slots, and more. Proudly regulated by PAGCOR, we are committed to providing a safe, secure, and enjoyable gaming experience.</div>
+              <div class="age">21+ · Play responsibly · All Rights Reserved.</div>
+            </div>
+          </div>
+
+          <!-- 其他分类：三列网格 -->
+          <div id="catView" style="display:none">
+            <div class="sec">
+              <div class="chips" id="chips"></div>
+              <div class="g3" id="catGrid"></div>
+              <div class="empty" id="catEmpty" style="display:none">Oops! There is no data yet!</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 厂商全部：底部抽屉 -->
+        <div class="sheet-mask" id="sheetMask">
+          <div class="sheet" id="sheet">
+            <div class="sheet-hd"><h3>Providers</h3><button id="sheetClose" type="button" aria-label="Close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+            <div class="pgrid" id="pgrid"></div>
+          </div>
+        </div>
+
+        <!-- 右侧悬浮活动入口（可关闭） -->
+        <button class="float-act" data-act="rank" type="button"><img src="https://77slot.com/assets/jackpot_img-B2sTy4cQ.webp" alt=""><b>RANK</b><span class="fx" id="floatClose">×</span></button>
+
+        <!-- FAQ 页（页脚 FAQ 进入，通用文案写死） -->
+        <div class="faq-page" id="faqPage">
+          <div class="faq-hd"><button id="faqBack" type="button" aria-label="Back"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button><h3>FAQ</h3><span></span></div>
+          <div class="faq-body"><h4>About 77slot</h4><details><summary>Who we are</summary><p>77slot is an online gaming platform built for Filipino players, with slots, fishing, crash and table games in a safe and fair environment.</p></details><details><summary>Safety &amp; fair play</summary><p>Your account and transactions are protected with encryption. Games come from licensed providers, and responsible gaming tools are built in.</p></details><details><summary>Contact &amp; support</summary><p>Our support team is available 24/7 through in-app live chat.</p></details><h4>FAQ</h4><details><summary>Is 77slot safe and legit?</summary><p>Yes. 77slot is regulated by PAGCOR and committed to fair and responsible gaming.</p></details><details><summary>How do I deposit and withdraw?</summary><p>Go to Wallet, choose Deposit or Withdraw, pick a payment method, enter the amount and confirm.</p></details><details><summary>Why do I need to verify my account?</summary><p>Verification keeps your account secure and may be required before larger withdrawals. Limits depend on the payment method.</p></details><details><summary>Can I win real money?</summary><p>Yes. Winnings go to your balance and can be withdrawn.</p></details><h4>Slots Guide</h4><details><summary>What is RTP?</summary><p>RTP (Return to Player) is the share of all bets a game pays back over time. A higher RTP means better long-term returns.</p></details><details><summary>Bankroll management</summary><p>Set a budget before you play and never chase losses.</p></details><h4>Responsible Gaming</h4><details><summary>Play responsibly</summary><p>You must be 21 or older to play. If gaming stops being fun, take a break or contact the National Problem Gambling Helpline (NPGH).</p></details></div>
+        </div>
+
+        <!-- 底部导航 -->
+        <div class="tabbar" id="tabbar">
+          <span class="mk" style="left:6px;top:-18px" data-tip="tabbar" tabindex="0">改</span>
+          <button class="tbi on" data-tab2="home" type="button"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M10.6 3.6a2.2 2.2 0 0 1 2.8 0l7 5.8c.4.4.6.9.6 1.4V19a2 2 0 0 1-2 2h-4v-5.5a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1V21H5a2 2 0 0 1-2-2v-8.2c0-.5.2-1 .6-1.4z"/></svg>Home</button>
+          <button class="tbi" data-tab2="promos" type="button"><svg viewBox="0 0 24 24" fill="currentColor"><rect x="2.5" y="8" width="19" height="4.5" rx="1.2"/><path d="M4 13.8h7.2V21H5.5A1.5 1.5 0 0 1 4 19.5zM12.8 13.8H20v5.7a1.5 1.5 0 0 1-1.5 1.5h-5.7z"/><path d="M12 8C10.5 4.5 6.5 3.6 6.5 6.2 6.5 7.6 9 8 12 8zm0 0c1.5-3.5 5.5-4.4 5.5-1.8C17.5 7.6 15 8 12 8z" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>Promos</button>
+          <button class="tbi mid" data-tab2="deposit" type="button"><span class="ring"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"><path d="M4 7.5A2.5 2.5 0 0 1 6.5 5H17v3"/><rect x="3" y="8" width="18" height="12" rx="2.5"/><circle cx="16.5" cy="14" r="1.3" fill="currentColor"/></svg></span>Deposit</button>
+          <button class="tbi" data-tab2="games" type="button"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 6h10a5 5 0 0 1 4.9 6l-1 4.6a2.6 2.6 0 0 1-4.5 1.2L14.6 16H9.4l-1.8 1.8a2.6 2.6 0 0 1-4.5-1.2l-1-4.6A5 5 0 0 1 7 6z"/><path d="M7.5 9.5v4M5.5 11.5h4" stroke="#fff" stroke-width="1.6" stroke-linecap="round"/><circle cx="16" cy="10.3" r="1.1" fill="#fff"/><circle cx="17.8" cy="12.7" r="1.1" fill="#fff"/></svg>Games</button>
+          <button class="tbi" data-tab2="account" type="button"><svg viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="7.8" r="4.3"/><path d="M3.5 20.2c.7-4.6 4.2-6.7 8.5-6.7s7.8 2.1 8.5 6.7a1 1 0 0 1-1 1.1h-15a1 1 0 0 1-1-1.1z"/></svg>Account</button>
+        </div>
+
+        <div class="ptoast" id="ptoast"></div>
+      </div>
+    </div>
+  </div>
+  <p class="proto-tip">可以试：切「电脑端」看居中 480 宽；切「已登录」看顶栏余额和 Recently Played；点分类 Tab、View All、收藏、入口方块、底部导航。原型里点到其他页面只提示去向，不展开页面。</p>
+</section>
+
+<!-- ================= 需求文档 ================= -->
+<section class="dh-primary-panel" data-primary-panel="docs">
+  <nav class="dh-tabs" id="dhTabs">
+    <button class="dh-tab active" data-tab="overview" type="button"><span class="n">0</span>总览</button>
+    <button class="dh-tab" data-tab="frame" type="button"><span class="n">1</span>全局框架</button>
+    <button class="dh-tab" data-tab="home" type="button"><span class="n">2</span>首页</button>
+    <button class="dh-tab" data-tab="qa" type="button"><span class="n">3</span>验收与开发测试</button>
+  </nav>
+
+  <!-- ===== 0 总览 ===== -->
+  <div class="dh-panel active" data-panel="overview">
+    <div class="req-block"><h2>背景与目标</h2>
+      <div class="dh-prose">
+        <p><strong>现状：</strong>前台是深色主题（近黑底 + 荧光绿），H5 和电脑端两套布局，电脑端有左侧栏和顶部主导航。</p>
+        <p><strong>目标：</strong>前台换成浅色主题（冷白灰底、白卡片、玫红强调色），电脑端和 H5 用同一套窄屏布局。业务流程和接口都不变，只换皮肤、排版和样式。本文件是第一批：全局框架和首页。</p>
+      </div>
+      <div class="dh-callout">站名用 77slot 现有素材。原型里的入口方块、Banner、游戏封面是色块占位，正式图片按「全局框架 › 图片位」里的尺寸出。</div>
+    </div>
+
+    <div class="req-block"><h2>现网页面改版处置</h2>
+      <div class="tbl-wrap"><table class="dh-table-simple"><thead><tr><th>处置</th><th>内容</th></tr></thead><tbody>
+        <tr><td><b>保留</b></td><td>全部业务功能和接口：登录注册、钱包、搜索、站内信、在线客服、收藏、最近玩过、游戏分类和分区、厂商、Banner（广告图）、营销弹窗队列；页脚内容</td></tr>
+        <tr><td><b>修改</b></td><td>主题色和组件样式（浅色 + 玫红）；顶栏改为「游客：Register / Login + 搜索 / 站内信 / 客服」「登录：头像 + 余额 + Deposit」；底部导航改为 Home / Promos / Deposit（正中间）/ Games / Account；首页区块顺序重排；游戏卡改白底圆角卡 + 厂商角标 + 收藏；电脑端改为居中窄屏</td></tr>
+        <tr><td><b>删除</b></td><td>电脑端左侧栏和顶部 Home / Casino / Sports 主导航；Sports 入口；H5 底部导航的 Menu、Search 两格（搜索移到顶栏，菜单里的入口分到首页入口方块和 Account 页）</td></tr>
+        <tr><td><b>新增</b></td><td>首页四个入口方块（Bonus、VIP、Refer &amp; Earn、Spin）；顶栏下的中奖跑马灯（有数据才显示）；分类 Tab；All Games 按钮</td></tr>
+      </tbody></table></div>
+    </div>
+  </div>
+
+  <!-- ===== 1 全局框架 ===== -->
+  <div class="dh-panel" data-panel="frame">
+    <div class="req-block"><h2>功能结构</h2>
+      <div class="dh-mind"><div class="mm">
+        <div class="mm-root">全局框架</div>
+        <div class="mm-branches">
+          <div class="mm-b"><div class="mm-node">页面宽度</div><div class="mm-leaves"><span class="mm-leaf">H5 按 375 稿等比</span><span class="mm-leaf">电脑端居中 480<span class="tag-new" data-tip="pc" tabindex="0">改</span></span></div></div>
+          <div class="mm-b"><div class="mm-node">顶栏</div><div class="mm-leaves"><span class="mm-leaf">游客：Register / Login / 搜索 / 站内信 / 客服</span><span class="mm-leaf">登录：头像 / 余额 / Deposit / 搜索 / 站内信 / 客服<span class="tag-new" data-tip="top" tabindex="0">改</span></span><span class="mm-leaf">跑马灯<span class="tag-new" data-tip="marquee" tabindex="0">新增</span></span></div></div>
+          <div class="mm-b"><div class="mm-node">底部导航</div><div class="mm-leaves"><span class="mm-leaf">Home</span><span class="mm-leaf">Promos</span><span class="mm-leaf">Deposit（正中间）</span><span class="mm-leaf">Games</span><span class="mm-leaf">Account<span class="tag-new" data-tip="tabbar" tabindex="0">改</span></span></div></div>
+          <div class="mm-b"><div class="mm-node">主题</div><div class="mm-leaves"><span class="mm-leaf">颜色 / 字体 / 圆角 / 投影</span><span class="mm-leaf">图片位尺寸</span></div></div>
+        </div>
+      </div></div>
+    </div>
+
+    <div class="req-block"><h2>页面宽度</h2>
+      <div class="tbl-wrap"><table class="dh-table-simple"><thead><tr><th>端</th><th>规则</th></tr></thead><tbody>
+        <tr><td><b>H5</b></td><td>按 375 宽设计稿开发，用 vw 等比放大；页面最宽 480，超过 480 不再放大</td></tr>
+        <tr><td><b>电脑端</b></td><td>不再单独排版，直接显示 H5 页面：居中，宽 480，两侧白色留白；浏览器窗口窄于 480 时页面跟着变窄</td></tr>
+        <tr><td><b>弹窗 / 底部弹层</b></td><td>宽度跟页面列一致（电脑端也是 480 宽居中），遮罩铺满整个窗口</td></tr>
+      </tbody></table></div>
+    </div>
+
+    <div class="req-block"><h2>顶栏</h2>
+      <div class="tbl-wrap"><table class="dh-table-simple"><thead><tr><th>元素</th><th>游客</th><th>已登录</th><th>点击</th></tr></thead><tbody>
+        <tr><td><b>左侧</b></td><td>Register / Login 按钮（玫红底白字，胶囊形，高 34，字号 12）</td><td>头像（带 VIP 等级小标）+ 现金余额 / 彩金余额两行</td><td>头像 → Account 页；余额区 → 打开现有钱包</td></tr>
+        <tr><td><b>Deposit 按钮</b></td><td>—</td><td>显示</td><td>打开现有钱包（充值）</td></tr>
+        <tr><td><b>Register / Login</b></td><td>显示</td><td>—</td><td>打开现有登录 / 注册弹窗</td></tr>
+        <tr><td><b>搜索</b></td><td colspan="2">都显示</td><td>打开现有搜索</td></tr>
+        <tr><td><b>站内信</b></td><td>显示，无红点</td><td>显示，有未读显示红点</td><td>已登录打开现有站内信；未登录打开登录弹窗</td></tr>
+        <tr><td><b>在线客服</b></td><td colspan="2">都显示</td><td>打开现有在线客服</td></tr>
+        <tr><td><b>背景</b></td><td colspan="3">整条顶栏（含跑马灯）用一张背景图，默认玫红渐变；节日时换节日背景图，本期由前端手动换图</td></tr>
+        <tr><td><b>余额显示</b></td><td colspan="3">金额只写数字、两位小数、千分位，不带货币符号；现金、彩金取现有余额字段</td></tr>
+      </tbody></table></div>
+      <div class="dh-callout">游客态和已登录态都按参考站的布局；游客态不显示 Logo。顶栏高 58（上下内边距 12），加跑马灯共 82。</div>
+    </div>
+
+    <div class="req-block"><h2>跑马灯</h2>
+      <div class="tbl-wrap"><table class="dh-table-simple"><thead><tr><th>项目</th><th>规则</th></tr></thead><tbody>
+        <tr><td><b>位置</b></td><td>顶栏下沿，高 24，28% 黑底白字（字号 11），左侧喇叭图标，从右往左滚动；金额用金色 #FFD37A</td></tr>
+        <tr><td><b>内容</b></td><td>取现有中奖播报数据（首页现有的 Recent Big Wins），格式「昵称（打码）won 金额 in 游戏名」</td></tr>
+        <tr><td><b>显示条件</b></td><td>接口有数据才显示；没有数据整条不显示，顶栏高度变为 58</td></tr>
+      </tbody></table></div>
+    </div>
+
+    <div class="req-block"><h2>底部导航</h2>
+      <div class="tbl-wrap"><table class="dh-table-simple"><thead><tr><th>顺序</th><th>名称</th><th>点击</th><th>未登录时</th></tr></thead><tbody>
+        <tr><td>1</td><td><b>Home</b></td><td>首页</td><td>正常进入</td></tr>
+        <tr><td>2</td><td><b>Promos</b></td><td>现有促销活动列表页</td><td>正常进入</td></tr>
+        <tr><td>3</td><td><b>Deposit</b>（正中间，凸起圆形按钮，始终玫红）</td><td>打开现有钱包（充值）</td><td>打开登录弹窗</td></tr>
+        <tr><td>4</td><td><b>Games</b></td><td>现有游戏大厅（Lobby）</td><td>正常进入</td></tr>
+        <tr><td>5</td><td><b>Account</b></td><td>个人中心</td><td>打开登录弹窗</td></tr>
+      </tbody></table></div>
+      <div class="dh-prose"><ul>
+        <li>高 68，白底，上沿投影 0 -16px 20px rgba(0,0,0,.08)；图标 24、文字 12；选中玫红，未选中 #C6C6C6。Deposit 为直径 50 的玫红圆，上凸 24，白色 4 描边，不参与选中切换。</li>
+        <li>首页、促销、游戏、个人中心这几个一级页都显示底部导航；二级页（详情、记录等）不显示。</li>
+        <li>节日时图标可换节日图标，本期由前端手动换图。</li>
+      </ul></div>
+    </div>
+
+    <div class="req-block"><h2>主题取值（375 稿）</h2>
+      <div class="tbl-wrap"><table class="dh-table-simple"><thead><tr><th>角色</th><th>值</th><th>用在哪</th></tr></thead><tbody>
+        <tr><td><b>主色</b></td><td>#AC1140；深一档 #A6103E；5% 淡底 rgba(172,17,64,.05)</td><td>主按钮、选中、Tab 下划线、View All、现金余额</td></tr>
+        <tr><td><b>页面底 / 卡片</b></td><td>#F5F6FA / #FFFFFF</td><td>页面、区块</td></tr>
+        <tr><td><b>弱填充</b></td><td>#F6F6F6、#EEEEEE、#E3E3E3（图片占位）</td><td>厂商格、Tab 底</td></tr>
+        <tr><td><b>文字</b></td><td>主 #303133，次 #666666，弱 #848484，更弱 #999999，底栏未选中 #C6C6C6</td><td>全站</td></tr>
+        <tr><td><b>红点</b></td><td>#FF1E00</td><td>未读、入口方块数字</td></tr>
+        <tr><td><b>遮罩 / 轻提示</b></td><td>rgba(0,0,0,.7)</td><td>弹窗遮罩、Toast</td></tr>
+        <tr><td><b>状态色</b></td><td>成功 #07C160，警示 #FF976A，错误 #EE0A24</td><td>结果、校验</td></tr>
+        <tr><td><b>字体</b></td><td>正文、按钮、导航：Montserrat；区块标题、游戏名、厂商名：Inter；中文回退 "PingFang SC", "Microsoft YaHei"</td><td>全站</td></tr>
+        <tr><td><b>字号</b></td><td>区块标题 16 / 600；View All 12；游戏名 12 / 600（四列卡 11）；分类 Tab 11 / 700；跑马灯 11 / 500；底栏 12；顶栏按钮 12</td><td>全站</td></tr>
+        <tr><td><b>圆角</b></td><td>厂商格 4；入口方块 10；Banner 12；游戏卡 13；面板 / 弹窗 16；大面板上沿 22；按钮、输入框、胶囊 999</td><td>全站</td></tr>
+        <tr><td><b>投影</b></td><td>卡片 0 2px 16px rgba(216,160,165,.25)；底栏 0 -16px 20px rgba(0,0,0,.08)；分类 Tab 下沿 0 2px 4px rgba(0,0,0,.06)</td><td>卡片、底栏</td></tr>
+        <tr><td><b>间距</b></td><td>左右边距 12；区块标题上 16、下 10；三列卡间距 9、四列卡间距 8，行距 12</td><td>全站</td></tr>
+      </tbody></table></div>
+    </div>
+
+    <div class="req-block"><h2>图片位（375 稿尺寸，出图按 3 倍）</h2>
+      <div class="tbl-wrap"><table class="dh-table-simple"><thead><tr><th>图片位</th><th>尺寸</th><th>说明</th></tr></thead><tbody>
+        <tr><td><b>顶栏背景</b></td><td>375 × 82（含跑马灯 24）</td><td>默认一张 + 节日版；右侧图标区要保证白色图标看得清</td></tr>
+        <tr><td><b>入口方块</b></td><td>81 × 43，共 4 张</td><td>Bonus、VIP、Refer &amp; Earn、Spin，文字做在图里；原型用现网 3D 图标拼的示意</td></tr>
+        <tr><td><b>Banner</b></td><td>355 × 170</td><td>运营后台「广告图」上传，沿用现有配置；原型里三张是用现有活动名和游戏封面拼的示意</td></tr>
+        <tr><td><b>分类 Tab 图标</b></td><td>Lobby 图标 24 × 24；厂商用现有厂商 Logo，高 24、最宽 54，未选中压成灰色、选中压成黑色；More 图标 24 × 24</td><td>Lobby、各厂商、More</td></tr>
+        <tr><td><b>底部导航图标</b></td><td>24 × 24，选中 / 未选中各一套</td><td>Deposit 为白色图标放在玫红圆里</td></tr>
+        <tr><td><b>游戏封面</b></td><td>沿用现有竖版封面 324 × 450</td><td>不另出图；卡片按封面比例显示，不裁成正方形</td></tr>
+      </tbody></table></div>
+    </div>
+  </div>
+
+  <!-- ===== 2 首页 ===== -->
+  <div class="dh-panel" data-panel="home">
+    <div class="req-block"><h2>功能结构</h2>
+      <div class="dh-mind"><div class="mm">
+        <div class="mm-root">首页（自上而下）</div>
+        <div class="mm-branches">
+          <div class="mm-b"><div class="mm-node">顶栏 + 跑马灯</div><div class="mm-leaves"><span class="mm-leaf">见「全局框架」</span></div></div>
+          <div class="mm-b"><div class="mm-node">入口方块</div><div class="mm-leaves"><span class="mm-leaf">Bonus</span><span class="mm-leaf">VIP</span><span class="mm-leaf">Refer &amp; Earn</span><span class="mm-leaf">Spin<span class="tag-new" data-tip="entries" tabindex="0">新增</span></span></div></div>
+          <div class="mm-b"><div class="mm-node">分类 Tab（固定在顶部）</div><div class="mm-leaves"><span class="mm-leaf">Lobby = 首页内容</span><span class="mm-leaf">厂商 = 类型子标签 + 三列网格</span><span class="mm-leaf">More = 全部厂商面板<span class="tag-new" data-tip="cats" tabindex="0">改</span></span></div></div>
+          <div class="mm-b"><div class="mm-node">Lobby 内容</div><div class="mm-leaves"><span class="mm-leaf">Banner</span><span class="mm-leaf">Recently Played（登录且有记录）</span><span class="mm-leaf">游戏分区（三列 / 四列两行）<span class="tag-new" data-tip="card" tabindex="0">改</span></span><span class="mm-leaf">Providers</span><span class="mm-leaf">页脚</span></div></div>
+        </div>
+      </div></div>
+    </div>
+
+    <div class="req-block"><h2>区块规则</h2>
+      <div class="tbl-wrap"><table class="dh-table-simple"><thead><tr><th>区块</th><th>数据来源</th><th>显示条件</th><th>交互</th></tr></thead><tbody>
+        <tr><td><b>入口方块</b></td><td>前端固定 4 个，图片前端内置</td><td>始终显示</td><td>Bonus → Bonus 页；VIP → VIP 页；Refer &amp; Earn → 现有 Refer &amp; Earn 页；Spin → Spin 页</td></tr>
+        <tr><td><b>分类 Tab</b></td><td>Lobby + 现有厂商列表（与现网 Casino 页一致：PG、tada、JILI、Spribe、InOut、3 Oaks），右侧固定 More</td><td>始终显示，和顶栏、入口方块一起固定在页面顶部</td><td>Lobby 显示首页内容；点厂商，Tab 下方换成该厂商的游戏，和现网 Casino 页一样：上方一排类型子标签（All、Slot、Fishing、Crash、Mini Game、Table Game、Scratch-Offs，默认 All），下方三列网格，沿用现有厂商游戏接口和分页；More 打开全部厂商面板（三列 Logo），点某个厂商关闭面板并切到该厂商；厂商没有游戏显示现有空状态</td></tr>
+        <tr><td><b>Banner</b></td><td>运营后台「广告图」（现有）</td><td>有配置才显示</td><td>自动轮播 4 秒，可手滑；点击按广告图配置的动作</td></tr>
+        <tr><td><b>Recently Played</b></td><td>现有最近玩过</td><td>已登录且有记录</td><td>横滑小卡 64 宽（竖版封面），点击进游戏</td></tr>
+        <tr><td><b>游戏分区</b></td><td>现有首页分区（Popular、Featured Slot 等），顺序和名称沿用现有配置</td><td>分区有游戏才显示</td><td>第一个分区三列 × 两行（卡宽 108），之后的分区四列 × 两行（卡宽 81），每个分区最多显示 6 / 8 个；View All → 该分区完整列表；点卡片进游戏</td></tr>
+        <tr><td><b>游戏卡</b></td><td>现有游戏数据</td><td>—</td><td>左下显示游戏厂商名；右下收藏心形（已收藏为红心），未登录点收藏打开登录弹窗；左上角标（如 HOT、NEW）只在游戏数据带角标时显示，没有就不显示</td></tr>
+        <tr><td><b>All Games 按钮</b></td><td>—</td><td>始终显示</td><td>分区下方，310 × 40 玫红胶囊，字号 18；点击进游戏大厅（Lobby）</td></tr>
+        <tr><td><b>页脚</b></td><td>现有页脚（Logo、牌照图、厂商、条款链接）</td><td>始终显示</td><td>白底；Logo → 牌照图一行 → 厂商四列格（78 × 36，底 #F2F2F5，Logo 显示为灰色单色）→ Terms of Service / Privacy Policy 两个淡玫红胶囊按钮 → Gamble Aware、AML Policy、Responsible 文字链接；点厂商进该厂商游戏列表</td></tr>
+        <tr><td><b>营销弹窗</b></td><td>现有海报队列</td><td>沿用现有触发规则</td><td>只换弹窗外框、关闭按钮和「今日不再显示」的样式</td></tr>
+      </tbody></table></div>
+      <div class="dh-callout">首页原来的注册大 Banner、Airdrop Jackpot、Bonus 入口卡、Buy Crypto、Welcome Bonus、More Promotion 这些区块不再单独占位：要推的活动放进 Banner，Bonus 走入口方块，Jackpot 在促销页。</div>
+    </div>
+  </div>
+
+  <!-- ===== 3 验收与开发测试 ===== -->
+  <div class="dh-panel" data-panel="qa">
+    <div class="req-block"><h2>范围</h2>
+      <div class="tbl-wrap"><table class="dh-table-simple"><thead><tr><th>项目</th><th>说明</th></tr></thead><tbody>
+        <tr><td><b>本期做</b></td><td>新主题（颜色、字体、圆角、投影）；全局框架（页面宽度、顶栏、跑马灯、底部导航）；首页全部区块</td></tr>
+        <tr><td><b>本期不做</b></td><td>Sports；首页入口方块后台可配；节日装饰按日期自动切换；个性化推荐</td></tr>
+        <tr><td><b>适用范围</b></td><td>H5、电脑端浏览器、PWA；English 和 Filipino 两种语言（文案走语言包）</td></tr>
+      </tbody></table></div></div>
+
+    <div class="req-block"><h2>用户与场景</h2>
+      <div class="tbl-wrap"><table class="dh-table-simple"><thead><tr><th>角色</th><th>场景</th></tr></thead><tbody>
+        <tr><td><b>游客</b></td><td>打开首页浏览游戏、看 Banner，点 Register / Login、点需要登录的入口时被引导登录</td></tr>
+        <tr><td><b>已登录玩家</b></td><td>在顶栏看余额、一键充值；从入口方块进 Bonus / VIP / Refer &amp; Earn / Spin；从最近玩过、分区、分类找游戏</td></tr>
+      </tbody></table></div></div>
+
+    <div class="req-block"><h2>功能点清单</h2>
+      <div class="dh-prose"><ol>
+        <li><strong>F1【P0】主题</strong>：按「全局框架 › 主题取值」改全站颜色、字体、圆角、投影；本批之后的页面都用同一套取值。</li>
+        <li><strong>F2【P0】页面宽度</strong>：375 稿等比，最宽 480；电脑端居中 480，去掉电脑端左侧栏和顶部主导航。</li>
+        <li><strong>F3【P0】顶栏</strong>：游客 / 已登录两种状态，按顶栏表格显示和跳转。</li>
+        <li><strong>F4【P0】底部导航</strong>：Home / Promos / Deposit / Games / Account，Deposit 在正中间。</li>
+        <li><strong>F5【P0】首页区块</strong>：按区块规则表的顺序、数据来源、显示条件、交互实现。</li>
+        <li><strong>F6【P1】跑马灯</strong>：有中奖播报数据才显示。</li>
+      </ol></div></div>
+
+    <div class="req-block"><h2>数据与埋点</h2>
+      <div class="tbl-wrap"><table class="dh-table-simple"><thead><tr><th>项目</th><th>说明</th></tr></thead><tbody>
+        <tr><td><b>新增数据</b></td><td>无，全部用现有接口</td></tr>
+        <tr><td><b>埋点</b></td><td>不新增；现有埋点跟着元素迁移，不能丢</td></tr>
+      </tbody></table></div></div>
+
+    <div class="req-block"><h2>依赖、影响与风险</h2>
+      <div class="tbl-wrap"><table class="dh-table-simple"><thead><tr><th>项目</th><th>说明</th></tr></thead><tbody>
+        <tr><td><b>依赖</b></td><td>正式图片：顶栏背景、入口方块 4 张、Lobby 和 More 图标、底部导航图标；厂商 Logo 用现有</td></tr>
+        <tr><td><b>影响</b></td><td>电脑端布局整体变化；原先放在电脑端左侧栏 / H5 菜单里的入口（VIP、Promotion、Refer &amp; Earn、Spin、Jackpot、Favourites、Recent、语言、下载 App、合规、Sitemap）改由首页入口方块、促销页、Account 页承接；Account 页的落位在个人中心部分给出</td></tr>
+        <tr><td><b>风险</b></td><td>直接访问原来的 Sports 地址，沿用现有处理；旧链接（如广告图里配的站内跳转）要能打开对应页面</td></tr>
+      </tbody></table></div></div>
+
+    <div class="req-block"><h2>验收标准</h2>
+      <div class="tbl-wrap"><table class="dh-table-simple"><thead><tr><th>编号</th><th>前置条件与操作</th><th>期望结果</th></tr></thead><tbody id="accBody"></tbody></table></div></div>
+
+    <div class="req-block"><h2>需求完整性自查</h2>
+      <div class="tbl-wrap"><table class="dh-table-simple"><thead><tr><th>检查项</th><th>结论</th></tr></thead><tbody>
+        <tr><td><b>权限 / 登录</b></td><td>Deposit、Account、收藏需要登录，未登录打开登录弹窗；其余游客可用</td></tr>
+        <tr><td><b>边界状态</b></td><td>跑马灯无数据隐藏；Banner 无配置隐藏；分区无游戏隐藏；最近玩过无记录隐藏；分类无游戏显示现有空状态</td></tr>
+        <tr><td><b>口径与单位</b></td><td>金额只写数字、两位小数、千分位，不带货币符号</td></tr>
+        <tr><td><b>多语言</b></td><td>新增文案（Home、Promos、Deposit、Games、Account、入口方块名称等）进语言包；做在图里的文字按语言出图</td></tr>
+        <tr><td><b>多端</b></td><td>H5、电脑端、PWA 同一套；iOS 刘海和底部安全区要留出</td></tr>
+        <tr><td><b>生效范围</b></td><td>前端发版后生效，后台无改动</td></tr>
+      </tbody></table></div></div>
+
+    <div class="req-block"><h2>开发测试重点说明</h2>
+      <div class="dh-prose"><ol>
+        <li><strong>电脑端是 H5 的 480 宽版本</strong>：不是缩小的电脑布局；弹窗、底部弹层、Toast 都限制在 480 列里，遮罩铺满窗口。</li>
+        <li><strong>顶部固定</strong>：顶栏、入口方块、分类 Tab 一起固定（共 195 高），只有下面的内容滚动；切换分类后内容区回到顶部。</li>
+        <li><strong>Deposit 两个入口</strong>：顶栏 Deposit 和底部导航 Deposit 打开的是同一个现有钱包充值页。</li>
+        <li><strong>原入口不能丢</strong>：电脑端左侧栏和 H5 菜单里现有的入口，改版后都要有地方能进；页面路由全部保留，旧链接能直接打开。</li>
+      </ol></div></div>
+  </div>
+</section>
+
+</main></div>
+
+<div class="dh-lightbox" id="dhLightbox"><div class="dh-lightbox-body" id="dhLightboxBody"></div></div>
+
+<script>
+(function(){
+  function $(id){ return document.getElementById(id); }
+  function esc(t){ return String(t).replace(/[&<>"]/g,function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]; }); }
+
+  /* 1. Primary 切换 */
+  var primBtns=document.querySelectorAll('.dh-primary-btn');
+  function showPrimary(name){
+    primBtns.forEach(function(b){ b.classList.toggle('active',b.getAttribute('data-primary')===name); });
+    document.querySelectorAll('.dh-primary-panel').forEach(function(p){ p.classList.toggle('active',p.getAttribute('data-primary-panel')===name); });
+    window.scrollTo(0,0);
+  }
+  primBtns.forEach(function(b){ b.addEventListener('click',function(){ showPrimary(b.getAttribute('data-primary')); }); });
+
+  /* 2. 文档 Tab */
+  var tabs=document.querySelectorAll('.dh-tab');
+  tabs.forEach(function(t){ t.addEventListener('click',function(){
+    var name=t.getAttribute('data-tab');
+    tabs.forEach(function(x){ x.classList.toggle('active',x===t); });
+    document.querySelectorAll('.dh-panel').forEach(function(p){ p.classList.toggle('active',p.getAttribute('data-panel')===name); });
+    var nav=$('dhTabs'); var top=nav.getBoundingClientRect().top+window.scrollY-70; if(window.scrollY>top) window.scrollTo(0,top);
+  }); });
+
+  /* 3. Lightbox */
+  var lb=$('dhLightbox'),lbBody=$('dhLightboxBody');
+  function openLb(node){ lbBody.innerHTML=''; lbBody.appendChild(node.cloneNode(true)); lb.classList.add('open'); }
+  document.querySelectorAll('.dh-flow, .dh-mind').forEach(function(el){ el.addEventListener('click',function(e){ if(e.target.closest('[data-tip]')) return; e.stopPropagation(); openLb(el); }); });
+  lb.addEventListener('click',function(){ lb.classList.remove('open'); });
+  document.addEventListener('keydown',function(e){ if(e.key==='Escape') lb.classList.remove('open'); });
+
+  /* 4. 标注开关 */
+  $('markToggle').addEventListener('change',function(e){ document.body.classList.toggle('hide-marks',!e.target.checked); });
+
+  /* 5. 原型：端 / 登录状态 */
+  var logged=false;
+  function seg(id,attr,fn){ var g=$(id); g.querySelectorAll('button').forEach(function(b){ b.addEventListener('click',function(){ g.querySelectorAll('button').forEach(function(x){ x.classList.toggle('on',x===b); }); fn(b.getAttribute(attr)); }); }); }
+  seg('segView','data-v',function(v){ var pw=$('pw'); pw.classList.toggle('h5',v==='h5'); pw.classList.toggle('pc',v==='pc'); });
+  seg('segLogin','data-l',function(v){ logged=(v==='in'); render(); });
+
+  var tt=null;
+  function ptoast(msg){ var t=$('ptoast'); t.textContent=msg; t.classList.add('show'); clearTimeout(tt); tt=setTimeout(function(){ t.classList.remove('show'); },1800); }
+
+  /* 6. 示例游戏：封面、名称、厂商取自现网（展示用，正式取现有游戏数据） */
+  var IMG='https://77slot.com/game-assets/';
+  var GAMES=[['tada-6/TADA-6_40049.jpg','Super Ace','JILI','HOT'],['tada-6/TADA-6_40300.jpg','Fortune Gems 3','JILI',''],['pg-6/PG-6_74.jpg','Mahjong Ways 2','PG','NEW'],['pg-6/PG-6_126.jpg','Fortune Tiger','PG',''],['pp-6/PP-6_20001.jpg','Gates of Olympus','PP',''],['pg-6/PG-6_135.jpg','Wild Bounty Showdown','PG','HOT'],
+    ['pp-6/PP-6_20005.jpg','Sweet Bonanza 1000','PP',''],['pg-6/PG-6_89.jpg','Lucky Neko','PG',''],['tada-6/TADA-6_40051.jpg','Money Coming','JILI',''],['hacksaw-6/HACKSAW-6_31309.jpg','Le Bandit','HACKSAW','NEW'],['tada-6/TADA-6_40077.jpg','Boxing King','JILI',''],['pp-6/PP-6_20009.jpg','Sugar Rush 1000','PP',''],
+    ['jdb-6/JDB-6_70013.jpg','KONG','JDB',''],['fc-6/FC-6_122018.jpg','Night Market','FC',''],['pg-6/PG-6_87.jpg','Treasures of Aztec','PG',''],['3oaks-6/3OAKS-6_160004.jpg','Sun of Egypt 4','3OAKS',''],['tada-6/TADA-6_40258.jpg','Devil Fire 2','JILI',''],['pp-6/PP-6_20121.jpg','Wolf Gold','PP','']];
+  var favs={};
+  var HEART='<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 20.5s-7.5-4.6-9.2-9.3C1.6 7.8 3.9 4.5 7.3 4.5c2 0 3.6 1.1 4.7 2.7 1.1-1.6 2.7-2.7 4.7-2.7 3.4 0 5.7 3.3 4.5 6.7-1.7 4.7-9.2 9.3-9.2 9.3z"/></svg>';
+  function card(g,small){
+    var key=g[1];
+    return '<div class="gcard" data-game="'+esc(key)+'"><div class="gimg"><img loading="lazy" src="'+(/^https?:/.test(g[0])?g[0]:IMG+g[0])+'" alt="'+esc(g[1])+'">'+
+      (small?'':(RB[g[2]]?'<span class="rb">1% Rebate</span>':'')+(g[3]?'<span class="gtag">'+g[3]+'</span>':'')+'<span class="vendor">'+esc(g[2])+'</span><button class="fav'+(favs[key]?' on':'')+'" data-fav="'+esc(key)+'" type="button" aria-label="收藏">'+HEART+'</button>')+
+      '</div>'+(small?'':'<div class="gname">'+esc(g[1])+'</div>')+'</div>';
+  }
+  /* 返水条：现网 SLOT 1% 返水活动，老虎机厂商的卡片顶部显示（示例写死，正式按活动配置） */
+  var RB={'JILI':1,'PG':1,'PP':1,'HACKSAW':1,'JDB':1,'FC':1,'3OAKS':1,'tada':1,'3 Oaks':1};
+  function list(arr,small){ return arr.map(function(g){ return card(g,small); }).join(''); }
+  function render(){
+    $('tbGuest').style.display=logged?'none':'flex';
+    $('tbUser').style.display=logged?'flex':'none';
+    $('secRecent').style.display=logged?'block':'none';
+    $('hsRecent').innerHTML=list([GAMES[4],GAMES[0],GAMES[7],GAMES[2],GAMES[9],GAMES[13]],true);
+    $('hsPopular').innerHTML=list(GAMES.slice(0,6));
+    $('hsFeatured').innerHTML=list(GAMES.slice(6,14));
+    if(curCat!=='lobby'){ var al={pragmatic:'PP',fachai:'FC',hacksaw:'HACKSAW',jdb:'JDB'}[curCat]; var arr=VG[curCat]||GAMES.filter(function(x){ return x[2]===al; }); $('catGrid').innerHTML=arr.length?list(arr):''; $('catEmpty').style.display=arr.length?'none':'block'; $('chips').innerHTML=CHIPS.map(function(c){ return '<button class="chip'+(c===curChip?' on':'')+'" data-chip="'+c+'" type="button">'+c+'</button>'; }).join(''); }
+  }
+  var PROV=[['PG','pgsoft/logo-58d5521bf892cccd'],['TADA','tada/logo-02d11f842e146092'],['JILI','jili/logo-55a26374f15fc5fe'],['Spribe','spribe/logo-d7439c0f550dd889'],['InOut','inout/logo-2625efc6f41d0662'],['3 Oaks','3oaks/logo-57481898ab01e142']];
+  
+  var curCat='lobby',curChip='All';
+  /* 分类 Tab：Lobby + 厂商（与现网一致），More 打开全部厂商 */
+  var PIMG='https://img.77slot.com/providers/';
+  var TABV=[['PG','pgsoft/logo-58d5521bf892cccd.png'],['tada','tada/logo-02d11f842e146092.png'],['JILI','jili/logo-55a26374f15fc5fe.png'],['Spribe','spribe/logo-d7439c0f550dd889.png'],['InOut','inout/logo-2625efc6f41d0662.png'],['3 Oaks','3oaks/logo-57481898ab01e142.png']];
+  var ALLV=TABV.concat([['bg','bg/logo-7ac54abbbd46a243.png'],['cq9','cq9/logo-a94aa1160717565d.png'],['evoplay','evoplay/logo-99bb83884b6bc7fc.png'],['fachai','fachai/logo-e2e73a2472511646.png'],['habanero','habanero/logo-4997f0a866d9db33.png'],['hacksaw','hacksaw/logo-b16489690c0873c0.png'],['jdb','jdb/logo-c8268cfefe816a0b.png'],['ka','ka/logo-68eaadb17c5b71bf.png'],['nolimitcity','nolimitcity/logo-f0d6adc598783525.png'],['playson','playson/logo-39d3c3586d415599.webp'],['popiplay','popiplay/logo-a7bf1855dc3bc3c7.png'],['popok','popok/logo-071d1585ed7959c2.png'],['pragmatic','pragmatic/logo-a8b6987fee11f6e7.png'],['rubyplay','rubyplay/logo-71d5084101a75621.webp'],['wg','wg/logo-16e22096820764d1.png'],['yono','yono/logo-2912ebe5764e2f3a.png']]);
+  /* Logo 色调：现网 Logo 是深色主题版，白字部分在浅底上看不见。mono = 纯白字压深；inv = 白字转深、彩色保留；dk / dk2 = 浅色 Logo 加深；其余原图 */
+  var CHIPS=['All','Slot','Fishing','Crash','Mini Game','Table Game','Scratch-Offs'];
+  var TONE={'PG':'mono','Spribe':'mono','bg':'mono','hacksaw':'mono','InOut':'inv','3 Oaks':'inv','fachai':'inv','habanero':'inv','evoplay':'inv','pragmatic':'inv','yono':'inv','JILI':'dk','cq9':'dk','nolimitcity':'dk','rubyplay':'dk2'};
+  function tone(n){ return TONE[n]?' '+TONE[n]:''; }
+  var S3='https://s3uscmpl.eaglepop.us/', NW='https://www.newportepicworld.com/library/Game%20icons/JILI/JL_';
+  function g(v,arr){ return arr.map(function(a){ return [a[0],a[1],v,'']; }); }
+  /* 各厂商游戏：取自现网该厂商列表前几个（正式走现有接口） */
+  var VG={
+    'PG':g('PG',[['pg-6/PG-6_87.jpg','Treasures of Aztec'],['pg-6/PG-6_135.jpg','Wild Bounty Showdown'],['pg-6/PG-6_89.jpg','Lucky Neko'],['pg-6/PG-6_1451122.jpg','Dragon Hatch 2'],['pg-6/PG-6_126.jpg','Fortune Tiger'],['pg-6/PG-6_74.jpg','Mahjong Ways 2'],['pg-6/PG-6_104.jpg','Wild Bandito'],['pg-6/PG-6_1543462.jpg','Fortune Rabbit']]),
+    'tada':g('tada',[['tada-6/TADA-6_40523.jpg','Fortune Coins'],['tada-6/TADA-6_40696.jpg','Fortune Garuda 500'],['tada-6/TADA-6_40258.jpg','Devil Fire 2'],['tada-6/TADA-6_40300.jpg','Fortune Gems 3'],['tada-6/TADA-6_40049.jpg','Super Ace'],['tada-6/TADA-6_40051.jpg','Money Coming'],['tada-6/TADA-6_40198.jpg','Sweet Land'],['tada-6/TADA-6_40461.jpg','Pirate Queen 2']]),
+    'JILI':g('JILI',[[NW+'Fortune%20Coins%20400x400_GameID523_en-US.png','Fortune Coins'],[NW+'Fortune%20Gems%203%20400x400_GameID300_en-US.png','Fortune Gems 3'],[NW+'Sweet%20Land%20400x400_GameID198_en-US.png','Sweet Land'],[NW+'Pirate%20Queen%202%20400x400_GameID461_en-US.png','Pirate Queen 2'],[NW+'Golden%20Empire%202%20400x400_GameID424_en-US.png','Golden Empire 2'],[NW+'Fortune%20Gems%20400x400_GameID109_en-US.png','Fortune Gems'],[NW+'Fortune%20Gems%202%20400x400_GameID223_en-US.png','Fortune Gems 2'],[NW+'Golden%20Empire%20400x400_GameID103_en-US.png','Golden Empire']]),
+    'Spribe':g('Spribe',[['balloon','Balloon'],['dice','Dice'],['goal','Goal'],['hotline','Hotline'],['keno','Keno'],['mines','Mines'],['mini-roulette','Mini roulette'],['plinko','Plinko']].map(function(a){ return [S3+'wxgamespribe/WXGAMESPRIBE_'+a[0]+'.jpg',a[1]]; })),
+    'InOut':g('InOut',[['chicken-road','Chicken Road'],['ballonix','Ballonix'],['bubbles','Bubbles'],['chicken-road-gold','Chicken Road Gold'],['chicken-road-new-year','Chicken Road Ice'],['chicken-road-race','Chicken Road Race'],['chicken-road-two','Chicken Road 2.0']].map(function(a){ return [S3+'wxgameinout/WXGAMEINOUT_'+a[0]+'.jpg',a[1]]; })),
+    '3 Oaks':g('3 Oaks',[[S3+'wxgame3oaks/WXGAME3OAKS_3_super_hot_chillies.jpg','3 Super Hot Chillies'],['3oaks-6/3OAKS-6_160004.jpg','Sun of Egypt 4'],['3oaks-6/3OAKS-6_160052.webp','Magic Apple 2'],['top3oaks/TOP3OAKS_3_hot_chillies.jpg','3 Hot Chillies'],['3oaks-6/3OAKS-6_160003.jpg','Sun of Egypt 3'],['3oaks-6/3OAKS-6_160002.jpg','Sun of Egypt 2'],[S3+'wxgame3oaks/WXGAME3OAKS_moon_sisters.jpg','Moon Sisters'],['top3oaks/TOP3OAKS_tiger_jungle.jpg','Tiger Jungle'],['3oaks-6/3OAKS-6_160015.jpg','Lucky Penny 2']])
+  };
+  /* 页脚厂商格：照搬参考站 25 张成品格图（78 × 36，图里自带底色），正式换成自有素材 */
+  var FOOTV=['86f35a683e46dc6ba2e3b87a10bc381e.png','e9d73b05d90564f8ee50703634329cf6.png','5632fcf8664bb81663ab12c1c1dc32b0.png','2cd8a3f1ea2b47270d6cae1c153ee85a.png','e89d9539bafdad38d59e54444d4efdd2.png','65d3530f64fbb5a05a678978efcab9d3.png','e703b8d4d4ddeccb3126b9a61c45ed48.png','b2273dd4099c1351577e3dc5d20692e7.png','5191c0279eb1cd3d5f7ac505fa3a3876.png','d0d8c84a1eb69aa98e34f76295336e80.png','1837159b20ea93a7bda971b0602fa0d9.png','ef7f3cef419511cffa036d93ae872b95.png','52d0c448116e1c192ff889974b6b6ba8.png','f40737f1e6f83a354fa67b6db1890357.png','5e734517311a992d00b379547a8e26c9.png','e20cdb58637a1ab8ec64728506685f26.png','16ab8d3d1e4098bcb755080eca742984.png','d46d558b55790e3c6214c894f2302e0e.png','f0630a0b1092d6cce62927326d65c859.png','685b598683773a69dfba73db8c5f09d8.png','f1707a972d8ebd9a41cb98041c68de4f.png','12747243021bfe121b9248077082542f.png','4c1275b0b680855ebedb3a375d8772ec.PNG','e83af7fcbc04e2585e9f200faddcb591.png','faadb26eb08bd97837e85f7be14c1e3e.png'];
+  $('prov').innerHTML=FOOTV.map(function(h){ return '<button type="button" data-prov="对应" class="ptile"><img src="https://nustar-static.nustargame.com/images/'+h+'" alt=""></button>'; }).join('');
+  $('cats').innerHTML='<button class="cat on" data-cat="lobby" type="button"><img class="ico" src="https://77slot.com/assets/icon_lobby-D9ZIpyib.webp" alt="">Lobby</button>'+
+    TABV.map(function(v){ return '<button class="cat" data-cat="'+esc(v[0])+'" type="button"><img class="vlogo'+tone(v[0])+'" src="'+PIMG+v[1]+'" alt="">'+esc(v[0])+'</button>'; }).join('');
+  $('pgrid').innerHTML=ALLV.map(function(v){ return '<button type="button" data-pv="'+esc(v[0])+'"><img class="'+tone(v[0]).trim()+'" src="'+PIMG+v[1]+'" alt="'+esc(v[0])+'"></button>'; }).join('');
+  function pick(name){
+    curCat=name; curChip='All';
+    var tab=null;
+    document.querySelectorAll('.cat').forEach(function(x){ var on=x.getAttribute('data-cat')===name; x.classList.toggle('on',on); if(on) tab=x; });
+    document.querySelectorAll('[data-pv]').forEach(function(x){ x.classList.toggle('on',x.getAttribute('data-pv')===name); });
+    var lob=name==='lobby'; $('hotView').style.display=lob?'block':'none'; $('catView').style.display=lob?'none':'block';
+    render(); $('scroll').scrollTop=0;
+    if(tab) tab.scrollIntoView({inline:'center',block:'nearest',behavior:'smooth'});
+  }
+  $('cats').addEventListener('click',function(e){ var c=e.target.closest('.cat'); if(c) pick(c.getAttribute('data-cat')); });
+  $('chips').addEventListener('click',function(e){ var c=e.target.closest('[data-chip]'); if(!c) return; curChip=c.getAttribute('data-chip'); render(); });
+  $('catMore').addEventListener('click',function(){ $('sheetMask').classList.add('open'); });
+  $('sheetClose').addEventListener('click',function(){ $('sheetMask').classList.remove('open'); });
+  $('sheetMask').addEventListener('click',function(e){ if(e.target===this) this.classList.remove('open'); });
+  $('pgrid').addEventListener('click',function(e){ var b=e.target.closest('[data-pv]'); if(!b) return; $('sheetMask').classList.remove('open'); pick(b.getAttribute('data-pv')); });
+
+  /* 8. Banner 轮播 */
+  var bi=0; setInterval(function(){ bi=(bi+1)%3; $('bnTrack').style.transform='translateX(-'+(bi*100)+'%)'; $('bnDots').querySelectorAll('i').forEach(function(d,k){ d.classList.toggle('on',k===bi); }); },4000);
+
+  /* 9. 点击去向 */
+  var GO={app:'打开现有 APP 下载 / PWA 安装引导',rank:'进入现有投注排行榜（Betting leaderboard）',social:'打开对应社群链接（现有页脚配置）',promos:'进入促销活动列表页',vip:'进入 VIP 页',refer:'进入 Refer & Earn 页',search:'打开现有搜索',reglogin:'打开现有登录 / 注册弹窗',deposit:'打开现有钱包（充值）',notice:'打开现有站内信',noticeGuest:'未登录：打开现有登录弹窗',support:'打开现有在线客服',
+    bonus:'进入 Bonus 页',allgames:'进入游戏大厅（Lobby）',terms:'打开现有 Terms of Service',privacy:'打开现有 Privacy Policy',gamble:'打开现有 Gamble Aware',aml:'打开现有 AML Policy',responsible:'打开现有 Responsible 页',vip:'进入 VIP 页',refer:'进入 Refer & Earn 页',spin:'进入 Spin 页'};
+  $('app').addEventListener('click',function(e){
+    if(e.target.closest('[data-tip]')) return;
+    var f=e.target.closest('[data-fav]');
+    if(f){ e.stopPropagation(); if(!logged){ ptoast('未登录：打开现有登录弹窗'); return; } var k=f.getAttribute('data-fav'); favs[k]=!favs[k]; render(); ptoast(favs[k]?'已收藏':'已取消收藏'); return; }
+    var a=e.target.closest('[data-act]');
+    if(a){ var act=a.getAttribute('data-act'); if(act==='notice'&&!logged){ ptoast(GO.noticeGuest); return; } if(act==='viewall'){ ptoast('进入「'+a.getAttribute('data-name')+'」完整列表'); return; } ptoast(GO[act]||''); return; }
+    var p=e.target.closest('[data-prov]'); if(p){ ptoast('进入 '+p.getAttribute('data-prov')+' 厂商游戏列表'); return; }
+    var g=e.target.closest('[data-game]'); if(g){ ptoast((logged?'进入游戏：':'未登录：打开现有登录弹窗（')+g.getAttribute('data-game')+(logged?'':'）')); return; }
+    var t=e.target.closest('[data-tab2]');
+    if(t){ var k2=t.getAttribute('data-tab2');
+      if(k2==='deposit'||k2==='account'){ if(!logged){ ptoast('未登录：打开现有登录弹窗'); return; } }
+      if(k2==='deposit'){ ptoast('打开现有钱包（充值）'); return; }
+      document.querySelectorAll('.tbi:not(.mid)').forEach(function(x){ x.classList.toggle('on',x===t); });
+      if(k2==='home'){ $('scroll').scrollTop=0; return; }
+      ptoast({promos:'进入促销活动列表页',games:'进入游戏大厅（Lobby）',account:'进入个人中心'}[k2]);
+      setTimeout(function(){ document.querySelectorAll('.tbi:not(.mid)').forEach(function(x){ x.classList.toggle('on',x.getAttribute('data-tab2')==='home'); }); },1800);
+    }
+  });
+
+  /* 10. 验收条目 */
+  var ACC=[
+    ['手机打开首页（375 宽）','页面颜色、字体、圆角、投影与「主题取值」一致；左右边距 12'],
+    ['电脑浏览器打开首页，窗口 1440 宽','页面居中 480 宽，两侧白色留白；没有左侧栏和顶部主导航；弹窗也在 480 列内'],
+    ['电脑浏览器把窗口拖窄到 480 以下','页面跟着变窄，不出现横向滚动条'],
+    ['未登录打开首页','顶栏左侧显示 Register / Login，右侧显示搜索、站内信、客服；不显示 Logo、余额和 Deposit；不显示 Recently Played'],
+    ['未登录点 Register / Login、站内信','都打开现有登录 / 注册弹窗'],
+    ['已登录打开首页','顶栏显示头像（VIP 等级）、现金和彩金余额、Deposit、搜索、站内信、客服；余额与钱包一致'],
+    ['点顶栏 Deposit、底部导航 Deposit','都打开同一个现有钱包充值页；未登录点底部 Deposit 打开登录弹窗'],
+    ['有中奖播报数据 / 没有数据','有数据时顶栏下沿滚动显示；没有数据时整条不显示'],
+    ['点四个入口方块','分别进入 Bonus、VIP、Refer & Earn、Spin 页'],
+    ['向下滚动首页','顶栏、入口方块、分类 Tab 固定不动，只有下方内容滚动；Banner 4 秒自动轮播'],
+    ['点分类 Tab 里的 JILI','下方是类型子标签（默认 All）+ JILI 游戏三列网格；点 Slot 只显示 JILI 的 Slot 游戏；分页沿用现有；点 Lobby 回到首页内容'],
+    ['点分类 Tab 右侧 More','打开全部厂商面板；点一个厂商，面板关闭并切到该厂商的游戏；厂商没有游戏显示现有空状态'],
+    ['游戏分区','顺序、名称与现有首页分区配置一致；View All 进入完整列表；分区没游戏不显示'],
+    ['游戏卡','左下显示游戏厂商；未登录点收藏打开登录弹窗，已登录可收藏 / 取消；角标只在游戏数据带角标时显示'],
+    ['点底部导航 Promos / Games / Account','分别进入促销活动列表、游戏大厅、个人中心；未登录点 Account 打开登录弹窗'],
+    ['切到 Filipino','新增文案都有翻译，不出现语言包 key'],
+    ['iPhone（带刘海）和装成 PWA 后打开','顶栏不被状态栏挡住，底部导航在安全区之上']
+  ];
+  $('accBody').innerHTML=ACC.map(function(a,i){ return '<tr><td>A'+(i+1)+'</td><td>'+esc(a[0])+'</td><td>'+esc(a[1])+'</td></tr>'; }).join('');
+
+  /* APP 下载条、悬浮入口关闭 */
+  document.getElementById('dlClose').addEventListener('click',function(e){ e.stopPropagation(); document.getElementById('app').classList.add('no-dl'); });
+  document.getElementById('floatClose').addEventListener('click',function(e){ e.stopPropagation(); document.getElementById('app').classList.add('no-float'); });
+  /* FAQ 页 */
+  document.getElementById('faqLink').addEventListener('click',function(e){ e.stopPropagation(); document.getElementById('faqPage').classList.add('open'); });
+  document.getElementById('faqBack').addEventListener('click',function(e){ e.stopPropagation(); document.getElementById('faqPage').classList.remove('open'); });
+  render();
+})();
+</script>
+
+<!-- ============ 本期改动角标 tips（K-UI-004 第 3.13 节）：新原型直接复制，只换 TIPS 内容 ============
+  用法：角标加 data-tip="key" tabindex="0"；TIPS[key] = ['页面 · 改动点', '原：现网怎样\n现：本期改成怎样']。
+  「原」只写现网，现网没有写「原：无。」；同一改动点多处出现共用一个 key。
+  悬停显示、点击固定、点外部或 Esc 关闭、Tab 聚焦显示；角标文字含「新增」显示绿色，其余橙色。
+  本脚本任何语法错误都会让全部 tips 静默失效：改完必须拆出来跑 node --check，再在浏览器悬停验证。 -->
+<style id="tipCss">
+[data-tip]{cursor:help;}
+[data-tip]:hover,[data-tip]:focus{filter:brightness(1.12);text-decoration:underline dotted;outline:none;}
+#chgTip{position:fixed;z-index:9999;max-width:340px;width:calc(100vw - 32px);box-sizing:border-box;background:#1f2433;color:#eef1f7;border-radius:8px;padding:12px 14px;font-size:13px;line-height:1.65;box-shadow:0 8px 28px rgba(0,0,0,.28);display:none;text-align:left;font-weight:400;white-space:normal;}
+#chgTip .tt{font-weight:600;font-size:13px;margin-bottom:6px;display:flex;align-items:center;gap:8px;padding-right:18px;}
+#chgTip .tt i{font-style:normal;font-size:11px;padding:1px 6px;border-radius:3px;background:#ff8a00;color:#fff;font-weight:500;white-space:nowrap;}
+#chgTip .tt i.n{background:#19be6b;}
+#chgTip p{margin:0 0 4px;white-space:pre-wrap;}
+#chgTip p b{color:#ffcf70;font-weight:500;}
+#chgTip .x{position:absolute;right:8px;top:6px;cursor:pointer;color:#9aa3b5;font-size:16px;line-height:1;background:none;border:0;padding:2px;}
+</style>
+<div id="chgTip" role="tooltip"><button class="x" type="button" aria-label="关闭">×</button><div class="tt"></div><div class="bd"></div></div>
+<script>(function(){var TIPS={
+ 'pc': ['页面宽度 · 电脑端', '原：电脑端单独排版：左侧栏 240 宽 + 顶部 Home / Casino / Sports 主导航，内容区很宽。\n现：不单独排版，直接显示 H5 页面，居中，最宽 480，两侧留白。'],
+ 'top': ['全局框架 · 顶栏', '原：深色顶栏，高 54；游客为 Logo + Sign In / Register；登录后为余额胶囊 + 绿色「+」充值按钮。\n现：整条换成可替换的背景图（默认玫红）；游客为 Register / Login 按钮 + 搜索、站内信、客服（不显示 Logo）；登录后为头像（VIP 等级）+ 现金 / 彩金两行余额 + Deposit，右侧搜索、站内信、在线客服。'],
+ 'marquee': ['全局框架 · 跑马灯', '原：无（中奖播报在首页 Recent Big Wins 区块）。\n现：顶栏下沿加一条中奖跑马灯，取现有中奖播报数据，没有数据整条不显示。'],
+ 'entries': ['首页 · 入口方块', '原：无（Bonus 是首页一张入口卡，VIP、Refer & Earn、Spin 在菜单里）。\n现：顶栏下方一行四个入口方块：Bonus、VIP、Refer & Earn、Spin。'],
+ 'cats': ['首页 · 分类 Tab', '原：游戏按厂商分（Casino 页：Lobby、PG、tada、JILI、Spribe、InOut、3 Oaks、More）。\n现：同样按厂商分，搬到首页，和顶栏、入口方块一起固定在顶部；Lobby 显示首页内容，厂商显示类型子标签 + 三列网格，与现网一致，More 打开全部厂商面板。'],
+ 'banner': ['首页 · Banner', '原：深色页面上的轮播图，数据来自广告图。\n现：数据不变；放在浅色区块里，图片 355 × 170、圆角 12，白色分页点，选中点变长条。'],
+ 'card': ['首页 · 游戏卡', '原：深色卡片（#282933），圆角 7。\n现：白底卡片，圆角 13，淡粉投影，封面保持竖版；左下游戏厂商名，右下收藏心形，左上角标有数据才显示；分区改为三列 / 四列两行。'],
+ 'tabbar': ['全局框架 · 底部导航', '原：深色底栏：Menu / Casino / 中间圆形按钮 / Bonus / Search。\n现：白底底栏：Home / Promos / Deposit（正中间，玫红凸起圆形）/ Games / Account；搜索移到顶栏。']
+};
+var box=document.getElementById('chgTip'),cur=null,pinned=false,ht=null;
+function esc(t){return t.replace(/[&<>]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;'}[c];});}
+function place(){if(!cur)return;var r=cur.getBoundingClientRect(),w=box.offsetWidth,h=box.offsetHeight,vw=document.documentElement.clientWidth,vh=innerHeight;if(r.bottom<0||r.top>vh||!r.width){hide();return;}var x=Math.min(Math.max(16,r.left),vw-w-16),y=r.bottom+6;if(y+h>vh-8)y=Math.max(8,r.top-h-6);box.style.left=x+'px';box.style.top=y+'px';}
+function show(el){var d=TIPS[el.getAttribute('data-tip')];if(!d)return;clearTimeout(ht);cur=el;var lab=el.textContent.trim();
+box.querySelector('.tt').innerHTML='<i class="'+(lab.indexOf('新增')>-1?'n':'')+'">'+esc(lab)+'</i>'+esc(d[0]);
+box.querySelector('.bd').innerHTML=d[1].split('\n').map(function(l){var m=l.match(/^(原|现)：/);return '<p>'+(m?'<b>'+m[0]+'</b>'+esc(l.slice(2)):esc(l))+'</p>';}).join('');
+box.style.display='block';place();}
+function hide(){box.style.display='none';cur=null;pinned=false;}
+function tipOf(t){return t&&t.closest?t.closest('[data-tip]'):null;}
+document.addEventListener('mouseover',function(e){var el=tipOf(e.target);if(el&&!pinned)show(el);else if(!el&&!pinned&&cur&&!(e.target.closest&&e.target.closest('#chgTip'))){clearTimeout(ht);ht=setTimeout(function(){if(!pinned)hide();},150);}});
+document.addEventListener('click',function(e){var el=tipOf(e.target);
+if(el){e.preventDefault();e.stopPropagation();show(el);pinned=box.style.display==='block';return;}
+if(e.target.closest&&e.target.closest('#chgTip')&&!e.target.closest('.x'))return;hide();},true);
+document.addEventListener('focusin',function(e){var el=tipOf(e.target);if(el)show(el);});
+document.addEventListener('keydown',function(e){if(e.key==='Escape')hide();});
+addEventListener('scroll',place,true);addEventListener('resize',place);})();</script>
+</body></html>

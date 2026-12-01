@@ -1,0 +1,1263 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="robots" content="noindex,nofollow">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,maximum-scale=1,user-scalable=no">
+<meta name="theme-color" content="#AC1140">
+<title>77slot</title>
+<!--
+  77slot 前台改版 · 1:1 复刻（给前端），按真实站点做成单页：
+  - 路由：#/home 首页、#/promos 促销、#/games 游戏；浏览器前进后退、刷新都停在当前页。
+  - 按 375 设计稿写 px，zoom = min(屏宽, 480) / 375 等比放大，480 封顶；电脑端居中 480。
+  - 登录状态存在浏览器（sessionStorage），游客点 Register / Login 打开登录框，输入任意内容即登录；也可在地址加 ?user 直接看已登录。
+  - 游戏封面、厂商 Logo、牌照图引用现网图片；Banner、活动封面是示意图，正式用运营后台配置的图。
+  - 底部导航 Account、Deposit 及其余二级页在后续批次补入。
+-->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&family=Montserrat:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#F5F6FA;--card:#FFFFFF;--tabbar:#FFFFFF;
+  --fill-1:#F6F6F6;--fill-2:#EEEEEE;--placeholder:#E3E3E3;
+  --mask:rgba(0,0,0,.7);--marquee:rgba(0,0,0,.5);
+  --primary:#AC1140;--primary-deep:#A6103E;--primary-soft:rgba(172,17,64,.05);--on-primary:#FFFFFF;
+  --dot:#FF1E00;
+  --text:#303133;--text-2:#666666;--text-3:#848484;--text-4:#999999;--text-tab-off:#C6C6C6;
+  --r-xs:4px;--r-sm:11px;--r-card:12px;--r-panel:16px;--r-top:22px;--r-pill:999px;
+  --shadow-card:0 2px 16px rgba(216,160,165,.25);
+  --shadow-tabbar:0 -15px 18px rgba(0,0,0,.1);
+  --font:"Montserrat","PingFang SC","Microsoft YaHei",-apple-system,"Helvetica Neue",sans-serif;
+  --font-title:"Inter","Montserrat","PingFang SC",-apple-system,sans-serif;
+  --font-num:"Montserrat","Inter",-apple-system,sans-serif;
+  color-scheme:light;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent;}
+html,body{margin:0;height:100%;background:#fff;}
+body{font-family:var(--font);color:var(--text);-webkit-font-smoothing:antialiased;overflow:hidden;}
+button{font-family:inherit;}
+img{-webkit-user-drag:none;}
+.app-col{position:relative;width:375px;margin:0 auto;background:var(--bg);overflow:hidden;zoom:var(--z,1);height:calc(var(--vh,100vh) / var(--z,1));box-shadow:0 0 0 1px rgba(0,0,0,.04);}
+.app-head{position:absolute;left:0;right:0;top:0;z-index:6;padding-top:env(safe-area-inset-top,0px);}
+.app-scroll{position:absolute;inset:195px 0 68px 0;overflow-y:auto;overflow-x:hidden;scrollbar-width:none;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;}
+.app-scroll::-webkit-scrollbar{display:none;}
+.rel{position:relative;}
+/* 顶栏（82 = 58 + 24 跑马灯）：整条一张背景图，可换节日版 */
+.topbar{position:relative;height:82px;color:#fff;overflow:hidden;
+  background:
+    radial-gradient(120px 60px at 88% 18%,rgba(255,214,120,.35),transparent 70%),
+    radial-gradient(90px 90px at 62% 110%,rgba(255,120,160,.35),transparent 70%),
+    linear-gradient(118deg,#D2265B 0%,#AC1140 46%,#7A0A2C 100%);}
+.topbar .deco{position:absolute;inset:0;pointer-events:none;
+  background:
+    radial-gradient(circle,rgba(255,255,255,.9) 0 1px,transparent 1.6px) 230px 8px/34px 22px,
+    radial-gradient(circle,rgba(255,236,190,.7) 0 1.2px,transparent 2px) 250px 18px/46px 30px;
+  -webkit-mask:linear-gradient(90deg,transparent 45%,#000 75%);mask:linear-gradient(90deg,transparent 45%,#000 75%);opacity:.8;}
+.tb-row{height:58px;display:flex;align-items:center;padding:12px;gap:10px;position:relative;}
+.tb-sp{flex:1;}
+.btn-reglogin{height:34px;padding:0 10px;border-radius:var(--r-pill);border:0;background:var(--primary);color:#fff;font:400 12px var(--font);cursor:pointer;box-shadow:0 2px 6px rgba(80,0,20,.35),inset 0 0 0 1px rgba(255,255,255,.18);}
+.user-cap{height:38px;display:flex;align-items:center;gap:6px;padding:2px 3px 2px 2px;border-radius:var(--r-pill);background:rgba(255,255,255,.82);color:#191919;box-shadow:0 2px 8px rgba(80,0,20,.25);}
+.avatar{width:34px;height:34px;border-radius:50%;position:relative;flex:none;background:linear-gradient(160deg,#FFE3EA,#F7A3BC);display:flex;align-items:flex-end;justify-content:center;overflow:visible;}
+.avatar svg{width:30px;height:30px;}
+.avatar .vip{position:absolute;left:50%;bottom:-4px;transform:translateX(-50%);background:linear-gradient(90deg,#3B3B3B,#1E1E1E);color:#FFD37A;font:800 7px/11px var(--font);border-radius:6px;padding:0 4px;white-space:nowrap;border:1px solid #FFD37A;}
+.bal{display:flex;flex-direction:column;gap:1px;font:700 12px/15px var(--font-num);min-width:50px;}
+.bal span{display:flex;align-items:center;gap:3px;}
+.bal img,.bal i{width:12px;height:12px;flex:none;}
+.bal .b i{display:inline-block;background:#4AA8FF;border-radius:2px;transform:rotate(45deg) scale(.75);}
+.btn-dep{height:30px;padding:0 11px;border-radius:18px;border:0;background:linear-gradient(180deg,#C4164C,#A6103E);color:#fff;font:700 11px var(--font);cursor:pointer;white-space:nowrap;}
+.tb-ic{width:22px;height:22px;display:flex;align-items:center;justify-content:center;color:#fff;cursor:pointer;background:none;border:0;padding:0;position:relative;}
+.tb-ic svg{width:20px;height:20px;}
+.tb-ic .rd{position:absolute;top:-1px;right:-1px;width:7px;height:7px;border-radius:50%;background:var(--dot);border:1px solid #fff;}
+.marquee{height:24px;background:rgba(0,0,0,.28);display:flex;align-items:center;gap:6px;padding:0 12px;font:500 11px var(--font);color:#fff;overflow:hidden;white-space:nowrap;position:relative;}
+.marquee .spk{flex:none;width:18px;height:18px;}
+.marquee .track{display:inline-block;animation:mq 22s linear infinite;padding-left:100%;}
+.marquee .track b{color:#FFD37A;font-weight:700;}
+@keyframes mq{to{transform:translateX(-100%);}}
+
+/* 四个入口方块（81×43，圆角 10） */
+.entries{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;padding:12px 12px 6px;background:#fff;}
+.entry{position:relative;height:44px;border-radius:10px;color:#fff;cursor:pointer;overflow:hidden;display:flex;align-items:center;justify-content:flex-end;padding-right:6px;box-shadow:inset 0 -2px 0 rgba(0,0,0,.12);}
+.entry img{position:absolute;left:-5px;bottom:-4px;width:36px;height:36px;object-fit:contain;filter:drop-shadow(0 2px 2px rgba(0,0,0,.25));}
+.entry .tx{position:relative;text-align:right;line-height:1;font-family:var(--font-num);text-shadow:0 1px 2px rgba(0,0,0,.25);}
+.entry .t{display:block;font-size:14px;font-weight:900;letter-spacing:-.2px;}
+.entry .s{display:block;font-size:7px;font-weight:800;margin-top:2px;opacity:.95;letter-spacing:.2px;}
+.entry.e1{background:linear-gradient(150deg,#4C8DFF,#1A46D6 70%);}
+.entry.e2{background:linear-gradient(150deg,#E8336A,#A30D3C 70%);}
+.entry.e3{background:linear-gradient(150deg,#2CCB7F,#0A8A4D 70%);}
+.entry.e4{background:linear-gradient(150deg,#9D63FF,#5B22D6 70%);}
+
+/* 分类 Tab（51，随顶部固定） */
+.cats{position:relative;z-index:5;background:#fff;box-shadow:0 2px 4px rgba(0,0,0,.06);display:flex;overflow-x:auto;scrollbar-width:none;padding:5px 4px 0;height:51px;box-sizing:border-box;}
+.cats::-webkit-scrollbar{display:none;}
+.cat{flex:none;min-width:58px;padding:0 7px 6px!important;display:flex;flex-direction:column;align-items:center;gap:2px;padding:0 0 6px;cursor:pointer;background:none;border:0;font:700 11px var(--font);color:var(--text);position:relative;white-space:nowrap;}
+.cat svg{width:24px;height:24px;}
+.cat.on{color:#AD113F;}
+.cats-wrap{position:relative;z-index:5;}
+.cats-wrap .cats{padding-right:56px;}
+.cat .vlogo{height:24px;width:auto;max-width:54px;object-fit:contain;}
+.mono{filter:brightness(0) opacity(.85);}
+.inv{filter:invert(1) hue-rotate(180deg) saturate(1.4);}
+.dk{filter:brightness(.8) saturate(1.5);}
+.dk2{filter:brightness(.35) saturate(3);}
+.cat .ico{width:24px;height:24px;object-fit:contain;}
+.cat-more{position:absolute;z-index:6;right:0;top:0;height:51px;width:52px;padding:5px 0 6px;display:flex;flex-direction:column;align-items:center;gap:2px;background:#fff;border:0;font:700 11px var(--font);color:var(--text);cursor:pointer;box-shadow:-8px 0 8px -4px rgba(0,0,0,.08);}
+.cat-more svg{width:24px;height:24px;}
+.empty{padding:48px 0;text-align:center;font:500 13px var(--font);color:#909399;}
+.chips{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;padding:12px 12px 12px;}
+.chips::-webkit-scrollbar{display:none;}
+.chip{flex:none;height:32px;padding:0 14px;border-radius:8px;border:1px solid transparent;background:#F2F3F5;font:500 12px var(--font);color:var(--text);cursor:pointer;white-space:nowrap;}
+.chip.on{border-color:var(--primary);color:var(--primary);background:rgba(172,17,64,.05);}
+#catView .chips + .g3{padding-top:3px;}
+.sheet-mask{position:absolute;inset:0;z-index:50;background:rgba(0,0,0,.5);display:none;}
+.sheet-mask.open{display:block;}
+.sheet{position:absolute;left:0;right:0;bottom:0;max-height:78%;overflow-y:auto;background:#fff;border-radius:16px 16px 0 0;padding:16px 16px calc(16px + env(safe-area-inset-bottom,0px));}
+.sheet-hd{display:flex;align-items:center;margin-bottom:14px;}
+.sheet-hd h3{flex:1;margin:0;font:600 16px var(--font-title);color:#303133;}
+.sheet-hd button{width:28px;height:28px;border:0;background:none;padding:0;cursor:pointer;color:#909399;}
+.pgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;}
+.pgrid button{height:64px;border-radius:10px;border:2px solid transparent;background:#F5F6F8;display:flex;align-items:center;justify-content:center;cursor:pointer;padding:0 10px;}
+.pgrid button.on{border-color:var(--primary);}
+.pgrid img{max-width:100%;max-height:30px;object-fit:contain;}
+.cat.on::after{content:"";position:absolute;left:3px;right:3px;bottom:0;height:2px;background:#AD113F;}
+
+/* Banner（355×170，圆角 12） */
+.banner{padding:10px;background:rgba(255,255,255,.6);}
+.bn-view{position:relative;height:170px;border-radius:12px;overflow:hidden;box-shadow:0 2px 10px rgba(120,10,40,.12);}
+.bn-track{display:flex;height:100%;transition:transform .45s ease;}
+.bn-slide{flex:none;width:100%;height:100%;position:relative;overflow:hidden;color:#fff;}
+.bn-copy{position:absolute;left:16px;top:22px;width:190px;font-family:var(--font-num);}
+.bn-copy .k{display:inline-block;font-size:10px;font-weight:800;letter-spacing:.4px;padding:3px 9px;border-radius:999px;background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.5);}
+.bn-copy b{display:block;font-size:30px;font-weight:900;line-height:1;margin-top:9px;letter-spacing:-.5px;text-shadow:0 3px 0 rgba(0,0,0,.18);}
+.bn-copy b em{font-style:normal;color:#FFD84A;}
+.bn-copy small{display:block;font-size:11px;font-weight:700;margin-top:7px;opacity:.92;}
+.bn-copy .go{display:inline-block;margin-top:10px;font-size:11px;font-weight:800;color:#A6103E;background:linear-gradient(180deg,#FFF3B0,#FFD24A);padding:5px 14px;border-radius:999px;box-shadow:0 2px 0 #C98A00;}
+.bn-art{position:absolute;right:-6px;bottom:-14px;width:150px;height:190px;}
+.bn-art img{position:absolute;width:86px;height:120px;object-fit:cover;border-radius:10px;box-shadow:0 6px 14px rgba(0,0,0,.35);border:2px solid rgba(255,255,255,.85);}
+.bn-art img:nth-child(1){left:6px;top:46px;transform:rotate(-10deg);}
+.bn-art img:nth-child(2){left:58px;top:24px;transform:rotate(8deg);z-index:1;}
+.bn-glow{position:absolute;right:20px;top:-30px;width:200px;height:200px;border-radius:50%;background:radial-gradient(circle,rgba(255,255,255,.35),transparent 65%);}
+.bn-dots{position:absolute;left:0;right:0;bottom:8px;display:flex;justify-content:center;gap:5px;z-index:2;}
+.bn-dots i{width:6px;height:6px;border-radius:6px;background:rgba(255,255,255,.55);transition:width .3s;}
+.bn-dots i.on{width:14px;background:#fff;}
+
+/* 区块与游戏卡 */
+.sec{padding:0 0 4px;}
+.sec-hd{display:flex;align-items:center;padding:16px 12px 10px;}
+.sec-hd h3{margin:0;font:600 16px var(--font-title);letter-spacing:0;color:#303133;flex:1;}
+.view-all{display:flex;align-items:center;gap:3px;font:400 12px var(--font-title);color:var(--primary);cursor:pointer;background:none;border:0;padding:0;}
+.view-all::after{content:"";border-left:5px solid currentColor;border-top:4px solid transparent;border-bottom:4px solid transparent;}
+.g3{display:grid;grid-template-columns:repeat(3,108px);column-gap:9px;row-gap:12px;padding:3px 12px 6px 15px;}
+#catView .g3{padding-top:12px;}
+.g4{display:grid;grid-template-columns:repeat(4,81px);column-gap:8px;row-gap:12px;padding:2px 12px 6px 14px;}
+.gcard{position:relative;background:#fff;border-radius:13px;box-shadow:var(--shadow-card);padding-bottom:6px;cursor:pointer;overflow:hidden;}
+.gimg{position:relative;width:100%;aspect-ratio:324/450;background:#EDE7EA;overflow:hidden;}
+.gimg img{width:100%;height:100%;object-fit:cover;display:block;}
+.gname{font:600 12px var(--font-title);color:#2F2F2F;margin-top:6px;padding:0 8px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-align:center;}
+.g4 .gname{text-align:left;font-size:11px;padding:0 6px;}
+.vendor{position:absolute;left:0;bottom:0;background:rgba(0,0,0,.3);color:#fff;font:700 11px var(--font-title);padding:2px 8px;border-radius:0 13px 0 0;letter-spacing:.3px;}
+.g4 .vendor{font-size:9px;padding:2px 6px;}
+.fav{position:absolute;right:0;bottom:0;width:40px;height:29px;border-radius:13px 0 0 0;background:rgba(255,255,255,.55);display:flex;align-items:center;justify-content:center;cursor:pointer;border:0;padding:0;color:#4A4A4A;-webkit-backdrop-filter:blur(2px);backdrop-filter:blur(2px);}
+.g4 .fav{width:30px;height:22px;}
+.fav svg{width:16px;height:16px;}.g4 .fav svg{width:13px;height:13px;}
+.fav.on{color:#E8336A;}
+.gtag{position:absolute;left:0;top:0;z-index:1;background:linear-gradient(90deg,#FF5A1F,#FF2E63);color:#fff;font:800 9px var(--font-title);padding:2px 7px;border-radius:0 0 9px 0;}
+.recent .hs{display:flex;gap:8px;overflow-x:auto;padding:2px 12px 6px;scrollbar-width:none;}
+.recent .hs::-webkit-scrollbar{display:none;}
+.recent .gcard{flex:none;width:64px;padding:0;border-radius:10px;}
+.all-games{display:block;width:310px;height:40px;margin:18px auto 4px;border:0;border-radius:90px;background:#A6103E;color:#fff;font:600 18px var(--font-title);cursor:pointer;box-shadow:0 4px 10px rgba(166,16,62,.25);}
+
+/* 页脚：牌照 / 厂商 / 条款 */
+.foot{background:#fff;margin-top:14px;padding:16px 16px 22px;}
+.foot .brand{display:flex;justify-content:center;margin-bottom:12px;}
+.foot .brand img{height:30px;}
+.lic{display:flex;justify-content:center;align-items:center;gap:14px;flex-wrap:wrap;margin-bottom:14px;}
+.lic img{height:26px;object-fit:contain;}
+.prov{display:grid;grid-template-columns:repeat(4,78px);gap:9px 9px;justify-content:center;}
+.prov button{height:36px;border-radius:4px;background:#F2F2F5;border:0;cursor:pointer;display:flex;align-items:center;justify-content:center;padding:0 8px;}
+.prov img{max-width:60px;max-height:22px;}
+.foot-btns{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:16px;}
+.foot-btns button{height:33px;border-radius:90px;border:0;background:var(--primary-soft);color:var(--primary);font:400 11px var(--font);cursor:pointer;}
+.foot-links{text-align:center;margin-top:12px;font:400 12px var(--font);color:var(--primary);}
+.foot-links a{color:var(--primary);text-decoration:underline;margin:0 7px;cursor:pointer;}
+.foot-note{text-align:center;color:var(--text-4);font:400 10px/1.6 var(--font);margin-top:12px;}
+
+/* 底部导航（68），Deposit 在正中间凸起 */
+.tabbar{position:absolute;left:0;right:0;bottom:0;height:68px;background:#fff;box-shadow:0 -16px 20px rgba(0,0,0,.08);display:flex;z-index:8;padding-bottom:4px;box-sizing:border-box;}
+.tbi{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;background:none;border:0;cursor:pointer;font:400 12px var(--font);color:var(--text-tab-off);position:relative;}
+.tbi svg{width:24px;height:24px;}
+.tbi .a{display:none;}.tbi.on .a{display:block;}.tbi.on .o{display:none;}
+.tbi.on{color:var(--primary);}
+.tbi.mid .ring{width:50px;height:50px;margin-top:-24px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#E23A6E,#AC1140 60%,#8E0C34);color:#fff;display:flex;align-items:center;justify-content:center;box-shadow:0 5px 12px rgba(172,17,64,.4);border:4px solid #fff;}
+.tbi.mid .ring svg{width:24px;height:24px;}
+.tbi.mid{color:var(--primary);font-weight:600;}
+
+
+.tabbar{padding-bottom:env(safe-area-inset-bottom,0px);}
+.bn-view{touch-action:pan-y;}
+
+/* 顶部 APP 下载条（38，可关闭） */
+.dl-bar{height:38px;display:flex;align-items:center;gap:8px;padding:0 10px 0 6px;background:#fff;border-bottom:1px solid #F0E6EA;}
+.dl-bar .x{width:22px;height:22px;border:0;background:none;padding:0;color:#909399;cursor:pointer;}
+.dl-bar img{width:26px;height:26px;border-radius:6px;}
+.dl-bar span{flex:1;font:600 12px var(--font);color:#303133;}
+.dl-bar .go{height:24px;padding:0 12px;border-radius:90px;border:0;background:var(--primary);color:#fff;font:700 11px var(--font);cursor:pointer;}
+.app-col.no-dl .dl-bar{display:none;}
+
+/* Deposit 首充角标 */
+.btn-dep{position:relative;}
+.btn-dep .dep-badge{position:absolute;right:-6px;top:-8px;background:#FFD43B;color:#7A1A00;font:800 9px/1 var(--font);padding:2px 4px;border-radius:6px 6px 6px 0;}
+/* 游戏卡顶部返水条 */
+.gimg .rb{position:absolute;left:0;right:0;top:0;z-index:1;height:18px;display:flex;align-items:center;justify-content:center;background:linear-gradient(90deg,#FF6A3D,#E8245A);color:#fff;font:800 10px var(--font-title);letter-spacing:.2px;}
+.gimg .rb ~ .gtag{top:18px;border-radius:0 0 9px 0;}
+.g4 .gimg .rb{height:15px;font-size:8px;}
+.g4 .gimg .rb ~ .gtag{top:15px;}
+/* 右侧悬浮活动入口 */
+.float-act{position:absolute;right:6px;bottom:150px;z-index:7;width:64px;border:0;background:none;padding:0;cursor:pointer;display:flex;flex-direction:column;align-items:center;}
+.float-act img{width:58px;height:58px;object-fit:contain;filter:drop-shadow(0 4px 6px rgba(0,0,0,.25));}
+.float-act b{margin-top:-10px;background:linear-gradient(180deg,#C4164C,#A6103E);color:#FFE27A;font:800 9px var(--font-title);padding:2px 6px;border-radius:8px;border:1px solid #FFE27A;white-space:nowrap;}
+.float-act .fx{position:absolute;right:-2px;top:-4px;width:16px;height:16px;border-radius:50%;background:rgba(0,0,0,.35);color:#fff;font:700 10px/16px var(--font);text-align:center;}
+.app-col.no-float .float-act{display:none;}
+/* 页脚补充 */
+.foot-sec{margin-top:18px;text-align:center;}
+.foot-sec h4{margin:0 0 8px;font:600 13px var(--font-title);color:#303133;}
+.foot-sec .lk{font:400 12px var(--font);color:#606266;}
+.foot-sec .lk a{color:#606266;cursor:pointer;}
+.social{display:flex;justify-content:center;gap:14px;}
+.social a{width:34px;height:34px;border-radius:50%;background:#F2F2F5;display:flex;align-items:center;justify-content:center;color:#606266;cursor:pointer;}
+.social svg{width:18px;height:18px;}
+.rate{display:inline-flex;align-items:center;gap:6px;height:28px;padding:0 12px;border-radius:90px;background:#F5F6F8;font:600 12px var(--font);color:#303133;}
+.rate i{width:16px;height:16px;border-radius:50%;background:#26A17B;color:#fff;font:800 10px/16px var(--font);font-style:normal;}
+.about{margin-top:16px;font:400 11px/1.6 var(--font);color:#909399;text-align:center;}
+.age{margin-top:10px;text-align:center;font:600 11px var(--font);color:#909399;}
+
+/* FAQ 页（全屏，在 480 列内） */
+.faq-page{position:absolute;inset:0;z-index:60;background:var(--bg);display:none;flex-direction:column;}
+.faq-page.open{display:flex;}
+.faq-hd{height:52px;flex:none;display:flex;align-items:center;padding:env(safe-area-inset-top,0px) 8px 0;background:#fff;box-shadow:0 2px 4px rgba(0,0,0,.06);}
+.faq-hd button{width:36px;height:36px;border:0;background:none;padding:6px;color:#303133;cursor:pointer;}
+.faq-hd h3{flex:1;margin:0;text-align:center;font:600 16px var(--font-title);color:#303133;}
+.faq-hd span{width:36px;}
+.faq-body{flex:1;overflow-y:auto;padding:6px 12px calc(24px + env(safe-area-inset-bottom,0px));}
+.faq-body h4{margin:16px 4px 8px;font:600 14px var(--font-title);color:#303133;}
+.faq-body details{background:#fff;border-radius:10px;margin-bottom:8px;box-shadow:0 2px 16px rgba(216,160,165,.18);}
+.faq-body summary{list-style:none;cursor:pointer;padding:12px 36px 12px 14px;font:600 13px var(--font);color:#303133;position:relative;}
+.faq-body summary::-webkit-details-marker{display:none;}
+.faq-body summary::after{content:"";position:absolute;right:16px;top:50%;width:7px;height:7px;border-right:2px solid #909399;border-bottom:2px solid #909399;transform:translateY(-70%) rotate(45deg);transition:transform .2s;}
+.faq-body details[open] summary::after{transform:translateY(-30%) rotate(225deg);}
+.faq-body p{margin:0;padding:0 14px 12px;font:400 12px/1.6 var(--font);color:#606266;}
+.lic a{display:inline-flex;}
+.prov button.ptile{padding:0;background:none;overflow:hidden;}
+.prov button.ptile img{width:78px;height:36px;max-width:none;max-height:none;object-fit:cover;}
+
+/* ===== 站点：单页多页面 ===== */
+.pg{position:absolute;inset:0;display:none;}
+.pg.on{display:block;}
+/* 各页面固定区高度：首页 195（顶栏 82 + 入口方块 62 + 分类 51），游戏页 133，促销页 60；APP 下载条显示时 +38 */
+.pg-home .app-scroll{top:195px;}
+.app-col:not(.no-dl) .pg-home .app-scroll{top:233px;}
+.pg-games .app-scroll{top:133px;}
+.app-col:not(.no-dl) .pg-games .app-scroll{top:171px;}
+.pg-promos .app-scroll{top:60px;}
+.app-col[data-page="promos"] .float-act{display:none;}
+/* 搜索 + Recent（现网 Casino 页） */
+.g-search{display:flex;gap:8px;padding:12px 12px 2px;}
+.g-search .ipt{flex:1;height:38px;border-radius:10px;background:#fff;box-shadow:0 2px 10px rgba(216,160,165,.18);display:flex;align-items:center;gap:8px;padding:0 12px;color:#909399;font:400 13px var(--font);}
+.g-search .ipt svg{width:18px;height:18px;flex:none;}
+.g-search .ipt input{flex:1;border:0;outline:0;background:none;font:400 13px var(--font);color:#303133;min-width:0;}
+.g-search .rec{flex:none;height:38px;padding:0 14px;border-radius:10px;border:1px solid transparent;background:#fff;box-shadow:0 2px 10px rgba(216,160,165,.18);display:flex;align-items:center;gap:6px;font:600 13px var(--font);color:#303133;cursor:pointer;}
+.g-search .rec svg{width:16px;height:16px;}
+.g-search .rec.on{border-color:var(--primary);color:var(--primary);}
+.sec-hd .cnt{font:500 12px var(--font);color:#909399;margin-right:8px;}
+/* 排行榜（现网 Ranking & Latest round） */
+.rank{margin:16px 12px 0;background:#fff;border-radius:12px;box-shadow:0 2px 16px rgba(216,160,165,.25);overflow:hidden;}
+.rank-tabs{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding:12px 12px 0;}
+.rank-tabs::-webkit-scrollbar{display:none;}
+.rank-tabs button{flex:none;height:30px;padding:0 12px;border-radius:8px;border:1px solid transparent;background:#F2F3F5;font:500 12px var(--font);color:var(--text);cursor:pointer;white-space:nowrap;}
+.rank-tabs button.on{border-color:var(--primary);color:var(--primary);background:rgba(172,17,64,.05);}
+.rank table{width:100%;border-collapse:collapse;margin-top:8px;font:400 12px var(--font);}
+.rank th{font-weight:500;color:#909399;text-align:left;padding:8px 12px;}
+.rank th:last-child,.rank td:last-child{text-align:right;}
+.rank td{padding:9px 12px;color:#303133;border-top:1px solid #F2F2F5;}
+.rank td b{display:inline-flex;width:20px;height:20px;border-radius:50%;align-items:center;justify-content:center;font:700 11px var(--font);background:#F2F3F5;color:#606266;}
+.rank tr:nth-child(1) td b{background:#FFD43B;color:#7A4A00;}
+.rank tr:nth-child(2) td b{background:#D9DDE3;color:#4A5160;}
+.rank tr:nth-child(3) td b{background:#F2B48A;color:#7A3A10;}
+.rank td.amt{font-weight:700;color:var(--primary);}
+.rank-go{display:flex;align-items:center;justify-content:center;gap:4px;height:40px;border-top:1px solid #F2F2F5;font:600 12px var(--font);color:var(--primary);cursor:pointer;}
+/* 促销页：顶部余额条 60（参考站），下方内容滚动 */
+.pm-head{position:absolute;left:0;right:0;top:0;z-index:6;height:60px;padding:12px;padding-top:calc(12px + env(safe-area-inset-top,0px));box-sizing:content-box;height:36px;display:flex;gap:12px;background:#fff;box-shadow:0 2px 4px rgba(0,0,0,.04);}
+.pill{flex:1;height:36px;border-radius:8px;background:rgba(25,25,25,.06);display:flex;align-items:center;gap:6px;padding:0 6px 0 8px;font:700 13px var(--font-num);color:#303133;cursor:pointer;border:0;}
+.pill .ic{width:22px;height:22px;flex:none;}
+.pill .v{flex:1;text-align:left;}
+.pill .add{width:24px;height:24px;border-radius:50%;background:linear-gradient(180deg,#C4164C,#A6103E);color:#fff;display:flex;align-items:center;justify-content:center;flex:none;}
+.pill .add svg{width:14px;height:14px;}
+.pill .arr{width:16px;height:16px;color:#909399;flex:none;}
+/* 首充五档（现网） */
+.f5{margin:12px 16px 0;border-radius:12px;padding:16px 14px 14px;color:#fff;position:relative;overflow:hidden;background:linear-gradient(135deg,#8E0C34 0%,#C4164C 55%,#FF5A5F 100%);box-shadow:0 4px 16px rgba(172,17,64,.25);}
+.f5 .glow{position:absolute;right:-40px;top:-60px;width:200px;height:200px;border-radius:50%;background:radial-gradient(circle,rgba(255,220,120,.35),rgba(255,220,120,0) 70%);}
+.f5 h3{margin:0;font:900 26px/1.05 var(--font-num);letter-spacing:-.3px;position:relative;}
+.f5 h3 em{font-style:normal;color:#FFD84A;}
+.f5 .coin{position:absolute;right:10px;top:8px;width:84px;height:84px;object-fit:contain;filter:drop-shadow(0 6px 10px rgba(0,0,0,.3));}
+.tiers{display:grid;grid-template-columns:repeat(5,1fr);gap:7px;margin-top:16px;position:relative;}
+.tier{border-radius:10px;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.25);overflow:hidden;text-align:center;}
+.tier .n{display:block;font:800 11px var(--font);padding:3px 0;background:rgba(0,0,0,.18);}
+.tier img{width:40px;height:40px;object-fit:contain;margin:4px auto 0;display:block;}
+.tier .p{display:block;font:800 12px var(--font-num);color:#FFD84A;padding:2px 0 6px;}
+.f5 .dep{display:block;width:100%;height:40px;margin-top:14px;border:0;border-radius:90px;background:linear-gradient(180deg,#FFF3B0,#FFD43B);color:#8E0C34;font:800 15px var(--font);cursor:pointer;position:relative;}
+/* 活动卡（现网 Promotion 列表） */
+.pcard{margin:16px 16px 0;border-radius:12px;overflow:hidden;background:#fff;box-shadow:0 2px 16px rgba(216,160,165,.25);cursor:pointer;}
+.pcov{position:relative;height:128px;color:#fff;overflow:hidden;}
+.pcov .t{position:absolute;left:16px;top:50%;transform:translateY(-50%);width:190px;font:800 21px/1.15 var(--font-num);text-shadow:0 2px 0 rgba(0,0,0,.18);}
+.pcov img{position:absolute;right:8px;bottom:6px;width:116px;height:116px;object-fit:contain;filter:drop-shadow(0 6px 12px rgba(0,0,0,.3));}
+.pcov .gl{position:absolute;right:-30px;top:-50px;width:190px;height:190px;border-radius:50%;background:radial-gradient(circle,rgba(255,255,255,.28),rgba(255,255,255,0) 70%);}
+.pdesc{display:flex;align-items:center;gap:10px;padding:10px 12px 10px 16px;font:400 12px/1.45 var(--font);color:#606266;}
+.pdesc span{flex:1;}
+.pdesc i{width:24px;height:24px;border-radius:50%;background:#F2F3F5;display:flex;align-items:center;justify-content:center;color:#909399;flex:none;}
+.pdesc i svg{width:12px;height:12px;}
+.pm-end{height:20px;}
+
+
+/* 余额（按现网）：国旗 + 主币种余额 / ≈ USDT，下拉选币种，刷新，充值 + 首充角标 */
+.balp{height:38px;display:flex;align-items:center;gap:6px;padding:0 3px 0 8px;border-radius:999px;background:rgba(255,255,255,.18);box-shadow:inset 0 0 0 1px rgba(255,255,255,.25);color:#fff;cursor:pointer;}
+.balp .flag{width:22px;height:22px;border-radius:4px;object-fit:cover;flex:none;}
+.balp .amt{display:flex;flex-direction:column;line-height:1.1;min-width:58px;}
+.balp strong{font:700 14px var(--font-num);}
+.balp small{font:500 10px var(--font);opacity:.7;}
+.balp .chev{width:14px;height:14px;opacity:.75;flex:none;}
+.balp .rf{width:24px;height:24px;border:0;background:none;padding:2px;color:inherit;opacity:.85;cursor:pointer;flex:none;}
+.balp .rf svg{width:18px;height:18px;}
+.balp .rf.spin svg{animation:rfspin .8s linear;}
+@keyframes rfspin{to{transform:rotate(360deg);}}
+.balp .addf{position:relative;width:30px;height:30px;border-radius:50%;border:0;background:linear-gradient(180deg,#FFE27A,#FFC21A);color:#8E0C34;display:flex;align-items:center;justify-content:center;cursor:pointer;flex:none;}
+.balp .addf svg{width:16px;height:16px;}
+.balp .addf b{position:absolute;right:-8px;top:-10px;background:#8E4DFF;color:#fff;font:700 9px/1 var(--font);padding:2px 4px;border-radius:6px;white-space:nowrap;box-shadow:0 0 0 1px #fff;}
+.balp.light{flex:1;height:36px;border-radius:8px;background:rgba(25,25,25,.06);box-shadow:none;color:#303133;padding:0 4px 0 10px;}
+.balp.light .amt{flex:1;}
+.balp.light .addf{background:linear-gradient(180deg,#C4164C,#A6103E);color:#fff;}
+/* 选择币种（现网 Select Currency 底部抽屉） */
+.cur-row{display:flex;align-items:center;gap:10px;height:52px;padding:0 14px;border-radius:10px;cursor:pointer;font:600 14px var(--font);color:#303133;}
+.cur-row img{width:28px;height:28px;border-radius:6px;object-fit:cover;}
+.cur-row span{flex:1;}
+.cur-row em{font-style:normal;font:600 14px var(--font-num);color:#606266;}
+.cur-row.on{background:#F5F6F8;}
+
+/* ===== 登录 / 注册（#/login #/register，按现网字段，浅色主题） ===== */
+.pg-auth{background:linear-gradient(180deg,#FBE9EF 0%,var(--bg) 220px);overflow-y:auto;z-index:20;}
+.au-top{display:flex;align-items:center;justify-content:space-between;padding:calc(14px + env(safe-area-inset-top,0px)) 16px 8px;}
+.au-top img{height:34px;}
+.au-top button{width:32px;height:32px;border:0;background:none;padding:4px;color:#303133;cursor:pointer;}
+.au-tabs{display:flex;margin:10px 16px 0;background:#fff;border-radius:14px 14px 0 0;overflow:visible;box-shadow:0 -2px 10px rgba(216,160,165,.15);}
+.au-tabs a{flex:1;height:50px;display:flex;align-items:center;justify-content:center;font:600 17px var(--font-title);color:#909399;cursor:pointer;position:relative;text-decoration:none;}
+.au-tabs a.on{color:#303133;}
+.au-tabs a.on::after{content:"";position:absolute;left:35%;right:35%;bottom:0;height:3px;border-radius:3px;background:var(--primary);}
+.au-badge{position:absolute;right:10px;top:-10px;background:linear-gradient(90deg,#FFD43B,#FFB02E);color:#7A1A00;font:800 10px var(--font);padding:3px 7px;border-radius:8px 8px 8px 0;white-space:nowrap;}
+.au-body{background:#fff;margin:0 16px;border-radius:0 0 14px 14px;padding:14px 14px 18px;box-shadow:0 8px 20px rgba(216,160,165,.18);}
+.seg{display:flex;background:#F2F3F5;border-radius:10px;padding:3px;margin-bottom:14px;}
+.seg button{flex:1;height:32px;border:0;border-radius:8px;background:none;font:600 13px var(--font);color:#909399;cursor:pointer;}
+.seg button.on{background:#fff;color:#303133;box-shadow:0 1px 4px rgba(0,0,0,.08);}
+.fld{display:flex;align-items:center;gap:8px;height:48px;border-radius:10px;background:#F5F6F8;border:1px solid transparent;padding:0 12px;margin-bottom:12px;position:relative;}
+.fld:focus-within{border-color:var(--primary);background:#fff;}
+.fld input{flex:1;min-width:0;border:0;outline:0;background:none;font:400 14px var(--font);color:#303133;}
+.fld .cc{display:flex;align-items:center;gap:5px;font:600 14px var(--font);color:#303133;padding-right:8px;border-right:1px solid #DCDFE6;}
+.fld .cc img{width:20px;height:14px;object-fit:cover;border-radius:2px;}
+.fld .eye{width:26px;height:26px;border:0;background:none;padding:2px;color:#909399;cursor:pointer;}
+.fld .eye svg{width:20px;height:20px;}
+.fld.country{height:52px;}
+.fld.country label{position:absolute;left:12px;top:5px;font:500 10px var(--font);color:#909399;}
+.fld.country span{flex:1;margin-top:12px;font:600 14px var(--font);color:#303133;display:flex;align-items:center;gap:8px;}
+.fld.country span img{width:22px;height:16px;object-fit:cover;border-radius:2px;}
+.fld.country em{font-style:normal;margin-top:12px;font:500 13px var(--font);color:#606266;}
+.forgot{display:block;text-align:right;font:500 12px var(--font);color:var(--primary);margin:-4px 2px 14px;cursor:pointer;}
+.ref{display:flex;align-items:center;gap:4px;font:500 13px var(--font);color:#606266;margin:0 2px 14px;cursor:pointer;background:none;border:0;padding:0;}
+.ref svg{width:14px;height:14px;transition:transform .2s;}
+.ref.open svg{transform:rotate(180deg);}
+.au-go{position:relative;display:block;width:100%;height:48px;border:0;border-radius:90px;background:var(--primary);color:#fff;font:600 16px var(--font);cursor:pointer;box-shadow:0 4px 12px rgba(172,17,64,.3);}
+.au-go .au-badge{right:12px;top:-12px;}
+.agree{display:flex;gap:8px;margin-top:14px;font:400 11px/1.5 var(--font);color:#606266;cursor:pointer;}
+.agree input{width:16px;height:16px;margin:1px 0 0;accent-color:var(--primary);flex:none;}
+.agree a{color:var(--primary);text-decoration:underline;}
+.guest-btn{display:flex;align-items:center;justify-content:center;position:relative;width:100%;height:48px;margin-top:14px;border-radius:90px;border:1px solid #DCDFE6;background:#fff;font:600 15px var(--font);color:#303133;cursor:pointer;}
+.guest-btn i{position:absolute;right:12px;font-style:normal;font:600 10px var(--font);color:#1F9D55;background:#E8F7EE;padding:3px 7px;border-radius:6px;}
+.or{display:flex;align-items:center;gap:12px;margin:18px 0 12px;font:500 12px var(--font);color:#C0C4CC;}
+.or::before,.or::after{content:"";flex:1;height:1px;background:#EBEEF5;}
+.soc{display:grid;grid-template-columns:1fr 1fr;gap:12px;}
+.soc button{height:46px;border-radius:10px;border:1px solid #EBEEF5;background:#fff;display:flex;align-items:center;justify-content:center;cursor:pointer;}
+.au-tip{margin:16px 20px 30px;font:400 11px/1.6 var(--font);color:#909399;text-align:center;}
+/* ===== Account（#/account，按现网 Personal 页 + 现网侧边菜单入口） ===== */
+.pg-account .app-scroll{top:0;}
+.ac-hero{position:relative;padding:calc(16px + env(safe-area-inset-top,0px)) 14px 56px;background:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='120' height='60'><circle cx='10' cy='12' r='1.2' fill='white' fill-opacity='.35'/><circle cx='70' cy='40' r='1' fill='white' fill-opacity='.3'/><circle cx='100' cy='8' r='1.4' fill='white' fill-opacity='.25'/></svg>"),linear-gradient(135deg,#8E0C34 0%,#C4164C 55%,#E2245E 100%);color:#fff;}
+.ac-top{display:flex;justify-content:flex-end;}
+.ac-me{display:flex;align-items:center;gap:12px;margin-top:12px;}
+.ac-av{width:64px;height:64px;border-radius:50%;border:2px solid rgba(255,255,255,.8);overflow:hidden;flex:none;cursor:pointer;background:#fff;}
+.ac-av img{width:100%;height:100%;object-fit:cover;}
+.ac-name{font:700 18px var(--font-title);display:flex;align-items:center;gap:6px;}
+.ac-name button{width:22px;height:22px;border:0;background:rgba(255,255,255,.18);border-radius:6px;color:#fff;padding:3px;cursor:pointer;}
+.ac-id{display:flex;align-items:center;gap:6px;margin-top:6px;font:500 12px var(--font);}
+.ac-id img{width:18px;height:13px;object-fit:cover;border-radius:2px;}
+.ac-id span{display:inline-flex;align-items:center;gap:4px;background:rgba(255,255,255,.18);padding:2px 8px;border-radius:6px;cursor:pointer;}
+.ac-id svg{width:12px;height:12px;}
+.ac-vip{position:relative;margin:-40px 12px 0;background:linear-gradient(120deg,#2B2C30,#45464D);border-radius:14px;padding:14px;color:#fff;box-shadow:0 6px 18px rgba(0,0,0,.18);cursor:pointer;display:block;}
+.ac-vip .r1{display:flex;align-items:center;gap:8px;}
+.ac-vip .r1 img{height:26px;}
+.ac-vip .r1 .cv{width:18px;height:18px;margin-left:auto;opacity:.7;}
+.ac-vip .r2{display:flex;justify-content:space-between;align-items:baseline;margin-top:10px;font:500 11px var(--font);color:rgba(255,255,255,.7);}
+.ac-vip .r2 b{font:700 14px var(--font-num);color:#fff;}
+.ac-vip .bar{height:6px;border-radius:6px;background:rgba(255,255,255,.15);margin-top:8px;overflow:hidden;}
+.ac-vip .bar i{display:block;height:100%;width:24%;border-radius:6px;background:linear-gradient(90deg,#FFE27A,#FFB02E);}
+.ac-money{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:12px 12px 0;}
+.ac-money button{position:relative;height:44px;border-radius:12px;border:0;font:700 14px var(--font);cursor:pointer;display:flex;align-items:center;justify-content:center;gap:6px;}
+.ac-money .dp{background:var(--primary);color:#fff;box-shadow:0 4px 12px rgba(172,17,64,.25);}
+.ac-money .wd{background:#fff;color:#303133;box-shadow:0 2px 16px rgba(216,160,165,.25);}
+.ac-money svg{width:18px;height:18px;}
+.ac-money b{position:absolute;right:8px;top:-8px;background:#FFD43B;color:#7A1A00;font:800 9px/1 var(--font);padding:2px 5px;border-radius:6px 6px 6px 0;}
+.ac-card{margin:12px 12px 0;background:#fff;border-radius:12px;box-shadow:0 2px 16px rgba(216,160,165,.25);}
+.ac-quick{display:grid;grid-template-columns:repeat(4,1fr);padding:14px 4px;}
+.ac-quick a{display:flex;flex-direction:column;align-items:center;gap:6px;font:500 12px var(--font);color:#303133;cursor:pointer;}
+.ac-quick a i{width:40px;height:40px;border-radius:12px;background:rgba(172,17,64,.07);display:flex;align-items:center;justify-content:center;color:var(--primary);}
+.ac-quick svg{width:22px;height:22px;}
+.ac-h{margin:18px 14px 8px;font:600 16px var(--font-title);color:#303133;display:flex;align-items:center;}
+.ac-h a{margin-left:auto;font:500 12px var(--font);color:var(--primary);cursor:pointer;}
+.ac-stat{display:grid;grid-template-columns:repeat(3,1fr);padding:14px 0;}
+.ac-stat div{text-align:center;border-left:1px solid #F2F2F5;}
+.ac-stat div:first-child{border-left:0;}
+.ac-stat small{display:block;font:500 11px var(--font);color:#909399;}
+.ac-stat b{display:block;margin-top:6px;font:700 16px var(--font-num);color:#303133;}
+.ac-list a{display:flex;align-items:center;gap:12px;height:52px;padding:0 14px;border-top:1px solid #F2F2F5;font:500 14px var(--font);color:#303133;cursor:pointer;}
+.ac-list a:first-child{border-top:0;}
+.ac-list a img{width:26px;height:26px;object-fit:contain;}
+.ac-list a .ic{width:26px;height:26px;border-radius:8px;background:rgba(172,17,64,.07);color:var(--primary);display:flex;align-items:center;justify-content:center;}
+.ac-list a .ic svg{width:16px;height:16px;}
+.ac-list a span{flex:1;}
+.ac-list a em{font-style:normal;font:500 12px var(--font);color:#909399;}
+.ac-list .cv{width:16px;height:16px;color:#C0C4CC;}
+.ac-hs{display:grid;grid-auto-flow:column;grid-auto-columns:81px;gap:8px;overflow-x:auto;padding:0 12px 4px;scrollbar-width:none;}
+.ac-hs::-webkit-scrollbar{display:none;}
+.ac-empty{margin:0 12px;background:#fff;border-radius:12px;padding:24px 0;text-align:center;font:500 12px var(--font);color:#909399;box-shadow:0 2px 16px rgba(216,160,165,.25);}
+.ac-ver{text-align:center;font:400 11px var(--font);color:#C0C4CC;margin:16px 0 20px;}
+/* 二级页通用头（#/account/info 等） */
+.sub-hd{position:absolute;left:0;right:0;top:0;z-index:6;height:52px;padding-top:env(safe-area-inset-top,0px);display:flex;align-items:center;padding:0 8px;background:#fff;box-shadow:0 2px 4px rgba(0,0,0,.05);}
+.sub-hd button{width:36px;height:36px;border:0;background:none;padding:6px;color:#303133;cursor:pointer;}
+.sub-hd h3{flex:1;margin:0;text-align:center;font:600 16px var(--font-title);color:#303133;padding-right:36px;}
+.pg-sub .app-scroll{top:52px;bottom:0;}
+.pg-sub{z-index:15;background:var(--bg);}
+.info{margin:12px;background:#fff;border-radius:12px;padding:16px 14px;box-shadow:0 2px 16px rgba(216,160,165,.25);}
+.info h4{margin:0;font:600 15px var(--font-title);color:#303133;}
+.info p{margin:6px 0 12px;font:400 12px/1.5 var(--font);color:#909399;}
+.info .row{display:flex;align-items:center;gap:10px;height:44px;border-radius:10px;background:#F5F6F8;padding:0 6px 0 12px;font:500 13px var(--font);color:#303133;}
+.info .row span{flex:1;}
+.info .row button{height:32px;padding:0 14px;border-radius:8px;border:0;font:600 12px var(--font);cursor:pointer;}
+.info .row .ok{background:#E8F7EE;color:#1F9D55;}
+.info .row .add{background:var(--primary);color:#fff;}
+.logout{display:block;margin:20px 12px;width:calc(100% - 24px);height:46px;border-radius:90px;border:1px solid var(--primary);background:#fff;color:var(--primary);font:600 15px var(--font);cursor:pointer;}
+.toast{position:absolute;left:50%;top:45%;transform:translate(-50%,-50%);z-index:90;background:rgba(0,0,0,.78);color:#fff;font:500 13px var(--font);padding:10px 16px;border-radius:10px;opacity:0;pointer-events:none;transition:opacity .2s;white-space:nowrap;}
+.toast.show{opacity:1;}
+.app-col[data-page="login"] .tabbar,.app-col[data-page="register"] .tabbar,.app-col[data-page="account-info"] .tabbar{display:none;}
+.app-col[data-page="account"] .float-act,.app-col[data-page="login"] .float-act,.app-col[data-page="register"] .float-act,.app-col[data-page="account-info"] .float-act{display:none;}
+
+/* ===== 钱包 #/deposit #/withdraw：样式照参考站（Account 页内的充值 / 提现面板），内容照现网 Wallet ===== */
+.pg-wallet .app-scroll{top:52px;bottom:0;padding-bottom:130px;}
+.pg-wallet.wd .app-scroll{padding-bottom:20px;}
+.sub-hd .hist{position:absolute;right:10px;top:50%;transform:translateY(-50%);height:30px;padding:0 10px;border-radius:8px;border:0;background:#F2F3F5;font:600 12px var(--font);color:#303133;display:flex;align-items:center;gap:4px;cursor:pointer;width:auto;}
+.sub-hd .hist svg{width:14px;height:14px;}
+.wl-bal{margin:12px 11px 0;padding:14px 15px 46px;border-radius:28px 28px 0 0;background:linear-gradient(0deg,#F0F0F0 0%,#fff 100%);}
+.wl-bal .lb{display:flex;align-items:center;gap:6px;font:700 12.5px var(--font);color:#191919;}
+.wl-bal .lb button{width:22px;height:22px;border:0;background:none;padding:2px;color:var(--primary);cursor:pointer;}
+.wl-bal .lb button svg{width:16px;height:16px;}
+.wl-bal .lb button.spin svg{animation:rfspin .8s linear;}
+.wl-bal .v{display:flex;align-items:baseline;gap:8px;margin-top:8px;}
+.wl-bal .v b{font:700 20px var(--font-num);color:#AD1140;}
+.wl-bal .v small{font:500 11px var(--font);color:#909399;}
+.wl-part{position:relative;margin:-34px 11px 0;background:#fff;border-radius:23px;}
+.wl-tabs{display:flex;height:52px;background:#EEEEEE;border-radius:23px 23px 0 0;overflow:hidden;}
+.wl-tabs button{flex:1;border:0;background:#EEEEEE;font:700 16.4px var(--font);color:#848484;cursor:pointer;position:relative;}
+.wl-tabs button.on{background:#fff;color:#AC1140;border-radius:23px 23px 0 0;}
+.wl-tabs button.on::after{content:"";position:absolute;left:50%;bottom:10px;width:23px;height:2px;margin-left:-11.5px;border-radius:2px;background:#AC1140;}
+.wl-body{padding:6px 9px 16px;}
+.wl-sub{display:flex;height:32px;margin:0 0 8px;}
+.wl-sub button{flex:1;border:0;background:none;font:400 12.5px var(--font);color:#333;cursor:pointer;position:relative;display:flex;align-items:center;justify-content:center;gap:5px;}
+.wl-sub button img{width:16px;height:16px;border-radius:3px;}
+.wl-sub button.on{color:#AC1140;font-weight:600;}
+.wl-sub button.on::after{content:"";position:absolute;left:50%;bottom:1px;width:9px;height:3px;margin-left:-4.5px;border-radius:4px;background:#AC1140;}
+.wl-sub button i{font-style:normal;position:absolute;right:18px;top:-2px;background:#FFD43B;color:#7A1A00;font:800 8px/1 var(--font);padding:2px 4px;border-radius:5px 5px 5px 0;}
+.wl-h{display:flex;align-items:center;margin:14px 2px 8px;font:600 13px var(--font-title);color:#303133;}
+.wl-h small{margin-left:auto;font:500 11px var(--font);color:#909399;}
+/* 首充奖励（现网 Deposit Bonus） */
+.ftd{border-radius:12px;padding:10px 12px;background:linear-gradient(90deg,#FFF3E0,#FFE3EA);display:flex;align-items:center;gap:10px;}
+.ftd div{flex:1;}
+.ftd b{display:block;font:800 14px var(--font);color:#303133;}
+.ftd b em{font-style:normal;color:#E2245E;}
+.ftd span{display:block;margin-top:2px;font:400 11px/1.4 var(--font);color:#606266;}
+.ftd button{height:26px;padding:0 10px;border-radius:999px;border:0;background:#fff;font:600 11px var(--font);color:#AC1140;cursor:pointer;white-space:nowrap;}
+.ftd-t{width:100%;margin-top:8px;border-collapse:separate;border-spacing:0;font:500 12px var(--font);border:1px solid #F0E2E7;border-radius:10px;overflow:hidden;}
+.ftd-t th{background:#FBF2F5;color:#909399;font-weight:500;padding:7px 0;}
+.ftd-t td{text-align:center;padding:7px 0;color:#303133;border-top:1px solid #F5EBEF;}
+.ftd-t td:last-child{color:#1F9D55;font-weight:700;}
+/* 支付方式卡（参考站 bank-card：80 × 41 渐变 + 白圆 Logo + 名称 + 选中角标） */
+.pms{display:flex;flex-wrap:wrap;gap:5px;}
+.pm{position:relative;width:80px;height:41px;border-radius:11.4px;display:flex;align-items:center;gap:4px;padding:0 4px;color:#fff;cursor:pointer;border:0;}
+.pm .lg{width:22px;height:22px;border-radius:50%;background:#fff;flex:none;display:flex;align-items:center;justify-content:center;overflow:hidden;}
+.pm .lg{font:900 11px var(--font-num);letter-spacing:-.5px;}
+.pm .nm{display:flex;flex-direction:column;align-items:flex-start;line-height:1.1;}
+.pm .nm b{font:700 10px var(--font);}
+.pm .nm small{font:500 6.5px var(--font);opacity:.85;}
+.pm .ck{display:none;position:absolute;right:0;bottom:0;width:22px;height:16px;border-radius:19px 0 11.4px 0;background:#AC1140;align-items:center;justify-content:center;}
+.pm .ck svg{width:10px;height:10px;}
+.pm.on{box-shadow:0 0 0 2px #AC1140;}
+.pm.on .ck{display:flex;}
+.pm.gcash{background:linear-gradient(90deg,#39B0FF,#4881ED);}
+.pm.maya{background:linear-gradient(90deg,#4BDE5E,#00C763);}
+.pm.grab{background:linear-gradient(90deg,#28C76F,#00A651);}
+.pm.gotyme{background:linear-gradient(90deg,#3FD0E8,#1C7BE0);}
+/* 通道（现网 Channel） */
+.chans{display:flex;flex-wrap:wrap;gap:6px;}
+.chan{position:relative;height:40px;padding:0 10px;border-radius:10px;border:.5px solid rgba(29,29,29,.25);background:#fff;display:flex;flex-direction:column;justify-content:center;cursor:pointer;}
+.chan b{font:600 12px var(--font);color:#303133;}
+.chan small{font:500 9px var(--font-num);color:#909399;}
+.chan.on{background:#F7E7EC;border-color:#AC1140;}
+.chan.on b{color:#AC1140;}
+/* 金额格（参考站 amount-item 107 × 45，圆角 14，左上角赠送三角标） */
+.amts{display:grid;grid-template-columns:repeat(3,1fr);gap:9px 9px;padding:0 0 2px;}
+.amt-i{position:relative;height:45px;border-radius:14px;border:.5px solid rgba(29,29,29,.25);background:#fff;display:flex;align-items:center;justify-content:center;font:700 16.4px var(--font-num);color:#303133;cursor:pointer;}
+.amt-i.on{background:#F7E7EC;border-color:#AC1140;color:#AC1140;}
+.amt-i .fr{position:absolute;left:-4px;top:-2px;height:18px;padding:0 8px 0 6px;border-radius:0 0 19px 0;background:linear-gradient(90deg,#FF5A3C,#FF2E63);color:#fff;font:700 8.6px/18px var(--font);}
+.amt-in{display:flex;align-items:center;gap:6px;height:43px;margin-top:10px;border-radius:999px;border:.5px solid rgba(29,29,29,.25);background:#fff;padding:0 6px 0 18px;}
+.amt-in input{flex:1;min-width:0;border:0;outline:0;background:none;font:700 15px var(--font-num);color:#AC1140;}
+.amt-in input::placeholder{font:400 12px var(--font);color:#B0B3B8;}
+.amt-in .unit{font:600 12px var(--font);color:#909399;}
+.amt-in .max{height:31px;padding:0 14px;border-radius:999px;border:0;background:#F7E7EC;color:#AC1140;font:700 12px var(--font);cursor:pointer;}
+.hint{margin:8px 4px 0;font:400 11px/1.5 var(--font);color:#909399;}
+.hint.warn{color:#E6A23C;}
+/* USDC（现网：选网络、金额、充值地址） */
+.nets{display:flex;gap:6px;flex-wrap:wrap;}
+.addr{margin-top:6px;border-radius:12px;background:#F5F6F8;padding:12px;display:flex;gap:12px;align-items:center;}
+.addr .qr{width:84px;height:84px;flex:none;background:#fff;border-radius:8px;padding:6px;}
+.addr .qr svg{width:100%;height:100%;}
+.addr div{flex:1;min-width:0;}
+.addr code{display:block;font:500 11px/1.5 ui-monospace,Menlo,monospace;color:#303133;word-break:break-all;}
+.addr button{margin-top:8px;height:30px;padding:0 14px;border-radius:999px;border:0;background:#AC1140;color:#fff;font:600 12px var(--font);cursor:pointer;}
+/* 提现：账户信息输入（现网字段，参考站圆角输入样式） */
+.wfld{display:flex;align-items:center;height:43px;border-radius:999px;border:.5px solid rgba(29,29,29,.25);background:#fff;padding:0 18px;margin-top:8px;}
+.wfld input{flex:1;min-width:0;border:0;outline:0;background:none;font:500 13px var(--font);color:#303133;}
+.wfld span{font:600 13px var(--font);color:#303133;margin-right:8px;}
+.wl-go{display:block;width:100%;height:44px;margin-top:14px;border:0;border-radius:999px;background:#AC1140;color:#fff;font:700 18px var(--font);cursor:pointer;}
+.wl-go:disabled{background:rgba(172,17,64,.25);cursor:default;}
+/* 底部操作条（参考站 deposit-action-bar：白底、上圆角 23） */
+.wl-bar{position:absolute;left:0;right:0;bottom:0;z-index:7;background:#fff;border-radius:23px 23px 0 0;box-shadow:0 -6px 20px rgba(0,0,0,.08);padding:12px 11px calc(14px + env(safe-area-inset-bottom,0px));}
+.wl-bar .row{display:flex;align-items:center;margin-bottom:10px;font:500 12.5px var(--font);color:#606266;}
+.wl-bar .row b{font:700 16px var(--font-num);color:#303133;margin-left:4px;}
+.wl-bar .row .rw{margin-left:auto;height:26px;padding:0 10px;border-radius:999px;background:#F2F3F5;font:600 12px var(--font);color:#909399;display:flex;align-items:center;gap:4px;}
+.wl-bar .row .rw.on{background:#F7E7EC;color:#AC1140;}
+.wl-bar .wl-go{margin-top:0;}
+.app-col[data-page="deposit"] .tabbar,.app-col[data-page="withdraw"] .tabbar,.app-col[data-page="deposit"] .float-act,.app-col[data-page="withdraw"] .float-act{display:none;}
+
+/* 活动封面：现网运营后台配置的封面图（1280 × 480），左侧渐变压暗 + 标题，同现网 */
+.pcov.real{background:#2B2C30;}
+.pcov.real .cov{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;right:auto;bottom:auto;filter:none;}
+.pcov.real::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(12,15,36,.55),rgba(0,0,0,0) 65%);}
+.pcov.real .t{z-index:1;}
+
+/* Banner：现网运营后台配置的图（750 × 424）；整幅场景图铺满 + 左侧压暗，透明底主体图靠右；文字同现网 */
+.bn-slide.real .bimg{position:absolute;right:-6px;top:0;height:100%;width:62%;object-fit:contain;object-position:right center;}
+.bn-slide.real .bimg.full{left:0;right:0;width:100%;object-fit:cover;object-position:right center;}
+.bn-slide.real.full::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(12,15,36,.75),rgba(12,15,36,0) 70%);}
+.bn-slide.real .bn-copy{z-index:1;}
+.bn-slide.real .bn-copy{top:18px;width:205px;}
+.bn-slide.real .bn-copy b{font-size:22px;line-height:1.05;}
+.bn-slide.real .bn-copy small{margin-top:6px;}
+.bn-slide.real .bn-copy .go{margin-top:9px;}
+.bn-dots:has(i:only-child){display:none;}
+
+/* 首页营销弹窗（现网 home_popup：图 343 × 457 + Don't Show Today + 圆形关闭） */
+.pop-mask{position:absolute;inset:0;z-index:80;background:rgba(0,0,0,.7);display:none;flex-direction:column;align-items:center;justify-content:center;}
+.pop-mask.open{display:flex;}
+.pop-mask .pimg{width:343px;border-radius:16px;overflow:hidden;cursor:pointer;box-shadow:0 10px 30px rgba(0,0,0,.35);}
+.pop-mask .pimg img{display:block;width:100%;}
+.pop-mask label{display:flex;align-items:center;gap:8px;margin-top:14px;font:500 14px var(--font);color:#fff;cursor:pointer;}
+.pop-mask label input{width:16px;height:16px;margin:0;accent-color:var(--primary);}
+.pop-mask .px{margin-top:14px;width:40px;height:40px;border-radius:50%;border:1.5px solid rgba(255,255,255,.8);background:rgba(0,0,0,.2);color:#fff;display:flex;align-items:center;justify-content:center;cursor:pointer;}
+.pop-mask .px svg{width:20px;height:20px;}
+</style></head><body>
+<div class="app-col" id="app">
+      <!-- ================= 首页 #/home ================= -->
+      <section class="pg pg-home" data-pg="home">
+        <div class="app-head">
+          <div class="dl-bar"><button class="x" data-x="dl" type="button" aria-label="Close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M7 7l10 10M17 7L7 17"/></svg></button><img src="https://77slot.com/pwa-icon-v2-192x192.png" alt=""><span>Download The APP</span><button class="go" data-act="app" type="button">APP</button></div>
+          <div class="topbar rel">
+            <div class="deco"></div>
+            <div class="tb-row js-guest">
+              <button class="btn-reglogin" data-act="reglogin" type="button">Register / Login</button>
+              <div class="tb-sp"></div>
+              <button class="tb-ic" data-act="search" type="button" aria-label="Search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg></button>
+              <button class="tb-ic" data-act="notice" type="button" aria-label="Notifications"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"><path d="M6 17V11a6 6 0 0 1 12 0v6l1.5 2h-15z"/><path d="M10 21.5h4" stroke-linecap="round"/></svg></button>
+              <button class="tb-ic" data-act="support" type="button" aria-label="Support"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 14v-2a8 8 0 0 1 16 0v2"/><rect x="3" y="13" width="4" height="6" rx="1.5" fill="currentColor"/><rect x="17" y="13" width="4" height="6" rx="1.5" fill="currentColor"/><path d="M19 19c0 1.5-2 2.5-5 2.5"/></svg></button>
+            </div>
+            <div class="tb-row js-user" style="display:none">
+              <div class="balp" data-act="cur"><img class="flag js-curimg" src="https://77slot.com/assets/ph-BDe2Rlx5.svg" alt=""><span class="amt"><strong class="js-amt">1,280.00</strong><small class="js-sub">≈ 20.10 USDT</small></span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg><button class="rf" data-act="refresh" type="button" aria-label="Refresh balance"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 11a8 8 0 0 0-14.5-4.5L4 8M4 4v4h4M4 13a8 8 0 0 0 14.5 4.5L20 16M20 20v-4h-4"/></svg></button><button class="addf" data-act="deposit" type="button" aria-label="Add funds"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg><b>+100%</b></button></div>
+              <div class="tb-sp"></div>
+              <button class="tb-ic" data-act="search" type="button" aria-label="Search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg></button>
+              <button class="tb-ic" data-act="notice" type="button" aria-label="Notifications"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"><path d="M6 17V11a6 6 0 0 1 12 0v6l1.5 2h-15z"/><path d="M10 21.5h4" stroke-linecap="round"/></svg><span class="rd"></span></button>
+              <button class="tb-ic" data-act="support" type="button" aria-label="Support"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 14v-2a8 8 0 0 1 16 0v2"/><rect x="3" y="13" width="4" height="6" rx="1.5" fill="currentColor"/><rect x="17" y="13" width="4" height="6" rx="1.5" fill="currentColor"/><path d="M19 19c0 1.5-2 2.5-5 2.5"/></svg></button>
+            </div>
+            <div class="marquee rel">
+              <svg class="spk" viewBox="0 0 24 24" fill="#fff"><path d="M3 9.5h4l5-4v13l-5-4H3z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18 6a8.5 8.5 0 0 1 0 12" stroke="#fff" stroke-width="1.8" fill="none" stroke-linecap="round"/></svg>
+              <span style="overflow:hidden;flex:1"><span class="track">Gf***ty won <b>1,750.00</b> in Super Ace　　Bi***bu won <b>12,300.00</b> in Fortune Gems 3　　us***dH won <b>860.00</b> in Gates of Olympus　　Ma***07 won <b>3,480.00</b> in Mahjong Ways 2</span></span>
+            </div>
+          </div>
+          <div class="entries rel">
+            <div class="entry e1" data-act="bonus"><img src="https://77slot.com/assets/bonus_img-DvkVylzQ.webp" alt=""><span class="tx"><span class="t">BONUS</span><span class="s">CLAIM NOW</span></span></div>
+            <div class="entry e2" data-act="vip"><img src="https://77slot.com/assets/jackpot_img-B2sTy4cQ.webp" alt=""><span class="tx"><span class="t">VIP</span><span class="s">LEVEL UP</span></span></div>
+            <div class="entry e3" data-act="refer"><img src="https://77slot.com/assets/no_compression-C676W8_x.png" alt=""><span class="tx"><span class="t" style="font-size:11px">REFER</span><span class="s" style="font-size:8px">&amp; EARN</span></span></div>
+            <div class="entry e4" data-act="spin"><img src="https://77slot.com/assets/casino_img-WZbile8Y.webp" alt=""><span class="tx"><span class="t">SPIN</span><span class="s">FREE SPIN</span></span></div>
+          </div>
+          <div class="cats-wrap">
+            <div class="cats js-cats"></div>
+            <button class="cat-more js-more" type="button"><svg viewBox="0 0 24 24" fill="currentColor"><rect x="3" y="3" width="8" height="8" rx="2"/><rect x="13" y="3" width="8" height="8" rx="2"/><rect x="3" y="13" width="8" height="8" rx="2"/><rect x="13" y="13" width="8" height="8" rx="2"/></svg>More</button>
+          </div>
+        </div>
+        <div class="app-scroll">
+          <div class="js-lobby">
+            <div class="banner rel">
+              <div class="bn-view"><div class="bn-track">
+                <div class="bn-slide real full" style="background:#141226"><img class="bimg full" src="https://api.ph.dg58.com/api/v1/common/banners/BN50ef4e46bd6b/image/h5" alt="">
+                  <div class="bn-copy"><span class="k">FREE SPIN</span><b>Free <em>Spin</em></b><small>Easy Spin Easy 500₱ Win!</small><span class="go">View Details</span></div></div>
+                <div class="bn-slide real" style="background:linear-gradient(115deg,#8E0C34 0%,#C4164C 45%,#FF5A5F 100%)"><img class="bimg" src="https://api.ph.dg58.com/api/v1/common/banners/BN82599cc61333/image/h5" alt="">
+                  <div class="bn-copy"><span class="k">DAILY REBATE</span><b>Daily <em>Rebate</em></b><small>1% of Your Wager!</small><span class="go">Claim now</span></div></div>
+                <div class="bn-slide real" style="background:linear-gradient(115deg,#1B2A8F 0%,#3B4FE0 50%,#8E4DFF 100%)"><img class="bimg" src="https://api.ph.dg58.com/api/v1/common/banners/BNbc09683abc3d/image/h5" alt="">
+                  <div class="bn-copy"><span class="k">LEADERBOARD</span><b>Betting <em>leaderboard</em></b><small>Daily and weekly betting participation</small><span class="go">Claim now</span></div></div>
+              </div><div class="bn-dots"><i class="on"></i><i></i><i></i></div></div>
+            </div>
+            <div class="sec recent js-recent" style="display:none">
+              <div class="sec-hd"><h3>Recently Played</h3></div>
+              <div class="hs" data-grid="recent-small"></div>
+            </div>
+            <div class="sec">
+              <div class="sec-hd"><h3>Popular</h3><button class="view-all" data-act="viewall" type="button">View All</button></div>
+              <div class="g3" data-grid="home-popular"></div>
+            </div>
+            <div class="sec">
+              <div class="sec-hd"><h3>Featured Slot</h3><button class="view-all" data-act="viewall" type="button">View All</button></div>
+              <div class="g4" data-grid="home-featured"></div>
+            </div>
+            <button class="all-games" data-go="games" type="button">All Games</button>
+            <div class="foot">
+              <div class="brand"><img src="https://77slot.com/77slot.1.png" alt="77slot"></div>
+              <div class="lic">
+                <a href="https://www.pagcor.ph/regulatory/responsible-gaming.php" target="_blank" rel="noopener"><img src="https://nustargame.ph/assets/images/pagcor-new-4-ka8ss0iC.png" alt="PAGCOR" style="height:36px"></a>
+                <a href="https://npgh.ph/" target="_blank" rel="noopener"><img src="https://nustargame.ph/assets/images/pagcor-new-2-azSoEbv7.png" alt="NPGH - National Problem Gambling Helpline" style="height:36px"></a>
+              </div>
+              <div class="lic">
+                <a href="https://www.pagcor.ph/regulatory/responsible-gaming.php" target="_blank" rel="noopener"><img src="https://nustargame.ph/assets/images/pagcor-new-1-CAHqL734.png" alt="21 and above - Gambling can be addictive. Know when to stop." style="height:36px"></a>
+                <a href="mailto:RGD@pagcor.ph"><img src="https://nustargame.ph/assets/images/pagcor-new-5-C8-LXeUs.png" alt="RGD@pagcor.ph" style="height:36px"></a>
+              </div>
+              <div class="lic">
+                <img src="https://77slot.com/assets/footer-bridges-of-hope-DMsyke5S.png" alt="Bridges of Hope">
+                <img src="https://77slot.com/assets/footer-milestone-DNeaqh2h.png" alt="Milestone">
+                <img src="https://77slot.com/assets/footer-ga-pilipinas-BEYgor-W.png" alt="GA Pilipinas">
+              </div>
+              <div class="prov"></div>
+              <div class="foot-btns"><button data-act="terms" type="button">Terms of Service</button><button data-act="privacy" type="button">Privacy Policy</button></div>
+              <div class="foot-links"><a data-act="gamble">Gamble Aware</a><a data-act="aml">AML Policy</a><a data-act="responsible">Responsible</a><a data-act="faq">FAQ</a></div>
+              <div class="foot-sec"><h4>Events &amp; Promos</h4><div class="lk"><a data-act="bonus">Bonus</a> · <a data-act="promos">Promotion</a> · <a data-act="vip">VIP</a> · <a data-act="refer">Refer &amp; Earn</a></div></div>
+              <div class="foot-sec"><h4>Join Our Community</h4><div class="social"><a data-act="social" aria-label="Telegram"><svg viewBox="0 0 24 24"><path d="M21 4L3 11l5 2 2 6 3-4 5 4z" fill="currentColor"/></svg></a><a data-act="social" aria-label="Facebook"><svg viewBox="0 0 24 24"><path d="M14 8h3V4h-3c-2.8 0-4 1.8-4 4.5V11H7v4h3v6h4v-6h3l1-4h-4V9c0-.6.4-1 1-1z" fill="currentColor"/></svg></a><a data-act="social" aria-label="X"><svg viewBox="0 0 24 24"><path d="M4 4l16 16M20 4L4 20" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg></a><a data-act="social" aria-label="Instagram"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="3.6" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="17" cy="7" r="1.2" fill="currentColor"/></svg></a><a data-act="social" aria-label="YouTube"><svg viewBox="0 0 24 24"><rect x="2.5" y="6" width="19" height="12" rx="4" fill="currentColor"/><path d="M10 9.2l5 2.8-5 2.8z" fill="#F2F2F5"/></svg></a></div></div>
+              <div class="foot-sec"><h4>Supported Virtual Currency</h4><span class="rate"><i>₮</i>1 PHP = 0.0157 USDT</span></div>
+              <div class="about">77 SLOT is a SiGMA award-winning casino operator offering exciting fishing games, slots, and more. Proudly regulated by PAGCOR, we are committed to providing a safe, secure, and enjoyable gaming experience.</div>
+              <div class="age">21+ · Play responsibly · All Rights Reserved.</div>
+            </div>
+          </div>
+          <div class="js-catview" style="display:none">
+            <div class="sec">
+              <div class="chips js-chips"></div>
+              <div class="g3 js-grid"></div>
+              <div class="empty js-empty" style="display:none">Oops! There is no data yet!</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= 促销页 #/promos ================= -->
+      <section class="pg pg-promos" data-pg="promos">
+        <div class="pm-head">
+          <div class="balp light" data-act="cur"><img class="flag js-curimg" src="https://77slot.com/assets/ph-BDe2Rlx5.svg" alt=""><span class="amt"><strong class="js-amt">1,280.00</strong><small class="js-sub">≈ 20.10 USDT</small></span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg><button class="rf" data-act="refresh" type="button" aria-label="Refresh balance"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 11a8 8 0 0 0-14.5-4.5L4 8M4 4v4h4M4 13a8 8 0 0 0 14.5 4.5L20 16M20 20v-4h-4"/></svg></button><button class="addf" data-act="deposit" type="button" aria-label="Add funds"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg><b>+100%</b></button></div>
+        </div>
+        <div class="app-scroll">
+          <!-- 首充五档（现网 Promotion 页顶部） -->
+          <div class="f5"><div class="glow"></div><img class="coin" src="https://77slot.com/assets/no_compression-C676W8_x.png" alt=""><h3>FIRST 5<br><em>DEPOSITS</em></h3>
+            <div class="tiers"><div class="tier"><span class="n">1st</span><img src="https://77slot.com/assets/push_first_to_nth_recharge_1-DrlWxAvh.webp" alt=""><span class="p">+100%</span></div><div class="tier"><span class="n">2nd</span><img src="https://77slot.com/assets/push_first_to_nth_recharge_2-CgIMS_L4.webp" alt=""><span class="p">+10%</span></div><div class="tier"><span class="n">3rd</span><img src="https://77slot.com/assets/push_first_to_nth_recharge_3-wtMTpitF.webp" alt=""><span class="p">+5%</span></div><div class="tier"><span class="n">4th</span><img src="https://77slot.com/assets/push_first_to_nth_recharge_4-Cbn6QKzC.webp" alt=""><span class="p">+3%</span></div><div class="tier"><span class="n">5th</span><img src="https://77slot.com/assets/push_first_to_nth_recharge_5-CwhgJYuf.webp" alt=""><span class="p">+1%</span></div></div>
+            <button class="dep" data-act="deposit" type="button">Deposit</button>
+          </div>
+          <!-- 活动卡（现网 Promotion 列表，顺序和内容取现有活动配置） -->
+            <div class="pcard" data-act="promo"><div class="pcov real"><img class="cov" src="https://api.ph.dg58.com/api/v1/bonus/activities/ACT10002/cover/promoH5" alt=""><div class="t">119% Extra First 5 Deposits</div></div><div class="pdesc"><span>Each deposit earns you a higher bonus percentage and a higher maximum limit than the last.</span><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M9 5l7 7-7 7"/></svg></i></div></div>
+            <div class="pcard" data-act="promo"><div class="pcov real"><img class="cov" src="https://api.ph.dg58.com/api/v1/bonus/activities/ACT10005/cover/promoH5" alt=""><div class="t">Daily Rebate 1%</div></div><div class="pdesc"><span>Daily bets offer bonuses at a fixed rate.</span><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M9 5l7 7-7 7"/></svg></i></div></div>
+            <div class="pcard" data-act="promo"><div class="pcov real"><img class="cov" src="https://api.ph.dg58.com/api/v1/bonus/activities/ACT10006/cover/promoH5" alt=""><div class="t">Loss Rescue 30%</div></div><div class="pdesc"><span>New user Cashback on slot losses</span><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M9 5l7 7-7 7"/></svg></i></div></div>
+            <div class="pcard" data-act="promo"><div class="pcov real"><img class="cov" src="https://api.ph.dg58.com/api/v1/bonus/activities/ACT10007/cover/promoH5" alt=""><div class="t">Daily Login Bonus</div></div><div class="pdesc"><span>Daily rewards – don’t miss out!</span><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M9 5l7 7-7 7"/></svg></i></div></div>
+            <div class="pcard" data-act="promo"><div class="pcov real"><img class="cov" src="https://api.ph.dg58.com/api/v1/bonus/activities/ACT10009/cover/promoH5" alt=""><div class="t">Free Spin</div></div><div class="pdesc"><span>Easy Spin Easy Win 500 Win!</span><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M9 5l7 7-7 7"/></svg></i></div></div>
+          <div class="pm-end"></div>
+        </div>
+      </section>
+
+      <!-- ================= Account #/account（现网 Personal 页 + 现网侧边菜单入口；需登录） ================= -->
+      <section class="pg pg-account" data-pg="account">
+        <div class="app-scroll">
+          <div class="ac-hero">
+            <div class="ac-top"><div class="balp" data-act="cur"><img class="flag js-curimg" src="https://77slot.com/assets/ph-BDe2Rlx5.svg" alt=""><span class="amt"><strong class="js-amt">1,280.00</strong><small class="js-sub">≈ 20.10 USDT</small></span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg><button class="rf" data-act="refresh" type="button" aria-label="Refresh balance"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 11a8 8 0 0 0-14.5-4.5L4 8M4 4v4h4M4 13a8 8 0 0 0 14.5 4.5L20 16M20 20v-4h-4"/></svg></button><button class="addf" data-act="deposit" type="button" aria-label="Add funds"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg><b>+100%</b></button></div></div>
+            <div class="ac-me">
+              <div class="ac-av" data-act="avatar"><img src="https://77slot.com/avator/ab.webp" alt=""></div>
+              <div>
+                <div class="ac-name">player_8821<button type="button" data-act="editname" aria-label="Edit Username"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h4L19 9l-4-4L4 16z"/></svg></button></div>
+                <div class="ac-id"><img src="https://77slot.com/assets/ph-BDe2Rlx5.svg" alt=""><span data-act="copyid">ID:10482731<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h3"/></svg></span></div>
+              </div>
+            </div>
+          </div>
+          <a class="ac-vip" data-act="vip">
+            <div class="r1"><img src="https://77slot.com/assets/vip0-B2C78Zky.webp" alt="VIP 0"><svg class="cv" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M9 5l7 7-7 7"/></svg></div>
+            <div class="r2"><span><b>120.00</b> / 500.00 EXP</span><span>Need 380.00 EXP more to VIP 1</span></div>
+            <div class="bar"><i></i></div>
+          </a>
+          <div class="ac-money"><button class="dp" data-act="deposit" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"><path d="M4 7.5A2.5 2.5 0 0 1 6.5 5H17v3"/><rect x="3" y="8" width="18" height="12" rx="2.5"/><circle cx="16.5" cy="14" r="1.3" fill="currentColor"/></svg>Deposit<b>+100%</b></button><button class="wd" data-act="withdraw" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 4v11M7.5 10.5L12 15l4.5-4.5M5 20h14"/></svg>Withdrawal</button></div>
+          <div class="ac-card ac-quick">
+            <a data-go="account-info"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4-6 8-6s7 2 8 6"/></svg></i>Account</a>
+            <a data-act="security"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M9 12l2 2 4-4" stroke-linecap="round"/></svg></i>Security</a>
+            <a data-act="bets"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v10M9.5 9h3.8a1.7 1.7 0 0 1 0 3.4h-2.6a1.7 1.7 0 0 0 0 3.4h3.8"/></svg></i>Bets</a>
+            <a data-act="sessions"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg></i>Sessions</a>
+          </div>
+          <div class="ac-h">Statistics</div>
+          <div class="ac-card ac-stat"><div><small>Total Wins</small><b>12</b></div><div><small>Total Bets</small><b>86</b></div><div><small>Total Turnover</small><b>4,320.00</b></div></div>
+          <div class="ac-card ac-list" style="margin-top:12px">
+            <a data-act="refer"><img src="https://77slot.com/assets/refer-wjT3emQS.webp" alt=""><span>Refer &amp; Earn</span><svg class="cv" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M9 5l7 7-7 7"/></svg></a><a data-act="vip"><img src="https://77slot.com/assets/vip-QEq-PXAs.webp" alt=""><span>VIP</span><svg class="cv" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M9 5l7 7-7 7"/></svg></a><a data-act="promos"><img src="https://77slot.com/assets/promotion-BNCm-sKX.webp" alt=""><span>Promotion</span><svg class="cv" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M9 5l7 7-7 7"/></svg></a><a data-act="spin"><img src="https://77slot.com/assets/spin-CObTunQL.webp" alt=""><span>Spin</span><svg class="cv" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M9 5l7 7-7 7"/></svg></a>
+          </div>
+          <div class="ac-card ac-list">
+            <a data-act="favs"><span class="ic"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 20.5s-7.5-4.6-9.2-9.3C1.6 7.8 3.9 4.5 7.3 4.5c2 0 3.6 1.1 4.7 2.7 1.1-1.6 2.7-2.7 4.7-2.7 3.4 0 5.7 3.3 4.5 6.7-1.7 4.7-9.2 9.3-9.2 9.3z"/></svg></span><span>Favourites</span><svg class="cv" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M9 5l7 7-7 7"/></svg></a><a data-act="recent"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span><span>Recent</span><svg class="cv" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M9 5l7 7-7 7"/></svg></a><a data-act="compliance"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M6 3h9l4 4v14H6z"/><path d="M9 11h7M9 15h7" stroke-linecap="round"/></svg></span><span>Compliance Policy</span><svg class="cv" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M9 5l7 7-7 7"/></svg></a><a data-act="support"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 14v-2a8 8 0 0 1 16 0v2"/><rect x="3" y="13" width="4" height="6" rx="1.5" fill="currentColor"/><rect x="17" y="13" width="4" height="6" rx="1.5" fill="currentColor"/></svg></span><span>Live Support</span><svg class="cv" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M9 5l7 7-7 7"/></svg></a><a data-act="sitemap"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M3 6l6-2 6 2 6-2v14l-6 2-6-2-6 2z"/><path d="M9 4v14M15 6v14"/></svg></span><span>Sitemap</span><svg class="cv" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M9 5l7 7-7 7"/></svg></a><a data-act="app"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="6" y="2.5" width="12" height="19" rx="3"/><path d="M12 8v6M9.5 11.5L12 14l2.5-2.5"/></svg></span><span>WEBAPP</span><em>363K</em><svg class="cv" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M9 5l7 7-7 7"/></svg></a><a data-act="lang"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.7 3.8 5.7 3.8 9s-1.3 6.3-3.8 9c-2.5-2.7-3.8-5.7-3.8-9S9.5 5.7 12 3z"/></svg></span><span>Language</span><em>English</em><svg class="cv" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M9 5l7 7-7 7"/></svg></a>
+          </div>
+          <div class="ac-h">Most Played Games</div>
+          <div class="ac-hs" data-grid="acct-most"></div>
+          <div class="ac-h">Favourites<a data-act="favs">All</a></div>
+          <div class="js-favwrap"><div class="ac-hs" data-grid="acct-favs"></div><div class="ac-empty js-favempty">Oops! There is no data yet!</div></div>
+          <div class="ac-ver">Version : 1.0.0</div>
+        </div>
+      </section>
+
+      <!-- ================= Account › 账户信息 #/account-info（现网 verify?section=account：邮箱、手机、退出登录） ================= -->
+      <section class="pg pg-sub" data-pg="account-info">
+        <div class="sub-hd"><button type="button" data-act="back" aria-label="Back"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button><h3>Account</h3></div>
+        <div class="app-scroll">
+          <div class="info"><h4>Email</h4><p>Verify your email address is valid and accessible by you.</p><div class="row"><span>pla***@gmail.com</span><button class="ok" type="button">Verified</button></div></div>
+          <div class="info"><h4>Phone</h4><p>Verify your phone number and you can use the phone as your second login method.</p><div class="row"><span>Not Bound</span><button class="add" type="button" data-act="bindphone">Add</button></div></div>
+          <button class="logout" type="button" data-act="logout">Logout</button>
+        </div>
+      </section>
+
+      <!-- ================= 登录 #/login（按现网字段） ================= -->
+      <section class="pg pg-auth" data-pg="login">
+        <div class="au-top"><img src="https://77slot.com/77slot.1.png" alt="77slot"><button type="button" data-act="authclose" aria-label="Close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+        <div class="au-tabs"><a class="on" data-go="login">Sign In</a><a  data-go="register">Register<span class="au-badge">+145.00 Bonus</span></a></div>
+        <form class="au-body js-auth" autocomplete="off">
+          <div class="seg"><button class="on" type="button" data-by="phone">Phone</button><button type="button" data-by="email">Email</button></div>
+          <div class="js-by-phone"><div class="fld"><span class="cc"><img src="https://77slot.com/assets/ph-BDe2Rlx5.svg" alt="">+63</span><input type="tel" placeholder="Phone"></div><div class="fld"><input type="password" placeholder="Password"><button class="eye" type="button" data-eye aria-label="Show password"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/><path d="M4 4l16 16"/></svg></button></div></div>
+          <div class="js-by-email" style="display:none"><div class="fld"><input type="email" placeholder="Email"></div><div class="fld"><input type="password" placeholder="Password"><button class="eye" type="button" data-eye aria-label="Show password"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/><path d="M4 4l16 16"/></svg></button></div></div>
+          <a class="forgot" data-act="forgot">Forgot password?</a>
+          <button class="au-go" type="submit">Sign In</button>
+          <label class="agree"><input type="checkbox" checked><span>I have read and agree to the <a data-act="terms">Terms &amp; Conditions</a> and <a data-act="privacy">Privacy Policy</a> and confirm I am at least 21 years old.</span></label>
+          <button class="guest-btn" type="button" data-act="guestlogin">Guest<i>Last Used</i></button>
+          <div class="or">OR</div>
+          <div class="soc"><button type="button" data-act="tglogin" aria-label="Continue with Telegram"><svg viewBox="0 0 24 24" width="24" height="24"><circle cx="12" cy="12" r="11" fill="#2AA3E0"/><path d="M5.5 11.6l11-4.3c.5-.2 1 .1.8.9l-1.9 8.9c-.1.6-.5.8-1 .5l-2.8-2.1-1.4 1.3c-.2.2-.3.3-.6.3l.2-2.9 5.2-4.7c.2-.2 0-.3-.3-.1l-6.4 4-2.8-.9c-.6-.2-.6-.6.1-.9z" fill="#fff"/></svg></button><button type="button" data-act="gglogin" aria-label="Continue with Google"><svg viewBox="0 0 24 24" width="24" height="24"><path d="M21.6 12.2c0-.7-.1-1.4-.2-2H12v3.8h5.4a4.6 4.6 0 0 1-2 3v2.5h3.2c1.9-1.7 3-4.3 3-7.3z" fill="#4285F4"/><path d="M12 22c2.7 0 5-.9 6.6-2.4l-3.2-2.5c-.9.6-2 1-3.4 1-2.6 0-4.8-1.8-5.6-4.1H3.1v2.6A10 10 0 0 0 12 22z" fill="#34A853"/><path d="M6.4 14c-.2-.6-.3-1.3-.3-2s.1-1.4.3-2V7.4H3.1A10 10 0 0 0 2 12c0 1.6.4 3.1 1.1 4.6z" fill="#FBBC05"/><path d="M12 6c1.5 0 2.8.5 3.8 1.5l2.9-2.9A10 10 0 0 0 3.1 7.4L6.4 10C7.2 7.8 9.4 6 12 6z" fill="#EA4335"/></svg></button></div>
+        </form>
+        <div class="au-tip">21+ · Play responsibly</div>
+      </section>
+
+      <!-- ================= 注册 #/register（按现网字段） ================= -->
+      <section class="pg pg-auth" data-pg="register">
+        <div class="au-top"><img src="https://77slot.com/77slot.1.png" alt="77slot"><button type="button" data-act="authclose" aria-label="Close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+        <div class="au-tabs"><a  data-go="login">Sign In</a><a class="on" data-go="register">Register<span class="au-badge">+145.00 Bonus</span></a></div>
+        <form class="au-body js-auth" autocomplete="off">
+          <div class="seg"><button class="on" type="button" data-by="phone">Phone</button><button type="button" data-by="email">Email</button></div>
+          <div class="js-by-phone"><div class="fld"><span class="cc"><img src="https://77slot.com/assets/ph-BDe2Rlx5.svg" alt="">+63</span><input type="tel" placeholder="Phone"></div><div class="fld"><input type="password" placeholder="Password"><button class="eye" type="button" data-eye aria-label="Show password"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/><path d="M4 4l16 16"/></svg></button></div></div>
+          <div class="js-by-email" style="display:none"><div class="fld"><input type="email" placeholder="Email"></div><div class="fld"><input type="password" placeholder="Password"><button class="eye" type="button" data-eye aria-label="Show password"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/><path d="M4 4l16 16"/></svg></button></div><div class="fld country"><label>Country</label><span><img src="https://77slot.com/assets/ph-BDe2Rlx5.svg" alt="">Philippines</span><em>+63</em></div></div>
+          <button class="ref" type="button" data-ref>Referral Code (Optional)<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 9l6 6 6-6"/></svg></button><div class="fld js-refbox" style="display:none"><input type="text" placeholder="Referral Code"></div>
+          <button class="au-go" type="submit">Register<span class="au-badge">+145.00 Bonus</span></button>
+          <label class="agree"><input type="checkbox" checked><span>I have read and agree to the <a data-act="terms">Terms &amp; Conditions</a> and <a data-act="privacy">Privacy Policy</a> and confirm I am at least 21 years old.</span></label>
+          <div class="or">OR</div>
+          <div class="soc"><button type="button" data-act="tglogin" aria-label="Continue with Telegram"><svg viewBox="0 0 24 24" width="24" height="24"><circle cx="12" cy="12" r="11" fill="#2AA3E0"/><path d="M5.5 11.6l11-4.3c.5-.2 1 .1.8.9l-1.9 8.9c-.1.6-.5.8-1 .5l-2.8-2.1-1.4 1.3c-.2.2-.3.3-.6.3l.2-2.9 5.2-4.7c.2-.2 0-.3-.3-.1l-6.4 4-2.8-.9c-.6-.2-.6-.6.1-.9z" fill="#fff"/></svg></button><button type="button" data-act="gglogin" aria-label="Continue with Google"><svg viewBox="0 0 24 24" width="24" height="24"><path d="M21.6 12.2c0-.7-.1-1.4-.2-2H12v3.8h5.4a4.6 4.6 0 0 1-2 3v2.5h3.2c1.9-1.7 3-4.3 3-7.3z" fill="#4285F4"/><path d="M12 22c2.7 0 5-.9 6.6-2.4l-3.2-2.5c-.9.6-2 1-3.4 1-2.6 0-4.8-1.8-5.6-4.1H3.1v2.6A10 10 0 0 0 12 22z" fill="#34A853"/><path d="M6.4 14c-.2-.6-.3-1.3-.3-2s.1-1.4.3-2V7.4H3.1A10 10 0 0 0 2 12c0 1.6.4 3.1 1.1 4.6z" fill="#FBBC05"/><path d="M12 6c1.5 0 2.8.5 3.8 1.5l2.9-2.9A10 10 0 0 0 3.1 7.4L6.4 10C7.2 7.8 9.4 6 12 6z" fill="#EA4335"/></svg></button></div>
+        </form>
+        <div class="au-tip">21+ · Play responsibly</div>
+      </section>
+
+      <!-- ================= 钱包 #/deposit #/withdraw（需登录；样式照参考站，字段和数据照现网 Wallet） ================= -->
+      <section class="pg pg-sub pg-wallet" data-pg="deposit" id="wallet">
+        <div class="sub-hd"><button type="button" data-act="back" aria-label="Back"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button><h3>Wallet</h3><button class="hist" type="button" data-act="history"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><rect x="4" y="4" width="16" height="16" rx="2"/><path d="M8 9h8M8 13h8M8 17h5"/></svg>History</button></div>
+        <div class="app-scroll">
+          <div class="wl-bal">
+            <div class="lb">Total Balance (₱)<button type="button" data-act="wrefresh" aria-label="Refresh balance"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 11a8 8 0 0 0-14.5-4.5L4 8M4 4v4h4M4 13a8 8 0 0 0 14.5 4.5L20 16M20 20v-4h-4"/></svg></button></div>
+            <div class="v"><b>1,280.00</b><small>≈ 20.10 USDT</small></div>
+          </div>
+          <div class="wl-part">
+            <div class="wl-tabs"><button type="button" data-wtab="deposit">Deposit</button><button type="button" data-wtab="withdraw">Withdrawal</button></div>
+            <!-- 充值 -->
+            <div class="wl-body js-dep">
+              <div class="wl-sub"><button type="button" class="on" data-wcur="PHP"><img src="https://77slot.com/assets/ph-BDe2Rlx5.svg" alt="">PHP</button><button type="button" data-wcur="USDC"><img src="https://77slot.com/assets/usdc-WuGJZv5T.svg" alt="">USDC<i>+100%</i></button></div>
+              <div class="wl-h">Deposit Bonus</div>
+              <div class="ftd"><div><b>FTD 1st Get <em>100%</em></b><span>A single deposit of ≥ 300.00 activates loss compensation.</span></div><button type="button" data-act="ftdmore">1 More</button></div>
+              <table class="ftd-t js-ftdt" style="display:none"><thead><tr><th>Deposit Amount</th><th>Rebate Ratio</th></tr></thead><tbody><tr><td>100-199</td><td>100%</td></tr><tr><td>300-999</td><td>50%</td></tr><tr><td>1,000-4,999</td><td>30%</td></tr><tr><td>5,000-9,999</td><td>20%</td></tr><tr><td>10,000-29,999</td><td>10%</td></tr></tbody></table>
+              <div class="js-php">
+                <div class="wl-h">Deposit Method</div>
+                <div class="pms js-dpm"></div>
+                <div class="js-chanwrap"><div class="wl-h">Channel<small class="js-chanrange"></small></div><div class="chans js-chans"></div></div>
+                <div class="wl-h">Deposit Amount</div>
+                <div class="amts js-damts"></div>
+                <div class="amt-in"><input type="text" inputmode="numeric" class="js-damt" placeholder=""><span class="unit">PHP</span></div>
+              </div>
+              <div class="js-usdc" style="display:none">
+                <div class="wl-h">Select network</div>
+                <div class="nets js-nets"></div>
+                <div class="wl-h">Deposit Amount</div>
+                <div class="amts js-uamts"></div>
+                <div class="hint">Minimum deposit: 0.10 USDC. Transfers below this amount are not credited or refunded.</div>
+                <div class="wl-h">Deposit address</div>
+                <div class="addr"><div class="qr"><svg viewBox="0 0 21 21" shape-rendering="crispEdges"><path fill="#303133" d="M0 0h7v7H0zM1 1v5h5V1zM2 2h3v3H2zM14 0h7v7h-7zM15 1v5h5V1zM16 2h3v3h-3zM0 14h7v7H0zM1 15v5h5v-5zM2 16h3v3H2zM8 0h1v1H8zM10 0h2v1h-2zM9 2h2v1H9zM8 4h1v2H8zM10 4h3v1h-3zM12 6h1v2h-1zM8 8h3v1H8zM0 8h2v1H0zM3 8h2v2H3zM14 8h2v1h-2zM17 8h4v1h-4zM9 10h2v2H9zM13 10h1v3h-1zM15 10h3v1h-3zM19 10h2v2h-2zM0 11h1v2H0zM2 12h4v1H2zM16 12h2v2h-2zM8 13h3v1H8zM14 14h1v3h-1zM9 15h2v1H9zM16 15h3v1h-3zM20 15h1v3h-1zM8 17h2v2H8zM11 17h2v1h-2zM16 17h2v2h-2zM12 19h3v2h-3zM18 19h1v2h-1zM9 20h2v1H9z"/></svg></div><div><code>0x0000a1b2c3d4e5f6a7b8c9d0e1f2a3b4c5d6e7f8</code><button type="button" data-act="copyaddr">Copy address</button></div></div>
+                <div class="hint warn js-netwarn"></div>
+              </div>
+            </div>
+            <!-- 提现 -->
+            <div class="wl-body js-wd" style="display:none">
+              <div class="wl-h">Withdrawal To</div>
+              <div class="pms js-wpm"></div>
+              <div class="wl-h">Withdrawal Amount<small class="js-avail">Available: 1,280.00</small></div>
+              <div class="amts js-wamts"></div>
+              <div class="amt-in"><input type="text" inputmode="numeric" class="js-wamt" placeholder="Enter Amount 100 - 50000"><span class="unit">PHP</span><button class="max" type="button" data-act="wmax">Max</button></div>
+              <div class="wl-h">Withdrawal info</div>
+              <div class="wfld"><span>+63</span><input type="tel" class="js-wphone" placeholder="09xxxxxxxxx"></div>
+              <div class="wfld"><input type="text" class="js-wname" placeholder="Juan Dela Cruz"></div>
+              <div class="hint">Expected to be completed in 1 to 30 minutes.</div>
+              <button class="wl-go js-wgo" type="button" disabled>Submit Withdrawal</button>
+            </div>
+          </div>
+        </div>
+        <div class="wl-bar js-dbar"><div class="row">Total(₱):<b class="js-dtotal">0</b><span class="rw js-drw">Rewards</span></div><button class="wl-go js-dgo" type="button" disabled>Continue</button></div>
+      </section>
+
+      <!-- ================= 游戏页 #/games（现网 Casino 页结构） ================= -->
+      <section class="pg pg-games" data-pg="games">
+        <div class="app-head">
+          <div class="dl-bar"><button class="x" data-x="dl" type="button" aria-label="Close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M7 7l10 10M17 7L7 17"/></svg></button><img src="https://77slot.com/pwa-icon-v2-192x192.png" alt=""><span>Download The APP</span><button class="go" data-act="app" type="button">APP</button></div>
+          <div class="topbar rel">
+            <div class="deco"></div>
+            <div class="tb-row js-guest">
+              <button class="btn-reglogin" data-act="reglogin" type="button">Register / Login</button>
+              <div class="tb-sp"></div>
+              <button class="tb-ic" data-act="search" type="button" aria-label="Search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg></button>
+              <button class="tb-ic" data-act="notice" type="button" aria-label="Notifications"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"><path d="M6 17V11a6 6 0 0 1 12 0v6l1.5 2h-15z"/><path d="M10 21.5h4" stroke-linecap="round"/></svg></button>
+              <button class="tb-ic" data-act="support" type="button" aria-label="Support"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 14v-2a8 8 0 0 1 16 0v2"/><rect x="3" y="13" width="4" height="6" rx="1.5" fill="currentColor"/><rect x="17" y="13" width="4" height="6" rx="1.5" fill="currentColor"/><path d="M19 19c0 1.5-2 2.5-5 2.5"/></svg></button>
+            </div>
+            <div class="tb-row js-user" style="display:none">
+              <div class="balp" data-act="cur"><img class="flag js-curimg" src="https://77slot.com/assets/ph-BDe2Rlx5.svg" alt=""><span class="amt"><strong class="js-amt">1,280.00</strong><small class="js-sub">≈ 20.10 USDT</small></span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg><button class="rf" data-act="refresh" type="button" aria-label="Refresh balance"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 11a8 8 0 0 0-14.5-4.5L4 8M4 4v4h4M4 13a8 8 0 0 0 14.5 4.5L20 16M20 20v-4h-4"/></svg></button><button class="addf" data-act="deposit" type="button" aria-label="Add funds"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg><b>+100%</b></button></div>
+              <div class="tb-sp"></div>
+              <button class="tb-ic" data-act="search" type="button" aria-label="Search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg></button>
+              <button class="tb-ic" data-act="notice" type="button" aria-label="Notifications"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"><path d="M6 17V11a6 6 0 0 1 12 0v6l1.5 2h-15z"/><path d="M10 21.5h4" stroke-linecap="round"/></svg><span class="rd"></span></button>
+              <button class="tb-ic" data-act="support" type="button" aria-label="Support"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 14v-2a8 8 0 0 1 16 0v2"/><rect x="3" y="13" width="4" height="6" rx="1.5" fill="currentColor"/><rect x="17" y="13" width="4" height="6" rx="1.5" fill="currentColor"/><path d="M19 19c0 1.5-2 2.5-5 2.5"/></svg></button>
+            </div>
+            <div class="marquee rel">
+              <svg class="spk" viewBox="0 0 24 24" fill="#fff"><path d="M3 9.5h4l5-4v13l-5-4H3z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18 6a8.5 8.5 0 0 1 0 12" stroke="#fff" stroke-width="1.8" fill="none" stroke-linecap="round"/></svg>
+              <span style="overflow:hidden;flex:1"><span class="track">Gf***ty won <b>1,750.00</b> in Super Ace　　Bi***bu won <b>12,300.00</b> in Fortune Gems 3　　us***dH won <b>860.00</b> in Gates of Olympus　　Ma***07 won <b>3,480.00</b> in Mahjong Ways 2</span></span>
+            </div>
+          </div>
+          <div class="cats-wrap">
+            <div class="cats js-cats"></div>
+            <button class="cat-more js-more" type="button"><svg viewBox="0 0 24 24" fill="currentColor"><rect x="3" y="3" width="8" height="8" rx="2"/><rect x="13" y="3" width="8" height="8" rx="2"/><rect x="3" y="13" width="8" height="8" rx="2"/><rect x="13" y="13" width="8" height="8" rx="2"/></svg>More</button>
+          </div>
+        </div>
+        <div class="app-scroll">
+          <div class="g-search"><label class="ipt"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg><input type="text" placeholder="Search Game"></label><button class="rec js-rec" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>Recent</button></div>
+          <div class="js-lobby">
+            <div class="banner rel">
+              <div class="bn-view"><div class="bn-track">
+                <div class="bn-slide real full" style="background:#1A1030"><img class="bimg full" src="https://api.ph.dg58.com/api/v1/common/banners/BN063b31eb7884/image/h5" alt="">
+                  <div class="bn-copy"><span class="k">SLOT REBATE</span><b>1% <em>Rebate</em></b><small>Wager ₱100 today, and get ₱1 back tomorrow.</small><span class="go">Join now!</span></div></div>
+              </div><div class="bn-dots"><i class="on"></i></div></div>
+            </div>
+            <div class="sec">
+              <div class="sec-hd"><h3>Popular</h3><button class="view-all" data-act="viewall" type="button">View All</button></div>
+              <div class="g3" data-grid="games-popular"></div>
+            </div>
+            <div class="sec">
+              <div class="sec-hd"><h3>Hold &amp; Win</h3><span class="cnt">52</span><button class="view-all" data-act="viewall" type="button">View All</button></div>
+              <div class="g4" data-grid="games-hold"></div>
+            </div>
+            <div class="sec">
+              <div class="sec-hd"><h3>Feature Buyin</h3><span class="cnt">248</span><button class="view-all" data-act="viewall" type="button">View All</button></div>
+              <div class="g4" data-grid="games-buy"></div>
+            </div>
+            <div class="sec">
+              <div class="sec-hd"><h3>Featured Slot</h3><span class="cnt">40</span><button class="view-all" data-act="viewall" type="button">View All</button></div>
+              <div class="g4" data-grid="games-featured"></div>
+            </div>
+            <div class="sec">
+              <div class="sec-hd"><h3>Ranking &amp; Latest round</h3></div>
+              <div class="rank" style="margin-top:0">
+                <div class="rank-tabs js-ranktabs"><button class="on" type="button">All Bets</button><button type="button">High Rollers</button><button type="button">Betting Rank Jackpot (Daily)</button><button type="button">Weekly Points Tournament</button></div>
+                <table><thead><tr><th>Rank</th><th>Player</th><th>Bonus</th></tr></thead><tbody class="js-rankbody"></tbody></table>
+                <div class="rank-go" data-act="rank">Go to Weekly Points Tournament <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M9 5l7 7-7 7"/></svg></div>
+              </div>
+            </div>
+            <div class="foot">
+              <div class="brand"><img src="https://77slot.com/77slot.1.png" alt="77slot"></div>
+              <div class="lic">
+                <a href="https://www.pagcor.ph/regulatory/responsible-gaming.php" target="_blank" rel="noopener"><img src="https://nustargame.ph/assets/images/pagcor-new-4-ka8ss0iC.png" alt="PAGCOR" style="height:36px"></a>
+                <a href="https://npgh.ph/" target="_blank" rel="noopener"><img src="https://nustargame.ph/assets/images/pagcor-new-2-azSoEbv7.png" alt="NPGH - National Problem Gambling Helpline" style="height:36px"></a>
+              </div>
+              <div class="lic">
+                <a href="https://www.pagcor.ph/regulatory/responsible-gaming.php" target="_blank" rel="noopener"><img src="https://nustargame.ph/assets/images/pagcor-new-1-CAHqL734.png" alt="21 and above - Gambling can be addictive. Know when to stop." style="height:36px"></a>
+                <a href="mailto:RGD@pagcor.ph"><img src="https://nustargame.ph/assets/images/pagcor-new-5-C8-LXeUs.png" alt="RGD@pagcor.ph" style="height:36px"></a>
+              </div>
+              <div class="lic">
+                <img src="https://77slot.com/assets/footer-bridges-of-hope-DMsyke5S.png" alt="Bridges of Hope">
+                <img src="https://77slot.com/assets/footer-milestone-DNeaqh2h.png" alt="Milestone">
+                <img src="https://77slot.com/assets/footer-ga-pilipinas-BEYgor-W.png" alt="GA Pilipinas">
+              </div>
+              <div class="prov"></div>
+              <div class="foot-btns"><button data-act="terms" type="button">Terms of Service</button><button data-act="privacy" type="button">Privacy Policy</button></div>
+              <div class="foot-links"><a data-act="gamble">Gamble Aware</a><a data-act="aml">AML Policy</a><a data-act="responsible">Responsible</a><a data-act="faq">FAQ</a></div>
+              <div class="foot-sec"><h4>Events &amp; Promos</h4><div class="lk"><a data-act="bonus">Bonus</a> · <a data-act="promos">Promotion</a> · <a data-act="vip">VIP</a> · <a data-act="refer">Refer &amp; Earn</a></div></div>
+              <div class="foot-sec"><h4>Join Our Community</h4><div class="social"><a data-act="social" aria-label="Telegram"><svg viewBox="0 0 24 24"><path d="M21 4L3 11l5 2 2 6 3-4 5 4z" fill="currentColor"/></svg></a><a data-act="social" aria-label="Facebook"><svg viewBox="0 0 24 24"><path d="M14 8h3V4h-3c-2.8 0-4 1.8-4 4.5V11H7v4h3v6h4v-6h3l1-4h-4V9c0-.6.4-1 1-1z" fill="currentColor"/></svg></a><a data-act="social" aria-label="X"><svg viewBox="0 0 24 24"><path d="M4 4l16 16M20 4L4 20" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg></a><a data-act="social" aria-label="Instagram"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="3.6" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="17" cy="7" r="1.2" fill="currentColor"/></svg></a><a data-act="social" aria-label="YouTube"><svg viewBox="0 0 24 24"><rect x="2.5" y="6" width="19" height="12" rx="4" fill="currentColor"/><path d="M10 9.2l5 2.8-5 2.8z" fill="#F2F2F5"/></svg></a></div></div>
+              <div class="foot-sec"><h4>Supported Virtual Currency</h4><span class="rate"><i>₮</i>1 PHP = 0.0157 USDT</span></div>
+              <div class="about">77 SLOT is a SiGMA award-winning casino operator offering exciting fishing games, slots, and more. Proudly regulated by PAGCOR, we are committed to providing a safe, secure, and enjoyable gaming experience.</div>
+              <div class="age">21+ · Play responsibly · All Rights Reserved.</div>
+            </div>
+          </div>
+          <div class="js-catview" style="display:none">
+            <div class="sec">
+              <div class="sec-hd js-rechd" style="display:none"><h3>Recent</h3></div>
+              <div class="chips js-chips"></div>
+              <div class="g3 js-grid"></div>
+              <div class="empty js-empty" style="display:none">Oops! There is no data yet!</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+        <!-- 厂商全部：底部抽屉 -->
+        <div class="sheet-mask" id="sheetMask">
+          <div class="sheet" id="sheet">
+            <div class="sheet-hd"><h3>Providers</h3><button id="sheetClose" type="button" aria-label="Close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+            <div class="pgrid" id="pgrid"></div>
+          </div>
+        </div>
+
+        <!-- 选择币种（现网 Select Currency） -->
+        <div class="sheet-mask" id="curMask">
+          <div class="sheet">
+            <div class="sheet-hd"><h3 style="text-align:center">Select Currency</h3><button id="curClose" type="button" aria-label="Close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+            <div class="cur-row on" data-cur="PHP"><img src="https://77slot.com/assets/ph-BDe2Rlx5.svg" alt=""><span>PHP</span><em>1,280.00</em></div>
+            <div class="cur-row" data-cur="USDT"><img src="https://77slot.com/assets/usdt-DTY3iVeE.svg" alt=""><span>USDT</span><em>≈ 20.10</em></div>
+          </div>
+        </div>
+
+        <!-- 右侧悬浮活动入口（可关闭） -->
+        <button class="float-act" data-act="rank" type="button"><img src="https://77slot.com/assets/jackpot_img-B2sTy4cQ.webp" alt=""><b>RANK</b><span class="fx" data-x="float">×</span></button>
+
+        <!-- FAQ 页（页脚 FAQ 进入，通用文案写死） -->
+        <div class="faq-page" id="faqPage">
+          <div class="faq-hd"><button id="faqBack" type="button" aria-label="Back"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button><h3>FAQ</h3><span></span></div>
+          <div class="faq-body"><h4>About 77slot</h4><details><summary>Who we are</summary><p>77slot is an online gaming platform built for Filipino players, with slots, fishing, crash and table games in a safe and fair environment.</p></details><details><summary>Safety &amp; fair play</summary><p>Your account and transactions are protected with encryption. Games come from licensed providers, and responsible gaming tools are built in.</p></details><details><summary>Contact &amp; support</summary><p>Our support team is available 24/7 through in-app live chat.</p></details><h4>FAQ</h4><details><summary>Is 77slot safe and legit?</summary><p>Yes. 77slot is regulated by PAGCOR and committed to fair and responsible gaming.</p></details><details><summary>How do I deposit and withdraw?</summary><p>Go to Wallet, choose Deposit or Withdraw, pick a payment method, enter the amount and confirm.</p></details><details><summary>Why do I need to verify my account?</summary><p>Verification keeps your account secure and may be required before larger withdrawals. Limits depend on the payment method.</p></details><details><summary>Can I win real money?</summary><p>Yes. Winnings go to your balance and can be withdrawn.</p></details><h4>Slots Guide</h4><details><summary>What is RTP?</summary><p>RTP (Return to Player) is the share of all bets a game pays back over time. A higher RTP means better long-term returns.</p></details><details><summary>Bankroll management</summary><p>Set a budget before you play and never chase losses.</p></details><h4>Responsible Gaming</h4><details><summary>Play responsibly</summary><p>You must be 21 or older to play. If gaming stops being fun, take a break or contact the National Problem Gambling Helpline (NPGH).</p></details></div>
+        </div>
+
+        <!-- 首页营销弹窗（现网 home_popup，按现有弹窗队列规则；图为现网后台配置） -->
+        <div class="pop-mask" id="popMask">
+          <div class="pimg" data-act="popgo"><img src="https://api.ph.dg58.com/api/v1/common/banners/BN601d1b3852b5/image/h5" alt=""></div>
+          <label><input type="checkbox" id="popToday">Don't Show Today</label>
+          <button class="px" type="button" id="popClose" aria-label="Close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+        </div>
+
+        <div class="toast" id="toast"></div>
+
+        <!-- 底部导航 -->
+        <div class="tabbar" id="tabbar">
+          <button class="tbi" data-tab2="home" type="button"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M10.6 3.6a2.2 2.2 0 0 1 2.8 0l7 5.8c.4.4.6.9.6 1.4V19a2 2 0 0 1-2 2h-4v-5.5a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1V21H5a2 2 0 0 1-2-2v-8.2c0-.5.2-1 .6-1.4z"/></svg>Home</button>
+          <button class="tbi" data-tab2="promos" type="button"><svg viewBox="0 0 24 24" fill="currentColor"><rect x="2.5" y="8" width="19" height="4.5" rx="1.2"/><path d="M4 13.8h7.2V21H5.5A1.5 1.5 0 0 1 4 19.5zM12.8 13.8H20v5.7a1.5 1.5 0 0 1-1.5 1.5h-5.7z"/><path d="M12 8C10.5 4.5 6.5 3.6 6.5 6.2 6.5 7.6 9 8 12 8zm0 0c1.5-3.5 5.5-4.4 5.5-1.8C17.5 7.6 15 8 12 8z" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>Promos</button>
+          <button class="tbi mid" data-tab2="deposit" type="button"><span class="ring"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"><path d="M4 7.5A2.5 2.5 0 0 1 6.5 5H17v3"/><rect x="3" y="8" width="18" height="12" rx="2.5"/><circle cx="16.5" cy="14" r="1.3" fill="currentColor"/></svg></span>Deposit</button>
+          <button class="tbi" data-tab2="games" type="button"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 6h10a5 5 0 0 1 4.9 6l-1 4.6a2.6 2.6 0 0 1-4.5 1.2L14.6 16H9.4l-1.8 1.8a2.6 2.6 0 0 1-4.5-1.2l-1-4.6A5 5 0 0 1 7 6z"/><path d="M7.5 9.5v4M5.5 11.5h4" stroke="#fff" stroke-width="1.6" stroke-linecap="round"/><circle cx="16" cy="10.3" r="1.1" fill="#fff"/><circle cx="17.8" cy="12.7" r="1.1" fill="#fff"/></svg>Games</button>
+          <button class="tbi" data-tab2="account" type="button"><svg viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="7.8" r="4.3"/><path d="M3.5 20.2c.7-4.6 4.2-6.7 8.5-6.7s7.8 2.1 8.5 6.7a1 1 0 0 1-1 1.1h-15a1 1 0 0 1-1-1.1z"/></svg>Account</button>
+        </div>
+
+</div>
+<script>
+(function(){
+  function $(id){ return document.getElementById(id); }
+  function qa(root,sel){ return Array.prototype.slice.call(root.querySelectorAll(sel)); }
+  function esc(t){ return String(t).replace(/[&<>"]/g,function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]; }); }
+  var app=$('app');
+  /* 等比：375 稿，480 封顶 */
+  function fit(){ var w=Math.min(window.innerWidth,480); document.documentElement.style.setProperty('--z',w/375); document.documentElement.style.setProperty('--vh',window.innerHeight+'px'); }
+  fit(); window.addEventListener('resize',fit);
+
+  /* 登录状态：存浏览器；?user 直接登录 */
+  if(/[?&]user\b/.test(location.search)||/user/.test(location.hash)) sessionStorage.setItem('logged','1');
+  function logged(){ return sessionStorage.getItem('logged')==='1'; }
+
+  /* 示例数据：封面、名称、厂商取自现网（正式取现有接口） */
+  var IMG='https://77slot.com/game-assets/';
+  var GAMES=[['tada-6/TADA-6_40049.jpg','Super Ace','JILI','HOT'],['tada-6/TADA-6_40300.jpg','Fortune Gems 3','JILI',''],['pg-6/PG-6_74.jpg','Mahjong Ways 2','PG','NEW'],['pg-6/PG-6_126.jpg','Fortune Tiger','PG',''],['pp-6/PP-6_20001.jpg','Gates of Olympus','PP',''],['pg-6/PG-6_135.jpg','Wild Bounty Showdown','PG','HOT'],
+    ['pp-6/PP-6_20005.jpg','Sweet Bonanza 1000','PP',''],['pg-6/PG-6_89.jpg','Lucky Neko','PG',''],['tada-6/TADA-6_40051.jpg','Money Coming','JILI',''],['hacksaw-6/HACKSAW-6_31309.jpg','Le Bandit','HACKSAW','NEW'],['tada-6/TADA-6_40077.jpg','Boxing King','JILI',''],['pp-6/PP-6_20009.jpg','Sugar Rush 1000','PP',''],
+    ['jdb-6/JDB-6_70013.jpg','KONG','JDB',''],['fc-6/FC-6_122018.jpg','Night Market','FC',''],['pg-6/PG-6_87.jpg','Treasures of Aztec','PG',''],['3oaks-6/3OAKS-6_160004.jpg','Sun of Egypt 4','3OAKS',''],['tada-6/TADA-6_40258.jpg','Devil Fire 2','JILI',''],['pp-6/PP-6_20121.jpg','Wolf Gold','PP','']];
+  var PIMG='https://img.77slot.com/providers/';
+  var TABV=[['PG','pgsoft/logo-58d5521bf892cccd.png'],['tada','tada/logo-02d11f842e146092.png'],['JILI','jili/logo-55a26374f15fc5fe.png'],['Spribe','spribe/logo-d7439c0f550dd889.png'],['InOut','inout/logo-2625efc6f41d0662.png'],['3 Oaks','3oaks/logo-57481898ab01e142.png']];
+  var ALLV=TABV.concat([['bg','bg/logo-7ac54abbbd46a243.png'],['cq9','cq9/logo-a94aa1160717565d.png'],['evoplay','evoplay/logo-99bb83884b6bc7fc.png'],['fachai','fachai/logo-e2e73a2472511646.png'],['habanero','habanero/logo-4997f0a866d9db33.png'],['hacksaw','hacksaw/logo-b16489690c0873c0.png'],['jdb','jdb/logo-c8268cfefe816a0b.png'],['ka','ka/logo-68eaadb17c5b71bf.png'],['nolimitcity','nolimitcity/logo-f0d6adc598783525.png'],['playson','playson/logo-39d3c3586d415599.webp'],['popiplay','popiplay/logo-a7bf1855dc3bc3c7.png'],['popok','popok/logo-071d1585ed7959c2.png'],['pragmatic','pragmatic/logo-a8b6987fee11f6e7.png'],['rubyplay','rubyplay/logo-71d5084101a75621.webp'],['wg','wg/logo-16e22096820764d1.png'],['yono','yono/logo-2912ebe5764e2f3a.png']]);
+  /* Logo 色调：现网 Logo 是深色主题版，白字部分在浅底上看不见。mono = 纯白字压深；inv = 白字转深、彩色保留；dk / dk2 = 浅色 Logo 加深；其余原图 */
+  var CHIPS=['All','Slot','Fishing','Crash','Mini Game','Table Game','Scratch-Offs'];
+  var TONE={'PG':'mono','Spribe':'mono','bg':'mono','hacksaw':'mono','InOut':'inv','3 Oaks':'inv','fachai':'inv','habanero':'inv','evoplay':'inv','pragmatic':'inv','yono':'inv','JILI':'dk','cq9':'dk','nolimitcity':'dk','rubyplay':'dk2'};
+  function tone(n){ return TONE[n]?' '+TONE[n]:''; }
+  var S3='https://s3uscmpl.eaglepop.us/', NW='https://www.newportepicworld.com/library/Game%20icons/JILI/JL_';
+  function g(v,arr){ return arr.map(function(a){ return [a[0],a[1],v,'']; }); }
+  /* 各厂商游戏：取自现网该厂商列表前几个（正式走现有接口） */
+  var VG={
+    'PG':g('PG',[['pg-6/PG-6_87.jpg','Treasures of Aztec'],['pg-6/PG-6_135.jpg','Wild Bounty Showdown'],['pg-6/PG-6_89.jpg','Lucky Neko'],['pg-6/PG-6_1451122.jpg','Dragon Hatch 2'],['pg-6/PG-6_126.jpg','Fortune Tiger'],['pg-6/PG-6_74.jpg','Mahjong Ways 2'],['pg-6/PG-6_104.jpg','Wild Bandito'],['pg-6/PG-6_1543462.jpg','Fortune Rabbit']]),
+    'tada':g('tada',[['tada-6/TADA-6_40523.jpg','Fortune Coins'],['tada-6/TADA-6_40696.jpg','Fortune Garuda 500'],['tada-6/TADA-6_40258.jpg','Devil Fire 2'],['tada-6/TADA-6_40300.jpg','Fortune Gems 3'],['tada-6/TADA-6_40049.jpg','Super Ace'],['tada-6/TADA-6_40051.jpg','Money Coming'],['tada-6/TADA-6_40198.jpg','Sweet Land'],['tada-6/TADA-6_40461.jpg','Pirate Queen 2']]),
+    'JILI':g('JILI',[[NW+'Fortune%20Coins%20400x400_GameID523_en-US.png','Fortune Coins'],[NW+'Fortune%20Gems%203%20400x400_GameID300_en-US.png','Fortune Gems 3'],[NW+'Sweet%20Land%20400x400_GameID198_en-US.png','Sweet Land'],[NW+'Pirate%20Queen%202%20400x400_GameID461_en-US.png','Pirate Queen 2'],[NW+'Golden%20Empire%202%20400x400_GameID424_en-US.png','Golden Empire 2'],[NW+'Fortune%20Gems%20400x400_GameID109_en-US.png','Fortune Gems'],[NW+'Fortune%20Gems%202%20400x400_GameID223_en-US.png','Fortune Gems 2'],[NW+'Golden%20Empire%20400x400_GameID103_en-US.png','Golden Empire']]),
+    'Spribe':g('Spribe',[['balloon','Balloon'],['dice','Dice'],['goal','Goal'],['hotline','Hotline'],['keno','Keno'],['mines','Mines'],['mini-roulette','Mini roulette'],['plinko','Plinko']].map(function(a){ return [S3+'wxgamespribe/WXGAMESPRIBE_'+a[0]+'.jpg',a[1]]; })),
+    'InOut':g('InOut',[['chicken-road','Chicken Road'],['ballonix','Ballonix'],['bubbles','Bubbles'],['chicken-road-gold','Chicken Road Gold'],['chicken-road-new-year','Chicken Road Ice'],['chicken-road-race','Chicken Road Race'],['chicken-road-two','Chicken Road 2.0']].map(function(a){ return [S3+'wxgameinout/WXGAMEINOUT_'+a[0]+'.jpg',a[1]]; })),
+    '3 Oaks':g('3 Oaks',[[S3+'wxgame3oaks/WXGAME3OAKS_3_super_hot_chillies.jpg','3 Super Hot Chillies'],['3oaks-6/3OAKS-6_160004.jpg','Sun of Egypt 4'],['3oaks-6/3OAKS-6_160052.webp','Magic Apple 2'],['top3oaks/TOP3OAKS_3_hot_chillies.jpg','3 Hot Chillies'],['3oaks-6/3OAKS-6_160003.jpg','Sun of Egypt 3'],['3oaks-6/3OAKS-6_160002.jpg','Sun of Egypt 2'],[S3+'wxgame3oaks/WXGAME3OAKS_moon_sisters.jpg','Moon Sisters'],['top3oaks/TOP3OAKS_tiger_jungle.jpg','Tiger Jungle'],['3oaks-6/3OAKS-6_160015.jpg','Lucky Penny 2']])
+  };
+  /* 页脚厂商格：照搬参考站 25 张成品格图（78 × 36，图里自带底色），正式换成自有素材 */
+  var FOOTV=['86f35a683e46dc6ba2e3b87a10bc381e.png','e9d73b05d90564f8ee50703634329cf6.png','5632fcf8664bb81663ab12c1c1dc32b0.png','2cd8a3f1ea2b47270d6cae1c153ee85a.png','e89d9539bafdad38d59e54444d4efdd2.png','65d3530f64fbb5a05a678978efcab9d3.png','e703b8d4d4ddeccb3126b9a61c45ed48.png','b2273dd4099c1351577e3dc5d20692e7.png','5191c0279eb1cd3d5f7ac505fa3a3876.png','d0d8c84a1eb69aa98e34f76295336e80.png','1837159b20ea93a7bda971b0602fa0d9.png','ef7f3cef419511cffa036d93ae872b95.png','52d0c448116e1c192ff889974b6b6ba8.png','f40737f1e6f83a354fa67b6db1890357.png','5e734517311a992d00b379547a8e26c9.png','e20cdb58637a1ab8ec64728506685f26.png','16ab8d3d1e4098bcb755080eca742984.png','d46d558b55790e3c6214c894f2302e0e.png','f0630a0b1092d6cce62927326d65c859.png','685b598683773a69dfba73db8c5f09d8.png','f1707a972d8ebd9a41cb98041c68de4f.png','12747243021bfe121b9248077082542f.png','4c1275b0b680855ebedb3a375d8772ec.PNG','e83af7fcbc04e2585e9f200faddcb591.png','faadb26eb08bd97837e85f7be14c1e3e.png'];
+
+  var RB={'JILI':1,'PG':1,'PP':1,'HACKSAW':1,'JDB':1,'FC':1,'3OAKS':1,'tada':1,'3 Oaks':1};
+  var favs={};
+  var HEART='<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 20.5s-7.5-4.6-9.2-9.3C1.6 7.8 3.9 4.5 7.3 4.5c2 0 3.6 1.1 4.7 2.7 1.1-1.6 2.7-2.7 4.7-2.7 3.4 0 5.7 3.3 4.5 6.7-1.7 4.7-9.2 9.3-9.2 9.3z"/></svg>';
+  function card(g,small){
+    var key=g[1];
+    return '<div class="gcard" data-game="'+esc(key)+'"><div class="gimg"><img loading="lazy" src="'+(/^https?:/.test(g[0])?g[0]:IMG+g[0])+'" alt="'+esc(g[1])+'">'+
+      (small?'':(RB[g[2]]?'<span class="rb">1% Rebate</span>':'')+(g[3]?'<span class="gtag">'+g[3]+'</span>':'')+'<span class="vendor">'+esc(g[2])+'</span><button class="fav'+(favs[key]?' on':'')+'" data-fav="'+esc(key)+'" type="button" aria-label="Favourite">'+HEART+'</button>')+
+      '</div>'+(small?'':'<div class="gname">'+esc(g[1])+'</div>')+'</div>';
+  }
+  function list(arr,small){ return arr.map(function(g){ return card(g,small); }).join(''); }
+  function pickG(ix){ return ix.map(function(i){ return GAMES[i]; }); }
+  var RECENT=pickG([4,0,7,2,9,13]);
+  var GRIDS={
+    'recent-small':function(){ return list(RECENT,true); },
+    'home-popular':function(){ return list(GAMES.slice(0,6)); },
+    'home-featured':function(){ return list(GAMES.slice(6,14)); },
+    'games-popular':function(){ return list(GAMES.slice(0,6)); },
+    'games-hold':function(){ return list(pickG([15,16,12,13,0,1,8,10])); },
+    'games-buy':function(){ return list(pickG([4,6,11,9,17,2,5,3])); },
+    'games-featured':function(){ return list(GAMES.slice(6,14)); },
+    'acct-most':function(){ return list(pickG([0,7,2,4,13]),false); },
+    'acct-favs':function(){ return list(GAMES.filter(function(g){ return favs[g[1]]; }),false); }
+  };
+
+  /* 页脚厂商格、分类 Tab、全部厂商面板 */
+  var FOOTV=['86f35a683e46dc6ba2e3b87a10bc381e.png','e9d73b05d90564f8ee50703634329cf6.png','5632fcf8664bb81663ab12c1c1dc32b0.png','2cd8a3f1ea2b47270d6cae1c153ee85a.png','e89d9539bafdad38d59e54444d4efdd2.png','65d3530f64fbb5a05a678978efcab9d3.png','e703b8d4d4ddeccb3126b9a61c45ed48.png','b2273dd4099c1351577e3dc5d20692e7.png','5191c0279eb1cd3d5f7ac505fa3a3876.png','d0d8c84a1eb69aa98e34f76295336e80.png','1837159b20ea93a7bda971b0602fa0d9.png','ef7f3cef419511cffa036d93ae872b95.png','52d0c448116e1c192ff889974b6b6ba8.png','f40737f1e6f83a354fa67b6db1890357.png','5e734517311a992d00b379547a8e26c9.png','e20cdb58637a1ab8ec64728506685f26.png','16ab8d3d1e4098bcb755080eca742984.png','d46d558b55790e3c6214c894f2302e0e.png','f0630a0b1092d6cce62927326d65c859.png','685b598683773a69dfba73db8c5f09d8.png','f1707a972d8ebd9a41cb98041c68de4f.png','12747243021bfe121b9248077082542f.png','4c1275b0b680855ebedb3a375d8772ec.PNG','e83af7fcbc04e2585e9f200faddcb591.png','faadb26eb08bd97837e85f7be14c1e3e.png'];
+  qa(app,'.prov').forEach(function(el){ el.innerHTML=FOOTV.map(function(h){ return '<button type="button" class="ptile"><img src="https://nustar-static.nustargame.com/images/'+h+'" alt=""></button>'; }).join(''); });
+  var CATS_HTML='<button class="cat on" data-cat="lobby" type="button"><img class="ico" src="https://77slot.com/assets/icon_lobby-D9ZIpyib.webp" alt="">Lobby</button>'+
+    TABV.map(function(v){ return '<button class="cat" data-cat="'+esc(v[0])+'" type="button"><img class="vlogo'+tone(v[0])+'" src="'+PIMG+v[1]+'" alt="">'+esc(v[0])+'</button>'; }).join('');
+  $('pgrid').innerHTML=ALLV.map(function(v){ return '<button type="button" data-pv="'+esc(v[0])+'"><img class="'+tone(v[0]).trim()+'" src="'+PIMG+v[1]+'" alt="'+esc(v[0])+'"></button>'; }).join('');
+
+  /* 每个带厂商 Tab 的页面（首页、游戏页）各一套状态 */
+  var LOB={};
+  function makeLobby(root){
+    var S={cat:'lobby',chip:'All'};
+    root.querySelector('.js-cats').innerHTML=CATS_HTML;
+    var lobby=root.querySelector('.js-lobby'),cv=root.querySelector('.js-catview'),grid=root.querySelector('.js-grid'),empty=root.querySelector('.js-empty'),chips=root.querySelector('.js-chips'),rec=root.querySelector('.js-rec'),rechd=root.querySelector('.js-rechd'),sc=root.querySelector('.app-scroll');
+    function draw(){
+      if(S.cat==='lobby') return;
+      var arr;
+      if(S.cat==='recent'){ arr=logged()?RECENT:[]; }
+      else if(S.cat==='search'){ var pool=GAMES.slice(); Object.keys(VG).forEach(function(k){ pool=pool.concat(VG[k]); }); var seen={}; arr=pool.filter(function(g){ if(seen[g[1]]) return false; seen[g[1]]=1; return g[1].toLowerCase().indexOf(S.q)>=0; }); }
+      else { var al={pragmatic:'PP',fachai:'FC',hacksaw:'HACKSAW',jdb:'JDB'}[S.cat]; arr=VG[S.cat]||GAMES.filter(function(x){ return x[2]===al; }); }
+      grid.innerHTML=list(arr); empty.style.display=arr.length?'none':'block';
+      var noChip=S.cat==='recent'||S.cat==='search'; chips.style.display=noChip?'none':'flex'; if(rechd){ rechd.style.display=noChip?'flex':'none'; rechd.querySelector('h3').textContent=S.cat==='search'?'Search':'Recent'; }
+      chips.innerHTML=CHIPS.map(function(c){ return '<button class="chip'+(c===S.chip?' on':'')+'" data-chip="'+c+'" type="button">'+c+'</button>'; }).join('');
+    }
+    function pick(name){
+      S.cat=name; S.chip='All'; var tab=null;
+      qa(root,'.cat').forEach(function(x){ var on=x.getAttribute('data-cat')===name; x.classList.toggle('on',on); if(on) tab=x; });
+      if(rec) rec.classList.toggle('on',name==='recent');
+      lobby.style.display=name==='lobby'?'block':'none'; cv.style.display=name==='lobby'?'none':'block';
+      draw(); sc.scrollTop=0;
+      if(tab) tab.scrollIntoView({inline:'center',block:'nearest',behavior:'smooth'});
+    }
+    root.addEventListener('click',function(e){
+      var c=e.target.closest('.cat'); if(c){ pick(c.getAttribute('data-cat')); return; }
+      var ch=e.target.closest('[data-chip]'); if(ch){ S.chip=ch.getAttribute('data-chip'); draw(); return; }
+      if(e.target.closest('.js-more')){ sheetFor=api; qa($('pgrid'),'[data-pv]').forEach(function(x){ x.classList.toggle('on',x.getAttribute('data-pv')===S.cat); }); $('sheetMask').classList.add('open'); return; }
+      if(e.target.closest('.js-rec')){ pick(S.cat==='recent'?'lobby':'recent'); return; }
+    });
+    function search(q){ if(!q){ if(S.cat==='search') pick('lobby'); return; } S.q=q; if(S.cat!=='search'){ pick('search'); } else draw(); }
+    var api={pick:pick,draw:draw,S:S,search:search}; return api;
+  }
+  var sheetFor=null;
+  $('sheetClose').addEventListener('click',function(){ $('sheetMask').classList.remove('open'); });
+  $('sheetMask').addEventListener('click',function(e){ if(e.target===this) this.classList.remove('open'); });
+  $('pgrid').addEventListener('click',function(e){ var b=e.target.closest('[data-pv]'); if(!b) return; $('sheetMask').classList.remove('open'); if(sheetFor) sheetFor.pick(b.getAttribute('data-pv')); });
+  qa(app,'.pg-home,.pg-games').forEach(function(r){ LOB[r.getAttribute('data-pg')]=makeLobby(r); });
+
+  /* Banner：每页一套，4 秒自动轮播，可左右滑 */
+  qa(app,'.bn-view').forEach(function(view){
+    var track=view.querySelector('.bn-track'),dots=qa(view,'.bn-dots i'),N=dots.length,bi=0,timer=null,sx=null;
+    function go(i){ bi=(i+N)%N; track.style.transform='translateX(-'+(bi*100)+'%)'; dots.forEach(function(d,k){ d.classList.toggle('on',k===bi); }); }
+    function auto(){ clearInterval(timer); timer=setInterval(function(){ if(view.offsetParent) go(bi+1); },4000); }
+    auto();
+    view.addEventListener('pointerdown',function(e){ sx=e.clientX; });
+    view.addEventListener('pointerup',function(e){ if(sx===null) return; var dx=e.clientX-sx; sx=null; if(Math.abs(dx)>30){ go(bi+(dx<0?1:-1)); auto(); } });
+  });
+
+  /* 排行榜（示例数据，正式取现有排行榜接口） */
+  var RK=[['us***dH','12,300.00'],['Gf***ty','8,750.00'],['Bi***bu','5,120.00'],['Ma***07','2,480.00'],['Jo***88','1,960.00']];
+  qa(app,'.js-rankbody').forEach(function(tb){ tb.innerHTML=RK.map(function(r,i){ return '<tr><td><b>'+(i+1)+'</b></td><td>'+r[0]+'</td><td class="amt">'+r[1]+'</td></tr>'; }).join(''); });
+  qa(app,'.js-ranktabs').forEach(function(t){ t.addEventListener('click',function(e){ var b=e.target.closest('button'); if(!b) return; qa(t,'button').forEach(function(x){ x.classList.toggle('on',x===b); }); }); });
+
+  /* 渲染：登录态、各页游戏格 */
+  function render(){
+    var L=logged();
+    qa(app,'.js-guest').forEach(function(x){ x.style.display=L?'none':'flex'; });
+    qa(app,'.js-user').forEach(function(x){ x.style.display=L?'flex':'none'; });
+    qa(app,'.js-recent').forEach(function(x){ x.style.display=L?'block':'none'; });
+    qa(app,'.balp.light').forEach(function(x){ x.querySelector('.js-amt').textContent=L?CUR[curNow()].amt:'****'; x.querySelector('.js-sub').style.visibility=L?'visible':'hidden'; });
+    qa(app,'[data-grid]').forEach(function(x){ x.innerHTML=GRIDS[x.getAttribute('data-grid')](); });
+    Object.keys(LOB).forEach(function(k){ LOB[k].draw(); });
+    var nf=GAMES.filter(function(g){ return favs[g[1]]; }).length; qa(app,'.js-favempty').forEach(function(x){ x.style.display=nf?'none':'block'; });
+  }
+
+  /* 路由：#/home #/promos #/games #/account #/account-info #/login #/register */
+  var PAGES=['home','promos','games','account','account-info','login','register','deposit','withdraw'];
+  var NEED=['account','account-info','deposit','withdraw'], AUTH=['login','register'];
+  var TITLE={home:'Home',promos:'Promos',games:'Games',account:'Account','account-info':'Account',login:'Sign In',register:'Register',deposit:'Deposit',withdraw:'Withdrawal'};
+  var afterLogin='home';
+  function curPage(){ var m=location.hash.match(/^#\/([\w-]+)/); return m&&PAGES.indexOf(m[1])>=0?m[1]:'home'; }
+  function route(){
+    var p=curPage();
+    if(NEED.indexOf(p)>=0&&!logged()){ afterLogin=p; location.replace('#/login'); return; }
+    if(AUTH.indexOf(p)>=0&&logged()){ location.replace('#/'+afterLogin); return; }
+    var pgk=(p==='withdraw')?'deposit':p;
+    qa(app,'.pg').forEach(function(x){ x.classList.toggle('on',x.getAttribute('data-pg')===pgk); });
+    if(p==='deposit'||p==='withdraw') wSetTab(p);
+    app.setAttribute('data-page',p);
+    var tabp=p==='account-info'?'account':p;
+    qa(app,'.tbi:not(.mid)').forEach(function(x){ x.classList.toggle('on',x.getAttribute('data-tab2')===tabp); });
+    document.title='77slot · '+TITLE[p];
+  }
+  function go(p){ if(location.hash!=='#/'+p) location.hash='#/'+p; else { var s=app.querySelector('.pg.on .app-scroll'); if(s) s.scrollTop=0; } }
+  window.addEventListener('hashchange',route);
+  var tt=null; function toast(m){ var t=$('toast'); t.textContent=m; t.classList.add('show'); clearTimeout(tt); tt=setTimeout(function(){ t.classList.remove('show'); },1500); }
+
+  /* 需要登录：记住要去的地方，进登录页；登录成功回到原页面 */
+  function needLogin(target){ if(logged()) return false; afterLogin=target||curPage(); if(AUTH.indexOf(afterLogin)>=0) afterLogin='home'; go('login'); return true; }
+  function doLogin(){ sessionStorage.setItem('logged','1'); render(); var t=afterLogin||'home'; afterLogin='home'; location.replace('#/'+t); }
+  qa(app,'.js-auth').forEach(function(f){
+    f.addEventListener('submit',function(e){ e.preventDefault(); var ag=f.querySelector('.agree input'); if(ag&&!ag.checked){ toast('Please agree to the Terms & Conditions'); return; } doLogin(); });
+    f.addEventListener('click',function(e){
+      var b=e.target.closest('[data-by]'); if(b){ var by=b.getAttribute('data-by'); qa(f,'[data-by]').forEach(function(x){ x.classList.toggle('on',x===b); }); f.querySelector('.js-by-phone').style.display=by==='phone'?'block':'none'; f.querySelector('.js-by-email').style.display=by==='email'?'block':'none'; return; }
+      var ey=e.target.closest('[data-eye]'); if(ey){ var ip=ey.parentNode.querySelector('input'); ip.type=ip.type==='password'?'text':'password'; return; }
+      var r=e.target.closest('[data-ref]'); if(r){ r.classList.toggle('open'); var bx=f.querySelector('.js-refbox'); bx.style.display=bx.style.display==='none'?'flex':'none'; return; }
+    });
+  });
+
+  /* 余额：下拉选币种、刷新（示例：PHP 1,280.00 ≈ 20.10 USDT） */
+  var CUR={PHP:{img:'https://77slot.com/assets/ph-BDe2Rlx5.svg',amt:'1,280.00',sub:'≈ 20.10 USDT'},USDT:{img:'https://77slot.com/assets/usdt-DTY3iVeE.svg',amt:'20.10',sub:'≈ 1,280.00 PHP'}};
+  var cur='PHP'; function curNow(){ return cur; }
+  function setCur(c){ cur=c; var d=CUR[c]; qa(app,'.js-curimg').forEach(function(x){ x.src=d.img; }); qa(app,'.js-amt').forEach(function(x){ x.textContent=d.amt; }); qa(app,'.js-sub').forEach(function(x){ x.textContent=d.sub; }); qa($('curMask'),'.cur-row').forEach(function(x){ x.classList.toggle('on',x.getAttribute('data-cur')===c); }); }
+  $('curClose').addEventListener('click',function(){ $('curMask').classList.remove('open'); });
+  $('curMask').addEventListener('click',function(e){ var r=e.target.closest('[data-cur]'); if(r){ setCur(r.getAttribute('data-cur')); this.classList.remove('open'); return; } if(e.target===this) this.classList.remove('open'); });
+
+  /* ===== 钱包：数据照现网 Wallet（PHP 方式、GCash 通道、快捷金额与赠送比例、USDC 网络），样式照参考站 ===== */
+  var PMS=[{k:'gcash',n:'GCash',l:'G',c:'#007DFE',min:20,max:50000},{k:'maya',n:'Maya',l:'m',c:'#00B464',min:50,max:50000},{k:'grab',n:'GrabPay',l:'G',c:'#00B14F',min:100,max:50000},{k:'gotyme',n:'GoTyme',l:'GO',c:'#1C7BE0',min:100,max:50000}];
+  var CHANS={gcash:[['GCash-1',120,50000],['GCash-2',100,50000],['GCash 20-99',20,99],['GCash QR-1',100,50000],['GCash QR-2',100,50000]]};
+  var DAMTS=[[120,100],[200,1],[300,50],[500,50],[800,50],[1000,30],[2000,30],[5000,20]];
+  var TIERS=[[100,199,100],[300,999,50],[1000,4999,30],[5000,9999,20],[10000,29999,10]];
+  var NETS=['Ethereum (USDC)','Polygon (USDC)','Solana (USDC)'], UAMTS=['100.00','200.00','500.00','1,000.00'];
+  var WAMTS=[100,200,500,1000,5000,10000], AVAIL=1280;
+  var W={tab:'deposit',cur:'PHP',pm:'gcash',ch:0,amt:0,net:0,ua:-1,wpm:'gcash'};
+  var wal=$('wallet');
+  function fmt(n){ return n.toLocaleString('en-US'); }
+  function pmCard(m,on){ return '<button type="button" class="pm '+m.k+(on?' on':'')+'" data-pm="'+m.k+'"><span class="lg" style="color:'+m.c+'">'+m.l+'</span><span class="nm"><b>'+m.n+'</b><small>'+m.min+'-'+m.max+'</small></span><span class="ck"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span></button>'; }
+  function range(){ var m=PMS.filter(function(x){ return x.k===W.pm; })[0]; var c=CHANS[W.pm]; if(c){ var r=c[W.ch]; return [r[1],r[2]]; } return [m.min,m.max]; }
+  function bonusOf(a){ for(var i=0;i<DAMTS.length;i++) if(DAMTS[i][0]===a) return Math.floor(a*DAMTS[i][1]/100); for(var j=0;j<TIERS.length;j++) if(a>=TIERS[j][0]&&a<=TIERS[j][1]) return Math.floor(a*TIERS[j][2]/100); return 0; }
+  function wDraw(){
+    var dep=W.tab==='deposit';
+    wal.classList.toggle('wd',!dep);
+    qa(wal,'[data-wtab]').forEach(function(b){ b.classList.toggle('on',b.getAttribute('data-wtab')===W.tab); });
+    wal.querySelector('.js-dep').style.display=dep?'block':'none'; wal.querySelector('.js-wd').style.display=dep?'none':'block';
+    wal.querySelector('.js-dbar').style.display=(dep&&W.cur==='PHP')?'block':'none';
+    wal.classList.toggle('wd',!(dep&&W.cur==='PHP'));
+    qa(wal,'[data-wcur]').forEach(function(b){ b.classList.toggle('on',b.getAttribute('data-wcur')===W.cur); });
+    wal.querySelector('.js-php').style.display=W.cur==='PHP'?'block':'none'; wal.querySelector('.js-usdc').style.display=W.cur==='USDC'?'block':'none';
+    wal.querySelector('.js-dpm').innerHTML=PMS.map(function(m){ return pmCard(m,m.k===W.pm); }).join('');
+    var c=CHANS[W.pm]; wal.querySelector('.js-chanwrap').style.display=c?'block':'none';
+    if(c){ wal.querySelector('.js-chans').innerHTML=c.map(function(r,i){ return '<div class="chan'+(i===W.ch?' on':'')+'" data-ch="'+i+'"><b>'+r[0]+'</b><small>'+r[1].toFixed(2)+'-'+r[2].toFixed(2)+'</small></div>'; }).join(''); wal.querySelector('.js-chanrange').textContent=c[W.ch][1].toFixed(2)+'-'+c[W.ch][2].toFixed(2); }
+    var rg=range(); var inp=wal.querySelector('.js-damt'); inp.placeholder='Enter Amount '+rg[0]+' - '+rg[1];
+    wal.querySelector('.js-damts').innerHTML=DAMTS.map(function(d){ return '<div class="amt-i'+(d[0]===W.amt?' on':'')+'" data-damt="'+d[0]+'"><span class="fr">+'+d[1]+'%</span>'+fmt(d[0])+'</div>'; }).join('');
+    var b=bonusOf(W.amt), ok=W.amt>=rg[0]&&W.amt<=rg[1];
+    wal.querySelector('.js-dtotal').textContent=W.amt?fmt(W.amt+b):'0';
+    var rw=wal.querySelector('.js-drw'); rw.textContent=b?'+'+fmt(b):'Rewards'; rw.classList.toggle('on',!!b);
+    wal.querySelector('.js-dgo').disabled=!ok;
+    wal.querySelector('.js-nets').innerHTML=NETS.map(function(n,i){ return '<div class="chan'+(i===W.net?' on':'')+'" data-net="'+i+'"><b>'+n+'</b></div>'; }).join('');
+    wal.querySelector('.js-uamts').innerHTML=UAMTS.map(function(a,i){ return '<div class="amt-i'+(i===W.ua?' on':'')+'" data-ua="'+i+'">'+a+'</div>'; }).join('');
+    wal.querySelector('.js-netwarn').textContent='Only send USDC on '+NETS[W.net]+'. Other assets may be lost.';
+    wal.querySelector('.js-wpm').innerHTML=PMS.slice(0,3).map(function(m){ return pmCard({k:m.k,n:m.n,l:m.l,c:m.c,min:100,max:50000},m.k===W.wpm); }).join('');
+    var wv=parseInt(wal.querySelector('.js-wamt').value.replace(/\D/g,''),10)||0;
+    wal.querySelector('.js-wamts').innerHTML=WAMTS.map(function(a){ return '<div class="amt-i'+(a===wv?' on':'')+'" data-wamt="'+a+'">'+fmt(a)+'</div>'; }).join('');
+    var ph=wal.querySelector('.js-wphone').value.trim(), nm=wal.querySelector('.js-wname').value.trim();
+    wal.querySelector('.js-wgo').disabled=!(wv>=100&&wv<=50000&&wv<=AVAIL&&ph&&nm);
+  }
+  function wSetTab(t){ W.tab=t; wDraw(); }
+  wal.addEventListener('click',function(e){
+    var t=e.target.closest('[data-wtab]'); if(t){ location.replace('#/'+t.getAttribute('data-wtab')); return; }
+    var c=e.target.closest('[data-wcur]'); if(c){ W.cur=c.getAttribute('data-wcur'); wDraw(); return; }
+    var pm=e.target.closest('[data-pm]'); if(pm){ if(pm.closest('.js-wpm')) W.wpm=pm.getAttribute('data-pm'); else { W.pm=pm.getAttribute('data-pm'); W.ch=0; } wDraw(); return; }
+    var ch=e.target.closest('[data-ch]'); if(ch){ W.ch=+ch.getAttribute('data-ch'); wDraw(); return; }
+    var da=e.target.closest('[data-damt]'); if(da){ W.amt=+da.getAttribute('data-damt'); wal.querySelector('.js-damt').value=W.amt; wDraw(); return; }
+    var nt=e.target.closest('[data-net]'); if(nt){ W.net=+nt.getAttribute('data-net'); wDraw(); return; }
+    var ua=e.target.closest('[data-ua]'); if(ua){ W.ua=+ua.getAttribute('data-ua'); wDraw(); return; }
+    var wa=e.target.closest('[data-wamt]'); if(wa){ wal.querySelector('.js-wamt').value=wa.getAttribute('data-wamt'); wDraw(); return; }
+    var a=e.target.closest('[data-act]'); if(!a) return; var act=a.getAttribute('data-act');
+    if(act==='ftdmore'){ var tb=wal.querySelector('.js-ftdt'); tb.style.display=tb.style.display==='none'?'table':'none'; a.textContent=tb.style.display==='none'?'1 More':'Less'; e.stopPropagation(); return; }
+    if(act==='wmax'){ wal.querySelector('.js-wamt').value=AVAIL; wDraw(); e.stopPropagation(); return; }
+    if(act==='copyaddr'){ toast('Copied'); e.stopPropagation(); return; }
+    if(act==='wrefresh'){ a.classList.remove('spin'); void a.offsetWidth; a.classList.add('spin'); e.stopPropagation(); return; }
+  });
+  wal.addEventListener('input',function(e){ if(e.target.classList.contains('js-damt')){ W.amt=parseInt(e.target.value.replace(/\D/g,''),10)||0; wDraw(); e.target.focus(); } else if(e.target.classList.contains('js-wamt')||e.target.classList.contains('js-wphone')||e.target.classList.contains('js-wname')){ var el=e.target,pos=el.selectionStart; wDraw(); el.focus(); try{ el.setSelectionRange(pos,pos); }catch(x){} } });
+  wal.querySelector('.js-dgo').addEventListener('click',function(){ var m=PMS.filter(function(x){ return x.k===W.pm; })[0]; toast('Redirecting to '+m.n+'…'); });
+  wal.querySelector('.js-wgo').addEventListener('click',function(){ toast('Withdrawal submitted'); });
+  wDraw();
+
+  /* 首页营销弹窗：进首页弹一次（本次会话），勾选 Don't Show Today 当天不再弹 */
+  function today(){ var d=new Date(); return d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate(); }
+  function maybePop(){ if(curPage()!=='home') return; if(sessionStorage.getItem('popSeen')) return; if(localStorage.getItem('popHideDay')===today()) return; $('popMask').classList.add('open'); sessionStorage.setItem('popSeen','1'); }
+  function closePop(){ if($('popToday').checked) localStorage.setItem('popHideDay',today()); $('popMask').classList.remove('open'); }
+  $('popClose').addEventListener('click',function(e){ e.stopPropagation(); closePop(); });
+  $('popMask').addEventListener('click',function(e){ if(e.target.closest('[data-act="popgo"]')){ e.stopPropagation(); closePop(); go('promos'); } });
+  window.addEventListener('hashchange',maybePop);
+
+  /* 游戏页搜索：输入即在当前页显示匹配结果（正式走现有搜索接口） */
+  (function(){
+    var root=app.querySelector('.pg-games'), ip=root.querySelector('.g-search input');
+    ip.addEventListener('input',function(){ var q=ip.value.trim().toLowerCase(); LOB.games.search(q); });
+  })();
+  /* 全站点击 */
+  app.addEventListener('click',function(e){
+    var x=e.target.closest('[data-x]');
+    if(x){ e.stopPropagation(); app.classList.add(x.getAttribute('data-x')==='dl'?'no-dl':'no-float'); return; }
+    var f=e.target.closest('[data-fav]');
+    if(f){ e.stopPropagation(); if(needLogin()) return; var k=f.getAttribute('data-fav'); favs[k]=!favs[k]; render(); return; }
+    var t=e.target.closest('[data-tab2]');
+    if(t){ var k2=t.getAttribute('data-tab2');
+      if(k2==='deposit'){ if(needLogin('deposit')) return; go('deposit'); return; }
+      if(k2==='account'){ if(needLogin('account')) return; }
+      go(k2); return; }
+    var g=e.target.closest('[data-go]'); if(g){ var gp=g.getAttribute('data-go'); if(AUTH.indexOf(gp)>=0){ location.replace('#/'+gp); return; } go(gp); return; }
+    var a=e.target.closest('[data-act]'); if(!a) return;
+    var act=a.getAttribute('data-act');
+    if(act==='reglogin'){ needLogin(); return; }
+    if(act==='refresh'){ e.stopPropagation(); if(needLogin()) return; a.classList.remove('spin'); void a.offsetWidth; a.classList.add('spin'); return; }
+    if(act==='cur'){ if(needLogin()) return; $('curMask').classList.add('open'); return; }
+    if(act==='faq'){ $('faqPage').classList.add('open'); return; }
+    if(act==='promos'){ go('promos'); return; }
+    if(act==='deposit'||act==='wallet'){ if(needLogin('deposit')) return; go('deposit'); return; }
+    if(act==='withdraw'){ if(needLogin('withdraw')) return; go('withdraw'); return; }
+    if(act==='notice'){ if(needLogin()) return; return; }
+    if(act==='authclose'||act==='back'){ if(history.length>1) history.back(); else go('home'); return; }
+    if(act==='guestlogin'||act==='tglogin'||act==='gglogin'){ doLogin(); return; }
+    if(act==='logout'){ sessionStorage.removeItem('logged'); render(); location.replace('#/home'); toast('Logged out'); return; }
+    if(act==='copyid'){ toast('Copied'); return; }
+    if(act==='recent'){ go('games'); setTimeout(function(){ LOB.games.pick('recent'); },0); return; }
+  });
+  $('faqBack').addEventListener('click',function(){ $('faqPage').classList.remove('open'); });
+
+  route(); render(); maybePop();
+})();
+</script>
+</body></html>
