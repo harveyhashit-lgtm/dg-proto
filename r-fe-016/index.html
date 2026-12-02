@@ -1000,6 +1000,18 @@ img{-webkit-user-drag:none;}
 .lg-opts button{display:flex;align-items:center;justify-content:space-between;height:46px;padding:0 14px;border-radius:10px;border:0;background:#F5F6F8;font:600 14px var(--font);color:#303133;cursor:pointer;}
 .lg-opts button.on{background:#FBEFF3;color:var(--primary);}
 .lg-opts button.on::after{content:'✓';font-weight:800;}
+
+/* ===== 活动类：Lucky Bonus 选宝箱、Jackpot ===== */
+.sp-lucky{position:absolute;inset:0;z-index:25;background:rgba(10,4,20,.88);display:none;flex-direction:column;align-items:center;justify-content:center;}
+.sp-lucky.open{display:flex;}
+.sp-lucky .lk-t{width:200px;}
+.sp-lucky .lk-s{margin:8px 0 14px;font:700 13px var(--font);color:#fff;}
+.sp-lucky .lk-s::before,.sp-lucky .lk-s::after{content:'• •';margin:0 8px;color:#E8B4FF;}
+.sp-lucky .lk-g{display:grid;grid-template-columns:repeat(2,120px);gap:16px 20px;}
+.sp-lucky .lk-g button{border:0;background:none;padding:0;cursor:pointer;transition:transform .15s;}
+.sp-lucky .lk-g button:active{transform:scale(.94);}
+.sp-lucky .lk-g img{width:100%;display:block;}
+.sp-lucky .lk-x{margin-top:20px;width:34px;height:34px;border-radius:50%;border:2px solid rgba(255,255,255,.7);background:none;color:#fff;padding:6px;cursor:pointer;}
 </style></head><body>
 <div class="app-col" id="app">
       <!-- ================= 首页 #/home ================= -->
@@ -1046,7 +1058,7 @@ img{-webkit-user-drag:none;}
                   <div class="bn-copy"><span class="k">FREE SPIN</span><b>Free <em>Spin</em></b><small>Easy Spin Easy 500₱ Win!</small><span class="go">View Details</span></div></div>
                 <div class="bn-slide real" data-act="rebate" style="background:linear-gradient(115deg,#8E0C34 0%,#C4164C 45%,#FF5A5F 100%)"><img class="bimg" src="https://api.ph.dg58.com/api/v1/common/banners/BN82599cc61333/image/h5" alt="">
                   <div class="bn-copy"><span class="k">DAILY REBATE</span><b>Daily <em>Rebate</em></b><small>1% of Your Wager!</small><span class="go">Claim now</span></div></div>
-                <div class="bn-slide real" data-act="rank" style="background:linear-gradient(115deg,#1B2A8F 0%,#3B4FE0 50%,#8E4DFF 100%)"><img class="bimg" src="https://api.ph.dg58.com/api/v1/common/banners/BNbc09683abc3d/image/h5" alt="">
+                <div class="bn-slide real" data-act="jackpot" style="background:linear-gradient(115deg,#1B2A8F 0%,#3B4FE0 50%,#8E4DFF 100%)"><img class="bimg" src="https://api.ph.dg58.com/api/v1/common/banners/BNbc09683abc3d/image/h5" alt="">
                   <div class="bn-copy"><span class="k">LEADERBOARD</span><b>Betting <em>leaderboard</em></b><small>Daily and weekly betting participation</small><span class="go">Claim now</span></div></div>
               </div><div class="bn-dots"><i class="on"></i><i></i><i></i></div></div>
             </div>
@@ -1462,6 +1474,13 @@ img{-webkit-user-drag:none;}
             <div data-sp="help" hidden><div class="empty">Invite friends to increase the number of spins.</div></div>
           </div>
         </div>
+        <!-- Lucky Bonus：进 Spin 页弹出，四个宝箱选一个（现网 lucky-bonus-modal；开箱结果取现有接口） -->
+        <div class="sp-lucky" id="spLucky">
+          <img class="lk-t" src="https://77slot.com/assets/lucky-bonus-en-dZJ40zHF.webp" alt="Lucky Bonus">
+          <div class="lk-s">Choose Your Bonus</div>
+          <div class="lk-g"><button type="button" data-lk="0"><img src="https://77slot.com/assets/spin_no_lotter-E5t7aYcm.webp" alt=""></button><button type="button" data-lk="1"><img src="https://77slot.com/assets/spin_no_lotter-E5t7aYcm.webp" alt=""></button><button type="button" data-lk="2"><img src="https://77slot.com/assets/spin_no_lotter-E5t7aYcm.webp" alt=""></button><button type="button" data-lk="3"><img src="https://77slot.com/assets/spin_no_lotter-E5t7aYcm.webp" alt=""></button></div>
+          <button class="lk-x" type="button" data-act="lkclose" aria-label="Close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+        </div>
         <div class="sp-rule" id="spRule">
           <div class="sub-hd"><button type="button" data-act="spruleclose" aria-label="Back"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button><h3>Rule</h3></div>
           <ul><li>You can apply for a cash withdrawal reward when the accumulated amount reaches 500.</li><li>Successfully invite a helper, and the helper must enter the rotation page through your invitation link.</li><li>Every time you successfully invite a friend to register on the website, you will be successful and you can get 1 free spin.</li><li>The event lasts for 7 days. After the event ends, the accumulated bonus will be reset and the event will start again, so please withdraw as soon as possible after the collection is full.</li><li>Each user can enjoy 1 free spin opportunity per round, and the number of spins will be reset at the beginning of each round.</li><li>After the application is approved, the reward will be directly deposited into your wallet.</li><li>The reward needs to be successfully bet once in any game before it can be withdrawn.</li><li>This site reserves the right to interpret the final event. If you have any questions, please contact customer service.</li></ul>
@@ -1569,6 +1588,12 @@ img{-webkit-user-drag:none;}
       <section class="pg pg-sub" data-pg="sitemap">
         <div class="sub-hd"><button type="button" data-act="back" aria-label="Back"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button><h3>Sitemap</h3></div>
         <div class="app-scroll"><div class="sm-list"><div class="sm-c"><h4>Core Pages</h4><a data-go="home">Homepage</a><a data-act="acct">User</a></div><div class="sm-c"><h4>Casino</h4><a data-go="games">Slots</a></div><div class="sm-c"><h4>Promotions &amp; Bonuses</h4><a data-act="bonus">All bonuses</a></div><div class="sm-c"><h4>Refer &amp; Earn</h4><a data-act="refer">Refer &amp; Earn Center</a></div><div class="sm-c"><h4>My VIP</h4><a data-act="vip">Vip Center</a></div><div class="sm-c"><h4>Legal &amp; Policy</h4><a data-act="terms">Terms and Conditions</a></div><div class="sm-c"><h4>About Us &amp; Resources</h4><a data-act="about">About Us</a></div><div class="sm-c"><h4>Other Site Links</h4><a data-act="app">Download App</a></div></div></div>
+      </section>
+
+      <!-- ===== Jackpot #/jackpot：首页 Betting leaderboard Banner 进入（现网 /jackpot）；右上 Bonus 进奖励页；现网当前无进行中的奖池，只有空状态 ===== -->
+      <section class="pg pg-sub" data-pg="jackpot">
+        <div class="sub-hd"><button type="button" data-act="back" aria-label="Back"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button><h3>Jackpot</h3><button class="hist" type="button" data-act="bonus"><img src="https://77slot.com/assets/bonus_bag-BO2ygThQ.svg" alt="" style="width:14px;height:14px;filter:brightness(0) opacity(.75)">Bonus</button></div>
+        <div class="app-scroll"><div class="fv-empty"><img src="https://77slot.com/assets/no_data-dXrKXgDl.webp" alt=""><p>No active jackpots</p></div></div>
       </section>
 
       <section class="pg pg-games" data-pg="games">
@@ -1927,9 +1952,9 @@ img{-webkit-user-drag:none;}
   }
 
   /* 路由：#/home #/promos #/games #/account #/account-info #/login #/register */
-  var PAGES=['home','promos','games','account','account-info','login','register','deposit','withdraw','bonus','bonus-detail','vip','refer','spin','search','notice','list','doc','history','bets','sessions','security','forgot','favs','compliance','sitemap'];
+  var PAGES=['home','promos','games','account','account-info','login','register','deposit','withdraw','bonus','bonus-detail','vip','refer','spin','search','notice','list','doc','history','bets','sessions','security','forgot','favs','compliance','sitemap','jackpot'];
   var NEED=['account','account-info','deposit','withdraw','bonus-detail','vip','refer','spin','notice','history','bets','sessions','security','favs'], AUTH=['login','register'];
-  var TITLE={security:'Security',forgot:'Forgot Password',favs:'My Games',compliance:'Compliance Policy',sitemap:'Sitemap',home:'Home',promos:'Promos',games:'Games',account:'Account','account-info':'Account',login:'Sign In',register:'Register',deposit:'Deposit',withdraw:'Withdrawal',bonus:'Bonus','bonus-detail':'Bonus Detail',vip:'VIP',refer:'Refer & Earn',spin:'Spin',search:'Search',notice:'Notifications',list:'Games',doc:'Terms',history:'History',bets:'Bets',sessions:'Sessions'};
+  var TITLE={jackpot:'Jackpot',security:'Security',forgot:'Forgot Password',favs:'My Games',compliance:'Compliance Policy',sitemap:'Sitemap',home:'Home',promos:'Promos',games:'Games',account:'Account','account-info':'Account',login:'Sign In',register:'Register',deposit:'Deposit',withdraw:'Withdrawal',bonus:'Bonus','bonus-detail':'Bonus Detail',vip:'VIP',refer:'Refer & Earn',spin:'Spin',search:'Search',notice:'Notifications',list:'Games',doc:'Terms',history:'History',bets:'Bets',sessions:'Sessions'};
   var afterLogin='home';
   function curPage(){ var m=location.hash.match(/^#\/([\w-]+)/); return m&&PAGES.indexOf(m[1])>=0?m[1]:'home'; }
   function route(){
@@ -1940,7 +1965,7 @@ img{-webkit-user-drag:none;}
     qa(app,'.pg').forEach(function(x){ x.classList.toggle('on',x.getAttribute('data-pg')===pgk); });
     if(p==='deposit'||p==='withdraw') wSetTab(p);
     app.setAttribute('data-page',p);
-    if(p==='list') lstDraw(); if(p==='doc') docDraw(); if(p==='compliance') cpDraw();
+    if(p==='list') lstDraw(); if(p==='doc') docDraw(); if(p==='compliance') cpDraw(); if(p==='spin'&&!sessionStorage.getItem('lkDone')) $('spLucky').classList.add('open');
     var on=app.querySelector('.pg.on'); app.classList.toggle('subpg',!!(on&&on.classList.contains('pg-sub')));
     var tabp=p==='account-info'?'account':p;
     qa(app,'.tbi:not(.mid)').forEach(function(x){ x.classList.toggle('on',x.getAttribute('data-tab2')===tabp); });
@@ -2081,6 +2106,8 @@ img{-webkit-user-drag:none;}
     if(act==='bonusdetail'){ if(needLogin('bonus-detail')) return; go('bonus-detail'); return; }
     if(act==='vip'||act==='vipfaq'){ if(needLogin('vip')) return; go('vip'); return; }
     if(act==='refer'){ if(needLogin('refer')) return; go('refer'); return; }
+    if(act==='jackpot'){ go('jackpot'); return; }
+    if(act==='lkclose'){ $('spLucky').classList.remove('open'); return; }
     if(act==='spin'){ if(needLogin('spin')) return; go('spin'); return; }
     if(act==='search'){ go('search'); return; }
     if(act==='rank'){ go('games'); setTimeout(function(){ var r=app.querySelector('.pg-games .js-ranktabs'); if(r) r.scrollIntoView({block:'start',behavior:'smooth'}); },60); return; }
@@ -2212,6 +2239,8 @@ img{-webkit-user-drag:none;}
   var cpNow='responsible';
   function cpDraw(){ var d=DOCS[cpNow]; qa(app,'.js-cpbody').forEach(function(x){ x.innerHTML='<h3 style="margin:0 0 4px">'+d[0]+'</h3>'+d[1].map(function(p){ return '<h4>'+p[0]+'</h4><p>'+p[1]+'</p>'; }).join('')+'<p class="upd">Last updated: Dec 1, 2026</p>'; }); }
   qa(app,'.js-cptabs').forEach(function(t){ t.addEventListener('click',function(e){ var b=e.target.closest('[data-cp]'); if(!b) return; cpNow=b.getAttribute('data-cp'); qa(t,'[data-cp]').forEach(function(x){ x.classList.toggle('on',x===b); }); cpDraw(); }); });
+  /* Lucky Bonus：点任一宝箱即开箱（本次会话不再弹）；关闭只收起，下次进 Spin 还会弹 */
+  $('spLucky').querySelector('.lk-g').addEventListener('click',function(e){ if(!e.target.closest('[data-lk]')) return; sessionStorage.setItem('lkDone','1'); $('spLucky').classList.remove('open'); toast('原型示意：开箱得到转盘初始奖励并计入进度（沿用现有 Lucky Bonus 接口，金额以接口返回为准）'); });
   /* Daily Rebate 详情：各游戏类型返水比例照现网；倒计时到当天结束 */
   var RBR=[['Slot','0.8%'],['Live Casino','0.3%'],['Sport','0.3%'],['Fishing','0.6%'],['Mini Game','0.6%'],['Table Game','0.6%'],['Crash','0%'],['Scratch-Offs','0%']];
   $('rbMask').querySelector('.js-rbrows').innerHTML=RBR.map(function(r){ return '<tr><td>'+r[0]+'</td><td>'+r[1]+'</td><td>0.00</td><td>0.00</td></tr>'; }).join('')+'<tr class="tot"><td>Total</td><td></td><td>-</td><td>-</td></tr>';
