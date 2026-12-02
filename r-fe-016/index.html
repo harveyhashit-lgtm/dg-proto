@@ -193,12 +193,14 @@ img{-webkit-user-drag:none;}
 .bn-view{touch-action:pan-y;}
 
 /* 顶部 APP 下载条（38，可关闭） */
-.dl-bar{height:38px;display:flex;align-items:center;gap:8px;padding:0 10px 0 6px;background:#fff;border-bottom:1px solid #F0E6EA;}
-.dl-bar .x{width:22px;height:22px;border:0;background:none;padding:0;color:#909399;cursor:pointer;}
-.dl-bar img{width:26px;height:26px;border-radius:6px;}
-.dl-bar span{flex:1;font:600 12px var(--font);color:#303133;}
-.dl-bar .go{height:24px;padding:0 12px;border-radius:90px;border:0;background:var(--primary);color:#fff;font:700 11px var(--font);cursor:pointer;}
-.app-col.no-dl .dl-bar{display:none;}
+/* APP 下载卡片：样式照参考站首页底部下载引导（悬浮在底部导航上方），图标与文案照现网；只在首页显示，点 × 本次访问不再出现 */
+.dl-card{position:absolute;left:12px;right:12px;bottom:76px;z-index:9;height:53px;box-sizing:border-box;padding:8px 10px;border-radius:12px;background:var(--primary);box-shadow:0 -2px 10px rgba(0,0,0,.1);display:flex;align-items:center;gap:8px;}
+.dl-card img{width:36px;height:36px;border-radius:10px;flex:none;}
+.dl-card span{flex:1;font:500 12px/18px var(--font);color:#fff;}
+.dl-card .go{flex:none;width:92px;height:36px;border:0;border-radius:10px;background:#fff;color:var(--primary);font:800 12px var(--font);cursor:pointer;}
+.dl-card .x{position:absolute;right:-8px;top:-8px;width:20px;height:20px;border-radius:50%;border:0;padding:3px;background:rgba(0,0,0,.8);color:#fff;cursor:pointer;display:flex;}
+.dl-card .x svg{width:14px;height:14px;}
+.app-col.no-dl .dl-card,.app-col:not([data-page="home"]) .dl-card{display:none;}
 
 /* Deposit 首充角标 */
 .btn-dep{position:relative;}
@@ -249,11 +251,9 @@ img{-webkit-user-drag:none;}
 /* ===== 站点：单页多页面 ===== */
 .pg{position:absolute;inset:0;display:none;}
 .pg.on{display:block;}
-/* 各页面固定区高度：首页 195（顶栏 82 + 入口方块 62 + 分类 51），游戏页 133，促销页 60；APP 下载条显示时 +38 */
+/* 各页面固定区高度：首页 195（顶栏 82 + 入口方块 62 + 分类 51），游戏页 133，促销页 60 */
 .pg-home .app-scroll{top:195px;}
-.app-col:not(.no-dl) .pg-home .app-scroll{top:233px;}
 .pg-games .app-scroll{top:133px;}
-.app-col:not(.no-dl) .pg-games .app-scroll{top:171px;}
 .pg-promos .app-scroll{top:60px;}
 .app-col[data-page="promos"] .float-act{display:none;}
 /* 搜索 + Recent（现网 Casino 页） */
@@ -1308,7 +1308,6 @@ img{-webkit-user-drag:none;}
       <!-- ================= 首页 #/home ================= -->
       <section class="pg pg-home" data-pg="home">
         <div class="app-head">
-          <div class="dl-bar"><button class="x" data-x="dl" type="button" aria-label="Close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M7 7l10 10M17 7L7 17"/></svg></button><img src="https://77slot.com/pwa-icon-v2-192x192.png" alt=""><span>Download The APP</span><button class="go" data-act="app" type="button">APP</button></div>
           <div class="topbar rel">
             <div class="deco"></div>
             <div class="tb-row js-guest">
@@ -1919,7 +1918,6 @@ img{-webkit-user-drag:none;}
 
       <section class="pg pg-games" data-pg="games">
         <div class="app-head">
-          <div class="dl-bar"><button class="x" data-x="dl" type="button" aria-label="Close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M7 7l10 10M17 7L7 17"/></svg></button><img src="https://77slot.com/pwa-icon-v2-192x192.png" alt=""><span>Download The APP</span><button class="go" data-act="app" type="button">APP</button></div>
           <div class="topbar rel">
             <div class="deco"></div>
             <div class="tb-row js-guest">
@@ -2093,6 +2091,7 @@ img{-webkit-user-drag:none;}
         </div>
 
         <!-- 右侧悬浮活动入口（可关闭） -->
+        <div class="dl-card"><button class="x" data-x="dl" type="button" aria-label="Close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M7 7l10 10M17 7L7 17"/></svg></button><img src="https://77slot.com/pwa-icon-v2-192x192.png" alt=""><span>Download The APP</span><button class="go" data-act="app" type="button">Download</button></div>
         <button class="float-act" data-act="rank" type="button"><img src="https://77slot.com/assets/jackpot_img-B2sTy4cQ.webp" alt=""><b>RANK</b><span class="fx" data-x="float">×</span></button>
 
         <!-- FAQ 页（页脚 FAQ 进入，通用文案写死） -->
