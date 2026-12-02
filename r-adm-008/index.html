@@ -1,0 +1,279 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="robots" content="noindex,nofollow"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>R-ADM-008 充值通道每日收款上限</title>
+<style>
+:root{--bg:#eef2f6;--card:#fff;--ink:#15202b;--ink2:#4a5d6e;--td:#606266;--line:#ebeef5;--th:#f3f6f9;--pri:#0d9488;--pri-soft:#e6f4f2;--warn:#c2410c;--warn-soft:#fff1e8;--red:#d64545;
+--new:#a8481f;--new-soft:#fbe9dc;--f:"Plus Jakarta Sans","IBM Plex Sans","Segoe UI","PingFang SC","Microsoft YaHei",sans-serif}
+*{box-sizing:border-box}body{margin:0;font-family:var(--f);background:#f7f5f0;color:var(--ink);font-size:14px}
+.top{background:#fff;border-bottom:1px solid #e4ded1;padding:18px 24px 0}
+.top h1{font-size:20px;margin:0 0 4px}.top .sub{color:#5c584e;font-size:13px;margin-bottom:12px}
+.mtabs{display:flex;gap:4px}.mtab{padding:9px 16px;border:0;background:none;font:inherit;cursor:pointer;color:#5c584e;border-bottom:2px solid transparent}
+.mtab.on{color:#211f1a;font-weight:600;border-color:#a8481f}
+.pane{display:none;padding:20px 24px 60px}.pane.on{display:block}
+.tip{display:inline-block;background:var(--new);color:#fff;font-size:11px;border-radius:3px;padding:0 5px;margin-left:4px;line-height:17px;vertical-align:middle;cursor:help}
+.devnote{background:#fffbea;border:1px dashed #d9b84a;color:#6b5a1d;border-radius:6px;padding:8px 12px;font-size:12.5px;margin:0 0 12px;line-height:1.7}
+.demo{display:flex;gap:10px;align-items:center;flex-wrap:wrap;background:#fff;border:1px solid #e4ded1;border-radius:8px;padding:10px 14px;margin-bottom:14px;font-size:13px}
+.demo b{color:#a8481f}.demo button{font:inherit;font-size:12.5px;border:1px solid #d0c8b6;background:#fff;border-radius:4px;padding:4px 10px;cursor:pointer}
+.demo button.on{background:#a8481f;color:#fff;border-color:#a8481f}
+/* ---- 后台复刻 ---- */
+.adm{display:flex;border-radius:10px;overflow:hidden;box-shadow:0 2px 12px rgba(0,0,0,.08);min-height:760px;background:var(--bg)}
+.side{width:220px;flex:none;background:linear-gradient(#0f333f,#041d29);color:#cfe0e6;font-size:14px;padding:14px 10px}
+.logo{display:flex;gap:10px;align-items:center;padding:4px 6px 18px}.logo i{width:38px;height:38px;border-radius:9px;background:#0d9488;color:#fff;display:grid;place-items:center;font-style:normal;font-weight:700}
+.logo b{display:block;color:#fff;font-size:16px}.logo small{color:#8fb1bc;font-size:12px}
+.mi{padding:11px 12px;border-radius:8px;display:flex;justify-content:space-between}.mi.sub{padding-left:34px;font-size:13.5px}
+.mi.act{background:rgba(13,148,136,.25);color:#fff;border-left:3px solid #2dd4bf}
+.main{flex:1;min-width:0}
+.hd{height:56px;background:rgba(255,255,255,.86);display:flex;align-items:center;padding:0 20px;gap:14px;font-size:13.5px;color:var(--ink2);border-bottom:1px solid #e3e8ee}
+.hd b{color:var(--ink)}.hd .chip{border:1px solid #cfe9e5;color:#0d9488;border-radius:10px;padding:0 8px;font-size:12px}
+.body{padding:16px 20px}
+.tabsrow{display:flex;align-items:center;gap:26px;border-bottom:1px solid #dfe5ec;margin-bottom:12px}
+.tabsrow span{padding:10px 0;cursor:default;color:var(--ink2)}.tabsrow span.on{color:var(--ink);font-weight:600;border-bottom:2px solid var(--pri)}
+.tabsrow .r{margin-left:auto;display:flex;gap:8px;padding-bottom:6px}
+.btn{height:32px;padding:0 15px;border-radius:4px;border:1px solid #dcdfe6;background:#fff;font:inherit;font-size:14px;color:#606266;cursor:pointer}
+.btn.p{background:var(--pri);border-color:var(--pri);color:#fff}
+.card{background:#fff;border-radius:12px;box-shadow:0 1px 2px rgba(21,32,43,.05);padding:16px 18px;margin-bottom:14px}
+.filters{display:grid;grid-template-columns:repeat(4,1fr);gap:14px 18px}.filters label{display:block;font-size:13px;color:var(--ink);margin-bottom:6px}
+.inp{height:32px;border-radius:4px;box-shadow:inset 0 0 0 1px #dcdfe6;display:flex;align-items:center;padding:0 11px;color:#a8abb2;font-size:13.5px;background:#fff;justify-content:space-between}
+.inp.v{color:#303133}
+.fbtns{border-top:1px solid #eef1f4;margin-top:14px;padding-top:12px;display:flex;gap:10px}
+.tw{overflow-x:auto;border-radius:12px;background:#fff}
+table{border-collapse:collapse;font-size:14px;white-space:nowrap;min-width:100%}
+th{background:var(--th);color:var(--ink2);font-size:13px;font-weight:600;height:56px;padding:0 14px;text-align:center}
+td{color:var(--td);height:60px;padding:0 14px;border-bottom:1px solid var(--line);text-align:center}
+td.name{font-weight:600;color:#303133}td.num{text-align:right}
+th.new,td.new{background:var(--new-soft)}
+th.op,td.op{position:sticky;right:0;background:#fff;box-shadow:-4px 0 6px rgba(0,0,0,.04)}th.op{background:var(--th)}
+a.lk{color:var(--pri);cursor:pointer;text-decoration:none}
+.stag{display:inline-block;font-size:12px;border-radius:4px;padding:0 6px;line-height:20px}
+.st-on{color:#0d9488;background:var(--pri-soft)}.st-off{color:#909399;background:#f4f4f5}
+.st-cap{color:var(--warn);background:var(--warn-soft);border:1px solid #fed7aa;margin-left:6px}
+.prog{display:block;height:4px;border-radius:2px;background:#edf0f3;margin-top:5px;overflow:hidden}.prog i{display:block;height:100%;background:var(--pri)}
+.prog i.full{background:var(--warn)}
+.pager{display:flex;justify-content:flex-end;gap:10px;align-items:center;padding:12px 14px;font-size:13px;color:#606266}
+/* dialog */
+.mask{position:fixed;inset:0;background:rgba(0,0,0,.45);display:none;align-items:flex-start;justify-content:center;z-index:50;overflow:auto;padding:30px 0}
+.mask.on{display:flex}
+.dlg{width:640px;background:#fff;border-radius:12px;box-shadow:0 10px 40px rgba(0,0,0,.25)}
+.dlg h3{margin:0;font-size:16px;padding:18px 20px;border-bottom:1px solid #eef1f4;display:flex;justify-content:space-between}
+.dlg h3 span{cursor:pointer;color:#909399;font-weight:400}
+.form{padding:14px 20px 4px}
+.fi{display:grid;grid-template-columns:110px 1fr;gap:0 12px;margin-bottom:14px;align-items:start}
+.fi>label{text-align:right;font-size:14px;color:#606266;line-height:32px}.fi>label em{color:var(--red);font-style:normal;margin-right:3px}
+.hint{font-size:12.5px;color:#909399;line-height:1.7;margin-top:4px}
+.fi.new{background:var(--new-soft);border-radius:8px;padding:10px 10px 10px 0;margin-left:-10px;margin-right:-10px}
+.num3{display:flex;height:32px;border-radius:4px;box-shadow:inset 0 0 0 1px #dcdfe6;overflow:hidden}
+.num3 b{width:32px;display:grid;place-items:center;background:#f5f7fa;color:#606266;font-weight:400}
+.num3 input{flex:1;border:0;text-align:center;font:inherit;outline:none}
+.inp2{width:100%;height:32px;border-radius:4px;border:1px solid #dcdfe6;padding:0 11px;font:inherit;font-size:14px;outline:none}
+.inp2:focus{border-color:var(--pri)}
+.radio{display:flex;gap:20px;line-height:32px}.radio span::before{content:"";display:inline-block;width:14px;height:14px;border-radius:50%;border:1px solid #dcdfe6;margin-right:6px;vertical-align:-2px}
+.radio span.on{color:var(--pri)}.radio span.on::before{border:4px solid var(--pri)}
+.ft{display:flex;justify-content:flex-end;gap:10px;padding:14px 20px;background:#fafbfc;border-top:1px solid #eef1f4;border-radius:0 0 12px 12px}
+.err{color:var(--red);font-size:12px;margin-top:4px;display:none}
+/* 前台 */
+.fe-wrap{display:flex;gap:28px;flex-wrap:wrap;align-items:flex-start}
+.fe{width:420px;background:#1c1f26;border-radius:14px;padding:16px;color:#e8e8e8;font-family:Inter,"Segoe UI",sans-serif}
+.fe h4{margin:0 0 12px;font-size:14px;font-weight:600;color:#cfd3dc}
+.fe .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.ch{background:#2a2e37;border-radius:8px;padding:10px 4px;text-align:center;font-size:13px;position:relative;border:1px solid transparent}
+.ch small{display:block;color:#9aa0ab;font-size:11px;margin-top:2px}
+.ch.sel{border-color:#22c55e}.ch.sel::after{content:"✓";position:absolute;right:0;bottom:0;background:#22c55e;color:#000;font-size:10px;width:16px;height:14px;border-radius:6px 0 6px 0}
+.ch .capnote{position:absolute;top:-8px;right:-4px;background:#a8481f;color:#fff;font-size:10px;border-radius:3px;padding:0 4px;font-family:var(--f)}
+.fe-cap{font-size:12.5px;color:#5c584e;margin-top:8px;max-width:420px;line-height:1.7}
+/* 文档 */
+.doc{max-width:980px;background:#fff;border:1px solid #e4ded1;border-radius:10px;padding:22px 28px;line-height:1.75}
+.doc h2{font-size:17px;margin:22px 0 8px;border-left:3px solid #a8481f;padding-left:8px}.doc h2:first-child{margin-top:0}
+.doc table{white-space:normal;font-size:13.5px;margin:6px 0 10px}.doc th,.doc td{text-align:left;height:auto;padding:8px 10px;border:1px solid #e4ded1;color:#211f1a}
+.doc th{background:#f7f3ea;font-weight:600}
+.doc code{background:#f3efe6;padding:0 4px;border-radius:3px;font-size:12.5px}
+.flow{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:8px 0}.flow span{border:1px solid #cfc7b4;border-radius:6px;padding:6px 10px;background:#faf8f4;font-size:13px}.flow i{color:#a8481f;font-style:normal}
+</style></head><body>
+<div class="top">
+  <h1>R-ADM-008 充值通道每日收款上限</h1>
+  <div class="sub">运营管理后台 › 支付配置管理 › 充值通道配置 ・ 需求文档 v1.0 ・ 2026-12-02 定稿 ・ 原型数据取自菲站正式后台（只读），今日已收为示例值</div>
+  <div class="mtabs"><button class="mtab on" data-p="p1">后台原型</button><button class="mtab" data-p="p2">前台效果</button><button class="mtab" data-p="p3">需求说明</button></div>
+</div>
+
+<!-- ============ 后台原型 ============ -->
+<section class="pane on" id="p1">
+  <div class="devnote">橙色底 = 本期新增。其余字段、文案、顺序照现网逐字段复刻。<br>演示：点 GCash-1 的「编辑」可改「每日收款上限」；下方按钮可模拟今日已收变化，看列表标记和前台顺序联动。</div>
+  <div class="demo">演示 GCash-1 今日已收：
+    <button data-amt="12000">12000（未达上限）</button><button data-amt="50320" class="on">50320（已达上限）</button>
+    <span style="color:#8b8677">GCash-1 上限 50000 ・ GCash-2 上限 50000 ・ 其他通道不限</span></div>
+  <div class="adm">
+    <div class="side">
+      <div class="logo"><i>77</i><div><b>77Slot</b><small>运营管理后台</small></div></div>
+      <div class="mi">会员管理<span>⌄</span></div><div class="mi">游戏管理<span>⌄</span></div><div class="mi">支付配置管理<span>⌃</span></div>
+      <div class="mi sub">支付方式管理</div><div class="mi sub">支付商配置</div><div class="mi sub act">充值通道配置</div><div class="mi sub">出款通道配置</div><div class="mi sub">充提限制设置</div>
+      <div class="mi">财务订单管理<span>⌄</span></div><div class="mi">运营配置<span>⌄</span></div><div class="mi">代理中心<span>⌄</span></div><div class="mi">业务报表<span>⌄</span></div><div class="mi">系统管理<span>⌄</span></div>
+    </div>
+    <div class="main">
+      <div class="hd">运营管理后台 / <b>充值通道配置</b><span style="margin-left:auto">🇵🇭 菲律宾时间：2026-12-02 15:06:49</span><span>₱ PHP</span><span class="chip">ops</span></div>
+      <div class="body">
+        <div class="tabsrow"><span class="on">法币</span><span>加密货币</span><div class="r"><button class="btn">刷新</button><button class="btn p">新增通道</button></div></div>
+        <div class="card">
+          <div class="filters">
+            <div><label>支付商户</label><div class="inp">请选择支付商户<span>⌄</span></div></div>
+            <div><label>通道名称</label><div class="inp">通道名称</div></div>
+            <div><label>通道状态</label><div class="inp">请选择通道状态<span>⌄</span></div></div>
+            <div><label>支付方式</label><div class="inp">请选择支付方式<span>⌄</span></div></div>
+          </div>
+          <div class="fbtns"><button class="btn p">查询</button><button class="btn">重置</button></div>
+        </div>
+        <div class="tw"><table><thead><tr>
+          <th>通道 ID</th><th>通道名称</th><th>支付方式</th><th>所属支付平台</th><th>币种</th><th>所属支付商户</th><th>单笔下限</th><th>单笔上限</th><th>通道码</th><th>三方产品码</th><th>方式码</th><th>排序</th>
+          <th class="new">每日收款上限<span class="tip" title="新增列。空 = 不限">新</span></th><th class="new">今日已收<span class="tip" title="新增列。站点时区当天 00:00 起，该通道成功到账的充值金额合计；达到上限时显示「已达上限」">新</span></th>
+          <th>最低 VIP 等级</th><th>风控标签</th><th>通道费率</th><th>快捷金额</th><th>自定义金额</th><th>通道状态</th><th>最近操作人</th><th class="op">操作</th>
+        </tr></thead><tbody id="tb"></tbody></table>
+        <div class="pager">共 22 条</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 编辑弹窗 -->
+<div class="mask" id="mask"><div class="dlg">
+  <h3><b id="dtitle">编辑充值通道 #50</b><span id="dclose">✕</span></h3>
+  <div class="form">
+    <div class="fi"><label><em>*</em>名称</label><input class="inp2" id="f_name" value="GCash-1"></div>
+    <div class="fi"><label><em>*</em>通道码</label><input class="inp2" id="f_code" value="toppay-gcash"></div>
+    <div class="fi"><label><em>*</em>支付商</label><div><div class="inp v" id="f_pv">TopPay 菲律宾 · toppay<span>⌄</span></div><div class="hint">选项来自「支付商配置」本站实例（含密钥），不是总控目录码；缺商户请先去接入支付商。</div></div></div>
+    <div class="fi"><label><em>*</em>币种</label><div class="inp v">PHP<span>⌄</span></div></div>
+    <div class="fi"><label>支付方式</label><div><div class="inp">按支付商联动可选方式<span>⌄</span></div><div class="hint">已按总控收付组合联动：仅显示 toppay 可用的充值方式。</div></div></div>
+    <div class="fi"><label>三方产品码</label><div><input class="inp2" placeholder="如 113 / CASHAPP / 119；目录内通道可空"><div class="hint">已接入支付商的新产品：填对方产品码 + 选支付方式即可，无需重启。留空则走系统内置目录。协议变更才需发版。</div></div></div>
+    <div class="fi"><label>最小金额</label><div class="num3"><b>−</b><input id="f_min" value="120"><b>+</b></div></div>
+    <div class="fi"><label>最大金额</label><div class="num3"><b>−</b><input id="f_max" value="50000"><b>+</b></div></div>
+    <div class="fi"><label>费率类型</label><div class="inp v">百分比<span>⌄</span></div></div>
+    <div class="fi"><label>百分比费率 (%)</label><div class="num3"><b>−</b><input value="0.00"><b>+</b></div></div>
+    <div class="fi"><label>快捷金额</label><input class="inp2" id="f_quick" value="120,200,300,500,800,1000,2000,5000"></div>
+    <div class="fi"><label>最低 VIP 等级</label><div><div class="inp v">VIP0<span>⌄</span></div><div class="hint">0 = VIP0（不限）。选了等级后只有该等级及以上的玩家会在收银台看到这条充值通道； 不拦创单，出款通道不看此值，门槛只影响展示。</div></div></div>
+    <div class="fi"><label>风控标签</label><div><div class="inp">不选 = 不限制<span>⌄</span></div><div class="hint">命中所选任一标签的玩家在收银台看不到这条充值通道，直接调接口下单也会被拦截； 链上通证充值与出款共用同一个通道码，命中时整条通道都不展示（不会靠出款方向存活）。</div></div></div>
+    <div class="fi"><label>排序</label><div><div class="num3"><b>−</b><input value="0"><b>+</b></div><div class="hint">只在「同一支付方式」内比较，数字小的排在前面；留 0 表示保持现有顺序。 支付方式之间的先后请去「支付方式管理」调整方式本身的排序。</div></div></div>
+    <div class="fi new"><label>每日收款上限<span class="tip" title="新增字段，选填">新</span></label><div>
+      <input class="inp2" id="f_cap" placeholder="留空 = 不限">
+      <div class="err" id="f_err">请输入大于 0 的数字，最多 2 位小数</div>
+      <div class="hint">站点时区每天 00:00 起累计本通道成功到账的充值金额，达到上限后，本通道在收银台排到同一支付方式里所有未达上限通道的后面（仍可选择、仍可下单），次日 00:00 恢复原排序。留空 = 不限。</div>
+    </div></div>
+    <div class="fi"><label>支持输入金额</label><div class="radio"><span>仅快捷金额</span><span class="on">支持自由输入</span></div></div>
+    <div class="fi"><label>状态</label><div class="inp v">开通<span>⌄</span></div></div>
+    <div class="fi"><label>备注</label><textarea class="inp2" style="height:64px;padding:6px 11px">method=GCASH；限额 100–50000 PHP；须英文姓名</textarea></div>
+  </div>
+  <div class="ft"><button class="btn" id="dcancel">取消</button><button class="btn p" id="dsave">保存</button></div>
+</div></div>
+
+<!-- ============ 前台效果 ============ -->
+<section class="pane" id="p2">
+  <div class="devnote">前台页面不改。接口 <code>/api/v1/payment/channels</code> 返回顺序里，已达上限的通道排到同一支付方式的最后；前台照旧按返回顺序展示、默认选中第一个。<br>和「后台原型」页的演示按钮联动。</div>
+  <div class="fe-wrap">
+    <div><div class="fe"><h4>Channel ng Pagbabayad（现网顺序）</h4><div class="grid" id="feBefore"></div></div><div class="fe-cap">现网：排序值都是 0，按通道 ID 顺序展示，默认选中 GCash-1。</div></div>
+    <div><div class="fe"><h4>Channel ng Pagbabayad（本期）</h4><div class="grid" id="feAfter"></div></div><div class="fe-cap" id="feCap"></div></div>
+  </div>
+</section>
+
+<!-- ============ 需求说明 ============ -->
+<section class="pane" id="p3"><div class="doc">
+<h2>1. 改什么</h2>
+<p>充值通道配置的每个通道加一个「每日收款上限」。通道当天累计入金达到上限后，在前台收银台排到同一支付方式所有已开通通道的最后面，让流量轮换到其他通道。</p>
+<table><tr><th>位置</th><th>处置</th><th>说明</th></tr>
+<tr><td>编辑 / 新增通道弹窗</td><td>新增字段</td><td>「每日收款上限」放在「排序」下面。选填，留空 = 不限；填大于 0 的数字，最多 2 位小数；金额币种跟通道币种</td></tr>
+<tr><td>列表</td><td>新增 2 列</td><td>「排序」后面加「每日收款上限」（空显示 不限）、「今日已收」（金额 + 进度条；达到上限时加「已达上限」标签）</td></tr>
+<tr><td>接口 <code>/api/v1/payment/channels</code></td><td>修改排序</td><td>同一支付方式内：未达上限的通道按现有排序在前，已达上限的排在后</td></tr>
+<tr><td>前台收银台</td><td>不改</td><td>按接口顺序展示，默认选中第一个</td></tr>
+<tr><td>加密货币页签、出款通道配置</td><td>不改</td><td></td></tr></table>
+
+<h2>2. 规则</h2>
+<div class="flow"><span>玩家打开收银台</span><i>→</i><span>取该支付方式下已开通的通道</span><i>→</i><span>未达上限的：按现有排序</span><i>→</i><span>已达上限的：排在后面，之间也按现有排序</span><i>→</i><span>返回前台，默认选中第一个</span></div>
+<table><tr><th>项</th><th>规则</th></tr>
+<tr><td>今日已收</td><td>站点时区当天 00:00 起，这个通道<b>成功到账</b>的充值订单金额合计，下单未支付的不算</td></tr>
+<tr><td>达到上限</td><td>今日已收 ≥ 每日收款上限</td></tr>
+<tr><td>达到上限后</td><td>只改排序：通道不关闭，玩家仍能看到、选择和下单。超过上限的那一笔照常入账</td></tr>
+<tr><td>多个通道都达上限</td><td>它们之间按原来的排序；全部达上限时，顺序和原来一样</td></tr>
+<tr><td>恢复</td><td>站点时区次日 00:00 今日已收清零，回到原排序</td></tr>
+<tr><td>改上限</td><td>保存后立即按新上限判断。比如调高后未达上限，就回到原来的位置</td></tr>
+<tr><td>现有排序</td><td>沿用现网：只在同一支付方式内比较，数字小的在前，0 = 保持现有顺序（现网全是 0，即按通道 ID）</td></tr></table>
+<p><b>示例</b>：GCash 下有 GCash-1、GCash-2、GCash 20-99、GCash QR-1、GCash QR-2。GCash-1 上限 50000，今日已收 50320 → 前台顺序变成 GCash-2、GCash 20-99、GCash QR-1、GCash QR-2、GCash-1，默认选中 GCash-2。</p>
+
+<h2>3. 已拍板</h2>
+<table><tr><th>#</th><th>结论</th></tr>
+<tr><td>1</td><td>今日已收只算成功到账的金额，下单未支付的不算</td></tr>
+<tr><td>2</td><td>站点时区 00:00 清零</td></tr>
+<tr><td>3</td><td>只做法币页签，加密货币和出款通道不加</td></tr>
+<tr><td>4</td><td>列表加「每日收款上限」「今日已收」两列</td></tr></table>
+
+<h2>4. 提醒</h2>
+<p>现网排序值全是 0。GCash-1 达上限后，排第二的 GCash 20-99 是小额通道（20–99）。如果不想它变成默认，运营上线前要先把各通道的排序值配好。这条是配置问题，不改功能。</p>
+
+<h2>5. 验收</h2>
+<table><tr><th>#</th><th>场景</th><th>预期</th></tr>
+<tr><td>1</td><td>上限留空</td><td>列表显示 不限，排序和现网一致</td></tr>
+<tr><td>2</td><td>填 0、负数、3 位小数、非数字</td><td>不能保存，提示「请输入大于 0 的数字，最多 2 位小数」</td></tr>
+<tr><td>3</td><td>GCash-1 今日已收达到上限</td><td>列表显示「已达上限」；前台 GCash 下 GCash-1 排最后，默认选中排第二的通道；GCash-1 仍能下单</td></tr>
+<tr><td>4</td><td>两个通道都达上限</td><td>两个都排在后面，之间按原排序</td></tr>
+<tr><td>5</td><td>达上限后把上限调高</td><td>保存后前台回到原位置</td></tr>
+<tr><td>6</td><td>次日 00:00（站点时区）后</td><td>今日已收清零，排序恢复</td></tr>
+<tr><td>7</td><td>其他支付方式（Maya 等）</td><td>不受 GCash 通道影响</td></tr></table>
+</div></section>
+
+<script>
+const rows=[
+[50,'GCash-1','GCash','toppay','TopPay 菲律宾',120,50000,'toppay-gcash','120,200,300,500,800,1000,2000,5000',1,'中转',50000],
+[51,'GCash-2','GCash','vcpay','VcPay 菲律宾',100,50000,'vcpay-gcash','100,200,300,500,800,1000,2000,5000',1,'中转',50000],
+[52,'GCash 20-99','GCash','vcpay','VcPay 菲律宾',20,99,'vcpay-gcash-small','20,30,40,50,60,70,80,90',1,'中转',null],
+[53,'GCash QR-1','GCash','vcpay','VcPay 菲律宾',100,50000,'vcpay-gcash-qr','100,200,300,500,800,1000,2000,5000',1,'中转',null],
+[54,'GrabPay','GrabPay','vcpay','VcPay 菲律宾',100,50000,'vcpay-grabpay','100,200,300,500,800,1000,2000,5000',1,'中转',null],
+[55,'Maya-1','Maya','vcpay','VcPay 菲律宾',100,50000,'vcpay-maya','100,200,300,500,800,1000,2000,5000',1,'中转',null],
+[56,'QRPh','QRPh','vcpay','VcPay 菲律宾',100,50000,'vcpay-qrph','100,200,300,500,800,1000,2000,5000',0,'中转',null],
+[57,'GoTyme','GoTyme','vcpay','VcPay 菲律宾',100,50000,'vcpay-gotyme','100,200,300,500,800,1000,2000,5000',1,'中转',null],
+[58,'世界付 QRPh','QRPh','shijiepay','世界付 菲律宾',20,50000,'shijiepay-qrph','100,500,1000,5000,10000,20000,50000',0,'—',null],
+[59,'世界付 GrabPay','GrabPay','shijiepay','世界付 菲律宾',100,50000,'shijiepay-grabpay','100,500,1000,5000,10000,20000,50000',0,'—',null],
+[60,'世界付 Maya','Maya','shijiepay','世界付 菲律宾',100,50000,'shijiepay-maya','100,500,1000,5000,10000,20000,50000',0,'—',null],
+[61,'世界付 Maya P2P','Maya','shijiepay','世界付 菲律宾',50,50000,'shijiepay-maya-p','100,500,1000,5000,10000,20000,50000',0,'—',null],
+[62,'世界付 GCash P2P','GCash','shijiepay','世界付 菲律宾',20,30000,'shijiepay-gcash-p','100,500,1000,5000,10000,20000,30000',0,'—',null],
+[63,'世界付 GCash WAP','GCash','shijiepay','世界付 菲律宾',20,50000,'shijiepay-gcash-wap','100,500,1000,5000,10000,20000,50000',0,'—',null],
+[64,'世界付 GCash B','GCash','shijiepay','世界付 菲律宾',20,50000,'shijiepay-gcash-b','100,500,1000,5000,10000,20000,50000',0,'—',null],
+[65,'世界付 GCash L','GCash','shijiepay','世界付 菲律宾',100,50000,'shijiepay-gcash-l','100,500,1000,5000,10000,20000,50000',0,'—',null],
+[66,'世界付 GCash H','GCash','shijiepay','世界付 菲律宾',100,50000,'shijiepay-gcash-h','100,500,1000,5000,10000,20000,50000',0,'—',null],
+[67,'世界付 GoTyme','GoTyme','shijiepay','世界付 菲律宾',50,50000,'shijiepay-gotyme','100,500,1000,5000,10000,20000,50000',0,'—',null],
+[68,'GCash QR-2','GCash','galaxypay','银河 菲律宾',100,50000,'galaxypay-gcash','100,200,300,500,800,1000,2000,5000',1,'中转',null],
+[69,'Maya-2','Maya','galaxypay','银河 菲律宾',50,50000,'galaxypay-maya','50,100,200,300,500,800,1000,2000',1,'中转',null],
+[70,'火箭 Google Pay','Google Pay','huojian','火箭Pay 美国',1,100,'huojian-googlepay','10,20,50,100',0,'—',null],
+[71,'火箭 Apple Pay','Apple Pay','huojian','火箭Pay 美国',1,500,'huojian-applepay','10,20,50,100,200,500',0,'—',null]];
+// 示例今日已收（仅开通的通道）
+const today={50:50320,51:18600,52:1240,53:9800,54:2300,55:7400,57:600,68:11200,69:3100};
+const fmt=n=>Number(n).toLocaleString('en-US',{maximumFractionDigits:2});
+const capOf=r=>r[11];const reached=r=>r[11]!=null&&(today[r[0]]||0)>=r[11];
+function renderTable(){
+  document.getElementById('tb').innerHTML=rows.map(r=>{
+    const cur=r==null?0:(today[r[0]]||0),cap=capOf(r);
+    const pct=cap?Math.min(100,cur/cap*100):0;
+    const capCell=cap==null?'不限':fmt(cap);
+    const todayCell=r[9]?`${fmt(cur)}${reached(r)?'<span class="stag st-cap">已达上限</span>':''}${cap?`<span class="prog"><i class="${reached(r)?'full':''}" style="width:${pct}%"></i></span>`:''}`:'—';
+    return `<tr><td>${r[0]}</td><td class="name">${r[1]}</td><td>${r[2]}</td><td>${r[3]}</td><td>${r[4].includes('美国')?'USD':'PHP'}</td><td>${r[4]}</td><td class="num">${r[5]}</td><td class="num">${r[6]}</td><td>${r[7]}</td><td>—</td><td>—</td><td>0</td>
+    <td class="new num">${capCell}</td><td class="new num" style="min-width:150px">${todayCell}</td>
+    <td>VIP0</td><td>不限</td><td>0.00%</td><td>${r[8]}</td><td>支持自由输入</td><td><span class="stag ${r[9]?'st-on':'st-off'}">${r[9]?'开通':'关闭'}</span></td><td>${r[10]}</td><td class="op"><a class="lk" data-id="${r[0]}">编辑</a></td></tr>`}).join('');
+  renderFE();
+}
+function chHTML(r,i,mark){return `<div class="ch ${i===0?'sel':''}">${reached(r)&&mark?'<span class="capnote">已达上限</span>':''}${r[1]}<small>${r[5].toFixed(2)}-${r[6].toFixed(2)}</small></div>`}
+function renderFE(){
+  const g=rows.filter(r=>r[2]==='GCash'&&r[9]);
+  document.getElementById('feBefore').innerHTML=g.map((r,i)=>chHTML(r,i,false)).join('');
+  const after=[...g.filter(r=>!reached(r)),...g.filter(r=>reached(r))];
+  document.getElementById('feAfter').innerHTML=after.map((r,i)=>chHTML(r,i,true)).join('');
+  const hit=g.filter(reached).map(r=>r[1]);
+  document.getElementById('feCap').innerHTML=hit.length?`${hit.join('、')} 今日已收达到上限，排到最后；默认选中 ${after[0][1]}。橙色「已达上限」角标只是原型示意，前台不显示。`:'没有通道达到上限，顺序和现网一致。';
+}
+let editing=null;
+document.getElementById('tb').addEventListener('click',e=>{const a=e.target.closest('a.lk');if(!a)return;const r=rows.find(x=>x[0]==a.dataset.id);editing=r;
+  document.getElementById('dtitle').textContent='编辑充值通道 #'+r[0];document.getElementById('f_name').value=r[1];document.getElementById('f_code').value=r[7];
+  document.getElementById('f_pv').firstChild.textContent=r[4]+' · '+r[3];document.getElementById('f_min').value=r[5];document.getElementById('f_max').value=r[6];document.getElementById('f_quick').value=r[8];
+  document.getElementById('f_cap').value=r[11]??'';document.getElementById('f_err').style.display='none';document.getElementById('mask').classList.add('on')});
+const close=()=>document.getElementById('mask').classList.remove('on');
+document.getElementById('dclose').onclick=close;document.getElementById('dcancel').onclick=close;
+document.getElementById('dsave').onclick=()=>{const v=document.getElementById('f_cap').value.trim();
+  if(v!==''&&!(/^\d+(\.\d{1,2})?$/.test(v)&&Number(v)>0)){document.getElementById('f_err').style.display='block';return}
+  editing[11]=v===''?null:Number(v);close();renderTable()};
+document.querySelectorAll('.demo button').forEach(b=>b.onclick=()=>{document.querySelectorAll('.demo button').forEach(x=>x.classList.remove('on'));b.classList.add('on');today[50]=Number(b.dataset.amt);renderTable()});
+document.querySelectorAll('.mtab').forEach(t=>t.onclick=()=>{document.querySelectorAll('.mtab,.pane').forEach(x=>x.classList.remove('on'));t.classList.add('on');document.getElementById(t.dataset.p).classList.add('on')});
+renderTable();
+</script>
+</body></html>
