@@ -869,6 +869,8 @@ img{-webkit-user-drag:none;}
 .sr-in svg{width:16px;height:16px;color:#909399;flex:none;}
 .sr-in input{flex:1;min-width:0;border:0;background:none;outline:0;font:500 13px var(--font);color:#303133;}
 .sr-chips{padding:12px 12px 0;margin-bottom:6px;}
+.sr-chips button{display:inline-flex;align-items:center;gap:5px;padding:0 10px 0 6px;}
+.sr-chips button img{width:20px;height:20px;object-fit:contain;}
 .sr-body{display:flex;gap:8px;padding:6px 12px 20px;}
 .sr-body h5{margin:0 0 8px;font:600 11px var(--font);color:#909399;}
 .sr-pv{flex:none;width:76px;}
@@ -955,6 +957,49 @@ img{-webkit-user-drag:none;}
 .ss-it .cur::before{content:"● ";}
 .ss-it .rv{height:30px;padding:0 12px;border-radius:8px;border:1px solid var(--primary);background:#fff;color:var(--primary);font:600 12px var(--font);cursor:pointer;}
 .ss-it .off{font:600 11px var(--font);color:#909399;}
+
+/* ===== 系统类页面：Security / 忘记密码 / My Games / Compliance / Sitemap / 头像 / 用户名 / 手机 / 语言 ===== */
+.pw-list{display:flex;flex-direction:column;gap:10px;margin-top:12px;}
+.pw-f{display:flex;align-items:center;gap:8px;height:46px;border-radius:10px;background:#F5F6F8;padding:0 6px 0 12px;}
+.pw-f input{flex:1;min-width:0;border:0;outline:0;background:none;font:500 14px var(--font);color:#303133;}
+.pw-f input::placeholder{color:#C0C4CC;}
+.pw-f .eye{width:32px;height:32px;border:0;background:none;padding:6px;color:#909399;cursor:pointer;}
+.pw-f .cc{display:flex;align-items:center;gap:4px;font:600 14px var(--font);color:#303133;padding-right:8px;border-right:1px solid #DCDFE6;}
+.pw-f .cc img{width:18px;height:18px;border-radius:50%;}
+.pw-send{height:32px;padding:0 12px;border-radius:8px;border:0;background:var(--primary);color:#fff;font:600 12px var(--font);cursor:pointer;}
+.pw-send:disabled{background:#E4C3CD;}
+.pw-btn{display:block;width:100%;height:46px;margin-top:16px;border:0;border-radius:90px;background:linear-gradient(180deg,#C4164C,#A6103E);color:#fff;font:700 15px var(--font);cursor:pointer;}
+.pw-btn:disabled{opacity:.45;cursor:not-allowed;}
+.fv-g{padding:4px 12px 16px;}
+.fv-empty{padding:40px 0;text-align:center;}
+.fv-empty img{width:120px;}
+.fv-empty p{margin:10px 0 16px;font:500 13px var(--font);color:#909399;}
+.fv-empty button{height:40px;padding:0 26px;border:0;border-radius:90px;background:var(--primary);color:#fff;font:600 14px var(--font);cursor:pointer;}
+.cp-tabs{overflow-x:auto;scrollbar-width:none;}
+.cp-tabs::-webkit-scrollbar{display:none;}
+.cp-tabs button{white-space:nowrap;}
+.sm-list{padding:12px;display:grid;gap:10px;}
+.sm-c{background:#fff;border-radius:12px;padding:14px;box-shadow:0 2px 16px rgba(216,160,165,.25);}
+.sm-c h4{margin:0 0 8px;font:600 14px var(--font-title);color:#303133;}
+.sm-c a{display:block;padding:4px 0;font:500 12px var(--font);color:#909399;cursor:pointer;}
+.pf-card{display:flex;align-items:center;gap:12px;}
+.pf-card img{width:48px;height:48px;border-radius:50%;object-fit:cover;}
+.pf-card div{flex:1;}
+.pf-card b{display:block;font:600 15px var(--font-title);color:#303133;}
+.pf-card small{font:500 12px var(--font);color:#909399;}
+.pf-card button{height:32px;padding:0 18px;border-radius:8px;border:0;background:var(--primary);color:#fff;font:600 12px var(--font);cursor:pointer;}
+.av-pre{text-align:center;}
+.av-pre img{width:84px;height:84px;border-radius:50%;border:3px solid var(--primary);object-fit:cover;}
+.av-lb{margin:12px 0 8px;font:600 13px var(--font);color:#303133;}
+.av-grid{display:grid;grid-template-columns:repeat(6,1fr);gap:8px;}
+.av-grid button{padding:0;border:2px solid transparent;border-radius:50%;background:none;cursor:pointer;aspect-ratio:1;overflow:hidden;}
+.av-grid button.on{border-color:var(--primary);}
+.av-grid img{width:100%;height:100%;object-fit:cover;display:block;}
+.dlg-tip{margin:0 0 12px;font:500 12px/1.5 var(--font);color:#E6A23C;}
+.lg-opts{display:grid;gap:8px;}
+.lg-opts button{display:flex;align-items:center;justify-content:space-between;height:46px;padding:0 14px;border-radius:10px;border:0;background:#F5F6F8;font:600 14px var(--font);color:#303133;cursor:pointer;}
+.lg-opts button.on{background:#FBEFF3;color:var(--primary);}
+.lg-opts button.on::after{content:'✓';font-weight:800;}
 </style></head><body>
 <div class="app-col" id="app">
       <!-- ================= 首页 #/home ================= -->
@@ -1080,9 +1125,9 @@ img{-webkit-user-drag:none;}
           <div class="ac-hero">
             <div class="ac-top"><div class="balp" data-act="cur"><img class="flag js-curimg" src="https://77slot.com/assets/ph-BDe2Rlx5.svg" alt=""><span class="amt"><strong class="js-amt">1,280.00</strong><small class="js-sub">≈ 20.10 USDT</small></span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg><button class="rf" data-act="refresh" type="button" aria-label="Refresh balance"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 11a8 8 0 0 0-14.5-4.5L4 8M4 4v4h4M4 13a8 8 0 0 0 14.5 4.5L20 16M20 20v-4h-4"/></svg></button><button class="addf" data-act="deposit" type="button" aria-label="Add funds"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg><b>+100%</b></button></div></div>
             <div class="ac-me">
-              <div class="ac-av" data-act="avatar"><img src="https://77slot.com/avator/ab.webp" alt=""></div>
+              <div class="ac-av" data-act="avatar"><img class="js-uav" src="https://77slot.com/avator/ab.webp" alt=""></div>
               <div>
-                <div class="ac-name">player_8821<button type="button" data-act="editname" aria-label="Edit Username"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h4L19 9l-4-4L4 16z"/></svg></button></div>
+                <div class="ac-name"><span class="js-uname">player_8821</span><button type="button" data-act="editname" aria-label="Edit Username"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h4L19 9l-4-4L4 16z"/></svg></button></div>
                 <div class="ac-id"><img src="https://77slot.com/assets/ph-BDe2Rlx5.svg" alt=""><span data-act="copyid">ID:10482731<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h3"/></svg></span></div>
               </div>
             </div>
@@ -1105,7 +1150,7 @@ img{-webkit-user-drag:none;}
             <a data-act="refer"><img src="https://77slot.com/assets/refer-wjT3emQS.webp" alt=""><span>Refer &amp; Earn</span><svg class="cv" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M9 5l7 7-7 7"/></svg></a><a data-act="vip"><img src="https://77slot.com/assets/vip-QEq-PXAs.webp" alt=""><span>VIP</span><svg class="cv" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M9 5l7 7-7 7"/></svg></a><a data-act="promos"><img src="https://77slot.com/assets/promotion-BNCm-sKX.webp" alt=""><span>Promotion</span><svg class="cv" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M9 5l7 7-7 7"/></svg></a><a data-act="spin"><img src="https://77slot.com/assets/spin-CObTunQL.webp" alt=""><span>Spin</span><svg class="cv" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M9 5l7 7-7 7"/></svg></a>
           </div>
           <div class="ac-card ac-list">
-            <a data-act="favs"><span class="ic"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 20.5s-7.5-4.6-9.2-9.3C1.6 7.8 3.9 4.5 7.3 4.5c2 0 3.6 1.1 4.7 2.7 1.1-1.6 2.7-2.7 4.7-2.7 3.4 0 5.7 3.3 4.5 6.7-1.7 4.7-9.2 9.3-9.2 9.3z"/></svg></span><span>Favourites</span><svg class="cv" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M9 5l7 7-7 7"/></svg></a><a data-act="recent"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span><span>Recent</span><svg class="cv" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M9 5l7 7-7 7"/></svg></a><a data-act="compliance"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M6 3h9l4 4v14H6z"/><path d="M9 11h7M9 15h7" stroke-linecap="round"/></svg></span><span>Compliance Policy</span><svg class="cv" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M9 5l7 7-7 7"/></svg></a><a data-act="support"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 14v-2a8 8 0 0 1 16 0v2"/><rect x="3" y="13" width="4" height="6" rx="1.5" fill="currentColor"/><rect x="17" y="13" width="4" height="6" rx="1.5" fill="currentColor"/></svg></span><span>Live Support</span><svg class="cv" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M9 5l7 7-7 7"/></svg></a><a data-act="sitemap"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M3 6l6-2 6 2 6-2v14l-6 2-6-2-6 2z"/><path d="M9 4v14M15 6v14"/></svg></span><span>Sitemap</span><svg class="cv" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M9 5l7 7-7 7"/></svg></a><a data-act="app"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="6" y="2.5" width="12" height="19" rx="3"/><path d="M12 8v6M9.5 11.5L12 14l2.5-2.5"/></svg></span><span>WEBAPP</span><em>363K</em><svg class="cv" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M9 5l7 7-7 7"/></svg></a><a data-act="lang"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.7 3.8 5.7 3.8 9s-1.3 6.3-3.8 9c-2.5-2.7-3.8-5.7-3.8-9S9.5 5.7 12 3z"/></svg></span><span>Language</span><em>English</em><svg class="cv" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M9 5l7 7-7 7"/></svg></a>
+            <a data-act="favs"><span class="ic"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 20.5s-7.5-4.6-9.2-9.3C1.6 7.8 3.9 4.5 7.3 4.5c2 0 3.6 1.1 4.7 2.7 1.1-1.6 2.7-2.7 4.7-2.7 3.4 0 5.7 3.3 4.5 6.7-1.7 4.7-9.2 9.3-9.2 9.3z"/></svg></span><span>Favourites</span><svg class="cv" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M9 5l7 7-7 7"/></svg></a><a data-act="recent"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span><span>Recent</span><svg class="cv" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M9 5l7 7-7 7"/></svg></a><a data-act="compliance"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M6 3h9l4 4v14H6z"/><path d="M9 11h7M9 15h7" stroke-linecap="round"/></svg></span><span>Compliance Policy</span><svg class="cv" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M9 5l7 7-7 7"/></svg></a><a data-act="support"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 14v-2a8 8 0 0 1 16 0v2"/><rect x="3" y="13" width="4" height="6" rx="1.5" fill="currentColor"/><rect x="17" y="13" width="4" height="6" rx="1.5" fill="currentColor"/></svg></span><span>Live Support</span><svg class="cv" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M9 5l7 7-7 7"/></svg></a><a data-act="sitemap"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M3 6l6-2 6 2 6-2v14l-6 2-6-2-6 2z"/><path d="M9 4v14M15 6v14"/></svg></span><span>Sitemap</span><svg class="cv" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M9 5l7 7-7 7"/></svg></a><a data-act="app"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="6" y="2.5" width="12" height="19" rx="3"/><path d="M12 8v6M9.5 11.5L12 14l2.5-2.5"/></svg></span><span>WEBAPP</span><em>363K</em><svg class="cv" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M9 5l7 7-7 7"/></svg></a><a data-act="lang"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.7 3.8 5.7 3.8 9s-1.3 6.3-3.8 9c-2.5-2.7-3.8-5.7-3.8-9S9.5 5.7 12 3z"/></svg></span><span>Language</span><em class="js-lgv">English</em><svg class="cv" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M9 5l7 7-7 7"/></svg></a>
           </div>
           <div class="ac-h">Most Played Games</div>
           <div class="ac-hs" data-grid="acct-most"></div>
@@ -1119,6 +1164,7 @@ img{-webkit-user-drag:none;}
       <section class="pg pg-sub" data-pg="account-info">
         <div class="sub-hd"><button type="button" data-act="back" aria-label="Back"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button><h3>Account</h3></div>
         <div class="app-scroll">
+          <div class="info"><h4>Profile info</h4><div class="pf-card" style="margin-top:12px"><img class="js-uav" src="https://77slot.com/avator/ab.webp" alt=""><div><b class="js-uname">player_8821</b><small>ID:10482731</small></div><button type="button" data-go="account">Edit</button></div></div>
           <div class="info"><h4>Email</h4><p>Verify your email address is valid and accessible by you.</p><div class="row"><span>pla***@gmail.com</span><button class="ok" type="button">Verified</button></div></div>
           <div class="info"><h4>Phone</h4><p>Verify your phone number and you can use the phone as your second login method.</p><div class="row"><span>Not Bound</span><button class="add" type="button" data-act="bindphone">Add</button></div></div>
           <button class="logout" type="button" data-act="logout">Logout</button>
@@ -1484,6 +1530,47 @@ img{-webkit-user-drag:none;}
         </div>
       </section>
 
+      <!-- ===== Security #/security：照现网 Personal › Security（修改密码：旧密码、新密码、确认新密码） ===== -->
+      <section class="pg pg-sub" data-pg="security">
+        <div class="sub-hd"><button type="button" data-act="back" aria-label="Back"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button><h3>Security</h3></div>
+        <div class="app-scroll">
+          <div class="info js-pwform"><h4>Password</h4><div class="pw-list"><div class="pw-f"><input type="password" placeholder="Old Password"><button class="eye" type="button" data-eye2 aria-label="Show password"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg></button></div><div class="pw-f"><input type="password" placeholder="New Password"><button class="eye" type="button" data-eye2 aria-label="Show password"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg></button></div><div class="pw-f"><input type="password" placeholder="Confirm New Password"><button class="eye" type="button" data-eye2 aria-label="Show password"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg></button></div></div><button class="pw-btn" type="button" data-act="pwsubmit">Submit</button></div>
+        </div>
+      </section>
+
+      <!-- ===== 忘记密码 #/forgot：登录页 Forgot ? 进入；样式同登录页。现网找回流程本次未走查（测试站被注册弹窗挡住），按「手机号 + 验证码 + 新密码」示意，正式沿用现有找回流程 ===== -->
+      <section class="pg pg-sub" data-pg="forgot">
+        <div class="sub-hd"><button type="button" data-act="back" aria-label="Back"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button><h3>Forgot Password</h3></div>
+        <div class="app-scroll">
+          <div class="info js-pwform"><h4>Reset Password</h4><p>Enter the phone number bound to your account. We will send you a verification code.</p><div class="pw-list"><div class="pw-f"><span class="cc">+63</span><input type="tel" placeholder="Phone"></div><div class="pw-f"><input type="text" inputmode="numeric" placeholder="Verification Code"><button class="pw-send" type="button" data-act="fgsend">Send</button></div><div class="pw-f"><input type="password" placeholder="New Password"><button class="eye" type="button" data-eye2 aria-label="Show password"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg></button></div><div class="pw-f"><input type="password" placeholder="Confirm New Password"><button class="eye" type="button" data-eye2 aria-label="Show password"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg></button></div></div><button class="pw-btn" type="button" data-act="fgsubmit">Confirm</button></div>
+        </div>
+      </section>
+
+      <!-- ===== My Games #/favs：照现网 Favourites 入口弹窗（Favourites / Recent 两个 Tab，空状态 + Find Games） ===== -->
+      <section class="pg pg-sub" data-pg="favs">
+        <div class="sub-hd"><button type="button" data-act="back" aria-label="Back"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button><h3>My Games</h3></div>
+        <div class="app-scroll">
+          <div class="rc-tabs js-fvtabs"><button type="button" class="on" data-fv="fav">Favourites</button><button type="button" data-fv="rec">Recent</button></div>
+          <div data-fvp="fav"><div class="g3 fv-g" data-grid="favs-all"></div><div class="fv-empty js-fvempty"><img src="https://77slot.com/assets/no_data-dXrKXgDl.webp" alt=""><p>Oops, it's currently empty</p><button type="button" data-go="games">Find Games</button></div></div>
+          <div data-fvp="rec" hidden><div class="g3 fv-g" data-grid="favs-recent"></div></div>
+        </div>
+      </section>
+
+      <!-- ===== Compliance Policy #/compliance：照现网 Policies&Responsible Gambling（四个 Tab，正文取后台配置） ===== -->
+      <section class="pg pg-sub" data-pg="compliance">
+        <div class="sub-hd"><button type="button" data-act="back" aria-label="Back"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button><h3>Policies &amp; Responsible Gambling</h3></div>
+        <div class="app-scroll">
+          <div class="rc-tabs cp-tabs js-cptabs"><button type="button" data-cp="aml">AML Policy</button><button type="button" data-cp="privacy">Privacy Policy</button><button type="button" data-cp="terms">Terms of Service</button><button type="button" class="on" data-cp="responsible">Responsible</button></div>
+          <article class="doc js-cpbody"></article>
+        </div>
+      </section>
+
+      <!-- ===== Sitemap #/sitemap：照现网 Sitemap 分组卡片（Sports 本期不做，去掉 Sports Betting 组） ===== -->
+      <section class="pg pg-sub" data-pg="sitemap">
+        <div class="sub-hd"><button type="button" data-act="back" aria-label="Back"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button><h3>Sitemap</h3></div>
+        <div class="app-scroll"><div class="sm-list"><div class="sm-c"><h4>Core Pages</h4><a data-go="home">Homepage</a><a data-act="acct">User</a></div><div class="sm-c"><h4>Casino</h4><a data-go="games">Slots</a></div><div class="sm-c"><h4>Promotions &amp; Bonuses</h4><a data-act="bonus">All bonuses</a></div><div class="sm-c"><h4>Refer &amp; Earn</h4><a data-act="refer">Refer &amp; Earn Center</a></div><div class="sm-c"><h4>My VIP</h4><a data-act="vip">Vip Center</a></div><div class="sm-c"><h4>Legal &amp; Policy</h4><a data-act="terms">Terms and Conditions</a></div><div class="sm-c"><h4>About Us &amp; Resources</h4><a data-act="about">About Us</a></div><div class="sm-c"><h4>Other Site Links</h4><a data-act="app">Download App</a></div></div></div>
+      </section>
+
       <section class="pg pg-games" data-pg="games">
         <div class="app-head">
           <div class="dl-bar"><button class="x" data-x="dl" type="button" aria-label="Close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M7 7l10 10M17 7L7 17"/></svg></button><img src="https://77slot.com/pwa-icon-v2-192x192.png" alt=""><span>Download The APP</span><button class="go" data-act="app" type="button">APP</button></div>
@@ -1629,6 +1716,45 @@ img{-webkit-user-drag:none;}
           </div>
         </div>
 
+        <!-- 改头像（现网 Edit Your Avatar：预览 + Default Avatar 头像库 + Submit） -->
+        <div class="sheet-mask" id="avMask">
+          <div class="sheet">
+            <div class="sheet-hd"><h3 style="text-align:center">Edit Your Avatar</h3><button type="button" data-close aria-label="Close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+            <div class="av-pre"><img class="js-avpre" src="https://77slot.com/avator/ab.webp" alt=""></div>
+            <div class="av-lb">Default Avatar</div>
+            <div class="av-grid js-avgrid"><button type="button" data-av="ab" class="on"><img src="https://77slot.com/avator/ab.webp" alt=""></button><button type="button" data-av="aa"><img src="https://77slot.com/avator/aa.webp" alt=""></button><button type="button" data-av="ad"><img src="https://77slot.com/avator/ad.webp" alt=""></button><button type="button" data-av="ba"><img src="https://77slot.com/avator/ba.webp" alt=""></button><button type="button" data-av="bb"><img src="https://77slot.com/avator/bb.webp" alt=""></button><button type="button" data-av="bc"><img src="https://77slot.com/avator/bc.webp" alt=""></button><button type="button" data-av="bd"><img src="https://77slot.com/avator/bd.webp" alt=""></button><button type="button" data-av="ca"><img src="https://77slot.com/avator/ca.webp" alt=""></button><button type="button" data-av="cb"><img src="https://77slot.com/avator/cb.webp" alt=""></button><button type="button" data-av="cc"><img src="https://77slot.com/avator/cc.webp" alt=""></button><button type="button" data-av="da"><img src="https://77slot.com/avator/da.webp" alt=""></button><button type="button" data-av="dc"><img src="https://77slot.com/avator/dc.webp" alt=""></button><button type="button" data-av="dd"><img src="https://77slot.com/avator/dd.webp" alt=""></button><button type="button" data-av="ee"><img src="https://77slot.com/avator/ee.webp" alt=""></button><button type="button" data-av="ff"><img src="https://77slot.com/avator/ff.webp" alt=""></button><button type="button" data-av="gg"><img src="https://77slot.com/avator/gg.webp" alt=""></button><button type="button" data-av="image_148"><img src="https://77slot.com/avator/image_148.webp" alt=""></button></div>
+            <button class="pw-btn" type="button" data-act="avsubmit">Submit</button>
+          </div>
+        </div>
+
+        <!-- 改用户名（现网 Edit Username：只能改一次的提醒 + 输入框 + Confirm） -->
+        <div class="sheet-mask" id="unMask">
+          <div class="sheet">
+            <div class="sheet-hd"><h3 style="text-align:center">Edit Username</h3><button type="button" data-close aria-label="Close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+            <p class="dlg-tip">Username can only be changed once, please proceed with caution.</p>
+            <div class="pw-f"><input class="js-unin" type="text" maxlength="20" placeholder="Username"></div>
+            <button class="pw-btn" type="button" data-act="unsubmit">Confirm</button>
+          </div>
+        </div>
+
+        <!-- 绑定手机（现网 Verify Phone：+63 + 手机号 + Confirm，未输入时 Confirm 置灰） -->
+        <div class="sheet-mask" id="phMask">
+          <div class="sheet">
+            <div class="sheet-hd"><h3 style="text-align:center">Verify Phone</h3><button type="button" data-close aria-label="Close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+            <div class="av-lb">Enter your Phone Number</div>
+            <div class="pw-f"><span class="cc"><img src="https://77slot.com/assets/ph-BDe2Rlx5.svg" alt="">+63</span><input class="js-phin" type="tel" placeholder="Phone"></div>
+            <button class="pw-btn js-phok" type="button" data-act="phsubmit" disabled>Confirm</button>
+          </div>
+        </div>
+
+        <!-- 语言（现网 Select A Language：English / Filipino） -->
+        <div class="sheet-mask" id="lgMask">
+          <div class="sheet">
+            <div class="sheet-hd"><h3 style="text-align:center">Select A Language</h3><button type="button" data-close aria-label="Close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+            <div class="lg-opts js-lgopts"><button type="button" class="on" data-lg="English">English</button><button type="button" data-lg="Filipino">Filipino</button></div>
+          </div>
+        </div>
+
         <!-- 右侧悬浮活动入口（可关闭） -->
         <button class="float-act" data-act="rank" type="button"><img src="https://77slot.com/assets/jackpot_img-B2sTy4cQ.webp" alt=""><b>RANK</b><span class="fx" data-x="float">×</span></button>
 
@@ -1718,7 +1844,9 @@ img{-webkit-user-drag:none;}
     'games-buy':function(){ return list(pickG([4,6,11,9,17,2,5,3])); },
     'games-featured':function(){ return list(GAMES.slice(6,14)); },
     'acct-most':function(){ return list(pickG([0,7,2,4,13]),false); },
-    'acct-favs':function(){ return list(GAMES.filter(function(g){ return favs[g[1]]; }),false); }
+    'acct-favs':function(){ return list(GAMES.filter(function(g){ return favs[g[1]]; }),false); },
+    'favs-all':function(){ return list(GAMES.filter(function(g){ return favs[g[1]]; })); },
+    'favs-recent':function(){ return list(RECENT); }
   };
 
   /* 页脚厂商格、分类 Tab、全部厂商面板 */
@@ -1795,13 +1923,13 @@ img{-webkit-user-drag:none;}
     qa(app,'[data-grid]').forEach(function(x){ x.innerHTML=GRIDS[x.getAttribute('data-grid')](); });
     Object.keys(LOB).forEach(function(k){ LOB[k].draw(); });
     if(SRG) srDraw();
-    var nf=GAMES.filter(function(g){ return favs[g[1]]; }).length; qa(app,'.js-favempty').forEach(function(x){ x.style.display=nf?'none':'block'; });
+    var nf=GAMES.filter(function(g){ return favs[g[1]]; }).length; qa(app,'.js-favempty,.js-fvempty').forEach(function(x){ x.style.display=nf?'none':'block'; });
   }
 
   /* 路由：#/home #/promos #/games #/account #/account-info #/login #/register */
-  var PAGES=['home','promos','games','account','account-info','login','register','deposit','withdraw','bonus','bonus-detail','vip','refer','spin','search','notice','list','doc','history','bets','sessions'];
-  var NEED=['account','account-info','deposit','withdraw','bonus-detail','vip','refer','spin','notice','history','bets','sessions'], AUTH=['login','register'];
-  var TITLE={home:'Home',promos:'Promos',games:'Games',account:'Account','account-info':'Account',login:'Sign In',register:'Register',deposit:'Deposit',withdraw:'Withdrawal',bonus:'Bonus','bonus-detail':'Bonus Detail',vip:'VIP',refer:'Refer & Earn',spin:'Spin',search:'Search',notice:'Notifications',list:'Games',doc:'Terms',history:'History',bets:'Bets',sessions:'Sessions'};
+  var PAGES=['home','promos','games','account','account-info','login','register','deposit','withdraw','bonus','bonus-detail','vip','refer','spin','search','notice','list','doc','history','bets','sessions','security','forgot','favs','compliance','sitemap'];
+  var NEED=['account','account-info','deposit','withdraw','bonus-detail','vip','refer','spin','notice','history','bets','sessions','security','favs'], AUTH=['login','register'];
+  var TITLE={security:'Security',forgot:'Forgot Password',favs:'My Games',compliance:'Compliance Policy',sitemap:'Sitemap',home:'Home',promos:'Promos',games:'Games',account:'Account','account-info':'Account',login:'Sign In',register:'Register',deposit:'Deposit',withdraw:'Withdrawal',bonus:'Bonus','bonus-detail':'Bonus Detail',vip:'VIP',refer:'Refer & Earn',spin:'Spin',search:'Search',notice:'Notifications',list:'Games',doc:'Terms',history:'History',bets:'Bets',sessions:'Sessions'};
   var afterLogin='home';
   function curPage(){ var m=location.hash.match(/^#\/([\w-]+)/); return m&&PAGES.indexOf(m[1])>=0?m[1]:'home'; }
   function route(){
@@ -1812,7 +1940,7 @@ img{-webkit-user-drag:none;}
     qa(app,'.pg').forEach(function(x){ x.classList.toggle('on',x.getAttribute('data-pg')===pgk); });
     if(p==='deposit'||p==='withdraw') wSetTab(p);
     app.setAttribute('data-page',p);
-    if(p==='list') lstDraw(); if(p==='doc') docDraw();
+    if(p==='list') lstDraw(); if(p==='doc') docDraw(); if(p==='compliance') cpDraw();
     var on=app.querySelector('.pg.on'); app.classList.toggle('subpg',!!(on&&on.classList.contains('pg-sub')));
     var tabp=p==='account-info'?'account':p;
     qa(app,'.tbi:not(.mid)').forEach(function(x){ x.classList.toggle('on',x.getAttribute('data-tab2')===tabp); });
@@ -1970,6 +2098,23 @@ img{-webkit-user-drag:none;}
     if(act==='guestlogin'||act==='tglogin'||act==='gglogin'){ doLogin(); return; }
     if(act==='logout'){ sessionStorage.removeItem('logged'); render(); location.replace('#/home'); toast('Logged out'); return; }
     if(act==='copyid'){ toast('Copied'); return; }
+    if(act==='security'){ if(needLogin('security')) return; go('security'); return; }
+    if(act==='forgot'){ go('forgot'); return; }
+    if(act==='favs'){ if(needLogin('favs')) return; go('favs'); return; }
+    if(act==='compliance'){ go('compliance'); return; }
+    if(act==='sitemap'){ go('sitemap'); return; }
+    if(act==='acct'){ if(needLogin('account')) return; go('account'); return; }
+    if(act==='about'){ toast('原型示意：打开关于我们（正文取后台配置）'); return; }
+    if(act==='lang'){ $('lgMask').classList.add('open'); return; }
+    if(act==='avatar'){ $('avMask').classList.add('open'); return; }
+    if(act==='editname'){ $('unMask').classList.add('open'); return; }
+    if(act==='bindphone'){ $('phMask').classList.add('open'); return; }
+    if(act==='pwsubmit'){ var ps=qa(a.closest('.js-pwform'),'input').map(function(i){ return i.value; }); if(ps.some(function(v){ return !v; })){ toast('Please enter password'); return; } if(ps[1]!==ps[2]){ toast('The two passwords do not match'); return; } qa(a.closest('.js-pwform'),'input').forEach(function(i){ i.value=''; }); toast('Password changed successfully'); return; }
+    if(act==='fgsend'){ toast('原型示意：发送短信验证码（沿用现有验证码接口与倒计时）'); return; }
+    if(act==='fgsubmit'){ var fs=qa(a.closest('.js-pwform'),'input').map(function(i){ return i.value; }); if(fs.some(function(v){ return !v; })){ toast('Please complete all fields'); return; } if(fs[2]!==fs[3]){ toast('The two passwords do not match'); return; } toast('Password reset successfully'); go('login'); return; }
+    if(act==='avsubmit'){ var src=$('avMask').querySelector('.js-avpre').src; qa(app,'.js-uav').forEach(function(i){ i.src=src; }); $('avMask').classList.remove('open'); toast('Success'); return; }
+    if(act==='unsubmit'){ var un=$('unMask').querySelector('.js-unin'); if(!un.value.trim()){ toast('Please enter username'); return; } qa(app,'.js-uname').forEach(function(x){ x.textContent=un.value.trim(); }); un.value=''; $('unMask').classList.remove('open'); toast('Success'); return; }
+    if(act==='phsubmit'){ $('phMask').classList.remove('open'); toast('原型示意：发送短信验证码并完成绑定（沿用现有绑定手机流程）'); return; }
     if(act==='recent'){ go('games'); setTimeout(function(){ LOB.games.pick('recent'); },0); return; }
   });
   $('faqBack').addEventListener('click',function(){ $('faqPage').classList.remove('open'); });
@@ -2020,8 +2165,10 @@ img{-webkit-user-drag:none;}
   qa(app,'.js-sprec').forEach(function(x){ x.innerHTML=SPR.map(function(r){ return '<div class="sp-row"><img src="https://77slot.com/avator/ab.webp" alt=""><div><b>'+r[0]+'</b><small>'+r[1]+'</small></div><em>+'+r[2]+'</em></div>'; }).join(''); });
 
   /* 搜索：类型标签 + 左侧厂商 + 右侧游戏，输入即筛 */
+  /* 搜索页类型标签图标：现网素材 */
+  var CHIPIC=['icon_lobby-D9ZIpyib.webp','icon_slot-lX9UcxXg.png','icon_fishing-CC_xFA_A.png','icon_crash-DBHaTKSV.png','icon_mini-XNYppe8t.png','icon_table-DcHfvrye.png','icon_poker-lUv57weQ.png'];
   var SR={pv:'All',q:''}, SRG=(function(){ var seen={},out=[]; GAMES.concat.apply(GAMES,Object.keys(VG).map(function(k){ return VG[k]; })).forEach(function(g){ if(!seen[g[1]]){ seen[g[1]]=1; out.push(g); } }); return out; })();
-  qa(app,'.js-srchips').forEach(function(x){ x.innerHTML=CHIPS.map(function(c,k){ return '<button type="button"'+(k===0?' class="on"':'')+'>'+c+'</button>'; }).join(''); x.addEventListener('click',function(e){ var b=e.target.closest('button'); if(!b) return; qa(x,'button').forEach(function(y){ y.classList.toggle('on',y===b); }); }); });
+  qa(app,'.js-srchips').forEach(function(x){ x.innerHTML=CHIPS.map(function(c,k){ return '<button type="button"'+(k===0?' class="on"':'')+'><img src="https://77slot.com/assets/'+CHIPIC[k]+'" alt="">'+c+'</button>'; }).join(''); x.addEventListener('click',function(e){ var b=e.target.closest('button'); if(!b) return; qa(x,'button').forEach(function(y){ y.classList.toggle('on',y===b); }); }); });
   qa(app,'.js-srpv').forEach(function(x){ x.innerHTML='<button type="button" class="on" data-srpv="All">All</button>'+ALLV.map(function(v){ return '<button type="button" data-srpv="'+esc(v[0])+'"><img class="'+tone(v[0]).trim()+'" src="'+PIMG+v[1]+'" alt="'+esc(v[0])+'"></button>'; }).join('');
     x.addEventListener('click',function(e){ var b=e.target.closest('[data-srpv]'); if(!b) return; SR.pv=b.getAttribute('data-srpv'); qa(x,'[data-srpv]').forEach(function(y){ y.classList.toggle('on',y===b); }); srDraw(); }); });
   function srDraw(){ var q=SR.q.toLowerCase(), pv=SR.pv.toLowerCase().replace(/\s/g,'');
@@ -2048,6 +2195,23 @@ img{-webkit-user-drag:none;}
   function docDraw(){ var m=location.hash.match(/^#\/doc\/([\w-]+)/), d=DOCS[m?m[1]:'terms']||DOCS.terms;
     qa(app,'.js-doctitle').forEach(function(x){ x.textContent=d[0]; });
     qa(app,'.js-docbody').forEach(function(x){ x.innerHTML=d[1].map(function(p){ return '<h4>'+p[0]+'</h4><p>'+p[1]+'</p>'; }).join('')+'<p class="upd">Last updated: Dec 1, 2026</p>'; }); }
+  /* ===== 系统类页面 ===== */
+  /* 密码框显示/隐藏 */
+  app.addEventListener('click',function(e){ var ey=e.target.closest('[data-eye2]'); if(ey){ var ip=ey.parentNode.querySelector('input'); ip.type=ip.type==='password'?'text':'password'; } });
+  /* 弹层：点 × 或遮罩关闭 */
+  ['avMask','unMask','phMask','lgMask'].forEach(function(id){ var m=$(id); m.addEventListener('click',function(e){ if(e.target===m||e.target.closest('[data-close]')) m.classList.remove('open'); }); });
+  /* 头像库：点选即预览，Submit 才生效 */
+  $('avMask').querySelector('.js-avgrid').addEventListener('click',function(e){ var b=e.target.closest('[data-av]'); if(!b) return; qa(this,'[data-av]').forEach(function(x){ x.classList.toggle('on',x===b); }); $('avMask').querySelector('.js-avpre').src='https://77slot.com/avator/'+b.getAttribute('data-av')+'.webp'; });
+  /* 绑定手机：输入号码后 Confirm 才可点 */
+  $('phMask').querySelector('.js-phin').addEventListener('input',function(){ $('phMask').querySelector('.js-phok').disabled=!this.value.trim(); });
+  /* 语言 */
+  $('lgMask').querySelector('.js-lgopts').addEventListener('click',function(e){ var b=e.target.closest('[data-lg]'); if(!b) return; qa(this,'[data-lg]').forEach(function(x){ x.classList.toggle('on',x===b); }); qa(app,'.js-lgv').forEach(function(x){ x.textContent=b.getAttribute('data-lg'); }); $('lgMask').classList.remove('open'); toast('原型示意：切换为 '+b.getAttribute('data-lg')+'（沿用现有多语言包）'); });
+  /* My Games：Favourites / Recent */
+  segTabs('.js-fvtabs','data-fv','data-fvp');
+  /* Compliance：四个 Tab 共用条款正文 */
+  var cpNow='responsible';
+  function cpDraw(){ var d=DOCS[cpNow]; qa(app,'.js-cpbody').forEach(function(x){ x.innerHTML='<h3 style="margin:0 0 4px">'+d[0]+'</h3>'+d[1].map(function(p){ return '<h4>'+p[0]+'</h4><p>'+p[1]+'</p>'; }).join('')+'<p class="upd">Last updated: Dec 1, 2026</p>'; }); }
+  qa(app,'.js-cptabs').forEach(function(t){ t.addEventListener('click',function(e){ var b=e.target.closest('[data-cp]'); if(!b) return; cpNow=b.getAttribute('data-cp'); qa(t,'[data-cp]').forEach(function(x){ x.classList.toggle('on',x===b); }); cpDraw(); }); });
   /* Daily Rebate 详情：各游戏类型返水比例照现网；倒计时到当天结束 */
   var RBR=[['Slot','0.8%'],['Live Casino','0.3%'],['Sport','0.3%'],['Fishing','0.6%'],['Mini Game','0.6%'],['Table Game','0.6%'],['Crash','0%'],['Scratch-Offs','0%']];
   $('rbMask').querySelector('.js-rbrows').innerHTML=RBR.map(function(r){ return '<tr><td>'+r[0]+'</td><td>'+r[1]+'</td><td>0.00</td><td>0.00</td></tr>'; }).join('')+'<tr class="tot"><td>Total</td><td></td><td>-</td><td>-</td></tr>';
