@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="zh-CN"><head><meta charset="utf-8"><meta name="robots" content="noindex,nofollow"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>R-ADM-008 充值通道每日收款上限</title>
+<title>充值通道每日收款上限</title>
 <style>
 :root{--bg:#eef2f6;--card:#fff;--ink:#15202b;--ink2:#4a5d6e;--td:#606266;--line:#ebeef5;--th:#f3f6f9;--pri:#0d9488;--pri-soft:#e6f4f2;--warn:#c2410c;--warn-soft:#fff1e8;--red:#d64545;
 --new:#a8481f;--new-soft:#fbe9dc;--f:"Plus Jakarta Sans","IBM Plex Sans","Segoe UI","PingFang SC","Microsoft YaHei",sans-serif}
@@ -72,14 +72,14 @@ a.lk{color:var(--pri);cursor:pointer;text-decoration:none}
 .err{color:var(--red);font-size:12px;margin-top:4px;display:none}
 /* 前台 */
 .fe-wrap{display:flex;gap:28px;flex-wrap:wrap;align-items:flex-start}
-.fe{width:420px;background:#1c1f26;border-radius:14px;padding:16px;color:#e8e8e8;font-family:Inter,"Segoe UI",sans-serif}
+.fe{width:420px;max-width:calc(100vw - 48px);background:#1c1f26;border-radius:14px;padding:16px;color:#e8e8e8;font-family:Inter,"Segoe UI",sans-serif}
 .fe h4{margin:0 0 12px;font-size:14px;font-weight:600;color:#cfd3dc}
 .fe .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
 .ch{background:#2a2e37;border-radius:8px;padding:10px 4px;text-align:center;font-size:13px;position:relative;border:1px solid transparent}
 .ch small{display:block;color:#9aa0ab;font-size:11px;margin-top:2px}
 .ch.sel{border-color:#22c55e}.ch.sel::after{content:"✓";position:absolute;right:0;bottom:0;background:#22c55e;color:#000;font-size:10px;width:16px;height:14px;border-radius:6px 0 6px 0}
 .ch .capnote{position:absolute;top:-8px;right:-4px;background:#a8481f;color:#fff;font-size:10px;border-radius:3px;padding:0 4px;font-family:var(--f)}
-.fe-cap{font-size:12.5px;color:#5c584e;margin-top:8px;max-width:420px;line-height:1.7}
+.fe-cap{font-size:12.5px;color:#5c584e;margin-top:8px;max-width:min(420px,calc(100vw - 48px));line-height:1.7}
 /* 文档 */
 .doc{max-width:980px;background:#fff;border:1px solid #e4ded1;border-radius:10px;padding:22px 28px;line-height:1.75}
 .doc h2{font-size:17px;margin:22px 0 8px;border-left:3px solid #a8481f;padding-left:8px}.doc h2:first-child{margin-top:0}
@@ -89,17 +89,17 @@ a.lk{color:var(--pri);cursor:pointer;text-decoration:none}
 .flow{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:8px 0}.flow span{border:1px solid #cfc7b4;border-radius:6px;padding:6px 10px;background:#faf8f4;font-size:13px}.flow i{color:#a8481f;font-style:normal}
 </style></head><body>
 <div class="top">
-  <h1>R-ADM-008 充值通道每日收款上限</h1>
-  <div class="sub">运营管理后台 › 支付配置管理 › 充值通道配置 ・ 需求文档 v1.0 ・ 2026-12-02 定稿 ・ 原型数据取自菲站正式后台（只读），今日已收为示例值</div>
-  <div class="mtabs"><button class="mtab on" data-p="p1">后台原型</button><button class="mtab" data-p="p2">前台效果</button><button class="mtab" data-p="p3">需求说明</button></div>
+  <h1>充值通道每日收款上限</h1>
+  <div class="sub">运营管理后台 › 支付配置管理 › 充值通道配置 ・ 更新日期 2026-12-02 ・ 列表里的「今日已收」是示例值</div>
+  <div class="mtabs"><button class="mtab on" data-p="p1">后台原型</button><button class="mtab" data-p="p2">前台效果</button><button class="mtab" data-p="p3">需求说明</button><button class="mtab" data-p="p4">验收与开发测试</button></div>
 </div>
 
 <!-- ============ 后台原型 ============ -->
 <section class="pane on" id="p1">
-  <div class="devnote">橙色底 = 本期新增。其余字段、文案、顺序照现网逐字段复刻。<br>演示：点 GCash-1 的「编辑」可改「每日收款上限」；下方按钮可模拟今日已收变化，看列表标记和前台顺序联动。</div>
+  <div class="devnote">本页由现网「充值通道配置」菜单改版（原有菜单修改，非新增页面），只改「法币」页签。<br>橙色底 = 本期新增，悬停「新」角标看原来和现在的区别。其余字段、文案、顺序照现网逐字段复刻。<br>演示：点 GCash-1 的「编辑」可改「每日收款上限」；下方按钮可模拟今日已收变化，看列表标记和前台顺序联动。</div>
   <div class="demo">演示 GCash-1 今日已收：
     <button data-amt="12000">12000（未达上限）</button><button data-amt="50320" class="on">50320（已达上限）</button>
-    <span style="color:#8b8677">GCash-1 上限 50000 ・ GCash-2 上限 50000 ・ 其他通道不限</span></div>
+    <span style="color:#8b8677" id="demoCap"></span></div>
   <div class="adm">
     <div class="side">
       <div class="logo"><i>77</i><div><b>77Slot</b><small>运营管理后台</small></div></div>
@@ -122,7 +122,7 @@ a.lk{color:var(--pri);cursor:pointer;text-decoration:none}
         </div>
         <div class="tw"><table><thead><tr>
           <th>通道 ID</th><th>通道名称</th><th>支付方式</th><th>所属支付平台</th><th>币种</th><th>所属支付商户</th><th>单笔下限</th><th>单笔上限</th><th>通道码</th><th>三方产品码</th><th>方式码</th><th>排序</th>
-          <th class="new">每日收款上限<span class="tip" title="新增列。空 = 不限">新</span></th><th class="new">今日已收<span class="tip" title="新增列。站点时区当天 00:00 起，该通道成功到账的充值金额合计；达到上限时显示「已达上限」">新</span></th>
+          <th class="new">每日收款上限<span class="tip" title="原：无。&#10;现：显示本通道的每日收款上限，没填显示「不限」。">新</span></th><th class="new">今日已收<span class="tip" title="原：无。&#10;现：站点时区当天 00:00 起，本通道成功到账的充值金额合计；设了上限的带进度条，达到上限显示「已达上限」。">新</span></th>
           <th>最低 VIP 等级</th><th>风控标签</th><th>通道费率</th><th>快捷金额</th><th>自定义金额</th><th>通道状态</th><th>最近操作人</th><th class="op">操作</th>
         </tr></thead><tbody id="tb"></tbody></table>
         <div class="pager">共 22 条</div></div>
@@ -149,7 +149,7 @@ a.lk{color:var(--pri);cursor:pointer;text-decoration:none}
     <div class="fi"><label>最低 VIP 等级</label><div><div class="inp v">VIP0<span>⌄</span></div><div class="hint">0 = VIP0（不限）。选了等级后只有该等级及以上的玩家会在收银台看到这条充值通道； 不拦创单，出款通道不看此值，门槛只影响展示。</div></div></div>
     <div class="fi"><label>风控标签</label><div><div class="inp">不选 = 不限制<span>⌄</span></div><div class="hint">命中所选任一标签的玩家在收银台看不到这条充值通道，直接调接口下单也会被拦截； 链上通证充值与出款共用同一个通道码，命中时整条通道都不展示（不会靠出款方向存活）。</div></div></div>
     <div class="fi"><label>排序</label><div><div class="num3"><b>−</b><input value="0"><b>+</b></div><div class="hint">只在「同一支付方式」内比较，数字小的排在前面；留 0 表示保持现有顺序。 支付方式之间的先后请去「支付方式管理」调整方式本身的排序。</div></div></div>
-    <div class="fi new"><label>每日收款上限<span class="tip" title="新增字段，选填">新</span></label><div>
+    <div class="fi new"><label>每日收款上限<span class="tip" title="原：无。&#10;现：选填，留空 = 不限；填大于 0 的数字，最多 2 位小数。新增通道弹窗同样有这一项。">新</span></label><div>
       <input class="inp2" id="f_cap" placeholder="留空 = 不限">
       <div class="err" id="f_err">请输入大于 0 的数字，最多 2 位小数</div>
       <div class="hint">站点时区每天 00:00 起累计本通道成功到账的充值金额，达到上限后，本通道在收银台排到同一支付方式里所有未达上限通道的后面（仍可选择、仍可下单），次日 00:00 恢复原排序。留空 = 不限。</div>
@@ -173,6 +173,11 @@ a.lk{color:var(--pri);cursor:pointer;text-decoration:none}
 <!-- ============ 需求说明 ============ -->
 <section class="pane" id="p3"><div class="doc">
 <h2>1. 改什么</h2>
+<div style="display:flex;gap:12px;flex-wrap:wrap;margin:6px 0 12px">
+<div style="border:1px solid #cfc7b4;border-radius:8px;padding:10px 12px;background:#faf8f4;min-width:250px"><b>后台 › 充值通道配置（法币）</b><br>编辑 / 新增弹窗：每日收款上限<br>列表：每日收款上限、今日已收</div>
+<div style="border:1px solid #cfc7b4;border-radius:8px;padding:10px 12px;background:#faf8f4;min-width:250px"><b>后端</b><br>按通道统计今日已收（站点时区）<br>通道列表接口按是否达上限排序</div>
+<div style="border:1px solid #cfc7b4;border-radius:8px;padding:10px 12px;background:#faf8f4;min-width:250px"><b>前台收银台</b><br>不改，按接口顺序展示</div></div>
+<p style="font-size:12.5px;color:#8b8677;margin-top:-6px">功能结构图：只表示组成，不表示先后。</p>
 <p>充值通道配置的每个通道加一个「每日收款上限」。通道当天累计入金达到上限后，在前台收银台排到同一支付方式所有已开通通道的最后面，让流量轮换到其他通道。</p>
 <table><tr><th>位置</th><th>处置</th><th>说明</th></tr>
 <tr><td>编辑 / 新增通道弹窗</td><td>新增字段</td><td>「每日收款上限」放在「排序」下面。选填，留空 = 不限；填大于 0 的数字，最多 2 位小数；金额币种跟通道币种</td></tr>
@@ -180,6 +185,14 @@ a.lk{color:var(--pri);cursor:pointer;text-decoration:none}
 <tr><td>接口 <code>/api/v1/payment/channels</code></td><td>修改排序</td><td>同一支付方式内：未达上限的通道按现有排序在前，已达上限的排在后</td></tr>
 <tr><td>前台收银台</td><td>不改</td><td>按接口顺序展示，默认选中第一个</td></tr>
 <tr><td>加密货币页签、出款通道配置</td><td>不改</td><td></td></tr></table>
+<p><b>现网页面各区域处置</b></p>
+<table><tr><th>区域</th><th>现网</th><th>处置</th></tr>
+<tr><td>页签</td><td>法币 / 加密货币</td><td>保留，只改法币</td></tr>
+<tr><td>工具栏</td><td>刷新、新增通道</td><td>保留</td></tr>
+<tr><td>搜索区</td><td>支付商户、通道名称、通道状态、支付方式；查询、重置</td><td>保留</td></tr>
+<tr><td>列表</td><td>通道 ID … 最近操作人，共 19 列</td><td>保留；「排序」后新增「每日收款上限」「今日已收」</td></tr>
+<tr><td>操作列</td><td>编辑</td><td>保留</td></tr>
+<tr><td>编辑 / 新增弹窗</td><td>名称 … 备注，共 18 项</td><td>保留；「排序」下新增「每日收款上限」</td></tr></table>
 
 <h2>2. 规则</h2>
 <div class="flow"><span>玩家打开收银台</span><i>→</i><span>取该支付方式下已开通的通道</span><i>→</i><span>未达上限的：按现有排序</span><i>→</i><span>已达上限的：排在后面，之间也按现有排序</span><i>→</i><span>返回前台，默认选中第一个</span></div>
@@ -203,7 +216,10 @@ a.lk{color:var(--pri);cursor:pointer;text-decoration:none}
 <h2>4. 提醒</h2>
 <p>现网排序值全是 0。GCash-1 达上限后，排第二的 GCash 20-99 是小额通道（20–99）。如果不想它变成默认，运营上线前要先把各通道的排序值配好。这条是配置问题，不改功能。</p>
 
-<h2>5. 验收</h2>
+</div></section>
+
+<section class="pane" id="p4"><div class="doc">
+<h2>1. 验收</h2>
 <table><tr><th>#</th><th>场景</th><th>预期</th></tr>
 <tr><td>1</td><td>上限留空</td><td>列表显示 不限，排序和现网一致</td></tr>
 <tr><td>2</td><td>填 0、负数、3 位小数、非数字</td><td>不能保存，提示「请输入大于 0 的数字，最多 2 位小数」</td></tr>
@@ -212,8 +228,20 @@ a.lk{color:var(--pri);cursor:pointer;text-decoration:none}
 <tr><td>5</td><td>达上限后把上限调高</td><td>保存后前台回到原位置</td></tr>
 <tr><td>6</td><td>次日 00:00（站点时区）后</td><td>今日已收清零，排序恢复</td></tr>
 <tr><td>7</td><td>其他支付方式（Maya 等）</td><td>不受 GCash 通道影响</td></tr></table>
-</div></section>
 
+<h2>2. 需求完整性</h2>
+<table><tr><th>项</th><th>结论</th></tr>
+<tr><td>权限</td><td>沿用充值通道配置现有的编辑权限，不加权限点</td></tr>
+<tr><td>操作留痕</td><td>沿用现网：列表「最近操作人」和后台操作日志</td></tr>
+<tr><td>上线与在途</td><td>上线时所有通道的上限为空（不限），排序和现网一致。已打开收银台的玩家，下次拉取通道列表时看到新顺序；已创建的订单不受影响</td></tr>
+<tr><td>口径与单位</td><td>金额跟通道币种；日期按站点时区</td></tr>
+<tr><td>批量操作</td><td>不做，逐条配置</td></tr>
+<tr><td>多语言 / 多站点</td><td>前台没有新文案；后台各站点通用，金额只写数字</td></tr>
+<tr><td>特殊模式</td><td>不涉及（游客不能充值）</td></tr>
+<tr><td>生效范围</td><td>保存后立即生效；达到上限后，下一次拉取通道列表即生效</td></tr></table>
+<h2>3. 开发测试重点</h2>
+<p>1. 今日已收只算成功到账的订单，跨 00:00 的订单按到账时间算。2. 达上限的那一笔照常入账。3. 只在同一支付方式内重排，不影响支付方式之间的顺序。4. 测试时可把上限设成很小的数（如 1），充一笔就能看到排序变化。</p>
+</div></section>
 <script>
 const rows=[
 [50,'GCash-1','GCash','toppay','TopPay 菲律宾',120,50000,'toppay-gcash','120,200,300,500,800,1000,2000,5000',1,'中转',50000],
@@ -240,18 +268,20 @@ const rows=[
 [71,'火箭 Apple Pay','Apple Pay','huojian','火箭Pay 美国',1,500,'huojian-applepay','10,20,50,100,200,500',0,'—',null]];
 // 示例今日已收（仅开通的通道）
 const today={50:50320,51:18600,52:1240,53:9800,54:2300,55:7400,57:600,68:11200,69:3100};
-const fmt=n=>Number(n).toLocaleString('en-US',{maximumFractionDigits:2});
+const fmt=n=>String(Number(n));
 const capOf=r=>r[11];const reached=r=>r[11]!=null&&(today[r[0]]||0)>=r[11];
 function renderTable(){
   document.getElementById('tb').innerHTML=rows.map(r=>{
     const cur=r==null?0:(today[r[0]]||0),cap=capOf(r);
     const pct=cap?Math.min(100,cur/cap*100):0;
     const capCell=cap==null?'不限':fmt(cap);
-    const todayCell=r[9]?`${fmt(cur)}${reached(r)?'<span class="stag st-cap">已达上限</span>':''}${cap?`<span class="prog"><i class="${reached(r)?'full':''}" style="width:${pct}%"></i></span>`:''}`:'—';
+    const todayCell=true?`${fmt(cur)}${reached(r)?'<span class="stag st-cap">已达上限</span>':''}${cap?`<span class="prog"><i class="${reached(r)?'full':''}" style="width:${pct}%"></i></span>`:''}`:'—';
     return `<tr><td>${r[0]}</td><td class="name">${r[1]}</td><td>${r[2]}</td><td>${r[3]}</td><td>${r[4].includes('美国')?'USD':'PHP'}</td><td>${r[4]}</td><td class="num">${r[5]}</td><td class="num">${r[6]}</td><td>${r[7]}</td><td>—</td><td>—</td><td>0</td>
     <td class="new num">${capCell}</td><td class="new num" style="min-width:150px">${todayCell}</td>
     <td>VIP0</td><td>不限</td><td>0.00%</td><td>${r[8]}</td><td>支持自由输入</td><td><span class="stag ${r[9]?'st-on':'st-off'}">${r[9]?'开通':'关闭'}</span></td><td>${r[10]}</td><td class="op"><a class="lk" data-id="${r[0]}">编辑</a></td></tr>`}).join('');
   renderFE();
+  const g1=rows.find(r=>r[0]===50),g2=rows.find(r=>r[0]===51);
+  document.getElementById('demoCap').textContent=`GCash-1 上限 ${g1[11]??'不限'} ・ GCash-2 上限 ${g2[11]??'不限'} ・ 其他通道不限`;
 }
 function chHTML(r,i,mark){return `<div class="ch ${i===0?'sel':''}">${reached(r)&&mark?'<span class="capnote">已达上限</span>':''}${r[1]}<small>${r[5].toFixed(2)}-${r[6].toFixed(2)}</small></div>`}
 function renderFE(){
