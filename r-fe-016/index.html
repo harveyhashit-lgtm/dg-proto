@@ -86,7 +86,7 @@ img{-webkit-user-drag:none;}
 /* 分类 Tab（51，随顶部固定） */
 .cats{position:relative;z-index:5;background:#fff;box-shadow:0 2px 4px rgba(0,0,0,.06);display:flex;overflow-x:auto;scrollbar-width:none;padding:5px 4px 0;height:51px;box-sizing:border-box;}
 .cats::-webkit-scrollbar{display:none;}
-.cat{flex:none;min-width:58px;padding:0 7px 6px!important;display:flex;flex-direction:column;align-items:center;gap:2px;padding:0 0 6px;cursor:pointer;background:none;border:0;font:700 11px var(--font);color:var(--text);position:relative;white-space:nowrap;}
+.cat{flex:none;min-width:58px;padding:0 7px 6px!important;display:flex;flex-direction:column;align-items:center;gap:2px;padding:0 0 6px;cursor:pointer;background:none;border:0;font:700 12px var(--font);color:#591D38;position:relative;white-space:nowrap;}
 .cat svg{width:24px;height:24px;}
 .cat.on{color:#AD113F;}
 .cats-wrap{position:relative;z-index:5;}
@@ -1125,6 +1125,96 @@ img{-webkit-user-drag:none;}
 .pd-bar{background:#fff;box-shadow:0 -2px 8px rgba(0,0,0,.04);}
 .pd-tip{text-align:center;font:500 12px var(--font);color:#909399;margin:-2px 0 6px;}
 .pd-tip:empty{display:none;}
+
+/* ===== VIP（版式照参考站 VIP 页：金色底、等级卡、VIP Benefits 面板） ===== */
+.pg-vip,.pg-vipinfo{background:#FFDFA8;}
+.pg-vip::before{content:"";position:absolute;left:0;right:0;top:0;height:260px;background:radial-gradient(120% 90% at 85% -10%,#FFC872 0%,rgba(255,200,114,0) 60%),linear-gradient(180deg,#FFE2B0 0%,#FFDFA8 100%);}
+.pg-vipinfo{background:#FFF8EC;}
+.vn-hd{background:transparent;box-shadow:none;}
+.vn-hd h3{color:#333;font:700 17px var(--font-title);}
+.vn-hd .vn-q{position:absolute;right:8px;top:50%;transform:translateY(-50%);width:32px;height:32px;padding:5px;color:#333;}
+.pg-vip .vn-hd h3{padding-right:0;}
+.vn-card{position:relative;margin:16px 10px 0;padding:12px 14px 12px;border-radius:14px;background:linear-gradient(90deg,#FFFAED 0%,#FFEFD3 100%);box-shadow:0 2px 8px rgba(0,0,0,.04);color:#A05B00;}
+.vn-swwrap{position:relative;overflow:hidden;}
+.vn-card .vp-sw div{display:flex;align-items:center;gap:12px;text-align:left;opacity:1;transform:none;}
+.vn-card .vp-sw img{width:88px;height:88px;margin:0;}
+.vn-card .vp-sw b{margin:0;font:700 25px/1.2 var(--font-title);color:#A05B00;}
+.vn-card .vp-sw small{margin-top:4px;font:700 15px var(--font-num);color:#A05B00;opacity:1;}
+.vn-card .vp-dots{position:absolute;right:0;top:4px;margin:0;}
+.vn-card .vp-dots i{background:rgba(160,91,0,.2);}
+.vn-card .vp-dots i.on{background:#A05B00;}
+.vn-bet{margin-top:10px;font:700 14px var(--font-num);}
+.vn-bet em{font-style:normal;color:#AC1140;margin-left:4px;}
+.vn-bar{height:4px;margin-top:12px;border-radius:4px;background:#FFFBF4;overflow:hidden;}
+.vn-bar i{display:block;height:100%;border-radius:4px 0 0 4px;background:#AC1140;}
+.vn-tip{margin-top:12px;font:400 12px var(--font);color:#A05B00;}
+.vn-tip em{font-style:normal;color:#AC1140;}
+.vn-ben{position:relative;margin:10px 10px 16px;padding:0 10px 12px;border-radius:17px;background:#fff;}
+.vn-bt{width:230px;height:42px;margin:0 auto;border-radius:0 0 24px 24px;background:linear-gradient(180deg,#FFF0D6,#FFF7E8);display:flex;align-items:center;justify-content:center;font:600 18px var(--font-title);color:#9F5B00;}
+.vn-tabs{display:flex;margin:12px 0;padding:3px;border-radius:999px;background:#FFF4E0;}
+.vn-tabs button{flex:1;height:32px;border:0;border-radius:999px;background:none;font:600 13px var(--font);color:#9F5B00;cursor:pointer;}
+.vn-tabs button.on{background:#AC1140;color:#fff;}
+.vn-ben .vp-tl{margin:0;padding:0;}
+.vn-ben .vp-tl::before,.vn-ben .vp-row::before{display:none;}
+.vn-ben .vp-row{margin:0 0 10px;padding:10px;border-radius:14px;background:#FFFAF2;}
+.vn-ben .vp-lh b{font:700 15px var(--font-title);font-style:normal;color:#9F5B00;}
+.vn-ben .vp-lh .lock{background:#FFF4E0;color:#A05B00;}
+.vn-ben .vp-card{background:#fff;box-shadow:none;}
+.vn-ben .vp-card .c1 b{color:#5F3D00;}
+.vn-ben .vp-card .c2 b{color:#AC1140;}
+.vn-ben .vp-box{margin:0 0 10px;padding:12px;border-radius:14px;background:#FFFAF2;box-shadow:none;}
+.vn-ben .vp-box h4{color:#9F5B00;}
+.vn-ben .vp-box p{color:#5F3D00;}
+.vn-ben .vp-mp .ic{border-radius:50%;background:#FFF4E0;}
+.vn-ben .vp-mp+.vp-mp{border-top-color:#FFEBD0;}
+.vn-ben .vp-mp b{color:#5F3D00;}
+.vn-ben .vp-mp em{background:#FFF4E0;color:#A05B00;}
+.vi-ban{position:relative;margin:24px 12px 0;height:120px;border-radius:16px;background:linear-gradient(120deg,#FFE9C2 0%,#FFD796 100%);overflow:visible;}
+.vi-ban b{position:absolute;left:18px;top:50%;transform:translateY(-50%);font:900 42px var(--font-title);color:#A05B00;}
+.vi-ban img{position:absolute;right:8px;bottom:-4px;width:140px;height:140px;object-fit:contain;}
+.vi-card{margin:12px 12px 0;padding:12px 14px;border-radius:14px;background:#fff;}
+.vi-card:last-child{margin-bottom:20px;}
+.vi-h{display:flex;align-items:center;justify-content:center;gap:10px;margin:2px 0 10px;font:700 16px var(--font-title);color:#9F5B00;}
+.vi-h::before,.vi-h::after{content:"";width:46px;height:2px;background:linear-gradient(90deg,rgba(159,91,0,0),#9F5B00);}
+.vi-h::after{transform:scaleX(-1);}
+.pg-vipinfo .vp-cc{margin:0;background:#FFFAF2;color:#5F3D00;}
+.pg-vipinfo .vp-cc>span{color:#DE9B56;}
+.pg-vipinfo .vp-cc button{background:#AC1140;color:#fff;}
+.pg-vipinfo .acc .q{color:#5F3D00;}
+.pg-vipinfo .acc .a{color:#8A6A3A;}
+.pg-vipinfo .vp-t th{background:#FFF4E0;color:#9F5B00;}
+
+/* ===== 记录页（Transactions / Bet Order）：版式照参考站 ===== */
+.pg-rec .sub-hd h3{font:700 17px var(--font-title);color:#000;}
+.rn-seg{display:flex;margin:10px 10px 0;border-radius:999px;background:#fff;}
+.rn-seg button{flex:1;height:44px;border:0;border-radius:999px;background:none;font:700 14px var(--font);color:#848484;cursor:pointer;}
+.rn-seg button.on{background:#AC1140;color:#fff;}
+.rn-bar{display:flex;gap:7px;padding:10px 10px 0;}
+.rn-chip{position:relative;display:inline-flex;align-items:center;height:28px;padding:0 28px 0 14px;border:0;border-radius:999px;background:#fff;font:500 13px var(--font);color:#666;cursor:pointer;}
+.rn-chip.on,.rn-chip .js-hsstv{color:#666;}
+.rn-chip:first-child{color:#AC1140;}
+.rn-fix{padding-right:14px;cursor:default;}
+.rn-chip .car{position:absolute;right:12px;top:50%;margin-top:-2px;border:4px solid transparent;border-top:5px solid #666;border-bottom:0;}
+.pg-rec .rc-list{padding-top:10px;}
+.pg-rec .rc-it{border-radius:14px;box-shadow:none;}
+.rn-empty{display:flex;flex-direction:column;align-items:center;padding-top:120px;}
+.rn-empty img{width:130px;height:auto;}
+.rn-empty span{margin-top:8px;font:500 14px var(--font);color:#848484;}
+.rn-sheet{padding:18px 17px calc(12px + env(safe-area-inset-bottom,0px));border-radius:16px 16px 0 0;}
+.rn-sh-hd{display:flex;align-items:center;justify-content:space-between;margin-bottom:6px;}
+.rn-sh-hd h3{margin:0;font:600 17px var(--font-title);color:#333;}
+.rn-sh-hd button{width:20px;height:20px;padding:3px;border:0;border-radius:50%;background:#8C8C8C;color:#fff;cursor:pointer;}
+.rn-opt{display:flex;align-items:center;justify-content:space-between;width:100%;height:36px;padding:0;border:0;background:none;font:400 14px var(--font);color:#666;cursor:pointer;}
+.rn-opt i{width:20px;height:20px;box-sizing:border-box;border-radius:50%;border:1px solid #D9D9D9;}
+.rn-opt.on i{border:1px solid #AC1140;background:radial-gradient(circle,#AC1140 0 5px,#fff 5.5px);}
+.rn-ok{margin-top:12px;height:41px;border-radius:999px;background:#AC1140;font:700 15px var(--font);}
+
+/* ===== 站内信：版式照参考站 INBOX（大写标题、右上角一键已读图标） ===== */
+.pg-notice .sub-hd h3{padding-right:0;}
+.nn-clr{position:absolute;right:8px;top:50%;transform:translateY(-50%);width:34px;height:34px;padding:6px;color:#000;}
+.nn-seg{margin-bottom:10px;}
+.nn-seg i{display:inline-block;min-width:16px;height:16px;margin-left:4px;border-radius:8px;background:#F56C6C;color:#fff;font:700 10px/16px var(--font);font-style:normal;vertical-align:1px;}
+.pg-notice .nt-it{margin:0 10px 8px;border-radius:14px;box-shadow:none;}
 </style></head><body>
 <div class="app-col" id="app">
       <!-- ================= 首页 #/home ================= -->
@@ -1457,22 +1547,23 @@ img{-webkit-user-drag:none;}
 
       <!-- ===== VIP #/vip：内容照现网 VIP 页（Level Bonus / Monthly Perks / FAQ） ===== -->
       <section class="pg pg-sub pg-vip" data-pg="vip">
-        <div class="sub-hd"><button type="button" data-act="back" aria-label="Back"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button><h3>VIP</h3></div>
+        <div class="sub-hd vn-hd"><button type="button" data-act="back" aria-label="Back"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button><h3>VIP</h3><button type="button" class="vn-q" data-act="vipfaq" aria-label="VIP Details"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M9.6 9.3a2.5 2.5 0 0 1 4.8.9c0 1.7-2.4 2.2-2.4 3.6"/><circle cx="12" cy="17" r=".6" fill="currentColor"/></svg></button></div>
         <div class="app-scroll">
-          <div class="vp-hero">
-            <div class="vp-sw js-vpsw">
-              <div class="on"><img src="https://77slot.com/assets/big_level_1--Nb3a2wL.webp" alt=""><b>Bronze</b><small>VIP 1-5</small></div>
-              <div><img src="https://77slot.com/assets/big_level_2-SCtba_qF.webp" alt=""><b>Silver</b><small>VIP 6-10</small></div>
-              <div><img src="https://77slot.com/assets/big_level_3-Cl48qB-3.webp" alt=""><b>Gold</b><small>VIP 11-15</small></div>
-            </div>
-            <div class="vp-dots js-vpdots"><i class="on"></i><i></i><i></i></div>
+          <!-- 等级卡：版式照参考站（徽章 + 段位名 + 进度）；段位轮播、EXP 照现网 -->
+          <div class="vn-card">
+            <div class="vn-swwrap"><div class="vp-sw js-vpsw"><div class="on"><img src="https://77slot.com/assets/big_level_1--Nb3a2wL.webp" alt=""><span><b>Bronze</b><small>VIP 1-5</small></span></div><div><img src="https://77slot.com/assets/big_level_2-SCtba_qF.webp" alt=""><span><b>Silver</b><small>VIP 6-10</small></span></div><div><img src="https://77slot.com/assets/big_level_3-Cl48qB-3.webp" alt=""><span><b>Gold</b><small>VIP 11-15</small></span></div></div><div class="vp-dots js-vpdots"><i class="on"></i><i></i><i></i></div></div>
+            <div class="vn-bet"><span>EXP :</span><em>0 / 500.00</em></div>
+            <div class="vn-bar"><i style="width:0%"></i></div>
+            <div class="vn-tip">500.00 EXP until <em>VIP 1</em></div>
           </div>
-          <div class="vp-tabs js-vptabs"><button type="button" class="on" data-vt="lv">Level Bonus</button><button type="button" data-vt="mp">Monthly Perks</button><button type="button" data-vt="faq">FAQ</button></div>
-          <div class="vp-pn" data-vp="lv">
+          <!-- 权益面板：版式照参考站「VIP Benefits」；内容照现网 Level Bonus / Monthly Perks -->
+          <div class="vn-ben">
+            <div class="vn-bt">VIP Benefits</div>
+            <div class="vn-tabs js-vptabs"><button type="button" class="on" data-vt="lv">Level Bonus</button><button type="button" data-vt="mp">Monthly Perks</button></div>
+            <div class="vp-pn" data-vp="lv">
             <div class="vp-tl">
               <div class="vp-row">
                 <div class="vp-lh"><b>VIP 1</b><button type="button" class="lock" data-act="vipup"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>Upgrade</button></div>
-                <div class="vp-exp">500.00 EXP until VIP 1 <i class="inf" data-act="vipfaq">?</i></div><div class="vp-bar"><i style="width:0%"></i></div>
                 <div class="vp-card"><div class="c1"><img src="https://77slot.com/assets/vip_money-Bx4U25m-.webp" alt=""><b>8.00</b></div><div class="c2"><span class="bx"><img src="https://77slot.com/assets/home_bonus_box-CDxC2HWU.webp" alt=""><em>0/9999</em></span><small>Deposit Bonus:</small><b>+1%</b></div></div>
               </div>
               <div class="vp-row"><div class="vp-lh"><b>VIP 2</b><button type="button" class="lock" data-act="vipup"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>Upgrade</button></div>
@@ -1485,7 +1576,7 @@ img{-webkit-user-drag:none;}
                 <div class="vp-card"><div class="c1"><img src="https://77slot.com/assets/vip_money-Bx4U25m-.webp" alt=""><b>188.00</b></div><div class="c2"><span class="bx"><img src="https://77slot.com/assets/home_bonus_box-CDxC2HWU.webp" alt=""><em>0/9999</em></span><small>Deposit Bonus:</small><b>+1%</b></div></div></div>
             </div>
           </div>
-          <div class="vp-pn" data-vp="mp" hidden>
+            <div class="vp-pn" data-vp="mp" hidden>
             <div class="vp-box"><h4>Monthly Benefits</h4>
               <div class="vp-mp"><span class="ic"><img src="https://77slot.com/assets/vip_money-Bx4U25m-.webp" alt=""></span><div><b>Deposit Bonus</b><small>Single deposit bonus 1%</small></div><em>Unlock at VIP 1</em></div>
               <div class="vp-mp"><span class="ic"><img src="https://77slot.com/assets/vip_money-Bx4U25m-.webp" alt=""></span><div><b>Monthly Rebate</b></div><em>Unlock at VIP 1</em></div>
@@ -1493,9 +1584,20 @@ img{-webkit-user-drag:none;}
             </div>
             <div class="vp-box"><h4>Bonus Details</h4><p>Benefits are distributed on day 1 of every month, don’t miss it!</p><p>Monthly Rebate: This month’s bets after bonuses at a fixed rate. Bonuses are automatically calculated and distributed.</p><p>Accelerated upgrade: Earn extra EXP on cumulative deposits, credited instantly.</p></div>
           </div>
-          <div class="vp-pn" data-vp="faq" hidden>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= VIP Details #/vip-info：版式照参考站 VIP Details（右上角 ? 进入）；内容为现网 VIP 页的 FAQ 和专属客服 ================= -->
+      <section class="pg pg-sub pg-vipinfo" data-pg="vip-info">
+        <div class="sub-hd vn-hd"><button type="button" data-act="back" aria-label="Back"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button><h3>VIP Details</h3></div>
+        <div class="app-scroll">
+          <div class="vi-ban"><b>VIP</b><img src="https://77slot.com/assets/big_level_3-Cl48qB-3.webp" alt=""></div>
+          <div class="vi-card">
+            <div class="vi-h">VIP Concierge</div>
             <div class="vp-cc"><span>♔</span><div><b>VIP Concierge</b><small>24H VIP Concierge</small></div><button type="button" data-act="support">Start consultation</button></div>
-            <div class="vp-box"><h4>FAQ</h4>
+            </div>
+          <div class="vi-card"><div class="vi-h">FAQ</div>
               <div class="acc on"><div class="q">How do I upgrade VIP?</div><div class="a">VIP level rises with cumulative EXP earned from valid wagers, cumulative deposit milestones, and other EXP rewards.</div></div>
               <div class="acc"><div class="q">What is Level Bonus?</div><div class="a">A one-time bonus for reaching each VIP level. Rewards go to bonus balance. Manual mode needs Claim; auto mode is Issued.</div></div>
               <div class="acc"><div class="q">What are Monthly Perks?</div><div class="a">Daily / weekly / monthly rewards based on your bet turnover in that closed period. Settled after the period ends — not on every bet.</div></div>
@@ -1506,7 +1608,6 @@ img{-webkit-user-drag:none;}
               <div class="acc"><div class="q">Silver VIP 6-10</div><div class="a">（开发说明：表格同 Bronze，数值取 VIP 等级配置；现网这两段原型未取到数值）</div></div>
               <div class="acc"><div class="q">Gold VIP 11-15</div><div class="a">（开发说明：表格同 Bronze，数值取 VIP 等级配置；现网这两段原型未取到数值）</div></div>
             </div>
-          </div>
         </div>
       </section>
 
@@ -1614,12 +1715,12 @@ img{-webkit-user-drag:none;}
       </section>
 
       <!-- ===== 站内信 #/notice：Notice / Messages ===== -->
-      <section class="pg pg-sub pg-notice" data-pg="notice">
-        <div class="sub-hd"><button type="button" data-act="back" aria-label="Back"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button><h3>Notifications</h3><button class="hist" type="button" data-act="markread"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"/></svg>Mark As Read</button></div>
+      <section class="pg pg-sub pg-notice pg-rec" data-pg="notice">
+        <div class="sub-hd"><button type="button" data-act="back" aria-label="Back"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button><h3>INBOX</h3><button class="nn-clr" type="button" data-act="markread" aria-label="Mark As Read"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M10 3h4v6h-4z"/><path d="M5 9h14v4H5z"/><path d="M6 13l-1 8h14l-1-8"/><path d="M9.5 21v-3M14.5 21v-3"/></svg></button></div>
         <div class="app-scroll">
-          <div class="nt-tabs js-nttabs"><button type="button" class="on" data-nt="notice">Notice<i class="js-ntbadge">1</i></button><button type="button" data-nt="msg">Messages</button></div>
+          <div class="rn-seg nn-seg js-nttabs"><button type="button" class="on" data-nt="notice">Notice<i class="js-ntbadge">1</i></button><button type="button" data-nt="msg">Messages</button></div>
           <div data-ntp="notice"><div class="nt-it unread"><span class="ic"><img src="https://77slot.com/assets/bonus_img-DvkVylzQ.webp" alt=""></span><div><div class="r"><b>Register Bonus</b><em>12 days ago</em></div><p>You received 30.00 activity bonus.</p></div></div></div>
-          <div data-ntp="msg" hidden><div class="empty">Oops! There is no data yet!</div></div>
+          <div data-ntp="msg" hidden><div class="rn-empty"><img src="https://77slot.com/assets/no_data-dXrKXgDl.webp" alt=""><span>Oops! There is no data yet!</span></div></div>
         </div>
       </section>
 
@@ -1636,22 +1737,21 @@ img{-webkit-user-drag:none;}
       </section>
 
       <!-- ===== History #/history：照现网钱包 History（Deposit / Withdraw / Bets / Bonus，日期，状态筛选） ===== -->
-      <section class="pg pg-sub" data-pg="history">
-        <div class="sub-hd"><button type="button" data-act="back" aria-label="Back"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button><h3>History</h3></div>
+      <section class="pg pg-sub pg-rec" data-pg="history">
+        <div class="sub-hd"><button type="button" data-act="back" aria-label="Back"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button><h3>Transactions</h3></div>
         <div class="app-scroll">
-          <div class="rc-tabs js-hstabs"><button type="button" class="on" data-ht="dep">Deposit</button><button type="button" data-ht="wd">Withdraw</button><button type="button" data-ht="bet">Bets</button><button type="button" data-ht="bonus">Bonus</button></div>
-          <div class="rc-bar"><button type="button" class="rc-date">11/01/2026 - 12/01/2026<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 9l6 6 6-6"/></svg></button><button type="button" class="rc-st js-hsst" data-act="hsfilter"><span class="js-hsstv">All</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"><path d="M4 5h16l-6 7.5V19l-4 1.5v-8z"/></svg></button></div>
+          <div class="rn-seg js-hstabs"><button type="button" class="on" data-ht="dep">Deposit</button><button type="button" data-ht="wd">Withdraw</button><button type="button" data-ht="bet">Bets</button><button type="button" data-ht="bonus">Bonus</button></div>
+          <div class="rn-bar"><button type="button" class="rn-chip on">11/01/2026 - 12/01/2026<i class="car"></i></button><button type="button" class="rn-chip js-hsst" data-act="hsfilter"><span class="js-hsstv">All</span><i class="car"></i></button></div>
           <div class="rc-list js-hslist"></div>
-          <div class="empty js-hsempty" style="display:none">Oops! There is no data yet!</div>
+          <div class="rn-empty js-hsempty" style="display:none"><img src="https://77slot.com/assets/no_data-dXrKXgDl.webp" alt=""><span>Oops! There is no data yet!</span></div>
         </div>
       </section>
 
       <!-- ===== Bets #/bets：照现网 Personal › Bets（日期 + 注单）；Sports 本期不做 ===== -->
-      <section class="pg pg-sub" data-pg="bets">
-        <div class="sub-hd"><button type="button" data-act="back" aria-label="Back"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button><h3>Bets</h3></div>
+      <section class="pg pg-sub pg-rec" data-pg="bets">
+        <div class="sub-hd"><button type="button" data-act="back" aria-label="Back"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button><h3>Bet Order</h3></div>
         <div class="app-scroll">
-          <div class="rc-tabs"><button type="button" class="on">Casino</button></div>
-          <div class="rc-bar"><button type="button" class="rc-date">11/01/2026 - 12/01/2026<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 9l6 6 6-6"/></svg></button></div>
+                    <div class="rn-bar"><button type="button" class="rn-chip on">11/01/2026 - 12/01/2026<i class="car"></i></button><span class="rn-chip rn-fix">Casino</span></div>
           <div class="rc-list js-betlist"></div>
         </div>
       </section>
@@ -1852,9 +1952,10 @@ img{-webkit-user-drag:none;}
 
         <!-- History 状态筛选（现网 All / Submitted / Completed / Timed out） -->
         <div class="sheet-mask" id="hsMask">
-          <div class="sheet">
-            <div class="sheet-hd"><h3 style="text-align:center">Status</h3><button id="hsClose" type="button" aria-label="Close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+          <div class="sheet rn-sheet">
+            <div class="rn-sh-hd"><h3>Select Status</h3><button id="hsClose" type="button" aria-label="Close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M8 8l8 8M16 8l-8 8"/></svg></button></div>
             <div id="hsGrid"></div>
+            <button type="button" class="pw-btn rn-ok" id="hsOk">Confirm</button>
           </div>
         </div>
 
@@ -2059,9 +2160,9 @@ img{-webkit-user-drag:none;}
   }
 
   /* 路由：#/home #/promos #/games #/account #/account-info #/login #/register */
-  var PAGES=['home','promos','games','account','account-info','login','register','deposit','withdraw','bonus','bonus-detail','vip','refer','spin','search','notice','list','doc','history','bets','sessions','security','forgot','favs','compliance','sitemap','jackpot','center','avatar','promo'];
-  var NEED=['account','account-info','deposit','withdraw','bonus-detail','vip','refer','spin','notice','history','bets','sessions','security','favs','center','avatar'], AUTH=['login','register'];
-  var TITLE={promo:'Promotion',center:'Security Center',avatar:'Choose Avatar',jackpot:'Jackpot',security:'Security',forgot:'Forgot Password',favs:'My Games',compliance:'Compliance Policy',sitemap:'Sitemap',home:'Home',promos:'Promos',games:'Games',account:'Account','account-info':'Account',login:'Sign In',register:'Register',deposit:'Deposit',withdraw:'Withdrawal',bonus:'Bonus','bonus-detail':'Bonus Detail',vip:'VIP',refer:'Refer & Earn',spin:'Spin',search:'Search',notice:'Notifications',list:'Games',doc:'Terms',history:'History',bets:'Bets',sessions:'Sessions'};
+  var PAGES=['home','promos','games','account','account-info','login','register','deposit','withdraw','bonus','bonus-detail','vip','refer','spin','search','notice','list','doc','history','bets','sessions','security','forgot','favs','compliance','sitemap','jackpot','center','avatar','promo','vip-info'];
+  var NEED=['account','account-info','deposit','withdraw','bonus-detail','vip','refer','spin','notice','history','bets','sessions','security','favs','center','avatar','vip-info'], AUTH=['login','register'];
+  var TITLE={'vip-info':'VIP Details',promo:'Promotion',center:'Security Center',avatar:'Choose Avatar',jackpot:'Jackpot',security:'Security',forgot:'Forgot Password',favs:'My Games',compliance:'Compliance Policy',sitemap:'Sitemap',home:'Home',promos:'Promos',games:'Games',account:'Account','account-info':'Account',login:'Sign In',register:'Register',deposit:'Deposit',withdraw:'Withdrawal',bonus:'Bonus','bonus-detail':'Bonus Detail',vip:'VIP',refer:'Refer & Earn',spin:'Spin',search:'Search',notice:'Inbox',list:'Games',doc:'Terms',history:'Transactions',bets:'Bet Order',sessions:'Sessions'};
   var afterLogin='home';
   function curPage(){ var m=location.hash.match(/^#\/([\w-]+)/); return m&&PAGES.indexOf(m[1])>=0?m[1]:'home'; }
   function route(){
@@ -2208,7 +2309,7 @@ img{-webkit-user-drag:none;}
     if(act==='history'){ if(needLogin('history')) return; go('history'); return; }
     if(act==='bets'){ if(needLogin('bets')) return; go('bets'); return; }
     if(act==='sessions'){ if(needLogin('sessions')) return; go('sessions'); return; }
-    if(act==='hsfilter'){ $('hsMask').classList.add('open'); return; }
+    if(act==='hsfilter'){ qa($('hsGrid'),'[data-hs]').forEach(function(x){ x.classList.toggle('on',x.getAttribute('data-hs')===hsSt); }); $('hsMask').classList.add('open'); return; }
     if(act==='rebate'){ rbTick(); $('rbMask').classList.add('open'); return; }
     if(act==='viewall'){ var sh=a.closest('.sec-hd'), t=sh.querySelector('h3').textContent, c=sh.querySelector('.cnt'), k=t.toLowerCase().replace(/[^a-z]+/g,'-'); LST[k]={t:t,n:c?c.textContent:'',g:/popular/i.test(t)?'pop':'all'}; go('list/'+k); return; }
     if(act==='terms'||act==='privacy'||act==='gamble'||act==='aml'||act==='responsible'){ go('doc/'+act); return; }
@@ -2218,7 +2319,8 @@ img{-webkit-user-drag:none;}
     if(act==='notice'){ if(needLogin('notice')) return; go('notice'); return; }
     if(act==='bonus'){ go('bonus'); return; }
     if(act==='bonusdetail'){ if(needLogin('bonus-detail')) return; go('bonus-detail'); return; }
-    if(act==='vip'||act==='vipfaq'){ if(needLogin('vip')) return; go('vip'); return; }
+    if(act==='vip'){ if(needLogin('vip')) return; go('vip'); return; }
+    if(act==='vipfaq'){ if(needLogin('vip-info')) return; go('vip-info'); return; }
     if(act==='refer'){ if(needLogin('refer')) return; go('refer'); return; }
     if(act==='jackpot'){ go('jackpot'); return; }
     if(act==='lkclose'){ $('spLucky').classList.remove('open'); return; }
@@ -2423,8 +2525,10 @@ img{-webkit-user-drag:none;}
     qa(app,'.js-hsst').forEach(function(x){ x.style.visibility=(hsTab==='dep'||hsTab==='wd')?'visible':'hidden'; });
     qa(app,'.js-hsstv').forEach(function(x){ x.textContent=hsSt; }); }
   qa(app,'.js-hstabs').forEach(function(t){ t.addEventListener('click',function(e){ var b=e.target.closest('[data-ht]'); if(!b) return; hsTab=b.getAttribute('data-ht'); hsSt='All'; qa(t,'[data-ht]').forEach(function(x){ x.classList.toggle('on',x===b); }); hsDraw(); }); });
-  $('hsGrid').innerHTML=['All','Submitted','Completed','Timed out'].map(function(t,k){ return '<button type="button" class="bd-opt'+(k===0?' on':'')+'" data-hs="'+t+'">'+t+'</button>'; }).join('');
-  $('hsGrid').addEventListener('click',function(e){ var b=e.target.closest('[data-hs]'); if(!b) return; hsSt=b.getAttribute('data-hs'); qa($('hsGrid'),'[data-hs]').forEach(function(x){ x.classList.toggle('on',x===b); }); $('hsMask').classList.remove('open'); hsDraw(); });
+  $('hsGrid').innerHTML=['All','Submitted','Completed','Timed out'].map(function(t,k){ return '<button type="button" class="rn-opt'+(k===0?' on':'')+'" data-hs="'+t+'">'+t+'<i></i></button>'; }).join('');
+  /* 状态弹层：照参考站，先点选，再点 Confirm 生效 */
+  $('hsGrid').addEventListener('click',function(e){ var b=e.target.closest('[data-hs]'); if(!b) return; qa($('hsGrid'),'[data-hs]').forEach(function(x){ x.classList.toggle('on',x===b); }); });
+  $('hsOk').addEventListener('click',function(){ var b=$('hsGrid').querySelector('.on'); hsSt=b?b.getAttribute('data-hs'):'All'; $('hsMask').classList.remove('open'); hsDraw(); });
   $('hsClose').addEventListener('click',function(){ $('hsMask').classList.remove('open'); });
   $('hsMask').addEventListener('click',function(e){ if(e.target===this) this.classList.remove('open'); });
   hsDraw();
