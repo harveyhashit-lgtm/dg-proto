@@ -6,7 +6,7 @@
 <!--
   77slot 前台改版 · 1:1 复刻（给前端），按真实站点做成单页：
   - 路由：#/home 首页、#/promos 促销、#/games 游戏；浏览器前进后退、刷新都停在当前页。
-  - 按 375 设计稿写 px，zoom = min(屏宽, 480) / 375 等比放大，480 封顶；电脑端居中 480。
+  - 按 375 设计稿写 px，zoom = min(屏宽, 438) / 375 等比放大（同参考站），电脑端容器 480 居中。
   - 登录状态存在浏览器（sessionStorage），游客点 Register / Login 打开登录框，输入任意内容即登录；也可在地址加 ?user 直接看已登录。
   - 游戏封面、厂商 Logo、牌照图引用现网图片；Banner、活动封面是示意图，正式用运营后台配置的图。
   - 底部导航 Account、Deposit 及其余二级页在后续批次补入。
@@ -34,7 +34,7 @@ html,body{margin:0;height:100%;background:#fff;}
 body{font-family:var(--font);color:var(--text);-webkit-font-smoothing:antialiased;overflow:hidden;}
 button{font-family:inherit;}
 img{-webkit-user-drag:none;}
-.app-col{position:relative;width:375px;margin:0 auto;background:var(--bg);overflow:hidden;zoom:var(--z,1);height:calc(var(--vh,100vh) / var(--z,1));box-shadow:0 0 0 1px rgba(0,0,0,.04);}
+.app-col{position:relative;width:var(--aw,375px);margin:0 auto;background:var(--bg);overflow:hidden;zoom:var(--z,1);height:calc(var(--vh,100vh) / var(--z,1));box-shadow:0 0 0 1px rgba(0,0,0,.04);}
 .app-head{position:absolute;left:0;right:0;top:0;z-index:6;padding-top:env(safe-area-inset-top,0px);}
 .app-scroll{position:absolute;inset:195px 0 68px 0;overflow-y:auto;overflow-x:hidden;scrollbar-width:none;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;}
 .app-scroll::-webkit-scrollbar{display:none;}
@@ -436,7 +436,7 @@ img{-webkit-user-drag:none;}
 /* 二级页通用头（#/account/info 等） */
 .sub-hd{position:absolute;left:0;right:0;top:0;z-index:6;height:52px;padding-top:env(safe-area-inset-top,0px);display:flex;align-items:center;padding:0 8px;background:#fff;box-shadow:0 2px 4px rgba(0,0,0,.05);}
 .sub-hd button{width:36px;height:36px;border:0;background:none;padding:6px;color:#303133;cursor:pointer;}
-.sub-hd h3{flex:1;margin:0;text-align:center;font:600 16px var(--font-title);color:#303133;padding-right:36px;}
+.sub-hd h3{flex:1;margin:0;text-align:center;font:700 16px var(--font-title);color:#303133;padding-right:36px;}
 .pg-sub .app-scroll{top:52px;bottom:0;}
 .pg-sub{z-index:15;background:var(--bg);}
 .info{margin:12px;background:#fff;border-radius:12px;padding:16px 14px;box-shadow:0 2px 16px rgba(216,160,165,.25);}
@@ -577,17 +577,19 @@ img{-webkit-user-drag:none;}
 .pop-mask .px svg{width:20px;height:20px;}
 
 /* ===== 登录 / 注册：样式照参考站登录页（上浅粉渐变、居中 Logo、活动轮播 351 × 94、下划线输入、48 高圆角主按钮、紫色文字链、圆形第三方登录、监管标识条、合规声明） ===== */
-.pg-auth{z-index:20;overflow-y:auto;background:linear-gradient(180deg,#F6DDE8 0%,#FBEFF4 26%,#FFFFFF 48%,#E9DCE6 70%,#4A3A4E 86%,#2E2433 100%);}
+.pg-auth{z-index:20;overflow-y:auto;background:#3A2D3F;}
+.pg-auth .lg-page{background:linear-gradient(180deg,#F7DDEB 0,#FBEAF3 200px,#FCEFF6 430px,#F4E4EF 640px,#D8C4D4 760px,#7A6479 880px,#3A2D3F 1040px);}
 .lg-page{position:relative;min-height:100%;padding:calc(18px + env(safe-area-inset-top,0px)) 12px 28px;}
 .lg-back{position:absolute;left:12px;top:calc(16px + env(safe-area-inset-top,0px));width:32px;height:32px;border:0;background:none;padding:4px;color:#AC1140;cursor:pointer;}
-.lg-logo{display:block;height:54px;margin:44px auto 20px;}
+.lg-logo{display:block;height:76px;margin:62px auto 60px;}
 .lg-sw{position:relative;height:94px;overflow:hidden;border-radius:10px;}
 .lg-tr{display:flex;gap:12px;height:100%;transition:transform .45s ease;}
-.lg-tr img{flex:none;width:351px;height:94px;object-fit:cover;border-radius:10px;}
+.lg-tr img{flex:0 0 100%;width:100%;height:94px;object-fit:cover;border-radius:10px;}
 .lg-dots{position:absolute;left:0;right:0;bottom:6px;display:flex;justify-content:center;gap:4px;}
 .lg-dots i{width:4px;height:3px;border-radius:3px;background:rgba(255,255,255,.55);}
 .lg-dots i.on{width:12px;background:#fff;}
-.lg-t{margin:18px 16px 0;font:700 18px var(--font-title);color:#303133;}
+.lg-t{display:none;}
+.lg-t+div>.lf:first-child,.lg-t+.lf{margin-top:14px;}
 .lf{display:flex;align-items:center;gap:8px;height:46px;margin:4px 16px 0;border-bottom:1px solid #DCDFE6;}
 .lf input{flex:1;min-width:0;border:0;outline:0;background:none;font:700 18px var(--font);color:#AC1140;}
 .lf input::placeholder{font:500 16px var(--font);color:#C0C4CC;}
@@ -604,7 +606,7 @@ img{-webkit-user-drag:none;}
 .lg-btn{position:relative;display:block;width:100%;height:48px;margin-top:28px;border:0;border-radius:24px;background:#AC1140;color:#fff;font:400 20px var(--font);cursor:pointer;}
 .bn{display:inline-block;background:linear-gradient(90deg,#FFD43B,#FFB02E);color:#7A1A00;font:800 10px/1 var(--font);padding:3px 6px;border-radius:8px 8px 8px 0;vertical-align:middle;}
 .lg-btn .bn{position:absolute;right:14px;top:-10px;}
-.lk{display:flex;align-items:center;justify-content:center;gap:4px;margin-top:16px;font:600 14px var(--font);color:#5E2178;cursor:pointer;}
+.lk{display:flex;align-items:center;justify-content:center;gap:4px;margin-top:16px;font:600 14px var(--font);color:#AC1140;cursor:pointer;}
 .lk.sub{margin-top:12px;font-weight:500;color:#606266;}
 .guest{display:flex;align-items:center;justify-content:center;position:relative;width:100%;height:46px;margin-top:14px;border-radius:24px;border:1px solid rgba(172,17,64,.35);background:rgba(255,255,255,.7);font:600 16px var(--font);color:#AC1140;cursor:pointer;}
 .guest i{position:absolute;right:14px;font-style:normal;font:600 10px var(--font);color:#1F9D55;background:#E8F7EE;padding:3px 7px;border-radius:6px;}
@@ -1012,6 +1014,62 @@ img{-webkit-user-drag:none;}
 .sp-lucky .lk-g button:active{transform:scale(.94);}
 .sp-lucky .lk-g img{width:100%;display:block;}
 .sp-lucky .lk-x{margin-top:20px;width:34px;height:34px;border-radius:50%;border:2px solid rgba(255,255,255,.7);background:none;color:#fff;padding:6px;cursor:pointer;}
+
+/* ===== 我的（照参考站）：头部、VIP 横条、四宫格、内嵌充提 ===== */
+.pg-account{background:#F5F6FA;}
+.pg-account .app-scroll{top:0;bottom:68px;padding-bottom:130px;}
+.pg-account.wd .app-scroll{padding-bottom:16px;}
+.pg-account .wl-bar{bottom:68px;}
+.na-hd{padding:20px 12px 0;background:linear-gradient(180deg,#FCE3EE 0%,#FBEFF5 120px,#F5F6FA 175px);}
+.na-me{display:flex;align-items:center;gap:10px;}
+.na-av{width:60px;height:60px;border-radius:50%;overflow:hidden;flex:none;cursor:pointer;background:#fff;}
+.na-av img{width:100%;height:100%;object-fit:cover;display:block;}
+.na-tx{flex:1;min-width:0;}
+.na-tx b{display:block;font:700 22px/30px var(--font-title);color:#303133;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.na-tx span{display:inline-flex;align-items:center;gap:4px;margin-top:4px;font:400 14px var(--font);color:#666;cursor:pointer;}
+.na-tx span svg{width:12px;height:12px;}
+.na-ed{width:34px;height:34px;border:0;background:none;padding:6px;color:#303133;cursor:pointer;align-self:flex-start;margin-top:6px;}
+.na-vip{position:relative;display:flex;align-items:center;gap:6px;height:38px;margin-top:10px;padding:0 6px 0 12px;border-radius:12px 12px 0 0;background:linear-gradient(90deg,#2B2B2B 0%,#555 60%,#3A3A3A 100%);cursor:pointer;}
+.na-vip img{width:26px;height:26px;object-fit:contain;}
+.na-vip span{flex:1;font:500 14px var(--font);color:rgba(255,255,255,.5);}
+.na-vip em{display:flex;align-items:center;gap:2px;height:26px;padding:0 8px 0 10px;border-radius:999px;background:linear-gradient(180deg,#fff,#DADADA);font:600 14px var(--font);font-style:normal;color:#303133;}
+.na-vip em svg{width:11px;height:11px;}
+.na-grid{display:flex;background:#fff;border-radius:0 0 16px 12px;height:77px;align-items:center;}
+.na-grid a{flex:1;display:flex;flex-direction:column;align-items:center;gap:6px;font:500 11px var(--font);color:#3B3B3B;cursor:pointer;}
+.na-grid svg{width:32px;height:32px;}
+.pg-account .wl-bal{margin-top:12px;}
+/* ===== Security Center（照参考站） ===== */
+.pg-center{background:#fff;}
+.pg-center .sub-hd{box-shadow:0 2px 8px rgba(0,0,0,.1);}
+.sc-h{margin:14px 12px 8px;font:500 14px var(--font);color:rgba(25,25,25,.65);}
+.sc-card{margin:0 12px;background:#fff;border-radius:12px;box-shadow:0 0 7px rgba(18,18,18,.16);padding:4px 0;}
+.sc-row{display:flex;align-items:center;gap:12px;padding:10px 12px;cursor:pointer;}
+.sc-row .ic{width:40px;height:40px;border-radius:50%;flex:none;display:flex;align-items:center;justify-content:center;color:var(--c);background:color-mix(in srgb,var(--c) 10%,transparent);}
+.sc-row .ic svg{width:21px;height:21px;}
+.sc-row .tx{flex:1;min-width:0;}
+.sc-row .tx b{display:block;font:600 16px var(--font);color:#303133;}
+.sc-row .tx small{display:block;margin-top:4px;font:400 14px var(--font);color:#848484;}
+.sc-row em{font:500 14px var(--font);font-style:normal;color:#848484;}
+.sc-row .cv{width:14px;height:14px;color:#C0C4CC;flex:none;}
+.sc-ver{margin:28px 0 24px;text-align:center;font:400 12px var(--font);color:#606266;}
+/* ===== Choose Avatar（照参考站） ===== */
+.pg-avatar{background:#EBEBEB;}
+.pg-avatar .app-scroll{padding-bottom:84px;}
+.cav-h{margin:12px 16px 8px;font:700 15px var(--font-title);color:#303133;}
+.cav-card{margin:0 12px;padding:12px;background:#fff;border-radius:12px;display:grid;grid-template-columns:repeat(4,1fr);gap:12px 10px;}
+.cav-card button{aspect-ratio:1;padding:5px;border-radius:50%;border:1px solid #EEE;background:#fff;cursor:pointer;}
+.cav-card button.on{border:2px solid var(--primary);padding:4px;}
+.cav-card img{width:100%;height:100%;border-radius:50%;object-fit:cover;display:block;}
+.cav-bar{position:absolute;left:0;right:0;bottom:0;padding:10px 12px calc(12px + env(safe-area-inset-bottom,0px));background:#fff;}
+.cav-bar .pw-btn{margin-top:0;height:48px;border-radius:28px;background:#AC1140;font-size:18px;}
+/* ===== 改用户名底部弹层（照参考站 Nickname） ===== */
+.nk-sheet{padding-top:18px;}
+.nk-hd h3{text-align:left!important;font:700 18px var(--font-title)!important;}
+.nk-x{width:20px!important;height:20px!important;border-radius:50%;background:#999!important;color:#fff!important;padding:3px!important;}
+.nk-lb{font:500 14px var(--font);color:#303133;margin-bottom:10px;}
+.nk-in{display:block;width:100%;height:48px;border:0;outline:0;border-radius:999px;background:#EBEBEB;padding:0 16px;font:700 18px var(--font);color:#303133;box-sizing:border-box;}
+.nk-tip{margin:10px 2px 0;font:400 12px/1.5 var(--font);color:#E6A23C;}
+.nk-sheet .pw-btn{height:48px;border-radius:28px;background:#AC1140;font-size:18px;}
 </style></head><body>
 <div class="app-col" id="app">
       <!-- ================= 首页 #/home ================= -->
@@ -1131,56 +1189,53 @@ img{-webkit-user-drag:none;}
         </div>
       </section>
 
-      <!-- ================= Account #/account（现网 Personal 页 + 现网侧边菜单入口；需登录） ================= -->
+      <!-- ================= Account #/account：整页照参考站「我的」（头像 / 昵称 / ID、How To Become VIP、四宫格、余额 + 内嵌充值提现）；数据照现网 ================= -->
       <section class="pg pg-account" data-pg="account">
         <div class="app-scroll">
-          <div class="ac-hero">
-            <div class="ac-top"><div class="balp" data-act="cur"><img class="flag js-curimg" src="https://77slot.com/assets/ph-BDe2Rlx5.svg" alt=""><span class="amt"><strong class="js-amt">1,280.00</strong><small class="js-sub">≈ 20.10 USDT</small></span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg><button class="rf" data-act="refresh" type="button" aria-label="Refresh balance"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 11a8 8 0 0 0-14.5-4.5L4 8M4 4v4h4M4 13a8 8 0 0 0 14.5 4.5L20 16M20 20v-4h-4"/></svg></button><button class="addf" data-act="deposit" type="button" aria-label="Add funds"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg><b>+100%</b></button></div></div>
-            <div class="ac-me">
-              <div class="ac-av" data-act="avatar"><img class="js-uav" src="https://77slot.com/avator/ab.webp" alt=""></div>
-              <div>
-                <div class="ac-name"><span class="js-uname">player_8821</span><button type="button" data-act="editname" aria-label="Edit Username"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h4L19 9l-4-4L4 16z"/></svg></button></div>
-                <div class="ac-id"><img src="https://77slot.com/assets/ph-BDe2Rlx5.svg" alt=""><span data-act="copyid">ID:10482731<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h3"/></svg></span></div>
-              </div>
+          <div class="na-hd">
+            <div class="na-me">
+              <div class="na-av" data-act="avatar"><img class="js-uav" src="https://77slot.com/avator/ab.webp" alt=""></div>
+              <div class="na-tx"><b class="js-uname">player_8821</b><span data-act="copyid">ID: 10482731<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h3"/></svg></span></div>
+              <button class="na-ed" type="button" data-act="editname" aria-label="Edit Username"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h4L19 9l-4-4L4 16z"/><path d="M13 20h7"/></svg></button>
+            </div>
+            <a class="na-vip" data-act="vip"><img src="https://77slot.com/assets/vip-QEq-PXAs.webp" alt=""><span>How To Become VIP?</span><em>Go<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M9 5l7 7-7 7"/></svg></em></a>
+            <div class="na-grid">
+              <a data-act="center"><svg viewBox="0 0 32 32" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 3.5l10 3.6v7.4c0 6.6-4.3 11-10 13-5.7-2-10-6.4-10-13V7.1z" stroke="#303133"/><circle cx="16" cy="13.5" r="3.2" stroke="#AC1140"/><path d="M10.8 21.5c1-2.6 3-3.9 5.2-3.9s4.2 1.3 5.2 3.9" stroke="#AC1140"/></svg>Accounts</a>
+              <a data-act="refer"><svg viewBox="0 0 32 32" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="7" width="22" height="19" rx="4" stroke="#303133"/><path d="M4 12h22" stroke="#303133"/><circle cx="24.5" cy="23.5" r="5" fill="#fff" stroke="#AC1140"/><path d="M24.5 21v5M22 23.5h5" stroke="#AC1140"/></svg>Refer &amp; Earn</a>
+              <a data-act="bets"><svg viewBox="0 0 32 32" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="6" width="20" height="22" rx="4" stroke="#303133"/><rect x="11" y="3.5" width="10" height="5" rx="2" fill="#fff" stroke="#303133"/><path d="M11 15h10M11 20.5h7" stroke="#AC1140"/></svg>Bet Order</a>
+              <a data-act="history"><svg viewBox="0 0 32 32" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="16" cy="16" r="12" stroke="#303133"/><path d="M10 13h12l-3.5-3.5M22 19H10l3.5 3.5" stroke="#AC1140"/></svg>Transactions</a>
             </div>
           </div>
-          <a class="ac-vip" data-act="vip">
-            <div class="r1"><img src="https://77slot.com/assets/vip0-B2C78Zky.webp" alt="VIP 0"><svg class="cv" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M9 5l7 7-7 7"/></svg></div>
-            <div class="r2"><span><b>120.00</b> / 500.00 EXP</span><span>Need 380.00 EXP more to VIP 1</span></div>
-            <div class="bar"><i></i></div>
-          </a>
-          <div class="ac-money"><button class="dp" data-act="deposit" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"><path d="M4 7.5A2.5 2.5 0 0 1 6.5 5H17v3"/><rect x="3" y="8" width="18" height="12" rx="2.5"/><circle cx="16.5" cy="14" r="1.3" fill="currentColor"/></svg>Deposit<b>+100%</b></button><button class="wd" data-act="withdraw" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 4v11M7.5 10.5L12 15l4.5-4.5M5 20h14"/></svg>Withdrawal</button></div>
-          <div class="ac-card ac-quick">
-            <a data-go="account-info"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4-6 8-6s7 2 8 6"/></svg></i>Account</a>
-            <a data-act="security"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M9 12l2 2 4-4" stroke-linecap="round"/></svg></i>Security</a>
-            <a data-act="bets"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v10M9.5 9h3.8a1.7 1.7 0 0 1 0 3.4h-2.6a1.7 1.7 0 0 0 0 3.4h3.8"/></svg></i>Bets</a>
-            <a data-act="sessions"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg></i>Sessions</a>
-          </div>
-          <div class="ac-h">Statistics</div>
-          <div class="ac-card ac-stat"><div><small>Total Wins</small><b>12</b></div><div><small>Total Bets</small><b>86</b></div><div><small>Total Turnover</small><b>4,320.00</b></div></div>
-          <div class="ac-card ac-list" style="margin-top:12px">
-            <a data-act="refer"><img src="https://77slot.com/assets/refer-wjT3emQS.webp" alt=""><span>Refer &amp; Earn</span><svg class="cv" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M9 5l7 7-7 7"/></svg></a><a data-act="vip"><img src="https://77slot.com/assets/vip-QEq-PXAs.webp" alt=""><span>VIP</span><svg class="cv" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M9 5l7 7-7 7"/></svg></a><a data-act="promos"><img src="https://77slot.com/assets/promotion-BNCm-sKX.webp" alt=""><span>Promotion</span><svg class="cv" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M9 5l7 7-7 7"/></svg></a><a data-act="spin"><img src="https://77slot.com/assets/spin-CObTunQL.webp" alt=""><span>Spin</span><svg class="cv" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M9 5l7 7-7 7"/></svg></a>
-          </div>
-          <div class="ac-card ac-list">
-            <a data-act="favs"><span class="ic"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 20.5s-7.5-4.6-9.2-9.3C1.6 7.8 3.9 4.5 7.3 4.5c2 0 3.6 1.1 4.7 2.7 1.1-1.6 2.7-2.7 4.7-2.7 3.4 0 5.7 3.3 4.5 6.7-1.7 4.7-9.2 9.3-9.2 9.3z"/></svg></span><span>Favourites</span><svg class="cv" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M9 5l7 7-7 7"/></svg></a><a data-act="recent"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span><span>Recent</span><svg class="cv" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M9 5l7 7-7 7"/></svg></a><a data-act="compliance"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M6 3h9l4 4v14H6z"/><path d="M9 11h7M9 15h7" stroke-linecap="round"/></svg></span><span>Compliance Policy</span><svg class="cv" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M9 5l7 7-7 7"/></svg></a><a data-act="support"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 14v-2a8 8 0 0 1 16 0v2"/><rect x="3" y="13" width="4" height="6" rx="1.5" fill="currentColor"/><rect x="17" y="13" width="4" height="6" rx="1.5" fill="currentColor"/></svg></span><span>Live Support</span><svg class="cv" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M9 5l7 7-7 7"/></svg></a><a data-act="sitemap"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M3 6l6-2 6 2 6-2v14l-6 2-6-2-6 2z"/><path d="M9 4v14M15 6v14"/></svg></span><span>Sitemap</span><svg class="cv" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M9 5l7 7-7 7"/></svg></a><a data-act="app"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="6" y="2.5" width="12" height="19" rx="3"/><path d="M12 8v6M9.5 11.5L12 14l2.5-2.5"/></svg></span><span>WEBAPP</span><em>363K</em><svg class="cv" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M9 5l7 7-7 7"/></svg></a><a data-act="lang"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.7 3.8 5.7 3.8 9s-1.3 6.3-3.8 9c-2.5-2.7-3.8-5.7-3.8-9S9.5 5.7 12 3z"/></svg></span><span>Language</span><em class="js-lgv">English</em><svg class="cv" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M9 5l7 7-7 7"/></svg></a>
-          </div>
-          <div class="ac-h">Most Played Games</div>
-          <div class="ac-hs" data-grid="acct-most"></div>
-          <div class="ac-h">Favourites<a data-act="favs">All</a></div>
-          <div class="js-favwrap"><div class="ac-hs" data-grid="acct-favs"></div><div class="ac-empty js-favempty">Oops! There is no data yet!</div></div>
-          <div class="ac-ver">Version : 1.0.0</div>
+          <div class="js-walslot"></div>
         </div>
       </section>
 
-      <!-- ================= Account › 账户信息 #/account-info（现网 verify?section=account：邮箱、手机、退出登录） ================= -->
-      <section class="pg pg-sub" data-pg="account-info">
-        <div class="sub-hd"><button type="button" data-act="back" aria-label="Back"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button><h3>Account</h3></div>
+      <!-- ================= Security Center #/center：整页照参考站「Security Center」（分组卡片）；条目按我方现有功能（手机、邮箱、密码、登录设备、语言、条款与合规、其他入口、退出） ================= -->
+      <section class="pg pg-sub pg-center" data-pg="center">
+        <div class="sub-hd"><button type="button" data-act="back" aria-label="Back"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button><h3>Security Center</h3></div>
         <div class="app-scroll">
-          <div class="info"><h4>Profile info</h4><div class="pf-card" style="margin-top:12px"><img class="js-uav" src="https://77slot.com/avator/ab.webp" alt=""><div><b class="js-uname">player_8821</b><small>ID:10482731</small></div><button type="button" data-go="account">Edit</button></div></div>
-          <div class="info"><h4>Email</h4><p>Verify your email address is valid and accessible by you.</p><div class="row"><span>pla***@gmail.com</span><button class="ok" type="button">Verified</button></div></div>
-          <div class="info"><h4>Phone</h4><p>Verify your phone number and you can use the phone as your second login method.</p><div class="row"><span>Not Bound</span><button class="add" type="button" data-act="bindphone">Add</button></div></div>
-          <button class="logout" type="button" data-act="logout">Logout</button>
+          <div class="sc-h">General Setting</div>
+          <div class="sc-card"><a class="sc-row" data-act="bindphone"><i class="ic" style="--c:#FFA53D"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg></i><span class="tx"><b>Phone</b><small class="js-phst">Not Bound</small></span><svg class="cv" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M9 5l7 7-7 7"/></svg></a><a class="sc-row" ><i class="ic" style="--c:#4FA3FF"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg></i><span class="tx"><b>Email</b><small>pla***@gmail.com · Verified</small></span><svg class="cv" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M9 5l7 7-7 7"/></svg></a><a class="sc-row" data-act="security"><i class="ic" style="--c:#7C8CFF"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg></i><span class="tx"><b>Login Password</b><small>Change Password</small></span><svg class="cv" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M9 5l7 7-7 7"/></svg></a><a class="sc-row" data-act="sessions"><i class="ic" style="--c:#2DBE8B"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg></i><span class="tx"><b>Sessions</b><small>Login devices</small></span><svg class="cv" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M9 5l7 7-7 7"/></svg></a></div>
+          <div class="sc-h">System Settings</div>
+          <div class="sc-card"><a class="sc-row" data-act="lang"><i class="ic" style="--c:#FF8181"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.7 3.8 5.7 3.8 9s-1.3 6.3-3.8 9c-2.5-2.7-3.8-5.7-3.8-9S9.5 5.7 12 3z"/></svg></i><span class="tx"><b>Language</b></span><em class="js-lgv">English</em><svg class="cv" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M9 5l7 7-7 7"/></svg></a></div>
+          <div class="sc-h">Terms and Policies</div>
+          <div class="sc-card"><a class="sc-row" data-act="terms"><i class="ic" style="--c:#FFB54C"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.5"/><path d="M3 20c.6-3.6 3-5.5 6-5.5s5.4 1.9 6 5.5"/><path d="M16 4.5a3.5 3.5 0 0 1 0 7M18 14.8c1.7.8 2.8 2.6 3 5.2"/></svg></i><span class="tx"><b>Terms of use</b></span><svg class="cv" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M9 5l7 7-7 7"/></svg></a><a class="sc-row" data-act="privacy"><i class="ic" style="--c:#6E8BFF"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h9l4 4v6"/><path d="M6 3v18h7"/><path d="M9 9h6M9 13h4"/><circle cx="17.5" cy="16.5" r="2"/><path d="M14.5 21c.4-1.6 1.5-2.5 3-2.5s2.6.9 3 2.5"/></svg></i><span class="tx"><b>Privacy Notice</b></span><svg class="cv" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M9 5l7 7-7 7"/></svg></a><a class="sc-row" data-act="compliance"><i class="ic" style="--c:#2DBE8B"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M9 12l2 2 4-4"/></svg></i><span class="tx"><b>Compliance Policy</b></span><svg class="cv" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M9 5l7 7-7 7"/></svg></a><a class="sc-row" data-act="sitemap"><i class="ic" style="--c:#B072FF"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4L3 6v14l6-2 6 2 6-2V4l-6 2z"/><path d="M9 4v14M15 6v14"/></svg></i><span class="tx"><b>Sitemap</b></span><svg class="cv" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M9 5l7 7-7 7"/></svg></a></div>
+          <div class="sc-h">Others</div>
+          <div class="sc-card"><a class="sc-row" data-act="favs"><i class="ic" style="--c:#FF6B8B"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20s-7-4.4-8.6-8.7C2.3 8.1 4.4 5 7.6 5c1.9 0 3.4 1 4.4 2.5C13 6 14.5 5 16.4 5c3.2 0 5.3 3.1 4.2 6.3C19 15.6 12 20 12 20z"/></svg></i><span class="tx"><b>My Games</b><small>Favourites / Recent</small></span><svg class="cv" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M9 5l7 7-7 7"/></svg></a><a class="sc-row" data-act="support"><i class="ic" style="--c:#4FA3FF"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 14v-2a8 8 0 0 1 16 0v2"/><rect x="3" y="13" width="4" height="6" rx="1.5"/><rect x="17" y="13" width="4" height="6" rx="1.5"/></svg></i><span class="tx"><b>Live Support</b></span><svg class="cv" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M9 5l7 7-7 7"/></svg></a><a class="sc-row" data-act="app"><i class="ic" style="--c:#AC1140"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg></i><span class="tx"><b>Download The APP</b></span><svg class="cv" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M9 5l7 7-7 7"/></svg></a></div>
+          <div class="sc-h">Account actions</div>
+          <div class="sc-card"><a class="sc-row" data-act="logout"><i class="ic" style="--c:#FF6B6B"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v8"/><path d="M6.4 6.6a8 8 0 1 0 11.2 0"/></svg></i><span class="tx"><b>Logout</b></span><svg class="cv" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M9 5l7 7-7 7"/></svg></a></div>
+          <div class="sc-ver">Version No. 1.0.0</div>
         </div>
+      </section>
+
+      <!-- ================= Choose Avatar #/avatar：整页照参考站选头像（分组卡片 + 底部 Submit）；头像用现网默认头像库 ================= -->
+      <section class="pg pg-sub pg-avatar" data-pg="avatar">
+        <div class="sub-hd"><button type="button" data-act="back" aria-label="Back"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button><h3>Choose Avatar</h3></div>
+        <div class="app-scroll">
+          <div class="cav-h">Default Avatar</div>
+          <div class="cav-card js-avgrid"><button type="button" data-av="ab" class="on"><img src="https://77slot.com/avator/ab.webp" alt=""></button><button type="button" data-av="aa"><img src="https://77slot.com/avator/aa.webp" alt=""></button><button type="button" data-av="ad"><img src="https://77slot.com/avator/ad.webp" alt=""></button><button type="button" data-av="ba"><img src="https://77slot.com/avator/ba.webp" alt=""></button><button type="button" data-av="bb"><img src="https://77slot.com/avator/bb.webp" alt=""></button><button type="button" data-av="bc"><img src="https://77slot.com/avator/bc.webp" alt=""></button><button type="button" data-av="bd"><img src="https://77slot.com/avator/bd.webp" alt=""></button><button type="button" data-av="ca"><img src="https://77slot.com/avator/ca.webp" alt=""></button><button type="button" data-av="cb"><img src="https://77slot.com/avator/cb.webp" alt=""></button><button type="button" data-av="cc"><img src="https://77slot.com/avator/cc.webp" alt=""></button><button type="button" data-av="da"><img src="https://77slot.com/avator/da.webp" alt=""></button><button type="button" data-av="dc"><img src="https://77slot.com/avator/dc.webp" alt=""></button><button type="button" data-av="dd"><img src="https://77slot.com/avator/dd.webp" alt=""></button><button type="button" data-av="ee"><img src="https://77slot.com/avator/ee.webp" alt=""></button><button type="button" data-av="ff"><img src="https://77slot.com/avator/ff.webp" alt=""></button><button type="button" data-av="gg"><img src="https://77slot.com/avator/gg.webp" alt=""></button><button type="button" data-av="image_148"><img src="https://77slot.com/avator/image_148.webp" alt=""></button></div>
+        </div>
+        <div class="cav-bar"><button class="pw-btn" type="button" data-act="avsubmit">Submit</button></div>
       </section>
 
       <!-- ================= 登录 #/login（样式照参考站登录页，字段照现网） ================= -->
@@ -1241,7 +1296,7 @@ img{-webkit-user-drag:none;}
       <!-- ================= 钱包 #/deposit #/withdraw（需登录；样式照参考站，字段和数据照现网 Wallet） ================= -->
       <section class="pg pg-sub pg-wallet" data-pg="deposit" id="wallet">
         <div class="sub-hd"><button type="button" data-act="back" aria-label="Back"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button><h3>Wallet</h3><button class="hist" type="button" data-act="history"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><rect x="4" y="4" width="16" height="16" rx="2"/><path d="M8 9h8M8 13h8M8 17h5"/></svg>History</button></div>
-        <div class="app-scroll">
+        <div class="app-scroll"><div class="js-walslot">
           <div class="wl-bal">
             <div class="lb">Total Balance (₱)<button type="button" data-act="wrefresh" aria-label="Refresh balance"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 11a8 8 0 0 0-14.5-4.5L4 8M4 4v4h4M4 13a8 8 0 0 0 14.5 4.5L20 16M20 20v-4h-4"/></svg></button></div>
             <div class="v"><b>1,280.00</b><small>≈ 20.10 USDT</small></div>
@@ -1287,7 +1342,7 @@ img{-webkit-user-drag:none;}
               <button class="wl-go js-wgo" type="button" disabled>Submit Withdrawal</button>
             </div>
           </div>
-        </div>
+        </div></div>
         <div class="wl-bar js-dbar"><div class="row">Total(₱):<b class="js-dtotal">0</b><span class="rw js-drw">Rewards</span></div><button class="wl-go js-dgo" type="button" disabled>Continue</button></div>
       </section>
 
@@ -1314,8 +1369,8 @@ img{-webkit-user-drag:none;}
           </div>
           <div class="bo-h">Free Bonus</div>
           <div class="bo-list">
-            <div class="bo-it"><span class="new">New</span><img src="https://api.ph.dg58.com/api/v1/bonus/activities/ACT10008/cover/icon" alt=""><div class="tx"><b>Bind Email</b><span class="amt">+8.00</span></div><button type="button" data-go="account-info">Bind</button></div>
-            <div class="bo-it"><span class="new">New</span><img src="https://api.ph.dg58.com/api/v1/bonus/activities/ACT10003/cover/icon" alt=""><div class="tx"><b>Bind Phone</b><span class="amt">+8.00</span></div><button type="button" data-go="account-info">Verify</button></div>
+            <div class="bo-it"><span class="new">New</span><img src="https://api.ph.dg58.com/api/v1/bonus/activities/ACT10008/cover/icon" alt=""><div class="tx"><b>Bind Email</b><span class="amt">+8.00</span></div><button type="button" data-act="center">Bind</button></div>
+            <div class="bo-it"><span class="new">New</span><img src="https://api.ph.dg58.com/api/v1/bonus/activities/ACT10003/cover/icon" alt=""><div class="tx"><b>Bind Phone</b><span class="amt">+8.00</span></div><button type="button" data-act="center">Verify</button></div>
             <div class="bo-it"><span class="new">New</span><img src="https://api.ph.dg58.com/api/v1/bonus/activities/ACT10004/cover/icon" alt=""><div class="tx"><b>APP Download</b><span class="amt">+8.00</span></div><button type="button" data-act="app">View</button></div>
             <div class="bo-it"><img src="https://api.ph.dg58.com/api/v1/bonus/activities/ACT10011/cover/icon" alt=""><div class="tx"><b>Refer &amp; Earn</b><span>Invite Friends &amp; Earn Money</span></div><button type="button" data-act="refer">View</button></div>
             <div class="bo-it"><img src="https://api.ph.dg58.com/api/v1/bonus/activities/ACT10007/cover/icon" alt=""><div class="tx"><b>Daily Login Bonus<i class="inf" data-act="promos">i</i></b><span>Daily rewards – don’t miss out!</span></div><button type="button" data-go="games">Play</button></div>
@@ -1741,23 +1796,13 @@ img{-webkit-user-drag:none;}
           </div>
         </div>
 
-        <!-- 改头像（现网 Edit Your Avatar：预览 + Default Avatar 头像库 + Submit） -->
-        <div class="sheet-mask" id="avMask">
-          <div class="sheet">
-            <div class="sheet-hd"><h3 style="text-align:center">Edit Your Avatar</h3><button type="button" data-close aria-label="Close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
-            <div class="av-pre"><img class="js-avpre" src="https://77slot.com/avator/ab.webp" alt=""></div>
-            <div class="av-lb">Default Avatar</div>
-            <div class="av-grid js-avgrid"><button type="button" data-av="ab" class="on"><img src="https://77slot.com/avator/ab.webp" alt=""></button><button type="button" data-av="aa"><img src="https://77slot.com/avator/aa.webp" alt=""></button><button type="button" data-av="ad"><img src="https://77slot.com/avator/ad.webp" alt=""></button><button type="button" data-av="ba"><img src="https://77slot.com/avator/ba.webp" alt=""></button><button type="button" data-av="bb"><img src="https://77slot.com/avator/bb.webp" alt=""></button><button type="button" data-av="bc"><img src="https://77slot.com/avator/bc.webp" alt=""></button><button type="button" data-av="bd"><img src="https://77slot.com/avator/bd.webp" alt=""></button><button type="button" data-av="ca"><img src="https://77slot.com/avator/ca.webp" alt=""></button><button type="button" data-av="cb"><img src="https://77slot.com/avator/cb.webp" alt=""></button><button type="button" data-av="cc"><img src="https://77slot.com/avator/cc.webp" alt=""></button><button type="button" data-av="da"><img src="https://77slot.com/avator/da.webp" alt=""></button><button type="button" data-av="dc"><img src="https://77slot.com/avator/dc.webp" alt=""></button><button type="button" data-av="dd"><img src="https://77slot.com/avator/dd.webp" alt=""></button><button type="button" data-av="ee"><img src="https://77slot.com/avator/ee.webp" alt=""></button><button type="button" data-av="ff"><img src="https://77slot.com/avator/ff.webp" alt=""></button><button type="button" data-av="gg"><img src="https://77slot.com/avator/gg.webp" alt=""></button><button type="button" data-av="image_148"><img src="https://77slot.com/avator/image_148.webp" alt=""></button></div>
-            <button class="pw-btn" type="button" data-act="avsubmit">Submit</button>
-          </div>
-        </div>
-
         <!-- 改用户名（现网 Edit Username：只能改一次的提醒 + 输入框 + Confirm） -->
         <div class="sheet-mask" id="unMask">
-          <div class="sheet">
-            <div class="sheet-hd"><h3 style="text-align:center">Edit Username</h3><button type="button" data-close aria-label="Close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
-            <p class="dlg-tip">Username can only be changed once, please proceed with caution.</p>
-            <div class="pw-f"><input class="js-unin" type="text" maxlength="20" placeholder="Username"></div>
+          <div class="sheet nk-sheet">
+            <div class="sheet-hd nk-hd"><h3>Edit Username</h3><button type="button" data-close aria-label="Close" class="nk-x"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+            <div class="nk-lb">Enter a username</div>
+            <input class="nk-in js-unin" type="text" maxlength="20" placeholder="Username">
+            <p class="nk-tip">Username can only be changed once, please proceed with caution.</p>
             <button class="pw-btn" type="button" data-act="unsubmit">Confirm</button>
           </div>
         </div>
@@ -1814,8 +1859,8 @@ img{-webkit-user-drag:none;}
   function qa(root,sel){ return Array.prototype.slice.call(root.querySelectorAll(sel)); }
   function esc(t){ return String(t).replace(/[&<>"]/g,function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]; }); }
   var app=$('app');
-  /* 等比：375 稿，480 封顶 */
-  function fit(){ var w=Math.min(window.innerWidth,480); document.documentElement.style.setProperty('--z',w/375); document.documentElement.style.setProperty('--vh',window.innerHeight+'px'); }
+  /* 等比：375 稿，按参考站规则 438 宽封顶放大，480 容器内多出的宽度按布局撑开 */
+  function fit(){ var w=Math.min(window.innerWidth,480), z=Math.min(w,438)/375; document.documentElement.style.setProperty('--z',z); document.documentElement.style.setProperty('--aw',(w/z)+'px'); document.documentElement.style.setProperty('--vh',window.innerHeight+'px'); }
   fit(); window.addEventListener('resize',fit);
 
   /* 登录状态：存浏览器；?user 直接登录 */
@@ -1931,7 +1976,7 @@ img{-webkit-user-drag:none;}
   });
 
   /* 登录页活动轮播（照参考站 351 × 94，下一张露边） */
-  qa(app,'.lg-sw').forEach(function(sw){ var tr=sw.querySelector('.lg-tr'),ds=qa(sw,'.lg-dots i'),i=0; setInterval(function(){ if(!sw.offsetParent) return; i=(i+1)%ds.length; tr.style.transform='translateX(-'+(i*363)+'px)'; ds.forEach(function(d,k){ d.classList.toggle('on',k===i); }); },3500); });
+  qa(app,'.lg-sw').forEach(function(sw){ var tr=sw.querySelector('.lg-tr'),ds=qa(sw,'.lg-dots i'),i=0; setInterval(function(){ if(!sw.offsetParent) return; i=(i+1)%ds.length; tr.style.transform='translateX(calc(-'+i+' * (100% + 12px)))'; ds.forEach(function(d,k){ d.classList.toggle('on',k===i); }); },3500); });
 
   /* 排行榜（示例数据，正式取现有排行榜接口） */
   var RK=[['us***dH','12,300.00'],['Gf***ty','8,750.00'],['Bi***bu','5,120.00'],['Ma***07','2,480.00'],['Jo***88','1,960.00']];
@@ -1952,18 +1997,20 @@ img{-webkit-user-drag:none;}
   }
 
   /* 路由：#/home #/promos #/games #/account #/account-info #/login #/register */
-  var PAGES=['home','promos','games','account','account-info','login','register','deposit','withdraw','bonus','bonus-detail','vip','refer','spin','search','notice','list','doc','history','bets','sessions','security','forgot','favs','compliance','sitemap','jackpot'];
-  var NEED=['account','account-info','deposit','withdraw','bonus-detail','vip','refer','spin','notice','history','bets','sessions','security','favs'], AUTH=['login','register'];
-  var TITLE={jackpot:'Jackpot',security:'Security',forgot:'Forgot Password',favs:'My Games',compliance:'Compliance Policy',sitemap:'Sitemap',home:'Home',promos:'Promos',games:'Games',account:'Account','account-info':'Account',login:'Sign In',register:'Register',deposit:'Deposit',withdraw:'Withdrawal',bonus:'Bonus','bonus-detail':'Bonus Detail',vip:'VIP',refer:'Refer & Earn',spin:'Spin',search:'Search',notice:'Notifications',list:'Games',doc:'Terms',history:'History',bets:'Bets',sessions:'Sessions'};
+  var PAGES=['home','promos','games','account','account-info','login','register','deposit','withdraw','bonus','bonus-detail','vip','refer','spin','search','notice','list','doc','history','bets','sessions','security','forgot','favs','compliance','sitemap','jackpot','center','avatar'];
+  var NEED=['account','account-info','deposit','withdraw','bonus-detail','vip','refer','spin','notice','history','bets','sessions','security','favs','center','avatar'], AUTH=['login','register'];
+  var TITLE={center:'Security Center',avatar:'Choose Avatar',jackpot:'Jackpot',security:'Security',forgot:'Forgot Password',favs:'My Games',compliance:'Compliance Policy',sitemap:'Sitemap',home:'Home',promos:'Promos',games:'Games',account:'Account','account-info':'Account',login:'Sign In',register:'Register',deposit:'Deposit',withdraw:'Withdrawal',bonus:'Bonus','bonus-detail':'Bonus Detail',vip:'VIP',refer:'Refer & Earn',spin:'Spin',search:'Search',notice:'Notifications',list:'Games',doc:'Terms',history:'History',bets:'Bets',sessions:'Sessions'};
   var afterLogin='home';
   function curPage(){ var m=location.hash.match(/^#\/([\w-]+)/); return m&&PAGES.indexOf(m[1])>=0?m[1]:'home'; }
   function route(){
     var p=curPage();
+    if(location.hash.indexOf('#/account-info')===0){ location.replace('#/center'); return; }
     if(NEED.indexOf(p)>=0&&!logged()){ afterLogin=p; location.replace('#/login'); return; }
     if(AUTH.indexOf(p)>=0&&logged()){ location.replace('#/'+afterLogin); return; }
     var pgk=(p==='withdraw')?'deposit':p;
     qa(app,'.pg').forEach(function(x){ x.classList.toggle('on',x.getAttribute('data-pg')===pgk); });
-    if(p==='deposit'||p==='withdraw') wSetTab(p);
+    if(p==='deposit'||p==='withdraw'){ wMount($('wallet')); wSetTab(p); }
+    if(p==='account'){ wMount(app.querySelector('.pg-account')); wSetTab('deposit'); }
     app.setAttribute('data-page',p);
     if(p==='list') lstDraw(); if(p==='doc') docDraw(); if(p==='compliance') cpDraw(); if(p==='spin'&&!sessionStorage.getItem('lkDone')) $('spLucky').classList.add('open');
     var on=app.querySelector('.pg.on'); app.classList.toggle('subpg',!!(on&&on.classList.contains('pg-sub')));
@@ -2002,7 +2049,9 @@ img{-webkit-user-drag:none;}
   var NETS=['Ethereum (USDC)','Polygon (USDC)','Solana (USDC)'], UAMTS=['100.00','200.00','500.00','1,000.00'];
   var WAMTS=[100,200,500,1000,5000,10000], AVAIL=1280;
   var W={tab:'deposit',cur:'PHP',pm:'gcash',ch:0,amt:0,net:0,ua:-1,wpm:'gcash'};
-  var wal=$('wallet');
+  var wal=$('wallet'), WHOSTS=[$('wallet'),app.querySelector('.pg-account')];
+  /* 我的页内嵌充提：把同一套钱包节点挂到当前页（参考站「我的」页下半部分就是充提） */
+  function wMount(host){ if(wal===host) return; var slot=host.querySelector('.js-walslot'); qa(wal,'.wl-bal,.wl-part').forEach(function(n){ slot.appendChild(n); }); host.appendChild(wal.querySelector('.wl-bar')); wal.classList.remove('wd'); wal=host; wDraw(); }
   function fmt(n){ return n.toLocaleString('en-US'); }
   function pmCard(m,on){ return '<button type="button" class="pm '+m.k+(on?' on':'')+'" data-pm="'+m.k+'"><span class="lg" style="color:'+m.c+'">'+m.l+'</span><span class="nm"><b>'+m.n+'</b><small>'+m.min+'-'+m.max+'</small></span><span class="ck"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span></button>'; }
   function range(){ var m=PMS.filter(function(x){ return x.k===W.pm; })[0]; var c=CHANS[W.pm]; if(c){ var r=c[W.ch]; return [r[1],r[2]]; } return [m.min,m.max]; }
@@ -2035,8 +2084,8 @@ img{-webkit-user-drag:none;}
     wal.querySelector('.js-wgo').disabled=!(wv>=100&&wv<=50000&&wv<=AVAIL&&ph&&nm);
   }
   function wSetTab(t){ W.tab=t; wDraw(); }
-  wal.addEventListener('click',function(e){
-    var t=e.target.closest('[data-wtab]'); if(t){ location.replace('#/'+t.getAttribute('data-wtab')); return; }
+  function wClick(e){
+    var t=e.target.closest('[data-wtab]'); if(t){ if(wal.id==='wallet') location.replace('#/'+t.getAttribute('data-wtab')); else wSetTab(t.getAttribute('data-wtab')); return; }
     var c=e.target.closest('[data-wcur]'); if(c){ W.cur=c.getAttribute('data-wcur'); wDraw(); return; }
     var pm=e.target.closest('[data-pm]'); if(pm){ if(pm.closest('.js-wpm')) W.wpm=pm.getAttribute('data-pm'); else { W.pm=pm.getAttribute('data-pm'); W.ch=0; } wDraw(); return; }
     var ch=e.target.closest('[data-ch]'); if(ch){ W.ch=+ch.getAttribute('data-ch'); wDraw(); return; }
@@ -2049,8 +2098,9 @@ img{-webkit-user-drag:none;}
     if(act==='wmax'){ wal.querySelector('.js-wamt').value=AVAIL; wDraw(); e.stopPropagation(); return; }
     if(act==='copyaddr'){ toast('Copied'); e.stopPropagation(); return; }
     if(act==='wrefresh'){ a.classList.remove('spin'); void a.offsetWidth; a.classList.add('spin'); e.stopPropagation(); return; }
-  });
-  wal.addEventListener('input',function(e){ if(e.target.classList.contains('js-damt')){ W.amt=parseInt(e.target.value.replace(/\D/g,''),10)||0; wDraw(); e.target.focus(); } else if(e.target.classList.contains('js-wamt')||e.target.classList.contains('js-wphone')||e.target.classList.contains('js-wname')){ var el=e.target,pos=el.selectionStart; wDraw(); el.focus(); try{ el.setSelectionRange(pos,pos); }catch(x){} } });
+  }
+  function wInput(e){ if(e.target.classList.contains('js-damt')){ W.amt=parseInt(e.target.value.replace(/\D/g,''),10)||0; wDraw(); e.target.focus(); } else if(e.target.classList.contains('js-wamt')||e.target.classList.contains('js-wphone')||e.target.classList.contains('js-wname')){ var el=e.target,pos=el.selectionStart; wDraw(); el.focus(); try{ el.setSelectionRange(pos,pos); }catch(x){} } }
+  WHOSTS.forEach(function(h){ h.addEventListener('click',wClick); h.addEventListener('input',wInput); });
   wal.querySelector('.js-dgo').addEventListener('click',function(){ var m=PMS.filter(function(x){ return x.k===W.pm; })[0]; toast('原型示意：跳转 '+m.n+' 第三方支付页（沿用现有）'); });
   wal.querySelector('.js-wgo').addEventListener('click',function(){ toast('Withdrawal submitted'); });
   wDraw();
@@ -2133,13 +2183,14 @@ img{-webkit-user-drag:none;}
     if(act==='acct'){ if(needLogin('account')) return; go('account'); return; }
     if(act==='about'){ toast('原型示意：打开关于我们（正文取后台配置）'); return; }
     if(act==='lang'){ $('lgMask').classList.add('open'); return; }
-    if(act==='avatar'){ $('avMask').classList.add('open'); return; }
+    if(act==='avatar'){ if(needLogin('avatar')) return; go('avatar'); return; }
+    if(act==='center'){ if(needLogin('center')) return; go('center'); return; }
     if(act==='editname'){ $('unMask').classList.add('open'); return; }
     if(act==='bindphone'){ $('phMask').classList.add('open'); return; }
     if(act==='pwsubmit'){ var ps=qa(a.closest('.js-pwform'),'input').map(function(i){ return i.value; }); if(ps.some(function(v){ return !v; })){ toast('Please enter password'); return; } if(ps[1]!==ps[2]){ toast('The two passwords do not match'); return; } qa(a.closest('.js-pwform'),'input').forEach(function(i){ i.value=''; }); toast('Password changed successfully'); return; }
     if(act==='fgsend'){ toast('原型示意：发送短信验证码（沿用现有验证码接口与倒计时）'); return; }
     if(act==='fgsubmit'){ var fs=qa(a.closest('.js-pwform'),'input').map(function(i){ return i.value; }); if(fs.some(function(v){ return !v; })){ toast('Please complete all fields'); return; } if(fs[2]!==fs[3]){ toast('The two passwords do not match'); return; } toast('Password reset successfully'); go('login'); return; }
-    if(act==='avsubmit'){ var src=$('avMask').querySelector('.js-avpre').src; qa(app,'.js-uav').forEach(function(i){ i.src=src; }); $('avMask').classList.remove('open'); toast('Success'); return; }
+    if(act==='avsubmit'){ var sel=app.querySelector('.pg-avatar [data-av].on'); if(sel){ var src='https://77slot.com/avator/'+sel.getAttribute('data-av')+'.webp'; qa(app,'.js-uav').forEach(function(i){ i.src=src; }); } toast('Success'); if(history.length>1) history.back(); else go('account'); return; }
     if(act==='unsubmit'){ var un=$('unMask').querySelector('.js-unin'); if(!un.value.trim()){ toast('Please enter username'); return; } qa(app,'.js-uname').forEach(function(x){ x.textContent=un.value.trim(); }); un.value=''; $('unMask').classList.remove('open'); toast('Success'); return; }
     if(act==='phsubmit'){ $('phMask').classList.remove('open'); toast('原型示意：发送短信验证码并完成绑定（沿用现有绑定手机流程）'); return; }
     if(act==='recent'){ go('games'); setTimeout(function(){ LOB.games.pick('recent'); },0); return; }
@@ -2226,9 +2277,10 @@ img{-webkit-user-drag:none;}
   /* 密码框显示/隐藏 */
   app.addEventListener('click',function(e){ var ey=e.target.closest('[data-eye2]'); if(ey){ var ip=ey.parentNode.querySelector('input'); ip.type=ip.type==='password'?'text':'password'; } });
   /* 弹层：点 × 或遮罩关闭 */
-  ['avMask','unMask','phMask','lgMask'].forEach(function(id){ var m=$(id); m.addEventListener('click',function(e){ if(e.target===m||e.target.closest('[data-close]')) m.classList.remove('open'); }); });
+  ['unMask','phMask','lgMask'].forEach(function(id){ var m=$(id); m.addEventListener('click',function(e){ if(e.target===m||e.target.closest('[data-close]')) m.classList.remove('open'); }); });
   /* 头像库：点选即预览，Submit 才生效 */
-  $('avMask').querySelector('.js-avgrid').addEventListener('click',function(e){ var b=e.target.closest('[data-av]'); if(!b) return; qa(this,'[data-av]').forEach(function(x){ x.classList.toggle('on',x===b); }); $('avMask').querySelector('.js-avpre').src='https://77slot.com/avator/'+b.getAttribute('data-av')+'.webp'; });
+  /* Choose Avatar：点选头像，Submit 才生效 */
+  app.querySelector('.pg-avatar .js-avgrid').addEventListener('click',function(e){ var b=e.target.closest('[data-av]'); if(!b) return; qa(this,'[data-av]').forEach(function(x){ x.classList.toggle('on',x===b); }); });
   /* 绑定手机：输入号码后 Confirm 才可点 */
   $('phMask').querySelector('.js-phin').addEventListener('input',function(){ $('phMask').querySelector('.js-phok').disabled=!this.value.trim(); });
   /* 语言 */
