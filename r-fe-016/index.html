@@ -2510,12 +2510,13 @@ img{-webkit-user-drag:none;}
   var CP='<button class="cp" type="button" data-act="copyid" aria-label="Copy"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h3"/></svg></button>';
   var STC={'Completed':'ok','Submitted':'wait','Timed out':'out'};
   var HS={
-    dep:[['GCash','+300.00','Nov 28, 2026, 9:12 PM','DEP2128110920431201','Completed'],['Maya','+200.00','Nov 25, 2026, 3:40 PM','DEP2125154011207785','Submitted'],['GCash','+100.00','Nov 20, 2026, 11:05 AM','DEP2120110533019542','Timed out']],
-    wd:[['GCash','-500.00','Nov 29, 2026, 8:30 PM','WDR2129203011450067','Completed'],['GCash','-200.00','Nov 30, 2026, 10:16 AM','WDR2130101622870315','Submitted']],
+    dep:[['GCash','+300.00','Nov 28, 2026, 9:12 PM','DEP2128110920431201','Completed','Cash 1,480.00 · Bonus 23.00'],['Maya','+200.00','Nov 25, 2026, 3:40 PM','DEP2125154011207785','Submitted'],['GCash','+100.00','Nov 20, 2026, 11:05 AM','DEP2120110533019542','Timed out']],
+    wd:[['GCash','-500.00','Nov 29, 2026, 8:30 PM','WDR2129203011450067','Completed','Cash 980.00 · Bonus 23.00'],['GCash','-200.00','Nov 30, 2026, 10:16 AM','WDR2130101622870315','Submitted']],
     bet:[['Super Ace · JILI','-10.00','Nov 30, 2026, 9:41 PM','BET2130214118820037',''],['Fortune Tiger · PG','+25.00','Nov 30, 2026, 9:38 PM','BET2130213802216644','']],
     bonus:[['Register Bonus','+30.00','Nov 19, 2026, 7:40 PM','BON2123310681423028224',''],['Bonus','+200.00','Nov 19, 2026, 7:24 PM','2123376978722635776','']]
   }, hsTab='dep', hsSt='All';
-  function rcCard(r){ return '<div class="rc-it"><div class="r"><b>'+esc(r[0])+'</b><span class="amt'+(r[1].charAt(0)==='-'?' neg':'')+'">'+r[1]+'</span></div><div class="r"><small>'+r[2]+'</small>'+(r[4]?'<span class="st '+STC[r[4]]+'">'+r[4]+'</span>':'')+'</div><div class="r"><code>'+r[3]+'</code>'+CP+'</div></div>'; }
+  /* 记录卡片：充提单子在时间后显示交易后余额「Cash … · Bonus …」（现网接口 cashAfter / bonusAfter，有值才显示） */
+  function rcCard(r){ return '<div class="rc-it"><div class="r"><b>'+esc(r[0])+'</b><span class="amt'+(r[1].charAt(0)==='-'?' neg':'')+'">'+r[1]+'</span></div><div class="r"><small>'+r[2]+(r[5]?' · '+r[5]:'')+'</small>'+(r[4]?'<span class="st '+STC[r[4]]+'">'+r[4]+'</span>':'')+'</div><div class="r"><code>'+r[3]+'</code>'+CP+'</div></div>'; }
   function hsDraw(){ var rows=HS[hsTab].filter(function(r){ return hsSt==='All'||!r[4]||r[4]===hsSt; });
     qa(app,'.js-hslist').forEach(function(x){ x.innerHTML=rows.map(rcCard).join(''); });
     qa(app,'.js-hsempty').forEach(function(x){ x.style.display=rows.length?'none':'block'; });
