@@ -52,7 +52,7 @@ img{-webkit-user-drag:none;}
   -webkit-mask:linear-gradient(90deg,transparent 45%,#000 75%);mask:linear-gradient(90deg,transparent 45%,#000 75%);opacity:.8;}
 .tb-row{height:58px;display:flex;align-items:center;padding:12px;gap:10px;position:relative;}
 .tb-sp{flex:1;}
-.btn-reglogin{height:34px;padding:0 10px;border-radius:var(--r-pill);border:0;background:var(--primary);color:#fff;font:400 12px var(--font);cursor:pointer;box-shadow:0 2px 6px rgba(80,0,20,.35),inset 0 0 0 1px rgba(255,255,255,.18);}
+.btn-reglogin{position:relative;height:34px;padding:0 10px;border-radius:var(--r-pill);border:0;background:var(--primary);color:#fff;font:400 12px var(--font);cursor:pointer;box-shadow:0 2px 6px rgba(80,0,20,.35),inset 0 0 0 1px rgba(255,255,255,.18);}
 .user-cap{height:38px;display:flex;align-items:center;gap:6px;padding:2px 3px 2px 2px;border-radius:var(--r-pill);background:rgba(255,255,255,.82);color:#191919;box-shadow:0 2px 8px rgba(80,0,20,.25);}
 .avatar{width:34px;height:34px;border-radius:50%;position:relative;flex:none;background:linear-gradient(160deg,#FFE3EA,#F7A3BC);display:flex;align-items:flex-end;justify-content:center;overflow:visible;}
 .avatar svg{width:30px;height:30px;}
@@ -606,6 +606,8 @@ img{-webkit-user-drag:none;}
 .lg-btn{position:relative;display:block;width:100%;height:48px;margin-top:28px;border:0;border-radius:24px;background:#AC1140;color:#fff;font:400 20px var(--font);cursor:pointer;}
 .bn{display:inline-block;background:linear-gradient(90deg,#FFD43B,#FFB02E);color:#7A1A00;font:800 10px/1 var(--font);padding:3px 6px;border-radius:8px 8px 8px 0;vertical-align:middle;}
 .lg-btn .bn{position:absolute;right:14px;top:-10px;}
+/* 顶栏 Register / Login 注册奖励标记：样式同注册按钮上的标记，金额照现网注册奖励 */
+.btn-reglogin .bn{position:absolute;left:calc(100% - 22px);top:-9px;white-space:nowrap;}
 .lk{display:flex;align-items:center;justify-content:center;gap:4px;margin-top:16px;font:600 14px var(--font);color:#AC1140;cursor:pointer;}
 .lk.sub{margin-top:12px;font-weight:500;color:#606266;}
 .guest{display:flex;align-items:center;justify-content:center;position:relative;width:100%;height:46px;margin-top:14px;border-radius:24px;border:1px solid rgba(172,17,64,.35);background:rgba(255,255,255,.7);font:600 16px var(--font);color:#AC1140;cursor:pointer;}
@@ -1311,7 +1313,7 @@ img{-webkit-user-drag:none;}
           <div class="topbar rel">
             <div class="deco"></div>
             <div class="tb-row js-guest">
-              <button class="btn-reglogin" data-act="reglogin" type="button">Register / Login</button>
+              <button class="btn-reglogin" data-act="reglogin" type="button">Register / Login<span class="bn">+145.00 Bonus</span></button>
               <div class="tb-sp"></div>
               <button class="tb-ic" data-act="search" type="button" aria-label="Search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg></button>
               <button class="tb-ic" data-act="notice" type="button" aria-label="Notifications"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"><path d="M6 17V11a6 6 0 0 1 12 0v6l1.5 2h-15z"/><path d="M10 21.5h4" stroke-linecap="round"/></svg></button>
@@ -1921,7 +1923,7 @@ img{-webkit-user-drag:none;}
           <div class="topbar rel">
             <div class="deco"></div>
             <div class="tb-row js-guest">
-              <button class="btn-reglogin" data-act="reglogin" type="button">Register / Login</button>
+              <button class="btn-reglogin" data-act="reglogin" type="button">Register / Login<span class="bn">+145.00 Bonus</span></button>
               <div class="tb-sp"></div>
               <button class="tb-ic" data-act="search" type="button" aria-label="Search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg></button>
               <button class="tb-ic" data-act="notice" type="button" aria-label="Notifications"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"><path d="M6 17V11a6 6 0 0 1 12 0v6l1.5 2h-15z"/><path d="M10 21.5h4" stroke-linecap="round"/></svg></button>
