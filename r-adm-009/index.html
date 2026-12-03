@@ -164,7 +164,7 @@ a.lk{color:var(--pri);cursor:pointer;text-decoration:none;margin:0 4px}a.lk.red{
       <div class="fi"><label>截图</label><div><div class="up" id="u_shots"></div><div class="hint">最多 5 张，建议 576×1024 竖图，png / jpg / webp，单张不超过 2MB。按顺序从左到右展示，用 ← → 调整。<br>一张都不上传 = 用默认的 5 张；上传了就只展示上传的，不和默认图混排。</div><div class="err" id="er_shots"></div></div></div>
     </div>
     <div id="f_promo" style="display:none">
-      <div class="fi"><label>顶部 logo</label><div><div class="up" id="u_logo"></div><div class="hint">显示在品宣落地页左上角，两种版式共用。建议 648×177 横图（透明底 png），png / jpg / webp，不超过 2MB。不上传 = 用站点 logo。</div><div class="err" id="er_logo"></div></div></div>
+      <div class="fi"><label>顶部 logo</label><div><div class="up" id="u_logo"></div><div class="hint">显示在品宣落地页左上角，两种版式共用。建议 648×177 横图（透明底 png），png / jpg / webp，不超过 2MB。尺寸不符时按比例缩放完整显示，不裁切。不上传 = 用站点 logo。</div><div class="err" id="er_logo"></div></div></div>
       <div class="fi"><label>主视觉（竖版）</label><div><div class="up" id="u_hv"></div><div class="hint">用于「Play Now / Download App」版式。建议 1193×1319，png / jpg / webp，不超过 2MB。不上传 = 用默认图。</div><div class="err" id="er_hv"></div></div></div>
       <div class="fi"><label>主视觉（横版）<span class="tip" title="现网品宣落地页有两种版式，各用一张图，比例不同。&#10;如果技术确认只有一种版式在用，就只保留对应的那一项。">待定</span></label><div><div class="up" id="u_hh"></div><div class="hint">用于「Install App / Play on Web」版式。建议 1280×489，png / jpg / webp，不超过 2MB。不上传 = 用默认图。</div><div class="err" id="er_hh"></div></div></div>
     </div>
@@ -254,7 +254,7 @@ a.lk{color:var(--pri);cursor:pointer;text-decoration:none;margin:0 4px}a.lk.red{
 <tr><td>删除</td><td>默认的不能删（提示「默认落地页不能删除，请先把其他落地页设为默认」）；有渠道选用的不能删（提示「有 N 个渠道在用，请先在渠道管理里改掉」）；其他的删除前确认</td></tr>
 <tr><td>改落地页</td><td>编辑保存后，所有选用这套的渠道立即生效</td></tr>
 <tr><td>上传校验</td><td>格式不对提示「仅支持 png、jpg、webp 格式」；超过 2MB 提示「图片不能超过 2MB」；校验不过不显示该图</td></tr>
-<tr><td>尺寸</td><td>只做建议，不强制；尺寸不符按前台区域居中裁切</td></tr>
+<tr><td>尺寸</td><td>只做建议，不强制；尺寸不符时截图、主视觉按前台区域居中裁切，顶部 logo 按比例缩放完整显示、不裁切</td></tr>
 <tr><td>截图</td><td>已有 5 张时不能再传；上传了就只展示上传的，不和默认图混排；全删后保存 = 用默认 5 张</td></tr>
 <tr><td>生效</td><td>保存后立即生效，玩家下次打开或刷新落地页时看到；已打开的页面不实时刷新</td></tr>
 <tr><td>范围</td><td>按站点各自配置，互不影响</td></tr></table>
@@ -290,7 +290,7 @@ a.lk{color:var(--pri);cursor:pointer;text-decoration:none;margin:0 4px}a.lk.red{
 <tr><td>10</td><td>上传 gif、超过 2MB 的图</td><td>分别提示「仅支持 png、jpg、webp 格式」「图片不能超过 2MB」，图不显示</td></tr>
 <tr><td>11</td><td>已有 5 张截图</td><td>不能再上传</td></tr>
 <tr><td>12</td><td>品宣落地页 B 传了竖版主视觉，渠道选 B</td><td>品宣落地页1-PWA、品宣落地页1-H5+PWA 的渠道打开都是 B 的主视觉</td></tr>
-<tr><td>15</td><td>品宣落地页 B 传了顶部 logo，渠道选 B</td><td>两种版式左上角 logo 都变成 B 的；没传的品宣落地页仍是站点 logo；站内其他页面 logo 不变</td></tr>
+<tr><td>15</td><td>品宣落地页 B 传了顶部 logo，渠道选 B</td><td>两种版式左上角 logo 都变成 B 的，比例不符时完整显示、不裁切；没传的品宣落地页仍是站点 logo；站内其他页面 logo 不变</td></tr>
 <tr><td>13</td><td>推广链接不带渠道，或渠道已停用 / 删除</td><td>打开的是该样式的默认落地页</td></tr>
 <tr><td>14</td><td>A 站点配置后打开 B 站点落地页</td><td>B 站点不受影响</td></tr></table>
 
