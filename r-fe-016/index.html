@@ -1305,6 +1305,24 @@ img{-webkit-user-drag:none;}
 .pg-doc .doc{margin:0;border-radius:0;box-shadow:none;padding:12px 14px 24px;font:400 12px/1.6 var(--font);color:#555;}
 .pg-doc .doc h4{font:600 14px var(--font-title);color:#222;margin:16px 0 6px;}
 .pg-doc .sub-hd h3{font:700 18px var(--font-title);color:#000;}
+/* ===== 本轮改动标记（给开发看，不属于页面）：浮层画在页面之上，不占位、不改布局；默认关闭，点左侧「改动」打开 ===== */
+.chg-tab{position:fixed;left:0;top:38%;z-index:99990;writing-mode:vertical-rl;padding:10px 5px;border:0;border-radius:0 8px 8px 0;background:#FF7A00;color:#fff;font:700 12px/1 -apple-system,"PingFang SC",sans-serif;letter-spacing:2px;cursor:pointer;opacity:.9;box-shadow:0 2px 8px rgba(0,0,0,.2);}
+.chg-tab b{display:inline-block;margin-top:6px;background:#fff;color:#FF7A00;border-radius:9px;padding:3px 2px;letter-spacing:0;}
+.chg-pan{position:fixed;left:30px;top:12px;z-index:99991;width:280px;max-height:calc(100vh - 24px);overflow:auto;background:#fff;border:1px solid #FFD2A8;border-radius:10px;box-shadow:0 6px 24px rgba(0,0,0,.18);font:13px/1.55 -apple-system,"PingFang SC",sans-serif;color:#303133;display:none;}
+.chg-on .chg-pan{display:block;}
+.chg-on.chg-nopan .chg-pan{display:none;}
+.chg-pan h5{margin:0;padding:10px 12px;font-size:14px;border-bottom:1px solid #F2F2F2;display:flex;justify-content:space-between;align-items:center;}
+.chg-pan h5 button{border:0;background:none;font-size:18px;line-height:1;color:#909399;cursor:pointer;}
+.chg-pan .tip{padding:8px 12px;color:#909399;font-size:12px;}
+.chg-it{display:block;padding:8px 12px;border-top:1px solid #F7F7F7;cursor:pointer;}
+.chg-it:hover{background:#FFF6EE;}
+.chg-it i{font-style:normal;display:inline-block;min-width:18px;height:18px;line-height:18px;text-align:center;border-radius:9px;background:#FF7A00;color:#fff;font-size:11px;margin-right:6px;}
+.chg-it em{font-style:normal;color:#909399;font-size:12px;margin-left:4px;}
+.chg-it.del i{background:#909399;}
+.chg-box{position:fixed;z-index:99980;pointer-events:none;border:2px dashed #FF7A00;border-radius:6px;display:none;}
+.chg-on .chg-box{display:block;}
+.chg-box.lb i{top:auto;bottom:-20px;}
+.chg-box i{position:absolute;left:-2px;top:-20px;font:700 11px/18px -apple-system,"PingFang SC",sans-serif;font-style:normal;color:#fff;background:#FF7A00;padding:0 6px;border-radius:4px;white-space:nowrap;}
 </style></head><body>
 <div class="app-col" id="app">
       <!-- ================= 首页 #/home ================= -->
@@ -2698,6 +2716,33 @@ img{-webkit-user-drag:none;}
   ssDraw();
 
   route(); render(); maybePop();
+})();
+</script>
+<script>
+/* ===== 本轮改动标记：开发开工（12-02 第 9 批）之后的改动；只在原型里给开发看 ===== */
+(function(){
+  var CHG=[
+    {d:'12-02',pg:'home',sel:'.dl-card',t:'新增：首页底部悬浮 APP 下载卡片',n:'在底部导航上方，只在首页显示；点 × 本次访问不再出现，点 Download 沿用现有下载 / 安装引导'},
+    {d:'12-02',pg:'home',del:1,t:'删除：首页、游戏页顶部的 APP 下载细条',n:'由上面的悬浮卡片替代；两页内容区随之上移'},
+    {d:'12-03',pg:'home',guest:1,sel:'.pg.on .btn-reglogin .bn',t:'新增：顶栏 Register / Login 注册奖励标记',n:'「+145.00 Bonus」，样式同注册按钮上的标记；首页、游戏页游客状态可见'}
+  ];
+  var B=document.body, tab=document.createElement('button'), pan=document.createElement('div');
+  tab.className='chg-tab'; tab.type='button'; tab.innerHTML='本轮改动<b>'+CHG.length+'</b>';
+  pan.className='chg-pan'; pan.innerHTML='<h5>本轮改动（12-02 第 9 批之后）<button type="button" aria-label="关闭">×</button></h5><div class="tip">橙色虚线框为改动位置，只是标记，不属于页面；点条目跳到对应页面。点右上 × 只收起本列表、保留虚线框，再点左侧「本轮改动」全部关闭。</div>'
+    +CHG.map(function(c,k){ return '<a class="chg-it'+(c.del?' del':'')+'" data-k="'+k+'"><i>'+(k+1)+'</i>'+c.t+'<em>'+c.d+'</em><br><span style="color:#606266;font-size:12px">'+c.n+'</span></a>'; }).join('');
+  B.appendChild(tab); B.appendChild(pan);
+  var boxes=CHG.map(function(c,k){ if(!c.sel) return null; var b=document.createElement('div'); b.className='chg-box'; b.innerHTML='<i>'+(k+1)+' '+c.t.split('：')[0]+'</i>'; B.appendChild(b); return b; });
+  function draw(){ if(!B.classList.contains('chg-on')) return; CHG.forEach(function(c,k){ var b=boxes[k]; if(!b) return; var el=document.querySelector(c.sel), r=el&&el.getBoundingClientRect();
+    if(!r||!r.width||!el.offsetParent){ b.style.visibility='hidden'; return; } b.style.visibility=''; b.classList.toggle('lb',r.top<26); b.style.left=(r.left-4)+'px'; b.style.top=(r.top-4)+'px'; b.style.width=(r.width+8)+'px'; b.style.height=(r.height+8)+'px'; }); }
+  function set(on){ B.classList.toggle('chg-on',on); B.classList.remove('chg-nopan'); try{ sessionStorage.setItem('chg',on?'1':''); }catch(e){} draw(); }
+  tab.onclick=function(){ set(!B.classList.contains('chg-on')); };
+  pan.querySelector('h5 button').onclick=function(){ B.classList.add('chg-nopan'); };
+  pan.addEventListener('click',function(e){ var a=e.target.closest('.chg-it'); if(!a) return; var c=CHG[+a.getAttribute('data-k')];
+    if(c.guest&&sessionStorage.getItem('logged')){ sessionStorage.removeItem('logged'); location.hash='#/'+c.pg; location.reload(); return; }
+    location.hash='#/'+c.pg; setTimeout(draw,80); });
+  ['hashchange','resize'].forEach(function(ev){ window.addEventListener(ev,function(){ setTimeout(draw,80); }); });
+  document.addEventListener('scroll',draw,true); document.addEventListener('click',function(){ setTimeout(draw,80); },true);
+  if(sessionStorage.getItem('chg')) set(true);
 })();
 </script>
 </body></html>
