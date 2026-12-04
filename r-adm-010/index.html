@@ -158,7 +158,7 @@ textarea.inp2{height:150px;padding:8px 11px;font-family:Menlo,Consolas,monospace
             <div class="hint" id="permHint" style="display:none">当前账号无「修改客服代码」权限，不能选择或修改客服代码，也不能把客服代码切换为其他类型或配置方式。</div>
           </div></div>
           <div class="sg" data-s="link">
-            <div class="fi new"><label><em>*</em>客服链接<span class="tip" title="原：无。&#10;现：必填，须以 http:// 或 https:// 开头，前台原样打开，不拼任何参数。">新</span></label><div>
+            <div class="fi new"><label><em>*</em>客服链接<span class="tip" title="原：无。&#10;现：必填，须以 http:// 或 https:// 开头，前台点客服时打开这个链接。">新</span></label><div>
               <input class="inp2" id="l_url" placeholder="请输入完整客服链接，以 http:// 或 https:// 开头">
               <div class="err" id="l_err">请输入以 http:// 或 https:// 开头的链接</div>
               <div class="hint">前台点客服时打开这个链接。</div>
@@ -237,7 +237,7 @@ textarea.inp2{height:150px;padding:8px 11px;font-family:Menlo,Consolas,monospace
 <tr><td>字段显示</td><td>选哪种类型 / 配置方式就显示对应字段；各项的值各存各的，切换不清空已填的值（与现网一致）</td></tr>
 <tr><td>保存校验</td><td>只校验当前选中的。客服链接：必填，须以 <code>http://</code> 或 <code>https://</code> 开头，否则提示「请输入以 http:// 或 https:// 开头的链接」；客服代码：必填，否则提示「请填写客服代码」</td></tr>
 <tr><td>前台：爱聊 / 云客</td><td>沿用现网</td></tr>
-<tr><td>前台：自定义 · 客服链接</td><td>点客服入口：打开方式 = 弹窗内嵌时，在现网客服弹窗「Live na Suporta」里打开；= 新窗口时，新标签页打开（PWA 里用系统浏览器打开；t.me、wa.me 链接手机上由系统唤起 Telegram / WhatsApp）。链接原样打开，不拼会员信息</td></tr>
+<tr><td>前台：自定义 · 客服链接</td><td>点客服入口：打开方式 = 弹窗内嵌时，在现网客服弹窗「Live na Suporta」里打开；= 新窗口时，新标签页打开（PWA 里用系统浏览器打开；t.me、wa.me 链接手机上由系统唤起 Telegram / WhatsApp）</td></tr>
 <tr><td>前台：自定义 · 客服代码</td><td>H5、PWA 全站页面加载这段代码（含未登录）；隐藏我方客服入口（手机顶栏客服按钮、电脑端侧栏「Live na Suporta」），悬浮按钮和对话窗由第三方显示</td></tr>
 <tr><td>权限</td><td>新增权限点「修改客服代码」，管三件事：选中客服代码、修改代码、把客服代码切换为其他类型或客服链接。无此权限的账号只能看；爱聊 / 云客 / 自定义 · 客服链接之间切换不受影响。超级管理员默认有，其他角色默认没有</td></tr>
 <tr><td>多站点 / 多语言</td><td>按站点一套，不按语言分</td></tr>
@@ -252,7 +252,7 @@ textarea.inp2{height:150px;padding:8px 11px;font-family:Menlo,Consolas,monospace
 <table><tr><th>#</th><th>场景</th><th>预期</th></tr>
 <tr><td>1</td><td>新站点（未保存过客服配置）打开在线客服；已有配置的站点上线后不改配置</td><td>新站点默认选中自定义 · 客服链接 · 新窗口，字段为空；已有配置的站点仍为原类型（菲站为爱聊），爱聊、云客字段和前台客服都和现网一致</td></tr>
 <tr><td>2</td><td>选自定义 · 客服链接，链接留空 / 填 <code>www.xxx.com</code></td><td>不能保存，提示「请输入以 http:// 或 https:// 开头的链接」</td></tr>
-<tr><td>3</td><td>自定义 · 客服链接 + 弹窗内嵌（用一个允许内嵌的客服链接），保存</td><td>前台点客服入口，在「Live na Suporta」弹窗里打开该链接，地址不带任何额外参数</td></tr>
+<tr><td>3</td><td>自定义 · 客服链接 + 弹窗内嵌（用一个允许内嵌的客服链接），保存</td><td>前台点客服入口，在「Live na Suporta」弹窗里打开该链接</td></tr>
 <tr><td>4</td><td>自定义 · 客服链接 + 新窗口，分别填 Telegram（t.me）、WhatsApp（wa.me）链接，保存</td><td>前台点客服入口，新标签页打开；手机上唤起 Telegram / WhatsApp 对话；PWA 里用系统浏览器打开</td></tr>
 <tr><td>5</td><td>选自定义 · 客服代码，代码留空</td><td>不能保存，提示「请填写客服代码」</td></tr>
 <tr><td>6</td><td>自定义 · 客服代码，保存</td><td>前台首页、游戏大厅、钱包等页面都出现第三方悬浮按钮，未登录也有；手机顶栏客服按钮、电脑端侧栏「Live na Suporta」不显示</td></tr>
@@ -320,15 +320,15 @@ function renderFE(c){
   document.querySelectorAll('[data-ft]').forEach(b=>b.classList.toggle('on',b.dataset.ft===key(c)));
   const cap={ailiao:'<b>爱聊（现网）</b><br>点顶栏 🎧 → 弹窗「Live na Suporta」内嵌打开对话地址，前台自动带 key、lang 和会员信息。',
     yunke:'<b>云客（现网）</b><br>点顶栏 🎧 → 弹窗内嵌打开，带 entId、channelId、language 和会员信息。',
-    'link-pop':'<b>自定义 · 客服链接 · 弹窗内嵌</b><br>点顶栏 🎧 → 现网同一个弹窗里打开后台填的客服链接，<b>原样打开，不拼参数</b>。',
-    'link-win':'<b>自定义 · 客服链接 · 新窗口</b><br>点顶栏 🎧 → 新标签页打开客服链接（PWA 里用系统浏览器）；t.me、wa.me 链接手机上会直接唤起 Telegram / WhatsApp。原样打开，不拼参数。',
+    'link-pop':'<b>自定义 · 客服链接 · 弹窗内嵌</b><br>点顶栏 🎧 → 现网同一个弹窗里打开后台填的客服链接。',
+    'link-win':'<b>自定义 · 客服链接 · 新窗口</b><br>点顶栏 🎧 → 新标签页打开客服链接（PWA 里用系统浏览器）；t.me、wa.me 链接手机上会直接唤起 Telegram / WhatsApp。',
     code:'<b>自定义 · 客服代码</b><br>全站页面加载第三方代码，未登录也加载。<b>顶栏 🎧 隐藏</b>，右下角是第三方自己的悬浮按钮，点开是第三方对话窗。按钮位置、样式以第三方为准，图中为示意。'};
   $('feCap').innerHTML=cap[key(c)];
 }
 function openCS(){const c=cur;closeAll();const lu=c.l_url||'https://t.me/xxx_support';
   if(eff(c)==='link'&&c.l_open==='win'){$('ntUrl').textContent=lu;$('nt').classList.add('on');return}
   const url=c.type==='ailiao'?`${c.a_url}?key=${c.a_key}&lang=…&userInfo=…`:c.type==='yunke'?`${c.y_url}?entId=${c.y_ent}&channelId=${c.y_ch}&language=…&userInfo=…`:lu;
-  $('ifr').innerHTML=`<b>iframe 内嵌客服页</b><code>${url.replace(/</g,'&lt;')}</code>${eff(c)==='link'?'<span>客服链接原样打开，不附加参数</span>':''}`;$('pop').classList.add('on')}
+  $('ifr').innerHTML=`<b>iframe 内嵌客服页</b><code>${url.replace(/</g,'&lt;')}</code>`;$('pop').classList.add('on')}
 $('csBtn').onclick=openCS;$('pcLive').onclick=openCS;
 $('popX').onclick=closeAll;$('ntX').onclick=closeAll;$('twX').onclick=closeAll;
 $('bub').onclick=()=>$('tw').classList.toggle('on');
