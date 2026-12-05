@@ -211,11 +211,6 @@ img{-webkit-user-drag:none;}
 .g4 .gimg .rb,.ac-hs .gimg .rb{height:15px;font-size:8px;}
 .g4 .gimg .rb ~ .gtag,.ac-hs .gimg .rb ~ .gtag{top:15px;}
 /* 右侧悬浮活动入口 */
-.float-act{position:absolute;right:6px;bottom:150px;z-index:7;width:64px;border:0;background:none;padding:0;cursor:pointer;display:flex;flex-direction:column;align-items:center;}
-.float-act img{width:58px;height:58px;object-fit:contain;filter:drop-shadow(0 4px 6px rgba(0,0,0,.25));}
-.float-act b{margin-top:-10px;background:linear-gradient(180deg,#C4164C,#A6103E);color:#FFE27A;font:800 9px var(--font-title);padding:2px 6px;border-radius:8px;border:1px solid #FFE27A;white-space:nowrap;}
-.float-act .fx{position:absolute;right:-2px;top:-4px;width:16px;height:16px;border-radius:50%;background:rgba(0,0,0,.35);color:#fff;font:700 10px/16px var(--font);text-align:center;}
-.app-col.no-float .float-act{display:none;}
 /* 页脚补充 */
 .foot-sec{margin-top:18px;text-align:center;}
 .foot-sec h4{margin:0 0 8px;font:600 13px var(--font-title);color:#303133;}
@@ -255,7 +250,6 @@ img{-webkit-user-drag:none;}
 .pg-home .app-scroll{top:195px;}
 .pg-games .app-scroll{top:133px;}
 .pg-promos .app-scroll{top:60px;}
-.app-col[data-page="promos"] .float-act{display:none;}
 /* 搜索 + Recent（现网 Casino 页） */
 .g-search{display:flex;gap:8px;padding:12px 12px 2px;}
 .g-search .ipt{flex:1;height:38px;border-radius:10px;background:#fff;box-shadow:0 2px 10px rgba(216,160,165,.18);display:flex;align-items:center;gap:8px;padding:0 12px;color:#909399;font:400 13px var(--font);}
@@ -280,7 +274,23 @@ img{-webkit-user-drag:none;}
 .rank tr:nth-child(2) td b{background:#D9DDE3;color:#4A5160;}
 .rank tr:nth-child(3) td b{background:#F2B48A;color:#7A3A10;}
 .rank td.amt{font-weight:700;color:var(--primary);}
-.rank-go{display:flex;align-items:center;justify-content:center;gap:4px;height:40px;border-top:1px solid #F2F2F5;font:600 12px var(--font);color:var(--primary);cursor:pointer;}
+.rk-sub{display:flex;align-items:center;gap:8px;padding:10px 12px 0;}
+.rk-subt{flex:1;display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;}
+.rk-subt::-webkit-scrollbar{display:none;}
+.rk-subt button{flex:none;height:26px;padding:0 8px;border:0;border-radius:6px;background:none;font:500 11px var(--font);color:#909399;cursor:pointer;white-space:nowrap;}
+.rk-subt button.on{background:#F2F3F5;color:var(--text);font-weight:600;}
+.rk-more{flex:none;display:inline-flex;align-items:center;gap:2px;height:26px;padding:0 8px;border:0;border-radius:13px;background:#F2F3F5;font:600 11px var(--font);color:var(--text);cursor:pointer;}
+.rank .rk-empty{padding:24px 0 28px;text-align:center;}
+.rank .rk-empty img{width:88px;height:88px;object-fit:contain;opacity:.6;}
+.rank .rk-empty p{margin-top:6px;font:500 12px var(--font);color:#909399;}
+.rank th{white-space:nowrap;}
+.rk-bets td{white-space:nowrap;}
+.rk-bets .pl{display:flex;align-items:center;gap:6px;}
+.rk-bets .pl img{width:22px;height:22px;border-radius:50%;}
+.rk-bets .gm{font-weight:600;max-width:96px;overflow:hidden;text-overflow:ellipsis;}
+.rk-bets .mu{color:#909399;}
+.rk-bets td.win{font-weight:700;color:#18A058;}
+.rk-bets td.lose{font-weight:700;color:#E5484D;}
 /* 促销页：顶部余额条 60（参考站），下方内容滚动 */
 .pm-head{position:absolute;left:0;right:0;top:0;z-index:6;padding:12px 12px 12px;padding-top:calc(12px + env(safe-area-inset-top,0px));box-sizing:content-box;height:36px;display:flex;gap:12px;background:#F5F6FA;}
 .pill{flex:1;height:36px;border-radius:8px;background:rgba(25,25,25,.06);display:flex;align-items:center;gap:6px;padding:0 6px 0 8px;font:700 13px var(--font-num);color:#303133;cursor:pointer;border:0;}
@@ -451,7 +461,6 @@ img{-webkit-user-drag:none;}
 .toast{position:absolute;left:50%;top:45%;transform:translate(-50%,-50%);z-index:90;background:rgba(0,0,0,.78);color:#fff;font:500 13px var(--font);padding:10px 16px;border-radius:10px;opacity:0;pointer-events:none;transition:opacity .2s;white-space:normal;width:max-content;max-width:300px;text-align:center;line-height:1.5;}
 .toast.show{opacity:1;}
 .app-col[data-page="login"] .tabbar,.app-col[data-page="register"] .tabbar,.app-col[data-page="account-info"] .tabbar{display:none;}
-.app-col[data-page="account"] .float-act,.app-col[data-page="login"] .float-act,.app-col[data-page="register"] .float-act,.app-col[data-page="account-info"] .float-act{display:none;}
 
 /* ===== 钱包 #/deposit #/withdraw：样式照参考站（Account 页内的充值 / 提现面板），内容照现网 Wallet ===== */
 .pg-wallet .app-scroll{top:52px;bottom:0;padding-bottom:130px;}
@@ -547,7 +556,7 @@ img{-webkit-user-drag:none;}
 .wl-bar .row .rw{margin-left:auto;height:26px;padding:0 10px;border-radius:999px;background:#F2F3F5;font:600 12px var(--font);color:#909399;display:flex;align-items:center;gap:4px;}
 .wl-bar .row .rw.on{background:#F7E7EC;color:#AC1140;}
 .wl-bar .wl-go{margin-top:0;}
-.app-col[data-page="deposit"] .tabbar,.app-col[data-page="withdraw"] .tabbar,.app-col[data-page="deposit"] .float-act,.app-col[data-page="withdraw"] .float-act{display:none;}
+.app-col[data-page="deposit"] .tabbar,.app-col[data-page="withdraw"] .tabbar{display:none;}
 
 /* 活动封面：现网运营后台配置的封面图（1280 × 480），左侧渐变压暗 + 标题，同现网 */
 .pcov.real{background:#2B2C30;height:auto;aspect-ratio:4/1;}
@@ -632,7 +641,7 @@ img{-webkit-user-drag:none;}
 .ac-empty::before,.empty::before{content:"";display:block;width:72px;height:72px;margin:0 auto 10px;background:url("https://77slot.com/assets/no_data-dXrKXgDl.webp") center/contain no-repeat;}
 
 /* ===== 首页入口二级页：Bonus / Bonus Detail / VIP / Refer & Earn / Spin / 搜索 / 站内信（内容照现网，浅色主题） ===== */
-.app-col.subpg .tabbar,.app-col.subpg .float-act{display:none;}
+.app-col.subpg .tabbar{display:none;}
 .inf{display:inline-flex;align-items:center;justify-content:center;width:15px;height:15px;margin-left:5px;border-radius:50%;background:#E4E7ED;color:#909399;font:700 10px var(--font);font-style:normal;vertical-align:1px;cursor:pointer;}
 /* Bonus */
 .bo-bn{padding:12px 12px 0;}
@@ -1246,36 +1255,6 @@ img{-webkit-user-drag:none;}
 .msg-bd h4{margin:0;font:700 16px/1.4 var(--font-title);color:#000;}
 .msg-bd time{display:block;margin:6px 0 12px;padding-bottom:12px;border-bottom:1px solid #F0F0F0;font:400 12px var(--font);color:#909399;}
 .msg-bd p{margin:0;font:400 14px/1.7 var(--font);color:#333;}
-/* 排行榜页 #/rank：照参考站 Leaderboard（紫色头部、胶囊分类、前三名领奖台、名次表） */
-.pg-rank .sub-hd{background:#4A1475;box-shadow:none;}
-.pg-rank .sub-hd button,.pg-rank .sub-hd h3{color:#fff;}
-.pg-rank .app-scroll{background:#fff;}
-.rk-top{background:linear-gradient(180deg,#4A1475 0%,#7A2BB0 55%,#E7B6E8 100%);padding:8px 0 0;}
-.rk-chips{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;padding:0 10px;}
-.rk-chips::-webkit-scrollbar{display:none;}
-.rk-chips button{flex:none;height:26px;padding:0 12px;border:0;border-radius:6px;background:#fff;font:700 11px var(--font-title);color:#4A1475;cursor:pointer;white-space:nowrap;}
-.rk-chips button.on{background:var(--primary);color:#fff;}
-.rk-hero{padding:16px 12px 42px;text-align:center;}
-.rk-hero b{display:block;font:900 22px/1.15 var(--font-title);color:#FFE27A;text-shadow:0 2px 0 #7A2A00;letter-spacing:.5px;}
-.rk-pod{display:flex;align-items:flex-end;justify-content:center;gap:6px;padding:0 10px;}
-.rk-pod>div{flex:1;max-width:116px;text-align:center;border-radius:12px 12px 0 0;padding:30px 4px 10px;position:relative;}
-.rk-pod>div:nth-child(1){background:linear-gradient(180deg,#E3E6F5,#F6F7FC);}
-.rk-pod>div:nth-child(2){background:linear-gradient(180deg,#FFE6A6,#FFF5DA);padding-top:40px;}
-.rk-pod>div:nth-child(3){background:linear-gradient(180deg,#FAD3C3,#FDEDE6);}
-.rk-pod img{position:absolute;left:50%;top:-24px;transform:translateX(-50%);width:46px;height:46px;border-radius:50%;border:3px solid #fff;box-shadow:0 2px 6px rgba(0,0,0,.15);}
-.rk-pod>div:nth-child(2) img{width:56px;height:56px;top:-30px;border-color:#FFC93C;}
-.rk-pod i{position:absolute;left:50%;top:18px;transform:translateX(-50%);width:16px;height:16px;border-radius:50%;font:700 10px/16px var(--font);font-style:normal;color:#fff;background:#8C93B3;}
-.rk-pod>div:nth-child(2) i{top:24px;background:#F2A100;}
-.rk-pod>div:nth-child(3) i{background:#D27A55;}
-.rk-pod span{display:block;margin-top:6px;font:700 12px var(--font-title);color:#333;}
-.rk-pod em{display:block;margin-top:4px;font:800 14px var(--font-title);font-style:normal;color:#B5651D;}
-.rk-tb{width:100%;border-collapse:collapse;font:400 12px var(--font);}
-.rk-tb th{background:#F3EFF8;color:#555;font-weight:500;padding:8px 12px;text-align:left;}
-.rk-tb td{padding:11px 12px;border-bottom:1px solid #F2F2F5;color:#333;}
-.rk-tb td:first-child{width:40px;text-align:center;font-weight:700;}
-.rk-tb th:first-child{text-align:center;}
-.rk-tb th:last-child,.rk-tb td:last-child{text-align:right;}
-.rk-tb td.amt{font-weight:700;color:#F08A00;}
 /* View All 列表页：照参考站 Just For You（渐变头部 + 圆形返回 + 搜索框 + 标题） */
 .pg-list .sub-hd{display:none;}
 .pg-list .app-scroll{top:0;background:#F4F5F8;}
@@ -1868,17 +1847,6 @@ img{-webkit-user-drag:none;}
         <div class="app-scroll"><div class="msg-bd js-msgbody"></div></div>
       </section>
 
-      <!-- ===== 排行榜 #/rank：版式照参考站 Leaderboard；分类和数据照现网排行榜 ===== -->
-      <section class="pg pg-sub pg-rank" data-pg="rank">
-        <div class="sub-hd"><button type="button" data-act="back" aria-label="Back"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button><h3>Leaderboard</h3></div>
-        <div class="app-scroll">
-          <div class="rk-top"><div class="rk-chips js-rkchips"><button type="button" class="on">All Bets</button><button type="button">High Rollers</button><button type="button">Betting Rank Jackpot (Daily)</button><button type="button">Weekly Points Tournament</button></div>
-            <div class="rk-hero"><b class="js-rkname">All Bets</b></div>
-            <div class="rk-pod js-rkpod"></div></div>
-          <table class="rk-tb"><thead><tr><th>Rank</th><th>Player</th><th>Bonus</th></tr></thead><tbody class="js-rktb"></tbody></table>
-        </div>
-      </section>
-
       <!-- ===== Sessions #/sessions：照现网 Personal › Sessions（All / Active / Inactive，当前设备，Revoke） ===== -->
       <section class="pg pg-sub" data-pg="sessions">
         <div class="sub-hd"><button type="button" data-act="back" aria-label="Back"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button><h3>Sessions</h3></div>
@@ -1992,9 +1960,16 @@ img{-webkit-user-drag:none;}
             <div class="sec">
               <div class="sec-hd"><h3>Ranking &amp; Latest round</h3></div>
               <div class="rank" style="margin-top:0">
-                <div class="rank-tabs js-ranktabs"><button class="on" type="button">All Bets</button><button type="button">High Rollers</button><button type="button">Betting Rank Jackpot (Daily)</button><button type="button">Weekly Points Tournament</button></div>
-                <table><thead><tr><th>Rank</th><th>Player</th><th>Bonus</th></tr></thead><tbody class="js-rankbody"></tbody></table>
-                <div class="rank-go" data-act="rank">Go to Weekly Points Tournament <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M9 5l7 7-7 7"/></svg></div>
+                <!-- 照现网游戏页底部「Ranking & Latest round」：三个大分类，默认 Jackpot；Jackpot 下分日榜 / 周赛两个小分类，右侧 More 进 Jackpot 页 -->
+                <div class="rank-tabs js-ranktabs"><button class="on" type="button" data-rk="jp">Jackpot</button><button type="button" data-rk="all">All Bets</button><button type="button" data-rk="hr">High Rollers</button></div>
+                <div class="js-rkp" data-rkp="jp">
+                  <div class="rk-sub"><div class="rk-subt js-rksub"><button class="on" type="button">Betting Rank Jackpot (Daily)</button><button type="button">Weekly Points Tournament</button></div><button class="rk-more" type="button" data-act="jackpot">More <svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M9 5l7 7-7 7"/></svg></button></div>
+                  <table><thead><tr><th>Rank</th><th>Player</th><th>Bets</th><th>Prize Pool Share</th><th>Bonus</th></tr></thead><tbody></tbody></table>
+                  <div class="rk-empty"><img src="https://77slot.com/assets/no_data-dXrKXgDl.webp" alt=""><p>Oops! There is no data yet!</p></div>
+                </div>
+                <div class="js-rkp" data-rkp="bets" hidden>
+                  <table class="rk-bets"><thead><tr><th>Player</th><th>Game</th><th>Multiplier</th><th>Payout</th></tr></thead><tbody class="js-rkbets"></tbody></table>
+                </div>
               </div>
             </div>
             <div class="foot">
@@ -2112,7 +2087,6 @@ img{-webkit-user-drag:none;}
 
         <!-- 右侧悬浮活动入口（可关闭） -->
         <div class="dl-card"><button class="x" data-x="dl" type="button" aria-label="Close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M7 7l10 10M17 7L7 17"/></svg></button><img src="https://77slot.com/pwa-icon-v2-192x192.png" alt=""><span>Download The APP</span><button class="go" data-act="app" type="button">Download</button></div>
-        <button class="float-act" data-act="rank" type="button"><img src="https://77slot.com/assets/jackpot_img-B2sTy4cQ.webp" alt=""><b>RANK</b><span class="fx" data-x="float">×</span></button>
 
         <!-- FAQ 页（页脚 FAQ 进入，通用文案写死） -->
         <div class="faq-page" id="faqPage">
@@ -2266,10 +2240,13 @@ img{-webkit-user-drag:none;}
   /* 登录页活动轮播（照参考站 351 × 94，下一张露边） */
   qa(app,'.lg-sw').forEach(function(sw){ var tr=sw.querySelector('.lg-tr'),ds=qa(sw,'.lg-dots i'),i=0; setInterval(function(){ if(!sw.offsetParent) return; i=(i+1)%ds.length; tr.style.transform='translateX(calc(-'+i+' * (100% + 12px)))'; ds.forEach(function(d,k){ d.classList.toggle('on',k===i); }); },3500); });
 
-  /* 排行榜（示例数据，正式取现有排行榜接口） */
-  var RK=[['us***dH','12,300.00'],['Gf***ty','8,750.00'],['Bi***bu','5,120.00'],['Ma***07','2,480.00'],['Jo***88','1,960.00']];
-  qa(app,'.js-rankbody').forEach(function(tb){ tb.innerHTML=RK.map(function(r,i){ return '<tr><td><b>'+(i+1)+'</b></td><td>'+r[0]+'</td><td class="amt">'+r[1]+'</td></tr>'; }).join(''); });
-  qa(app,'.js-ranktabs').forEach(function(t){ t.addEventListener('click',function(e){ var b=e.target.closest('button'); if(!b) return; qa(t,'button').forEach(function(x){ x.classList.toggle('on',x===b); }); }); });
+  /* 游戏页排行区块（照现网）：Jackpot 分类现网当前无数据显示空状态；All Bets / High Rollers 为最新注单（示例数据，正式取现有排行榜接口） */
+  var RKA=[['jh***es','ab','Super Ace','0.00x','-5.00'],['us***hL','aa','Super Ace','0.00x','-0.50'],['us***9V','ad','Fortune Gems 2','5.00x','5.00'],['us***hL','aa','Super Ace','0.00x','-0.50'],['us***9V','ad','Fortune Gems 2','0.00x','-1.00'],['jh***es','ab','Super Ace','1.40x','7.00'],['us***hL','aa','Super Ace','0.00x','-0.50'],['jh***es','ab','Super Ace','0.00x','-5.00']];
+  var RKH=[['jh***es','ab','Super Ace','0.00x','-5.00'],['jh***es','ab','Super Ace','1.40x','7.00'],['jh***es','ab','Super Ace','0.00x','-5.00'],['jh***es','ab','Super Ace','0.00x','-5.00'],['jh***es','ab','Super Ace','0.00x','-5.00'],['jh***es','ab','Super Ace','0.00x','-5.00']];
+  function rkBets(d){ qa(app,'.js-rkbets').forEach(function(tb){ tb.innerHTML=d.map(function(r){ var w=r[4].charAt(0)!=='-'; return '<tr><td><span class="pl"><img src="https://77slot.com/avator/'+r[1]+'.webp" alt="">'+r[0]+'</span></td><td class="gm">'+r[2]+'</td><td class="mu">'+r[3]+'</td><td class="'+(w?'win':'lose')+'">'+r[4]+'</td></tr>'; }).join(''); }); }
+  qa(app,'.js-ranktabs').forEach(function(t){ t.addEventListener('click',function(e){ var b=e.target.closest('button'); if(!b) return; qa(t,'button').forEach(function(x){ x.classList.toggle('on',x===b); }); var k=b.getAttribute('data-rk'), box=t.parentNode;
+    qa(box,'.js-rkp').forEach(function(p){ p.hidden=(p.getAttribute('data-rkp')!==(k==='jp'?'jp':'bets')); }); if(k!=='jp') rkBets(k==='hr'?RKH:RKA); }); });
+  qa(app,'.js-rksub').forEach(function(t){ t.addEventListener('click',function(e){ var b=e.target.closest('button'); if(!b) return; qa(t,'button').forEach(function(x){ x.classList.toggle('on',x===b); }); }); });
 
   /* 渲染：登录态、各页游戏格 */
   function render(){
@@ -2285,9 +2262,9 @@ img{-webkit-user-drag:none;}
   }
 
   /* 路由：#/home #/promos #/games #/account #/account-info #/login #/register */
-  var PAGES=['home','promos','games','account','account-info','login','register','deposit','withdraw','bonus','bonus-detail','vip','refer','spin','search','notice','list','doc','history','bets','sessions','security','forgot','favs','compliance','sitemap','jackpot','center','avatar','promo','vip-info','txd','betd','msg','rank'];
+  var PAGES=['home','promos','games','account','account-info','login','register','deposit','withdraw','bonus','bonus-detail','vip','refer','spin','search','notice','list','doc','history','bets','sessions','security','forgot','favs','compliance','sitemap','jackpot','center','avatar','promo','vip-info','txd','betd','msg'];
   var NEED=['account','account-info','deposit','withdraw','bonus-detail','vip','refer','spin','notice','history','bets','sessions','security','favs','center','avatar','vip-info','txd','betd','msg'], AUTH=['login','register'];
-  var TITLE={'vip-info':'VIP Details',txd:'Transactions Detail',betd:'Bet Details',msg:'Inbox',rank:'Leaderboard',promo:'Promotion',center:'Security Center',avatar:'Choose Avatar',jackpot:'Jackpot',security:'Security',forgot:'Forgot Password',favs:'My Games',compliance:'Compliance Policy',sitemap:'Sitemap',home:'Home',promos:'Promos',games:'Games',account:'Account','account-info':'Account',login:'Sign In',register:'Register',deposit:'Deposit',withdraw:'Withdrawal',bonus:'Bonus','bonus-detail':'Bonus Detail',vip:'VIP',refer:'Refer & Earn',spin:'Spin',search:'Search',notice:'Inbox',list:'Games',doc:'Terms',history:'Transactions',bets:'Bet Order',sessions:'Sessions'};
+  var TITLE={'vip-info':'VIP Details',txd:'Transactions Detail',betd:'Bet Details',msg:'Inbox',promo:'Promotion',center:'Security Center',avatar:'Choose Avatar',jackpot:'Jackpot',security:'Security',forgot:'Forgot Password',favs:'My Games',compliance:'Compliance Policy',sitemap:'Sitemap',home:'Home',promos:'Promos',games:'Games',account:'Account','account-info':'Account',login:'Sign In',register:'Register',deposit:'Deposit',withdraw:'Withdrawal',bonus:'Bonus','bonus-detail':'Bonus Detail',vip:'VIP',refer:'Refer & Earn',spin:'Spin',search:'Search',notice:'Inbox',list:'Games',doc:'Terms',history:'Transactions',bets:'Bet Order',sessions:'Sessions'};
   var afterLogin='home';
   function curPage(){ var m=location.hash.match(/^#\/([\w-]+)/); return m&&PAGES.indexOf(m[1])>=0?m[1]:'home'; }
   function route(){
@@ -2300,7 +2277,7 @@ img{-webkit-user-drag:none;}
     if(p==='deposit'||p==='withdraw'){ wMount($('wallet')); wSetTab(p); }
     if(p==='account'){ wMount(app.querySelector('.pg-account')); wSetTab('deposit'); }
     app.setAttribute('data-page',p);
-    if(p==='list'){ $q('.js-lsq').value=''; lstDraw(); } if(p==='doc') docDraw(); if(p==='promo') pdDraw(); if(p==='txd') txdDraw(); if(p==='betd') betdDraw(); if(p==='msg') msgDraw(); if(p==='rank') rkDraw(); if(p==='compliance') cpDraw(); if(p==='spin'&&!sessionStorage.getItem('lkDone')) $('spLucky').classList.add('open');
+    if(p==='list'){ $q('.js-lsq').value=''; lstDraw(); } if(p==='doc') docDraw(); if(p==='promo') pdDraw(); if(p==='txd') txdDraw(); if(p==='betd') betdDraw(); if(p==='msg') msgDraw();  if(p==='compliance') cpDraw(); if(p==='spin'&&!sessionStorage.getItem('lkDone')) $('spLucky').classList.add('open');
     var on=app.querySelector('.pg.on'); app.classList.toggle('subpg',!!(on&&on.classList.contains('pg-sub')));
     var tabp=p==='account-info'?'account':p;
     qa(app,'.tbi:not(.mid)').forEach(function(x){ x.classList.toggle('on',x.getAttribute('data-tab2')===tabp); });
@@ -2409,7 +2386,7 @@ img{-webkit-user-drag:none;}
   /* 全站点击 */
   app.addEventListener('click',function(e){
     var x=e.target.closest('[data-x]');
-    if(x){ e.stopPropagation(); app.classList.add(x.getAttribute('data-x')==='dl'?'no-dl':'no-float'); return; }
+    if(x){ e.stopPropagation(); app.classList.add('no-dl'); return; }
     var f=e.target.closest('[data-fav]');
     if(f){ e.stopPropagation(); if(needLogin()) return; var k=f.getAttribute('data-fav'); favs[k]=!favs[k]; render(); return; }
     var t=e.target.closest('[data-tab2]');
@@ -2451,7 +2428,6 @@ img{-webkit-user-drag:none;}
     if(act==='lkclose'){ $('spLucky').classList.remove('open'); return; }
     if(act==='spin'){ if(needLogin('spin')) return; go('spin'); return; }
     if(act==='search'){ go('search'); return; }
-    if(act==='rank'){ rkTab=a.classList.contains('rank-go')?3:0; go('rank'); rkDraw(); return; }
     if(act==='txd'){ go('txd/'+a.getAttribute('data-t')+'/'+a.getAttribute('data-i')); return; }
     if(act==='betd'){ go('betd/'+a.getAttribute('data-i')); return; }
     if(act==='ntopen'){ a.classList.remove('unread'); ntCount(); go('msg/'+a.getAttribute('data-i')); return; }
@@ -2583,13 +2559,6 @@ img{-webkit-user-drag:none;}
   function msgDraw(){ var m=location.hash.match(/^#\/msg\/(\d+)/), it=qa(app,'.pg-notice .nt-it')[m?+m[1]:0]; if(!it) return;
     $q('.js-msgbody').innerHTML='<h4>'+it.querySelector('b').textContent+'</h4><time>'+it.querySelector('em').textContent+'</time><p>'+it.querySelector('p').textContent+'</p>'; }
   function ntCount(){ var n=qa(app,'.pg-notice .nt-it.unread').length; qa(app,'.js-ntbadge').forEach(function(x){ x.textContent=n; x.style.display=n?'':'none'; }); }
-  /* 排行榜页：分类和数据沿用现网排行榜（示例数据），前三名上领奖台 */
-  var RKP=[['us***dH','12,300.00','ab'],['Gf***ty','8,750.00','aa'],['Bi***bu','5,120.00','ad'],['Ma***07','2,480.00'],['Jo***88','1,960.00'],['Ke***21','1,520.00'],['Lo***9x','1,180.00'],['Ry***mm','960.00'],['Ce***ph','720.00'],['An***te','500.00']], rkTab=0;
-  function rkDraw(){ var bs=qa(app,'.js-rkchips button'); bs.forEach(function(x,k){ x.classList.toggle('on',k===rkTab); }); $q('.js-rkname').textContent=bs[rkTab].textContent;
-    var pd=function(i){ var r=RKP[i]; return '<div><img src="https://77slot.com/avator/'+r[2]+'.webp" alt=""><i>'+(i+1)+'</i><span>'+r[0]+'</span><em>'+r[1]+'</em></div>'; };
-    $q('.js-rkpod').innerHTML=pd(1)+pd(0)+pd(2);
-    $q('.js-rktb').innerHTML=RKP.slice(3).map(function(r,i){ return '<tr><td>'+(i+4)+'</td><td>'+r[0]+'</td><td class="amt">'+r[1]+'</td></tr>'; }).join(''); }
-  $q('.js-rkchips').addEventListener('click',function(e){ var b=e.target.closest('button'); if(!b) return; rkTab=qa(this,'button').indexOf(b); rkDraw(); });
   /* View All 搜索：在当前分区内按游戏名 / 厂商过滤 */
   $q('.js-lsq').addEventListener('input',function(){ lstDraw(); });
   /* 条款类页面：通用文案前端写死 */
@@ -2724,7 +2693,9 @@ img{-webkit-user-drag:none;}
   var CHG=[
     {d:'12-02',pg:'home',sel:'.dl-card',t:'新增：首页底部悬浮 APP 下载卡片',n:'在底部导航上方，只在首页显示；点 × 本次访问不再出现，点 Download 沿用现有下载 / 安装引导'},
     {d:'12-02',pg:'home',del:1,t:'删除：首页、游戏页顶部的 APP 下载细条',n:'由上面的悬浮卡片替代；两页内容区随之上移'},
-    {d:'12-03',pg:'home',guest:1,sel:'.pg.on .btn-reglogin .bn',t:'新增：顶栏 Register / Login 注册奖励标记',n:'「+145.00 Bonus」，样式同注册按钮上的标记；首页、游戏页游客状态可见'}
+    {d:'12-03',pg:'home',guest:1,sel:'.pg.on .btn-reglogin .bn',t:'新增：顶栏 Register / Login 注册奖励标记',n:'「+145.00 Bonus」，样式同注册按钮上的标记；首页、游戏页游客状态可见'},
+ {d:'12-05',pg:'home',del:1,t:'删除：首页右侧 RANK 悬浮按钮、排行榜整页 #/rank',n:'现网没有这两个；排行只保留游戏页底部区块'},
+ {d:'12-05',pg:'games',sel:'.pg.on .rank',t:'修改：游戏页底部排行区块按现网重做',n:'三个大分类 Jackpot（默认）/ All Bets / High Rollers；Jackpot 下分日榜 / 周赛，列为 Rank / Player / Bets / Prize Pool Share / Bonus，右侧 More 进 Jackpot 页，现网当前无数据显示空状态；All Bets / High Rollers 为最新注单，列为 Player / Game / Multiplier / Payout，赢绿输红；原底部「Go to Weekly Points Tournament」去掉'}
   ];
   var B=document.body, tab=document.createElement('button'), pan=document.createElement('div');
   tab.className='chg-tab'; tab.type='button'; tab.innerHTML='本轮改动<b>'+CHG.length+'</b>';
