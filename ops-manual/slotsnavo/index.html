@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex,nofollow">
+
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SlotsNavo 运营后台使用说明</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@600&family=Noto+Sans+SC:wght@400;600;700&display=swap">
+<style>
+/* VOICE: 上手手册，清楚、直接，按"想看什么 → 去哪个菜单 → 看哪几列"写
+   IDEA: 一本运营值班手册，每节是一个问题
+   PICTURE: 一条流量链路图：投放域名 → 落地页 → 注册 → 首充 → 回传 / 报表
+   COLOUR and TYPE: 天蓝色带 + 白底 + 深墨字，橙色只标需要注意的点；Outfit + Noto Sans SC
+   LAYOUT: 顶部色带放标题与链路图，下面一行目录，正文分节，表格为主 */
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0b1726);--ink:light-dark(#10223a,#e6eef7);--mute:light-dark(#4d5f75,#9fb2c8);--sky:light-dark(#4fb3e8,#16466b);--line:light-dark(#dbe4ee,#22374f);--card:light-dark(#f3f8fc,#112236);--org:#ff7a1a}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 "Noto Sans SC",system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(28px,4vw,56px) max(5vw,16px)}
+.wrap{max-width:1040px;margin:0 auto}
+header.band{background:var(--sky);color:light-dark(#0b1d33,#eef6fd)}
+h1{font:600 clamp(30px,4.6vw,46px)/1.1 Outfit,"Noto Sans SC",sans-serif;margin:0 0 12px;text-wrap:balance}
+h1 small{display:block;font-size:.5em;font-weight:600;opacity:.8;margin-top:6px}
+.lead{max-width:66ch;margin:0 0 22px;font-size:17px}
+.flow{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px;margin-top:8px}
+.flow div{background:light-dark(#ffffffd9,#0b1726cc);color:var(--ink);border-radius:10px;padding:12px 10px;font-size:14px;line-height:1.4;position:relative}
+.flow b{display:block;font-size:15px;margin-bottom:2px}
+.flow div:not(:last-child)::after{content:"→";position:absolute;right:-9px;top:50%;transform:translateY(-50%);font-weight:700;color:light-dark(#0b1d33,#eef6fd)}
+.flow .hot{outline:2px solid var(--org)}
+.scroll{overflow-x:auto;display:flex;gap:6px;padding:12px max(5vw,16px);border-bottom:1px solid var(--line);position:sticky;top:0;background:var(--bg);z-index:2}
+.scroll a{flex:none;color:var(--ink);text-decoration:none;font-size:14px;padding:8px 12px;border-radius:999px;background:var(--card)}
+.scroll a:hover,.scroll a:focus-visible{background:var(--sky);outline:none}
+h2{font:700 26px/1.25 "Noto Sans SC",sans-serif;margin:0 0 6px}
+h3{font-size:17px;margin:22px 0 6px}
+section{border-bottom:1px solid var(--line)}
+p,li{max-width:72ch}
+.sub{color:var(--mute);margin:0 0 16px}
+table{border-collapse:collapse;width:100%;margin:10px 0 6px;font-size:15px}
+th,td{border-bottom:1px solid var(--line);padding:9px 10px;text-align:left;vertical-align:top}
+th{font-weight:600;background:var(--card)}
+td:first-child{white-space:nowrap;font-weight:600}
+code{font-family:ui-monospace,Menlo,monospace;font-size:.9em;background:var(--card);padding:1px 5px;border-radius:4px;overflow-wrap:anywhere}
+.note{border-left:4px solid var(--org);background:var(--card);padding:10px 14px;border-radius:0 8px 8px 0;margin:14px 0}
+.path{font-weight:600;color:light-dark(#0f6aa3,#7cc8f2)}
+ol li,ul li{margin:4px 0}
+.copy{font:inherit;font-size:14px;min-height:44px;padding:0 14px;border-radius:8px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
+.linkrow{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+footer{color:var(--mute);font-size:14px}
+html{scroll-padding-top:72px}
+figure{margin:16px 0 20px;max-width:1000px}figure img{display:block;width:100%;height:auto;border:1px solid var(--line);border-radius:10px;background:#fff}figcaption{font-size:14px;color:var(--mute);margin-top:6px;line-height:1.55}figcaption b{color:var(--org)}
+
+@media(max-width:760px){.flow{grid-template-columns:repeat(2,minmax(0,1fr))}.flow div::after{display:none}}
+@media(max-width:600px){table{font-size:13px}td:first-child{white-space:normal}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;font-weight:400;color:var(--mute)}.stack td:empty{display:none}}
+</style><script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script></head>
+<body>
+<header class="band"><div class="wrap">
+<h1>SlotsNavo 运营后台使用说明<small>投放域名 · 投手看数据 · 首充 · 赠金 · 提现 · LTV</small></h1>
+<p class="lead">一个投手账户（像素）对应后台一条「渠道」。玩家从渠道链接进来，注册和充值都会记到这条渠道上，并自动回传给广告平台；你和投手在「推广渠道报表」里按渠道看效果。</p>
+<div class="flow">
+<div><b>投放域名</b>挂在渠道上的落地页域名</div>
+<div><b>推广链接</b>带 <code>ch=渠道编号</code></div>
+<div><b>注册</b>归因到该渠道</div>
+<div class="hot"><b>首充</b>回传给广告平台</div>
+<div><b>充值 / 提现</b>按渠道累计</div>
+<div><b>推广渠道报表</b>投手看效果</div>
+</div>
+</div></header>
+
+<nav class="scroll" aria-label="目录">
+<a href="#login">登录</a><a href="#domain">主域名与投放域名</a><a href="#channel">建渠道出链接</a><a href="#data">投手怎么看数据</a><a href="#ftd">首充</a><a href="#bonus">赠金</a><a href="#withdraw">提现</a><a href="#ltv">LTV</a><a href="#daily">每天看什么</a><a href="#todo">待确认</a>
+</nav>
+
+<main>
+<section class="band" id="login"><div class="wrap">
+<h2>一、登录后台</h2>
+<p class="sub">后台地址、登录方式和菜单总览。</p>
+<div class="linkrow"><span>运营后台：<a href="https://admin.slotsnavo.com">https://admin.slotsnavo.com</a></span><button class="copy" data-c="https://admin.slotsnavo.com">复制地址</button></div>
+<ul>
+<li>用已绑定的管理员钱包签名登录（MetaMask / TokenPocket），首次登录需扫码绑定 Authenticator。</li>
+<li>数字货币收付的商户台是另一个后台：<a href="https://mht.dg58.com">https://mht.dg58.com</a>（看备付金、补仓，见「提现」一节）。</li>
+<li>页头显示站点时区时钟。报表按站点时区统计：<b>当天是实时数，次日 00:05 封账后定稿</b>，对账以封账后的数为准。</li>
+</ul>
+<table class="stack"><thead><tr><th>一级菜单</th><th>和本说明相关的二级菜单</th></tr></thead><tbody>
+<tr><td>运营配置</td><td>渠道管理、渠道回传记录、活动列表、活动订单、广告图管理</td></tr>
+<tr><td>业务报表</td><td>推广渠道报表、平台运营报表、活动红利报表、留存报表</td></tr>
+<tr><td>会员管理</td><td>会员列表（可按推广渠道筛会员）、账变记录</td></tr>
+<tr><td>财务订单管理</td><td>三方存款订单、三方出款订单、人工调账、打码量管理</td></tr>
+<tr><td>支付配置管理</td><td>充值通道配置、出款通道配置、充提限制设置</td></tr>
+</tbody></table>
+<div class="note">后台目前沿用美国站模板的一套配置（活动、通道、限额等）。正式推广前请先过一遍，看到不是你们建的渠道或活动，先在群里问清楚再改或停用。</div>
+</div></section>
+
+<section class="band" id="domain"><div class="wrap">
+<h2>二、主域名与投放域名</h2>
+<p class="sub">主域名给自然流量和老用户；投放流量全部走投放域名，被封只影响那一条渠道。</p>
+<table class="stack"><thead><tr><th>类型</th><th>是什么</th><th>怎么用</th></tr></thead><tbody>
+<tr><td>主域名</td><td><code>slotsnavo.bet</code>，别名 <code>.com / .app / .us</code>（含 www）</td><td>品牌入口、老用户回访、客服发给玩家的地址。不带 <code>ch</code> 进来的注册算「无渠道 / 自然注册」，不计入任何投手。</td></tr>
+<tr><td>投放域名</td><td>填在某条渠道「渠道域名」字段里的域名（子域名或备用域名）</td><td>只用于广告投放，一条或几条渠道共用一个，分散开，降低单个域名被封的影响。</td></tr>
+</tbody></table>
+<h3>新开一个投放域名的流程</h3>
+<ol>
+<li>域名托管在我方 Cloudflare：新的投放域名（或主域名下的子域名）在群里报给我们，我们负责解析、上证书、放开访问。</li>
+<li>我们回复「已放开」后，自己先用手机打开 <code>https://新域名/landing/download</code> 确认能进落地页。</li>
+<li>到「渠道管理」编辑对应渠道，把「渠道域名」改成新域名，重新复制推广链接给投手。</li>
+<li>某个投放域名被封：只换这条渠道的域名，渠道编号不变，历史数据仍在同一条渠道下。</li>
+</ol>
+</div></section>
+
+<section class="band" id="channel"><div class="wrap">
+<h2>三、给投手建渠道、出推广链接</h2>
+<p class="sub"><span class="path">运营配置 › 渠道管理 › 新增渠道</span>。一个投手账户（像素）建一条渠道。</p>
+<figure><img src="../img/03_渠道管理.jpg" alt="渠道管理" loading="lazy"><figcaption>渠道管理：<b>1</b> 新增渠道；<b>2</b> 一键测试回传；<b>3</b> 回传模式（测试事件 / 正式流量），顶部黄条会提示哪些渠道还在测试模式；<b>4</b> 推广链接；<b>5</b> 复制链接发给投手；<b>6</b> 编辑渠道（换投放域名在这里改）。</figcaption></figure><h3>先向投手要</h3>
+<p>投放平台（Facebook / TikTok / bigo）、像素 ID、CAPI AccessToken（bigo 不需要）、想用的落地页样式；联调阶段再要一个测试事件码。</p>
+<h3>字段怎么填</h3>
+<table class="stack"><thead><tr><th>字段</th><th>说明</th></tr></thead><tbody>
+<tr><td>渠道编号</td><td>系统生成，例如 <code>cuwmv7ymy</code>，就是链接里的 <code>ch</code></td></tr>
+<tr><td>渠道名称</td><td>起能认出投手的名字，例如 <code>fb-投手A-01</code></td></tr>
+<tr><td>投放地区</td><td>投放的国家 / 地区</td></tr>
+<tr><td>埋点类型</td><td>Facebook / TikTok / 常规推广（常规推广不回传广告平台，适合社群、私域）</td></tr>
+<tr><td>落地页</td><td>H5 落地页，或仿谷歌 / 苹果商店样式的下载页（PWA）</td></tr>
+<tr><td>渠道域名</td><td>这条渠道用的投放域名</td></tr>
+<tr><td>像素 ID / AccessToken</td><td>投手给的；AccessToken 留空表示保留原值</td></tr>
+<tr><td>测试事件码</td><td>联调时填，正式投放前<b>必须清空</b></td></tr>
+<tr><td>状态</td><td>启用 / 停用；不用的测试渠道记得停用，免得混进报表</td></tr>
+</tbody></table>
+<figure><img src="../img/04_新增渠道.jpg" alt="新增渠道弹窗" loading="lazy"><figcaption>新增渠道弹窗：<b>1</b> 埋点类型（Facebook / TikTok / bigo / 常规推广）；<b>2</b> 渠道域名，只填域名不带路径；<b>3</b> 像素 ID；<b>4</b> 测试事件码，联调时填，上线前清空。</figcaption></figure><h3>推广链接</h3>
+<div class="linkrow"><code>https://&lt;渠道域名&gt;/landing/download?ch=&lt;渠道编号&gt;</code><button class="copy" data-c="https://<渠道域名>/landing/download?ch=<渠道编号>">复制格式</button></div>
+<p>广告点击后平台会自动带上 <code>fbclid</code>、<code>utm_*</code> 等参数，不用手动加。</p>
+<h3>联调和上线</h3>
+<ol>
+<li>填测试事件码 → 渠道进入「测试事件」模式，事件只进广告平台的测试工具，不计正式转化（页面顶部有提示）。</li>
+<li>投手用链接自己注册、充值一笔，在广告平台测试工具里看到事件；也可以点「一键测试」检查连通。</li>
+<li>验证通过后<b>清空测试事件码</b>，渠道回到「正式流量」，再开始花钱投。</li>
+</ol>
+<h3>回传有没有成功</h3>
+<p><span class="path">运营配置 › 渠道回传记录</span> 有两个页签：</p><figure><img src="../img/05_渠道回传记录.jpg" alt="渠道回传记录" loading="lazy"><figcaption>渠道回传记录：<b>1</b> 会员归因页签；<b>2</b> 回传流水页签；<b>3</b> 按投放渠道筛；<b>4</b> 首充是否已回传。</figcaption></figure>
+<ul>
+<li><b>会员归因</b>：每个注册会员归到哪条渠道、带了哪些点击标识。</li>
+<li><b>回传流水</b>：每次发给广告平台的事件（注册 / 首充 / 充值）、状态、HTTP 码、重试次数（失败最多重试 8 次）。失败时看「三方原始响应」，常见原因是 AccessToken 填错或过期，找投手要新的重新填。</li>
+</ul>
+</div></section>
+
+<section class="band" id="data"><div class="wrap">
+<h2>四、投手怎么看数据</h2>
+<p class="sub"><span class="path">业务报表 › 推广渠道报表</span>，选日期。顶部「统计口径」选<b>渠道</b>看每个投手，选<b>域名</b>直接看每个投放域名的数据；「无渠道 / 无域名」行是自然流量。</p>
+<figure><img src="../img/01_推广渠道报表.jpg" alt="推广渠道报表" loading="lazy"><figcaption>推广渠道报表：<b>1</b> 统计口径，可选「渠道」或「域名」；<b>2</b> 统计日期；<b>3</b>「无渠道」行是不带推广链接进来的自然流量。</figcaption></figure><table class="stack"><thead><tr><th>列</th><th>含义</th></tr></thead><tbody>
+<tr><td>访问人数</td><td>打开该渠道落地页的人数</td></tr>
+<tr><td>直推注册人数 / 注册率</td><td>从该渠道链接直接注册的人数，注册率 = 注册 ÷ 访问</td></tr>
+<tr><td>登录人数</td><td>该渠道用户在所选日期内登录的人数</td></tr>
+<tr><td>首存人数 / 首存金额</td><td>该渠道用户第一次充值的人数和金额</td></tr>
+<tr><td>注册充值比</td><td>首存人数 ÷ 注册人数</td></tr>
+<tr><td>次日留存</td><td>注册后第二天还回来的比例</td></tr>
+<tr><td>裂变注册 / 裂变首存</td><td>被该渠道用户再邀请来的人</td></tr>
+<tr><td>充值 / 提现</td><td>该渠道用户在所选日期内的充值、提现金额</td></tr>
+<tr><td>投注 / 有效投注</td><td>该渠道用户的投注额</td></tr>
+<tr><td>充提差额</td><td>充值 − 提现</td></tr>
+</tbody></table>
+<div class="note"><b>ROI 自己算</b>：广告花费不在后台，由投手报。常用：首充成本 = 花费 ÷ 首存人数；回本率 = 充提差额 ÷ 花费。<br>要看具体是哪些玩家：<span class="path">会员管理 › 会员列表</span>，按「推广渠道」筛选。</div>
+<div class="note"><b>给投手开账号，只看自己的数据</b>：超管在 <span class="path">系统管理 › 管理员 › 创建管理员</span> 填投手的钱包地址，角色选「投手」，再在「绑定渠道」里选他负责的渠道（必填，可多选）。投手登录后只看得到自己渠道的数据。投手角色能看哪些菜单在 <span class="path">系统管理 › 系统角色</span> 里调整。</div><figure><img src="../img/15_创建投手账号.jpg" alt="系统管理 › 管理员 › 创建管理员" loading="lazy"><figcaption>系统管理 › 管理员 › 创建管理员：<b>1</b> 填投手的钱包地址；<b>2</b> 角色选「投手」；<b>3</b> 绑定渠道，必填、可多选。投手登录后只看到绑定渠道的数据。</figcaption></figure>
+<p>访问人数比注册人数少（注册率超过 100%）一般是 PWA 安装后直接打开没记访问，看注册和首存为准。</p>
+</div></section>
+
+<section class="band" id="ftd"><div class="wrap">
+<h2>五、首充</h2>
+<table class="stack"><thead><tr><th>想看</th><th>去哪</th></tr></thead><tbody>
+<tr><td>每个渠道的首充</td><td><span class="path">推广渠道报表</span>：首存人数、首存金额、注册充值比</td></tr>
+<tr><td>全站每天的首充</td><td><span class="path">业务报表 › 平台运营报表</span>：新增首存</td></tr>
+<tr><td>某一笔充值</td><td><span class="path">财务订单管理 › 三方存款订单</span>：按会员、订单号、状态查</td></tr>
+<tr><td>首充有没有回传</td><td><span class="path">渠道回传记录 › 回传流水</span>，看首充事件</td></tr>
+</tbody></table>
+<p>首充送彩金、首充返利这类活动在 <span class="path">运营配置 › 活动列表</span> 里配置，见下一节。</p>
+</div></section>
+
+<section class="band" id="bonus"><div class="wrap">
+<h2>六、赠金（彩金 / 红利）</h2>
+<table class="stack"><thead><tr><th>想做 / 想看</th><th>去哪</th></tr></thead><tbody>
+<tr><td>配活动送的赠金</td><td><span class="path">运营配置 › 活动列表</span>：首充送、每日签到、转盘等活动的金额和规则</td></tr>
+<tr><td>每一笔赠金发给了谁</td><td><span class="path">运营配置 › 活动订单</span></td></tr>
+<tr><td>赠金一共花了多少</td><td><span class="path">业务报表 › 活动红利报表</span>；全站汇总看 <span class="path">平台运营报表</span> 的「红利成本」</td></tr>
+<tr><td>手工给某人加赠金</td><td><span class="path">财务订单管理 › 人工调账</span>（会记操作人，谨慎使用）</td></tr>
+<tr><td>赠金要打多少流水才能提</td><td><span class="path">财务订单管理 › 打码量管理</span>：看会员剩余打码量</td></tr>
+</tbody></table>
+<div class="note">赠金一般带打码量（流水要求）。玩家说「提不了现」，先去打码量管理看是否还没打满。</div>
+</div></section>
+
+<section class="band" id="withdraw"><div class="wrap">
+<h2>七、提现</h2>
+<table class="stack"><thead><tr><th>想做 / 想看</th><th>去哪</th></tr></thead><tbody>
+<tr><td>提现订单、审核、状态</td><td><span class="path">财务订单管理 › 三方出款订单</span></td></tr>
+<tr><td>单笔上下限、次数等规则</td><td><span class="path">支付配置管理 › 充提限制设置</span></td></tr>
+<tr><td>用哪些出款通道</td><td><span class="path">支付配置管理 › 出款通道配置</span>（法币 / 加密货币两个页签）</td></tr>
+<tr><td>全站提现汇总</td><td><span class="path">平台运营报表</span>：取款人数、笔数、金额、资金净流入</td></tr>
+<tr><td>某个渠道的提现</td><td><span class="path">推广渠道报表</span>：提现、充提差额</td></tr>
+</tbody></table>
+<div class="note"><b>推广前先补仓</b>：数字货币出款要从备付金里出。在 egpay 商户台 <a href="https://mht.dg58.com">mht.dg58.com</a> 查看补仓地址（TRX / USDT），备付金不足时玩家提现会出不去。</div>
+</div></section>
+
+<section class="band" id="ltv"><div class="wrap">
+<h2>八、LTV</h2>
+<p>后台没有叫 LTV 的报表，用<span class="path">业务报表 › 留存报表</span>看：按<b>注册日期</b>和推广渠道筛，它给出这批注册用户之后的存款金额、提现金额、存提差、复存率（15 日观察窗）。<b>存提差 ÷ 注册人数 = 这批用户 15 天人均价值</b>。另外两个粗看方法：</p>
+<figure><img src="../img/02_留存报表.jpg" alt="留存报表" loading="lazy"><figcaption>留存报表：<b>1</b> 按推广渠道筛；<b>2</b> 每行是一个日期批次；<b>3</b> 注册人数；<b>4</b> 存提差；<b>5</b> 点明细看逐日数据。存提差 ÷ 注册人数 = 这批用户的人均价值。截图是测试站新版本，日期叫「首存业务日」，正式站叫「注册日期」。</figcaption></figure><ul>
+<li><b>某渠道玩家价值</b> = 该渠道充提差额 ÷ 该渠道直推注册人数（或 ÷ 首存人数，得到付费用户价值）。在推广渠道报表里把日期拉长（例如从开投当天到今天）来看累计值。</li>
+<li><b>扣掉赠金</b>：再减去这批用户拿到的赠金（活动红利报表），更接近真实回报。</li>
+
+</ul>
+<div class="note">推广渠道报表的充值、提现是「所选日期内发生的」金额，不是按注册批次统计；看批次 LTV 以留存报表为准。超过 15 天的长期 LTV 需要我们出数，见最后一节。</div>
+</div></section>
+
+<section class="band" id="daily"><div class="wrap">
+<h2>九、每天看什么</h2>
+<ol>
+<li><b>平台运营报表</b>：昨天的新增、首存、充值、提现、红利成本、资金净流入。</li>
+<li><b>推广渠道报表</b>：按渠道看注册、首存、充提差额，和投手报的花费对一下。</li>
+<li><b>渠道回传记录 › 回传流水</b>：有没有成片失败。</li>
+<li><b>三方出款订单</b>：有没有卡单；egpay 商户台备付金够不够。</li>
+<li><b>活动红利报表</b>：赠金花费有没有异常飙升。</li>
+</ol>
+</div></section>
+
+<section class="band" id="todo"><div class="wrap">
+<h2>十、还在确认的事</h2>
+<p class="sub">下面几项我们确认后会在群里回复，并更新本说明。</p>
+<ul>
+
+<li>超过 15 天观察窗的长期 LTV（如 D30、D60）是否能出报表。</li>
+<li>新投放域名从报给我们到「已放开」需要多久。</li>
+</ul>
+</div></section>
+</main>
+<footer class="band"><div class="wrap">v1.1 · 2026-12-05 · 截图取自测试站，币种和数据以本站为准 · 有问题直接在对接群里问。</div></footer>
+<script>{
+for(const b of document.querySelectorAll('.copy'))b.addEventListener('click',async()=>{const t=b.textContent;try{await navigator.clipboard.writeText(b.dataset.c);b.textContent='已复制'}catch(e){b.textContent='复制失败，请手动选中'}setTimeout(()=>b.textContent=t,1500)});
+}</script>
+</body>
+</html>

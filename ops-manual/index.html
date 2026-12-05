@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex,nofollow">
+
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>运营后台操作手册</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@600&family=Noto+Sans+SC:wght@400;600;700&display=swap">
+<style>
+/* VOICE: 操作手册，按模块查，每页说清"能干什么、怎么操作、注意什么"
+   IDEA: 一本按菜单分章的值班手册，第一屏是全站模块地图
+   PICTURE: 8 个模块卡片组成的模块地图，点卡片跳章节；资金链路一条
+   COLOUR and TYPE: 天蓝色带 + 白底 + 深墨字，橙色只标风险提示；Outfit + Noto Sans SC
+   LAYOUT: 顶部色带放标题与模块地图，下方目录条，正文按模块分节，表格为主 */
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0b1726);--ink:light-dark(#10223a,#e6eef7);--mute:light-dark(#4d5f75,#9fb2c8);--sky:light-dark(#4fb3e8,#16466b);--line:light-dark(#dbe4ee,#22374f);--card:light-dark(#f3f8fc,#112236);--org:#ff7a1a}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 "Noto Sans SC",system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(26px,4vw,52px) max(5vw,16px)}
+.wrap{max-width:1100px;margin:0 auto}
+header.band{background:var(--sky);color:light-dark(#0b1d33,#eef6fd)}
+h1{font:600 clamp(30px,4.6vw,46px)/1.1 Outfit,"Noto Sans SC",sans-serif;margin:0 0 10px;text-wrap:balance}
+.lead{max-width:70ch;margin:0 0 20px;font-size:17px}
+.map{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.map a{display:block;background:light-dark(#ffffffe0,#0b1726d0);color:var(--ink);text-decoration:none;border-radius:12px;padding:14px;line-height:1.4;min-height:44px}
+.map a:hover,.map a:focus-visible{outline:2px solid var(--org)}
+.map b{display:block;font-size:17px;margin-bottom:4px}
+.map span{font-size:13px;color:var(--mute)}
+.scroll{overflow-x:auto;display:flex;gap:6px;padding:12px max(5vw,16px);border-bottom:1px solid var(--line);background:var(--bg);z-index:2}
+@media(min-width:900px){.scroll{position:sticky;top:0}}
+.scroll a{flex:none;color:var(--ink);text-decoration:none;font-size:14px;padding:8px 12px;border-radius:999px;background:var(--card)}
+.scroll a:hover,.scroll a:focus-visible{background:var(--sky);outline:none}
+h2{font:700 26px/1.25 "Noto Sans SC",sans-serif;margin:0 0 6px}
+h3{font-size:17px;margin:24px 0 6px}
+section{border-bottom:1px solid var(--line)}
+p,li{max-width:76ch}
+.sub{color:var(--mute);margin:0 0 14px}
+table{border-collapse:collapse;width:100%;margin:10px 0 6px;font-size:15px}
+th,td{border-bottom:1px solid var(--line);padding:9px 10px;text-align:left;vertical-align:top}
+th{font-weight:600;background:var(--card)}
+td:first-child{font-weight:600;white-space:nowrap}
+code{font-family:ui-monospace,Menlo,monospace;font-size:.88em;background:var(--card);padding:1px 5px;border-radius:4px;overflow-wrap:anywhere}
+.note{border-left:4px solid var(--org);background:var(--card);padding:10px 14px;border-radius:0 8px 8px 0;margin:14px 0}
+.path{font-weight:600;color:light-dark(#0f6aa3,#7cc8f2)}
+.chain{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:10px 0}
+.chain span{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:6px 10px;font-size:14px}
+.chain i{font-style:normal;color:var(--mute)}
+details{background:var(--card);border-radius:10px;padding:10px 14px;margin:12px 0}
+summary{cursor:pointer;font-weight:600;min-height:28px}
+footer{color:var(--mute);font-size:14px}
+html{scroll-padding-top:72px}
+figure{margin:16px 0 20px;max-width:1000px}figure img{display:block;width:100%;height:auto;border:1px solid var(--line);border-radius:10px;background:#fff}figcaption{font-size:14px;color:var(--mute);margin-top:6px;line-height:1.55}figcaption b{color:var(--org)}
+
+@media(max-width:820px){.map{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){table{font-size:13px}td:first-child{white-space:normal}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:6.5em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:6em;margin-inline-start:-6.5em;white-space:normal;font-weight:400;color:var(--mute)}.stack td:empty{display:none}}
+</style><script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script></head>
+<body>
+<header class="band"><div class="wrap">
+<h1>运营后台操作手册</h1>
+<p class="lead">按后台左侧 8 个一级菜单分章，每页写清能做什么、怎么操作、要注意什么。各站点后台是同一套系统，菜单相同，只有币种、时区和数据不同；个别菜单是否显示取决于账号权限。</p>
+<nav class="map" aria-label="模块地图">
+<a href="#m1"><b>会员管理</b><span>查会员、VIP、黑名单、风控标签、账变</span></a>
+<a href="#m2"><b>游戏管理</b><span>厂商、游戏上下架、分区、投注记录</span></a>
+<a href="#m3"><b>支付配置管理</b><span>支付商、充值 / 出款通道、额度</span></a>
+<a href="#m4"><b>财务订单管理</b><span>存款、提现审核、调账、补单、打码</span></a>
+<a href="#m5"><b>运营配置</b><span>活动、广告图、榜单赛、渠道投放、全站开关</span></a>
+<a href="#m6"><b>代理中心</b><span>代理、佣金、等级、邀请奖励</span></a>
+<a href="#m7"><b>业务报表</b><span>运营、红利、渠道 / 域名、留存、厂商</span></a>
+<a href="#m8"><b>系统管理</b><span>操作日志、账号与权限</span></a>
+</nav>
+</div></header>
+
+<nav class="scroll" aria-label="目录">
+<a href="#base">通用操作</a><a href="#m1">会员</a><a href="#m2">游戏</a><a href="#m3">支付配置</a><a href="#m4">财务订单</a><a href="#m5">运营配置</a><a href="#m6">代理</a><a href="#m7">报表</a><a href="#m8">系统</a><a href="#flow">常见流程</a><a href="#faq">排查</a>
+</nav>
+
+<main>
+<section class="band" id="base"><div class="wrap">
+<h2>零、登录与通用操作</h2>
+<ul>
+<li><b>登录</b>：用已绑定的管理员钱包签名登录（MetaMask / TokenPocket），首次登录扫码绑定 Authenticator。钱包地址要先由超管绑定。</li>
+<li><b>页头</b>：站点时区时钟、币种、当前角色、已绑定钱包。敏感操作（调账、改配置）可能要求再次钱包签名确认。</li>
+<li><b>页签</b>：打开过的页面在顶部排成页签，可来回切换。</li>
+<li><b>筛选</b>：每页顶部是筛选区，填条件后点「查询」，「重置」清空。时间常用「今日 / 近 3 天 / 近 7 天 / 近 30 天 / 自定义」。</li>
+<li><b>刷新C端缓存</b>：VIP、游戏、活动、榜单赛、代理等级等配置页有这个按钮。改完配置前台没变化时点一下，让玩家端立即读到新配置。</li>
+<li><b>导出</b>：列表和报表大多有「导出」，按当前筛选条件导出。</li>
+<li><b>报表时间</b>：按站点时区统计，当天是实时数，次日 00:05 封账后定稿。</li>
+</ul>
+<div class="note">所有改配置、改金额的操作都会记进「系统管理 › 后台人员操作日志」，带操作人和时间。正式站改动前先确认，避免影响在线玩家。</div>
+</div></section>
+
+<section class="band" id="m1"><div class="wrap">
+<h2>一、会员管理</h2>
+<p class="sub">管玩家账号本身：查资料、定级、封禁、打标签、看余额流水。</p>
+<table class="stack"><thead><tr><th>页面</th><th>能做什么</th><th>怎么用 / 要点</th></tr></thead><tbody>
+<tr><td>会员列表</td><td>查任一玩家的注册来源、余额、充提、投注、盈亏</td><td>可按会员 ID、状态、<b>渠道来源</b>（自然 / 邀请 / 广告投放）、<b>推广渠道</b>、注册 IP、设备号、风控标签、注册日期、累计充值、是否首存、VIP 等级、最后登录 / 充值时间、同登录设备号筛选。列里有注册域名、渠道、现金余额、彩金余额、首充金额、历史充值 / 提现、总充提差、今日盈亏。点「详情」看单个会员全貌。</td></tr>
+<tr><td>VIP 管理</td><td>配置 VIP 等级和各级奖励</td><td>每级配：晋级 EXP（按累计充值）、晋级奖励、日 / 周 / 月奖励及所需流水、存款加赠比例和次数、月免打码提现额度。领取方式二选一：自动发放或需手动领取。先点「允许配置」解锁才能改，最多 26 级（VIP0–VIP25）。改完「保存配置」再「刷新C端缓存」。</td></tr>
+<tr><td>黑名单管理</td><td>按 IP、设备、账号等限制行为</td><td>选黑名单类型和限制行为（如禁止登录），填原因、生效 / 失效时间（可永久）。可查谁加的、何时加的。</td></tr>
+<tr><td>标签管理</td><td>看系统自动打的风控标签</td><td>标签如「连续存款未打码」「本机环境不匹配」「同设备多账号」。可看来源（自动 / 人工）、命中原因、证据、打标时间。风控标签可用在充值通道上限制谁能用该通道。</td></tr>
+<tr><td>账变记录</td><td>查每一笔余额变化</td><td>按会员 ID、金额区间、账变一类 / 二类、订单号、时间查。看变动前余额、账变金额、变动后余额和账户桶（现金 / 彩金）。玩家说「钱不对」先查这里。可导出 CSV。</td></tr>
+<tr><td>活跃用户日志</td><td>看谁在哪天活跃过</td><td>按业务日期、活跃来源（账号登录、Token 刷新）查，显示所属渠道、首次 / 最近活跃、活跃频次、终端。</td></tr>
+<tr><td>站内通知</td><td>给玩家发站内消息</td><td>两块：发送记录、消息模板。可按全体或指定用户 ID 发送，记录覆盖人数。</td></tr>
+<tr><td>短信记录</td><td>查验证码短信发送情况</td><td>按发送结果（成功 / 失败 / 未知）、时间查；用途有注册验证码、提现验证、绑定手机。页顶显示短信服务商余额，余额不足玩家会收不到验证码。</td></tr>
+</tbody></table>
+</div></section>
+
+<section class="band" id="m2"><div class="wrap">
+<h2>二、游戏管理</h2>
+<p class="sub">游戏厂商（JILI、PG 等）通过一个聚合游戏平台接入。这里管厂商和游戏的开关、排序、分区和注单。</p>
+<table class="stack"><thead><tr><th>页面</th><th>能做什么</th><th>怎么用 / 要点</th></tr></thead><tbody>
+<tr><td>游戏厂商</td><td>开关厂商、设排序和费率</td><td>显示厂商代码、游戏类型、子游戏数量、理论返奖率、厂商费率、排序、状态。「编辑配置」改开关和排序；「游戏类型管理」管电子、捕鱼、棋牌、彩票等分类。</td></tr>
+<tr><td>游戏列表</td><td>上下架单个游戏、调排序</td><td>按厂商、类型、分区标签、状态、名称筛。「同步游戏」从游戏平台拉最新游戏；「批量操作」批量上下架；点状态列直接切换。显示真实点击数。改完「刷新C端缓存」。</td></tr>
+<tr><td>分区标签</td><td>大厅里的游戏分区（如 Hold &amp; Win、Featured Slot）</td><td>可「改名」，绑定哪些游戏。</td></tr>
+<tr><td>新手保护配置</td><td>按首存时间给新玩家设定体验回报率策略</td><td>配目标体验回报率、触发周期、单轮局数、冷却局数、每天最大轮数。</td></tr>
+<tr><td>游戏平台配置</td><td>聚合游戏平台的接入参数</td><td>接口地址、访问键与密钥、令牌有效期、回调白名单。由技术配置，运营一般不动。</td></tr>
+<tr><td>投注记录</td><td>查每一局注单</td><td>按会员 ID、投注单号、对局号、游戏类型、游戏平台、游戏厂商、输赢、结算状态、投注 / 结算时间查。顶部汇总投注金额、有效投注、派彩金额、平台总输赢。玩家投诉游戏结果时查这里。</td></tr>
+</tbody></table>
+</div></section>
+
+<section class="band" id="m3"><div class="wrap">
+<h2>三、支付配置管理</h2>
+<p class="sub">一个支付通道要能用，需要三层都打开：总控授权、本站支付商开通、本站通道开通。</p>
+<div class="chain"><span>支付方式</span><i>→</i><span>支付商（商户号、密钥）</span><i>→</i><span>充值通道 / 出款通道</span><i>→</i><span>额度与引导</span></div>
+<table class="stack"><thead><tr><th>页面</th><th>能做什么</th><th>怎么用 / 要点</th></tr></thead><tbody>
+<tr><td>支付方式管理</td><td>本站开哪些支付方式（如 GCash、Maya、USDT）</td><td>每种方式可单独开关充值、提现，设提现限额、排序，以及「哪些风控标签看不到这个出款方式」。「接入支付方式」从总控目录里添加。</td></tr>
+<tr><td>支付商配置</td><td>填各支付商的商户号和密钥</td><td>名称、所属支付平台、商户号、支持币种、签名、回调 IP、密钥、状态。分法币和加密货币（数字币走 egpay）。密钥由技术或财务填。</td></tr>
+<tr><td>充值通道配置</td><td>玩家充值时能看到哪些通道</td><td>分「法币」「加密货币」两个页签。每条通道配：支付商、支付方式、最小 / 最大金额、费率、快捷金额、是否允许自由输入金额、排序、状态，以及：<b>最低 VIP 等级</b>（低于该等级的玩家看不到，只影响展示）；<b>风控标签</b>（命中的玩家看不到，直接下单也会被拦）；<b>每日收款上限</b>（达到后这条通道排到同一支付方式的最后，仍可下单）。</td></tr>
+<tr><td>出款通道配置</td><td>提现能走哪些通道</td><td>同样分法币 / 加密货币。配单笔上下限、费率、开关。</td></tr>
+<tr><td>充提限制设置</td><td>按支付商设每日收款总额度；配置充值引导</td><td>同一支付商下所有法币通道共享额度，当日已入账加在途未付都占额度，0 表示不限。可看当日已用、剩余。另有「充值引导」页签。</td></tr>
+</tbody></table>
+<figure><img src="img/12_充值通道编辑.jpg" alt="编辑充值通道" loading="lazy"><figcaption>编辑充值通道：<b>1</b> 快捷金额；<b>2</b> 最低 VIP 等级（只影响谁看得到）；<b>3</b> 风控标签（命中的玩家看不到也下不了单）；<b>4</b> 每日收款上限；<b>5</b> 是否允许玩家自由输入金额。</figcaption></figure><div class="note">玩家说「充值页没有通道」：依次查通道和支付方式是否开启、单笔上下限、最低 VIP、风控标签。每日收款上限用完不会让通道消失，只会排到后面。</div>
+</div></section>
+
+<section class="band" id="m4"><div class="wrap">
+<h2>四、财务订单管理</h2>
+<p class="sub">处理钱：充值订单、提现审核、人工加减款、打码量。</p>
+<table class="stack"><thead><tr><th>页面</th><th>能做什么</th><th>怎么用 / 要点</th></tr></thead><tbody>
+<tr><td>人工调账</td><td>手工给会员加款或扣款（如补发赠金、扣回违规所得、调整提现流水）</td><td>输完整会员 UID 查询，先看余额快照（现金、彩金、提现流水剩余），再点「调账」。调账类型三选一：<b>余额</b>、<b>彩金</b>、<b>提现流水</b>（剩余可提现门槛）；方向选加款或扣款，填金额和原因后提交。下方显示该会员的调账记录。三种类型可以按角色分别授权。</td></tr>
+<tr><td>人工补单</td><td>玩家已付款但订单没到账时手工补</td><td>输 UID 查会员快照后补单。补前先在三方存款订单确认确实已付款。</td></tr>
+<tr><td>三方存款订单</td><td>查所有充值订单</td><td>按订单类型、会员 ID、渠道、支付通道、订单号、状态、下单 IP、金额、时间查。顶部有订单总数、成功数、成功金额、成功率。列里标「首存」。状态有待支付、已确认等。</td></tr>
+<tr><td>三方出款订单</td><td>审核和处理提现</td><td>按同样维度查，另有风控标签、审核人、失败原因。顶部同样有总数和成功率。待审核的订单行上有「审核出款」「拒绝出款」，其他订单点「详情」看进度。</td></tr>
+<tr><td>打码量管理</td><td>看会员还要打多少流水才能提现</td><td>只能按会员 ID 查（不支持全站查询）。显示每笔要求增减、进度增减、完成后要求和剩余、关联单号、业务来源。</td></tr>
+</tbody></table>
+<figure><img src="img/10_三方出款订单.jpg" alt="三方出款订单" loading="lazy"><figcaption>三方出款订单：<b>1</b> 按订单状态筛（如待审核）；<b>2</b> 顶部汇总和成功率；<b>3</b> 审核出款；<b>4</b> 拒绝出款；<b>5</b> 详情。</figcaption></figure><figure><img src="img/11_人工调账.jpg" alt="人工调账" loading="lazy"><figcaption>人工调账：先输会员 UID 查询，再点「调账」。<b>1</b> 调账类型：余额 / 彩金 / 提现流水；<b>2</b> 方向：加款或扣款；<b>3</b> 金额；<b>4</b> 原因，务必写清。</figcaption></figure><h3>提现从提交到到账</h3>
+<div class="chain"><span>玩家提交</span><i>→</i><span>规则校验</span><i>→</i><span>小额免审自动出 / 大额人工审核</span><i>→</i><span>分配出款通道</span><i>→</i><span>三方打款回调</span><i>→</i><span>已确认 / 已拒绝 / 失败</span></div>
+<ul>
+<li><b>提交时会被拦的情况</b>：打码量没打满；未验证邮箱或手机（「取款需要身份验证」开启时）；已有一笔进行中的提现（「同时取款订单数」默认 1）；首次提现要先过短信验证；出款信息已被其他账号绑定。</li>
+<li><b>免审</b>：链上提现单笔不超过「单笔免审出款上限」且通过风控的自动出款，超过的进人工审核。</li>
+<li><b>有待审提现</b>时系统会持续告警，请及时处理。</li>
+<li><b>数字货币出款</b>从 egpay 备付金里出，推广前在 egpay 商户台补仓；备付金不足会出款失败。</li>
+</ul>
+</div></section>
+
+<section class="band" id="m5"><div class="wrap">
+<h2>五、运营配置</h2>
+<p class="sub">活动、前台展示、榜单赛、广告投放和全站开关都在这里。</p>
+<h3>活动</h3>
+<table class="stack"><thead><tr><th>页面</th><th>能做什么</th><th>怎么用 / 要点</th></tr></thead><tbody>
+<tr><td>活动列表</td><td>建活动、开关活动</td><td>「新建活动」分两页：<b>文案与图片</b>（客户端名称、标题、活动文案、规则，多语言分别填）；<b>活动配置</b>（类型、档位、时间、最低 VIP、需登录展示、排序、账号去重、参与品牌、派发方式、流水倍数与基数、领取有效天数、创建后开启）。「新建展示类活动」只做展示入口（如 VIP 展示、代理展示）。列表里可编辑、开启 / 关闭、看订单、删除。</td></tr>
+<tr><td>活动订单</td><td>查每一笔活动奖励发给了谁</td><td>按活动、会员、类型、状态、VIP 查。显示档位、奖励金额、流水倍数与基数、触发单号、过期 / 到账时间。待领取的订单可「强制通过」或「强制拒绝」。可导出。</td></tr>
+<tr><td>转盘轮次台账</td><td>查免费转盘、充值转盘每一轮进度</td><td>按会员 ID 或状态查，看目标金额、当前金额、邀请数、命中扇区、可提现和最近提现单。</td></tr>
+</tbody></table>
+<figure><img src="img/06_活动列表.jpg" alt="活动列表" loading="lazy"><figcaption>活动列表：<b>1</b> 新建活动；<b>2</b> 新建展示类活动；<b>3</b> 改完点刷新C端缓存；<b>4</b> 每个活动的「订单」直达该活动的发奖记录。</figcaption></figure><figure><img src="img/07_新建活动_文案.jpg" alt="新建活动第一页「文案与图片」" loading="lazy"><figcaption>新建活动第一页「文案与图片」：<b>1</b> 当前页；<b>2</b> 第二页活动配置；<b>3</b> 每种语言分别填；<b>4</b> 客户端名称；<b>5</b> 活动标题。</figcaption></figure><figure><img src="img/08_新建活动_配置1.jpg" alt="新建活动第二页「活动配置」上半" loading="lazy"><figcaption>新建活动第二页「活动配置」上半：<b>1</b> 活动类型；<b>2</b> 档位（门槛、赠送比例、奖励上限）；<b>3</b> 活动时间，空表示不限；<b>4</b> 最低 VIP；<b>5</b> 账号去重。</figcaption></figure><figure><img src="img/09_新建活动_配置2.jpg" alt="「活动配置」下半" loading="lazy"><figcaption>「活动配置」下半：<b>1</b> 参与品牌；<b>2</b> 派发方式；<b>3</b> 流水倍数；<b>4</b> 流水基数；<b>5</b> 领取有效天数；<b>6</b> 创建后开启，建议先关，测完再开。</figcaption></figure><p><b>可建的活动类型</b>：连续存款奖励、连续存款奖励 02、注册奖励、绑定邮箱奖励、绑定手机号奖励、亏损救援、每日返水、每日登录、VIP等级签到、每月彩金、免费转盘、充值转盘、下载APP奖励、VIP展示、代理展示。</p>
+<table class="stack"><thead><tr><th>关键字段</th><th>含义</th></tr></thead><tbody>
+<tr><td>派发方式</td><td>自动派发：达成即到账；手动领取：玩家要点领取，过了领取有效天数作废</td></tr>
+<tr><td>流水基数</td><td>赠送金额：打码量 = 奖励 × 倍数；本金+赠送：打码量 = (触发充值 + 奖励) × 倍数。改基数只影响之后的新订单</td></tr>
+<tr><td>账号去重</td><td>勾「同 IP / 同设备只能参加一次」防多账号薅羊毛，两个都勾任一命中即拦</td></tr>
+<tr><td>需登录展示</td><td>开启后未登录访客看不到该活动，只影响展示</td></tr>
+<tr><td>最低 VIP</td><td>0 表示所有人</td></tr>
+</tbody></table>
+<div class="note">连续存款奖励的两个版本同一时间只能开一条。首充阶梯奖励走不走活动引擎由数据字典的「首充阶梯走活动引擎」决定。</div>
+
+<h3>前台展示</h3>
+<table class="stack"><thead><tr><th>页面</th><th>能做什么</th><th>怎么用 / 要点</th></tr></thead><tbody>
+<tr><td>全站动态管理</td><td>首页滚动的中奖动态</td><td>系统自动生成，也可「新增造势动态」：展示昵称、金额、时间、国旗、头像。</td></tr>
+<tr><td>广告图管理</td><td>首页轮播、大厅轮播、活动页轮播、首页弹窗</td><td>每张图配 PC 图和 H5 图、前端标题 / 副标题 / 按钮文案、受众、跳转规则（指定路由 / 跳转活动 / 打开弹窗）、排序。「位置配置」调轮播间隔、弹窗次数等。某位置一张都没配时前台显示默认图，配了一张就整组替换。</td></tr>
+<tr><td>站点语言</td><td>本站开放哪些语言、默认语言</td><td>「从总控同步授权」拉取可用语言，勾「本站开放」，「设为默认」，再保存。</td></tr>
+<tr><td>在线客服</td><td>前台客服入口接哪家</td><td>选客服类型，填对话地址和渠道 Key 后保存。</td></tr>
+</tbody></table>
+
+<h3>榜单赛</h3>
+<table class="stack"><thead><tr><th>页面</th><th>能做什么</th><th>怎么用 / 要点</th></tr></thead><tbody>
+<tr><td>榜单赛列表</td><td>配置每日投注排行、每周积分赛</td><td>后台 / 客户端名称、排名周期、奖池来源和比例、结算时间、状态。</td></tr>
+<tr><td>榜单赛记录</td><td>每一期的奖池和发奖情况</td><td>看奖池继承、新增、发出、待领取、已领取、过期和滚入下一期金额。点「明细」看名次；结算异常时可「补结算」。</td></tr>
+</tbody></table>
+
+<h3>广告投放</h3>
+<table class="stack"><thead><tr><th>页面</th><th>能做什么</th><th>怎么用 / 要点</th></tr></thead><tbody>
+<tr><td>渠道管理</td><td>一个投手账户（像素）建一条渠道，出推广链接</td><td>「新增渠道」填名称、地区、埋点类型（Facebook / TikTok / bigo / 常规推广）、落地页、渠道域名（投放域名）、像素 ID、AccessToken、测试事件码、状态。列表里「复制」推广链接给投手。回传模式显示「测试事件」或「正式流量」，上线前清空测试事件码。「一键测试」检查回传连通。</td></tr>
+<tr><td>渠道回传记录</td><td>看归因和回传是否成功</td><td><b>会员归因</b>：每个注册会员归到哪个渠道、点击标识、首充是否已回传。<b>回传流水</b>：注册 / 首充 / 充值事件发给广告平台的结果，失败看三方原始响应。</td></tr>
+<tr><td>落地页配置</td><td>管理落地页样式和素材</td><td>两种样式：品宣落地页、商店落地页（仿应用商店下载页）。配 App 名称和图片，可预览、设为默认；渠道里选「跟随默认」就用默认落地页。</td></tr>
+</tbody></table>
+
+<figure><img src="img/03_渠道管理.jpg" alt="渠道管理" loading="lazy"><figcaption>渠道管理：<b>1</b> 新增渠道；<b>2</b> 一键测试回传；<b>3</b> 回传模式（测试事件 / 正式流量），顶部黄条会提示哪些渠道还在测试模式；<b>4</b> 推广链接；<b>5</b> 复制链接发给投手；<b>6</b> 编辑渠道（换投放域名在这里改）。</figcaption></figure><figure><img src="img/04_新增渠道.jpg" alt="新增渠道弹窗" loading="lazy"><figcaption>新增渠道弹窗：<b>1</b> 埋点类型（Facebook / TikTok / bigo / 常规推广）；<b>2</b> 渠道域名，只填域名不带路径；<b>3</b> 像素 ID；<b>4</b> 测试事件码，联调时填，上线前清空。</figcaption></figure><figure><img src="img/05_渠道回传记录.jpg" alt="渠道回传记录" loading="lazy"><figcaption>渠道回传记录：<b>1</b> 会员归因页签；<b>2</b> 回传流水页签；<b>3</b> 按投放渠道筛；<b>4</b> 首充是否已回传。</figcaption></figure>
+<h3>数据字典（全站开关和参数）</h3>
+<p>改完立即生效，不用发版。常用项：</p><figure><img src="img/13_数据字典.jpg" alt="数据字典" loading="lazy"><figcaption>数据字典：<b>1</b> 按开关 / 数值筛；<b>2</b> 当前值；<b>3</b> 每项都有说明；<b>4</b> 编辑后立即生效。</figcaption></figure>
+<table class="stack"><thead><tr><th>配置</th><th>作用</th></tr></thead><tbody>
+<tr><td>手机号/邮箱开启验证</td><td>注册、绑定手机或邮箱要验证码</td></tr>
+<tr><td>游客注册</td><td>首页是否显示游客注册入口</td></tr>
+<tr><td>Facebook 快捷登录</td><td>注册 / 登录弹窗是否显示 Facebook 按钮</td></tr>
+<tr><td>单IP/设备号注册上限</td><td>同一 IP 或设备 24 小时内最多注册几个号，0 不限</td></tr>
+<tr><td>充值打码倍数</td><td>充值后要打的流水 = 充值金额 × 倍数</td></tr>
+<tr><td>VIP / 代理 / 榜单赛奖励打码倍数</td><td>这几类奖励入账后要打的流水倍数</td></tr>
+<tr><td>最低取款金额</td><td>单笔最低提现，和通道下限取较高者</td></tr>
+<tr><td>同时取款订单数</td><td>一个会员同时最多几笔进行中的提现</td></tr>
+<tr><td>取款需要身份验证</td><td>邮箱或手机至少验证一个才能提现</td></tr>
+<tr><td>首次提现短信验证</td><td>首次提现先过短信验证</td></tr>
+<tr><td>出款信息绑定上限</td><td>同一收款账户最多绑几个会员</td></tr>
+<tr><td>首次取款隐藏虚拟币</td><td>没成功提过现的人看不到虚拟币提现</td></tr>
+<tr><td>单笔免审出款上限</td><td>链上提现不超过该值自动出款，0 表示全部人工审</td></tr>
+<tr><td>虚拟币可提款倍数</td><td>虚拟币可提金额 = 该币累计充值 × 倍数，0 不限</td></tr>
+<tr><td>纯法币禁提虚拟币</td><td>没有链上充值的会员不能提虚拟币</td></tr>
+<tr><td>法币充值订单超时 / 日未付拉单上限</td><td>待支付订单存活时间；同一 UID / IP 每天最多拉几笔未付订单</td></tr>
+<tr><td>首充阶梯走活动引擎</td><td>首充阶梯奖励按后台建的活动发放</td></tr>
+</tbody></table>
+<p class="sub">标「已退役」的配置已无效果，不用改。</p>
+</div></section>
+
+<section class="band" id="m6"><div class="wrap">
+<h2>六、代理中心</h2>
+<p class="sub">玩家邀请玩家：按下级的存款和投注拿佣金。</p>
+<table class="stack"><thead><tr><th>页面</th><th>能做什么</th><th>怎么用 / 要点</th></tr></thead><tbody>
+<tr><td>代理列表</td><td>查每个代理的团队和收益</td><td>按会员 ID、代理等级、状态查。看代理经验值、直属下级、有效下级、团队人数、存款佣金、投注佣金、累计收益、邀请奖励累计、待领取金额。</td></tr>
+<tr><td>代理佣金记录</td><td>每一笔佣金明细</td><td>按创建人、领取人、佣金类型、状态、时间查。显示下级层级、业务金额、佣金金额、状态（未领取 / 已领取）。</td></tr>
+<tr><td>代理等级配置</td><td>各级代理的升级条件和返佣比例</td><td>每级配升级所需打码量、直属存款佣金比例。改完刷新C端缓存。</td></tr>
+<tr><td>邀请奖励配置</td><td>每邀请一个有效下级奖励多少</td><td>启用后配：每个有效下级奖励、有效下级条件（累计充值、累计有效投注）、统计哪些游戏、排除同 IP / 同设备注册的下级、领取流水倍数。关闭后不再产生新奖励，已生成未领取的仍可领。</td></tr>
+</tbody></table>
+</div></section>
+
+<section class="band" id="m7"><div class="wrap">
+<h2>七、业务报表</h2>
+<p class="sub">每天看经营结果。</p>
+<table class="stack"><thead><tr><th>报表</th><th>看什么</th><th>要点</th></tr></thead><tbody>
+<tr><td>平台运营报表</td><td>全站每天的新增、首存、存取款、投注、成本、利润</td><td>列：新增玩家、活跃玩家、新增首存、存款 / 取款人数笔数金额、资金净流入、投注额、已结算派彩、红利成本、代理佣金、场馆费用、支付渠道费用、经营成本合计、平台经营利润。当天标「实时·未封账」。</td></tr>
+<tr><td>活动红利报表</td><td>赠金花在哪</td><td>按红利类型分：VIP 存款赠送、VIP 晋级奖励、榜单赛、各活动、返水等，按天合计。</td></tr>
+<tr><td>推广渠道报表</td><td>投手效果；<b>投放域名效果</b></td><td>顶部「统计口径」可选<b>渠道</b>或<b>域名</b>：选域名就按投放域名统计。列：直推登录、访问、注册人数和注册率、首存人数和金额、注册充值比、次日留存、裂变、充值、提现、投注、有效投注、充提差额。「无渠道 / 无域名」行是自然流量。</td></tr>
+<tr><td>留存报表_bet</td><td>按<b>注册日期</b>分批看后续表现（可用来看 LTV）</td><td>按推广渠道、注册日期筛，显示注册人数、存款金额、存款订单数、提现人数和金额、存提差、复存率，15 日观察窗，可「明细」展开。<b>存提差 ÷ 注册人数</b> 就是这批用户 15 天内的人均价值。</td></tr>
+<tr><td>游戏厂商报表</td><td>各厂商投注、派彩、输赢、返奖率</td><td>有效投注 = 投注 − 退款；结算时间取游戏平台回调到达时间。</td></tr>
+</tbody></table>
+<figure><img src="img/01_推广渠道报表.jpg" alt="推广渠道报表" loading="lazy"><figcaption>推广渠道报表：<b>1</b> 统计口径，可选「渠道」或「域名」；<b>2</b> 统计日期；<b>3</b>「无渠道」行是不带推广链接进来的自然流量。</figcaption></figure><figure><img src="img/02_留存报表.jpg" alt="留存报表" loading="lazy"><figcaption>留存报表：<b>1</b> 按推广渠道筛；<b>2</b> 每行是一个日期批次；<b>3</b> 注册人数；<b>4</b> 存提差；<b>5</b> 点明细看逐日数据。存提差 ÷ 注册人数 = 这批用户的人均价值。截图是测试站新版本，日期叫「首存业务日」，正式站叫「注册日期」。</figcaption></figure></div></section>
+
+<section class="band" id="m8"><div class="wrap">
+<h2>八、系统管理</h2>
+<table class="stack"><thead><tr><th>页面</th><th>能做什么</th></tr></thead><tbody>
+<tr><td>后台人员操作日志</td><td>查谁在什么时间改了什么，出问题时追溯</td></tr>
+<tr><td>管理员</td><td>添加后台人员：填邮箱、名称、钱包地址，选角色。角色选<b>投手</b>时必须「绑定渠道」（可多选），投手登录后只看得到绑定渠道的数据。列表里可编辑、绑定钱包。</td></tr><tr><td>系统角色</td><td>内置角色：超级管理员、客服、风控、财务、运营、投手。每个角色勾选能看的菜单，部分菜单细到操作权限，如审核出款、渠道写操作、人工调账分余额 / 彩金 / 提现流水、推广渠道报表只读。</td></tr><tr><td>菜单管理</td><td>维护后台菜单本身，一般不动。</td></tr>
+</tbody></table>
+<p class="sub">管理员、系统角色、菜单管理只有超管账号看得到。</p><figure><img src="img/15_创建投手账号.jpg" alt="系统管理 › 管理员 › 创建管理员" loading="lazy"><figcaption>系统管理 › 管理员 › 创建管理员：<b>1</b> 填投手的钱包地址；<b>2</b> 角色选「投手」；<b>3</b> 绑定渠道，必填、可多选。投手登录后只看到绑定渠道的数据。</figcaption></figure><figure><img src="img/14_系统角色.jpg" alt="系统角色" loading="lazy"><figcaption>系统角色：<b>1</b> 角色名称；<b>2</b> 权限字符；<b>3</b> 菜单权限，可细到按钮（如审核出款、渠道写操作、人工调账分余额 / 彩金 / 提现流水）。图中勾选状态是测试站数据，不代表推荐配置。</figcaption></figure>
+</div></section>
+
+<section class="band" id="flow"><div class="wrap">
+<h2>九、常见操作流程</h2>
+<h3>上一个新活动</h3>
+<ol><li>运营配置 › 活动列表 › 新建活动，先填各语言文案和图片，再填活动配置（类型、档位、时间、派发方式、流水倍数、去重）。</li><li>「创建后开启」先关，保存后在测试账号上走一遍。</li><li>没问题再开启，点「刷新C端缓存」；需要曝光就到广告图管理配一张跳转该活动的轮播或弹窗。</li><li>上线后在活动订单和活动红利报表看发放和成本。</li></ol>
+<h3>给投手开渠道</h3>
+<ol><li>运营配置 › 渠道管理 › 新增渠道，填像素、Token、渠道域名、落地页，先填测试事件码。</li><li>投手测完事件后清空测试事件码，回传模式变成「正式流量」。</li><li>复制推广链接给投手；每天在推广渠道报表按渠道或按域名看数据，回传失败看渠道回传记录。</li><li>要让投手自己看数据：系统管理 › 管理员 › 创建管理员，角色选「投手」，绑定他的渠道。</li></ol>
+<h3>开一个新支付通道</h3>
+<ol><li>支付方式管理确认该方式已开通充值 / 提现。</li><li>支付商配置填商户号和密钥并开通。</li><li>充值通道配置（或出款通道配置）新增通道，配上下限、费率、快捷金额、每日上限、最低 VIP，开启。</li><li>充提限制设置给该支付商设每日额度。用小额真实充值试一笔，到三方存款订单确认到账。</li></ol>
+<h3>处理一笔提现</h3>
+<ol><li>财务订单管理 › 三方出款订单，筛「待审核」。</li><li>点详情看会员资料、风控标签；必要时去会员列表看充提、去打码量管理看流水。</li><li>没问题分配出款通道并确认；有问题拒绝，写明原因，拒绝后到账变记录确认会员余额已退回。</li></ol>
+</div></section>
+
+<section class="band" id="faq"><div class="wrap">
+<h2>十、玩家问题怎么查</h2>
+<table class="stack"><thead><tr><th>问题</th><th>先查哪里</th><th>后台查不到原因时</th></tr></thead><tbody>
+<tr><td>充值了没到账</td><td>三方存款订单按订单号或会员 ID 查状态</td><td>把订单号发给技术支持，按支付日志查支付商回调到了哪一步</td></tr>
+<tr><td>提现提不了</td><td>打码量管理看剩余打码；会员是否验证了邮箱或手机；是否已有进行中的提现</td><td>技术支持可按会员查提现被哪条规则拦截</td></tr>
+<tr><td>提现一直没到</td><td>三方出款订单看状态和失败原因；数字货币看 egpay 备付金</td><td>发订单号给技术支持查出款回调</td></tr>
+<tr><td>活动奖励没拿到</td><td>活动订单按会员查；看活动是否开启、是否命中账号去重、VIP 是否达标</td><td>技术支持可查是否被风控拦截或名额用完</td></tr>
+<tr><td>余额不对</td><td>账变记录逐笔看</td><td>—</td></tr>
+<tr><td>游戏结果有疑问</td><td>投注记录按对局号查</td><td>技术支持可向游戏平台核对注单</td></tr>
+<tr><td>收不到验证码</td><td>短信记录看发送结果和错误码；看短信服务商余额</td><td>—</td></tr>
+<tr><td>渠道没数据</td><td>渠道是否启用、推广链接里有没有 <code>ch=</code>、渠道回传记录</td><td>—</td></tr>
+</tbody></table>
+</div></section>
+</main>
+<footer class="band"><div class="wrap">v1.1 · 2026-12-05 · 截图取自测试站，币种和数据以本站为准 · 依据：后台 47 个页面只读走查、后台接口清单、正式日志事件核对。</div></footer>
+</body>
+</html>
