@@ -405,7 +405,7 @@ a.lk{color:var(--pri);cursor:pointer;text-decoration:none;margin:0 4px}a.lk.r{co
 <tr><td>同注册IP多账号</td><td>同一注册 IP 下账号数 ≥ N</td><td>有，阈值写死</td></tr>
 <tr><td rowspan="3">网络环境</td><td>使用VPN访问</td><td>沿用现网</td><td>有</td></tr>
 <tr><td>本机环境不匹配</td><td>沿用现网</td><td>有</td></tr>
-<tr><td>非本站国家IP</td><td>登录 IP 国家 ≠ 站点国家；标签名按站点显示，如「非菲律宾IP」</td><td>新增</td></tr>
+<tr><td>非本站地区IP</td><td>登录 IP 所在地区不在「允许地区」内；允许地区在本监控项里多选配置（全部国家 / 地区），一个都不选时不判定、不打标签；上线时为空</td><td>新增</td></tr>
 <tr><td>资金行为</td><td>连续存款未打码</td><td>沿用现网</td><td>有</td></tr>
 <tr><td rowspan="2">游戏结果</td><td>大额中奖</td><td>单局派奖金额（不含本金）&gt; 金额</td><td>新增</td></tr>
 <tr><td>会员获利比</td><td>当日游戏盈亏 ÷ 当日有效投注 × 100% ≥ 比例，并且当日有效投注 &gt; 金额</td><td>新增</td></tr></table>
@@ -497,14 +497,15 @@ a.lk{color:var(--pri);cursor:pointer;text-decoration:none;margin:0 4px}a.lk.r{co
 <tr><td>17</td><td>超过单日提款次数或金额上限</td><td>不能创单，有提示</td></tr>
 <tr><td>18</td><td>被禁止游戏 / 禁止领取奖励 / 冻结资金 / 冻结账号的会员</td><td>前台对应操作被拦并有提示；其他操作正常</td></tr>
 <tr><td>19</td><td>会员详情</td><td>会员列表「限制状态」列、会员详情页面、会员 ID 弹窗的「限制状态」都显示生效中的限制；任一处解除后三处都消失。新增页面里的会员 ID 都能点开弹窗</td></tr>
-<tr><td>20</td><td>提款风控报表</td><td>各列数字与出款订单按日统计一致</td></tr></table>
+<tr><td>20</td><td>提款风控报表</td><td>各列数字与出款订单按日统计一致</td></tr>
+<tr><td>21</td><td>「非本站地区IP」允许地区只勾一个地区，会员用其他地区的 IP 登录</td><td>会员被打上「非本站地区IP」；允许地区一个都不勾时，任何地区登录都不打标签</td></tr></table>
 <h2>2. 需求完整性</h2>
 <table><tr><th>项</th><th>结论</th></tr>
 <tr><td>权限</td><td>标签管理和风控管理下 3 个页面各有查看、编辑权限点；处置记录的「确认执行 / 忽略 / 解除」单独一个权限点；提款风控报表有查看权限点。超级管理员默认全有</td></tr>
 <tr><td>操作留痕</td><td>监控项配置、提现审核规则、黑名单、解除、确认执行都写后台人员操作日志；敏感操作沿用钱包签名</td></tr>
 <tr><td>上线与在途</td><td>上线时：现有标签按第 2 节归类；所有监控项处理方式为「只打标签」；审核检查项全部不启用；数据字典 2 个新项为 0。除链上小额自动出款外，上线当下行为与现网一致，由运营逐项开启。链上小额自动出款的「没有风险标签、没有限制状态」两关上线即生效：带风险标签的会员提链上小额转人工审核。已有的待风控订单不受影响</td></tr>
 <tr><td>现网待风控规则</td><td>现网已有的进入「待风控」的规则保留，不删；审核详情里把它的原因也显示出来</td></tr>
-<tr><td>IP 查询失败</td><td>IP 归属查询失败时不打「使用VPN访问」「非本站国家IP」标签，记录失败；会员下次登录时重新查询</td></tr>
+<tr><td>IP 查询失败</td><td>IP 归属查询失败时不打「使用VPN访问」「非本站地区IP」标签，记录失败；会员下次登录时重新查询</td></tr>
 <tr><td>最后标记时间</td><td>标签定义列表的「最后标记时间」显示该标签最近一次打到会员身上的时间，不能为空</td></tr>
 <tr><td>打码清零记录</td><td>「低余额清零」发生时留一条记录（会员、时间、清掉的打码量），供审核检查项「打码清零后提款」使用</td></tr>
 <tr><td>奖励汇总</td><td>「奖励占比高」按会员账变流水汇总；算不出来时该检查项判「未通过」，证据写「无法核对」</td></tr>
@@ -533,7 +534,7 @@ A('同设备多账号','关联账号','danger','同一设备号聚集多个账�
 A('同注册IP多账号','关联账号','danger','同一注册IP聚集多个账号 自动扫描打标',[['同一注册 IP 下账号数 ≥',5,'个']],1,65),
 A('使用VPN访问','网络环境','danger','登录IP命中 VPN/公共代理/Tor/住宅代理 自动扫描打标；纯机房 Hosting 不打',[],0,4),
 A('本机环境不匹配','网络环境','warn','登录IP国家与浏览器语言 客户端语言 时区不一致 自动扫描打标',[],0,31),
-A('非菲律宾IP','网络环境','warn','登录IP国家不是本站国家 自动扫描打标',[],0,0,1),
+Object.assign(A('非本站地区IP','网络环境','warn','登录IP所在地区不在允许地区内 自动扫描打标',[],0,0,1),{regions:['菲律宾']}),
 A('连续存款未打码','资金行为','warn','连续两笔存款之间没有有效真钱投注 自动扫描打标',[],0,22),
 A('大额中奖','游戏结果','warn','单局派奖金额（不含本金）超过阈值 实时打标',[['单局派奖金额（不含本金）>',10000,'']],0,0,1),
 A('会员获利比','游戏结果','warn','当日获利比和有效投注同时超过阈值 自动扫描打标',[['当日游戏盈亏 ÷ 当日有效投注 ≥',20,'%，并且当日有效投注 >'],['',10000,'']],0,0,1),
@@ -544,7 +545,8 @@ A('会员获利比','游戏结果','warn','当日获利比和有效投注同时�
 Object.assign(tags[1],{act:'禁止领取奖励'});Object.assign(tags[0],{act:'提款转人工审核',exec:'人工确认'});Object.assign(tags[6],{act:'提款转人工审核',relMode:'到期',hours:24});
 const stag=t=>`<span class="stag c-${t.color}">${esc(t.name)}</span>`;
 const pager=n=>`共 ${n} 条<span class="bx">20条/页 ⌄</span><span class="bx nb">‹</span><span class="bx on">1</span><span class="bx nb">›</span>前往<span class="bx" style="min-width:46px">1</span>页`;
-const condText=t=>!t.cond?'—':(t.cond.length?t.cond.map(c=>`${c[0]} ${c[1]} ${c[2]}`).join(' ').replace(/\s+/g,' ').trim():'沿用系统判定');
+const REGIONS=['菲律宾','美国','孟加拉','巴西','印度','越南','泰国','印度尼西亚','马来西亚','新加坡'];
+const condText=t=>!t.cond?'—':t.regions?(t.regions.length?'登录 IP 所在地区不在允许地区内；允许地区：'+t.regions.join('、'):'未设置允许地区，不判定'):(t.cond.length?t.cond.map(c=>`${c[0]} ${c[1]} ${c[2]}`).join(' ').replace(/\s+/g,' ').trim():'沿用系统判定');
 function renderTags(){const c=$('fCat').value,ty=$('fType').value;const list=tags.filter(t=>(!c||t.cat===c)&&(!ty||t.type===ty));
  $('tbTags').innerHTML=list.map((t,i)=>{const a=t.type==='自动标记';
  return `<tr><td>${i+1}</td><td>${stag(t)}${t.isNew?'<span class="tip g" title="原：无。&#10;现：本期新增的监控项。">新</span>':''}</td><td class="new"><span class="stag ${t.cat==='风险标签'?'c-danger':'c-pri'}">${t.cat}</span></td><td><span class="stag sq ${a?'o-info':'o-ok'}">${t.type}</span></td>
@@ -562,7 +564,7 @@ function openTag(i){ed=i==null?null:tags[i];const t=ed||{name:'',cat:'风险标�
  document.querySelectorAll('[name=tgCat]').forEach(r=>{r.checked=r.value===t.cat;r.disabled=a});
  $('autoBox').style.display=a?'':'none';$('rowNote').style.display=a?'':'none';$('tgOnHint').textContent=a?'停用后扫描任务不再打这个标签、不再执行处理方式，存量标签仍展示':'停用后不可再手工打标，存量标签仍展示';
  $('tgErr').style.display=$('tgErr2').style.display='none';
- if(a){$('tgCond').innerHTML=t.cond.length?t.cond.map((c,k)=>`${c[0]} <input class="inp2" data-k="${k}" value="${c[1]}"> ${c[2]}`).join(' '):'<span style="color:#909399">沿用系统判定，没有可调参数</span>';
+ if(a){$('tgCond').innerHTML=t.regions?`<div style="width:100%"><div style="margin-bottom:6px">登录 IP 所在地区不在下面勾选的允许地区内，就打标签</div><div style="display:flex;flex-wrap:wrap;gap:6px 16px">${REGIONS.map(r=>`<label style="font-weight:400"><input type="checkbox" class="rg" value="${r}" ${t.regions.includes(r)?'checked':''}> ${r}</label>`).join('')}</div><div class="hint">允许地区可多选，选项为全部国家 / 地区（此处只列示例）。一个都不选时本监控项不判定、不打标签。上线时为空，本页勾选是演示。</div></div>`:t.cond.length?t.cond.map((c,k)=>`${c[0]} <input class="inp2" data-k="${k}" value="${c[1]}"> ${c[2]}`).join(' '):'<span style="color:#909399">沿用系统判定，没有可调参数</span>';
   $('rowScope').style.display=t.rel?'':'none';$('tgScope').value=t.scope;$('tgAct').innerHTML=ACTS.map(x=>`<option>${x}</option>`).join('');$('tgAct').value=t.act;
   $('tgActTag').innerHTML=tags.filter(x=>x.type==='人工标记').map(x=>`<option>${x.name}</option>`).join('');
   document.querySelectorAll('[name=tgExec]').forEach(r=>r.checked=r.value===t.exec);document.querySelectorAll('[name=tgRel]').forEach(r=>r.checked=r.value===t.relMode);$('tgHours').value=t.hours;syncAct()}
@@ -575,11 +577,11 @@ $('btnAddTag').onclick=()=>openTag(null);
 $('tbTags').onclick=e=>{const a=e.target.closest('[data-edit]');if(a)openTag(+a.dataset.edit)};
 $('tgSave').onclick=()=>{const name=$('tgName').value.trim();if(!name){toast('请输入标签名称');return}
  const t=ed||{type:'人工标记',cnt:0};t.name=name;t.color=$('tgColor').value;t.desc=$('tgDesc').value;t.on=$('tgOn').checked;t.cat=document.querySelector('[name=tgCat]:checked').value;
- if(t.type==='自动标记'){let ok=true;const vals=[...$('tgCond').querySelectorAll('input')].map(i=>{if(!/^\d+(\.\d{1,2})?$/.test(i.value.trim())||Number(i.value)<=0)ok=false;return Number(i.value)});
+ if(t.type==='自动标记'){let ok=true;const vals=[...$('tgCond').querySelectorAll('input.inp2')].map(i=>{if(!/^\d+(\.\d{1,2})?$/.test(i.value.trim())||Number(i.value)<=0)ok=false;return Number(i.value)});
   if(!ok){$('tgErr').style.display='block';return}
   const rel=document.querySelector('[name=tgRel]:checked').value,h=$('tgHours').value.trim();
   if(rel==='到期'&&$('rowRel').style.display!=='none'&&!(/^\d+$/.test(h)&&+h>=1&&+h<=8760)){$('tgErr2').style.display='block';return}
-  vals.forEach((v,k)=>t.cond[k][1]=v);t.scope=$('tgScope').value;t.act=$('tgAct').value;t.exec=document.querySelector('[name=tgExec]:checked').value;t.relMode=rel;if(rel==='到期')t.hours=+h}
+  vals.forEach((v,k)=>t.cond[k][1]=v);if(t.regions)t.regions=[...$('tgCond').querySelectorAll('input.rg:checked')].map(i=>i.value);t.scope=$('tgScope').value;t.act=$('tgAct').value;t.exec=document.querySelector('[name=tgExec]:checked').value;t.relMode=rel;if(rel==='到期')t.hours=+h}
  if(!ed)tags.push(t);$('mTag').classList.remove('on');renderTags();toast('保存成功')};
 // 黑名单
 const BL_ACTS=['禁止登录','禁止存款','禁止游戏','禁止领取奖励','提款转人工审核'];
