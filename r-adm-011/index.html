@@ -414,13 +414,23 @@ a.lk{color:var(--pri);cursor:pointer;text-decoration:none;margin:0 4px}a.lk.r{co
 <table><tr><th>处理方式</th><th>会员状态</th><th>前台表现</th></tr>
 <tr><td>只打标签</td><td>只带标签，不加任何限制</td><td>无</td></tr>
 <tr><td>加标签</td><td>加上指定的标签</td><td>无</td></tr>
-<tr><td>冻结账号</td><td>禁止登录，并踢下线（同现网封禁）</td><td>登录失败提示</td></tr>
+<tr><td>冻结账号</td><td>禁止登录，并踢下线（同现网封禁）。冻结生效时服务端立即让会话失效；会员停留在页面时，下一次请求校验会话失败即退出到登录页，不要求停留时立即弹出</td><td>登录失败提示</td></tr>
 <tr><td>冻结资金</td><td>可以登录；不能进游戏、不能提款</td><td>进游戏、提现时提示</td></tr>
 <tr><td>加入黑名单</td><td>把会员的对应维度写入黑名单，按所选限制行为生效</td><td>按限制行为</td></tr>
-<tr><td>禁止游戏</td><td>全部游戏不能进入</td><td>点游戏时提示</td></tr>
-<tr><td>禁止领取奖励</td><td>活动、VIP、邀请、转盘、榜单赛、返水都不能领；已领取的不回收</td><td>领取时提示</td></tr>
+<tr><td>禁止游戏</td><td>全部游戏不能进入，登录状态下的试玩也不能进；未登录的试玩不受影响</td><td>点游戏时提示</td></tr>
+<tr><td>禁止领取奖励</td><td>活动、VIP、邀请、转盘、榜单赛、返水都不能领；已领取的不回收。免费转盘、充值转盘都算，在点击抽奖时拦截，不扣抽奖次数、不出结果</td><td>领取时提示</td></tr>
 <tr><td>提款转人工审核</td><td>提现订单进入「待风控」，由人工审核</td><td>提现照常提交</td></tr></table>
-<p>前台提示文案按站点语言另行提供。</p>
+<h3>前台提示</h3>
+<p>被限制时，接口只返回错误码，每种场景一个错误码；前台按错误码显示语言包里的固定文案，接口不返回文案。提示里不出现标签名、监控项名、命中原因。下表是英文文案，其他语言按站点语言包翻译。</p>
+<table><tr><th>场景</th><th>触发时机</th><th>前台文案</th><th>中文意思</th></tr>
+<tr><td>禁止游戏</td><td>点游戏时</td><td>Games are temporarily unavailable for your account. Please contact customer support.</td><td>您的账号暂时无法进入游戏，请联系客服</td></tr>
+<tr><td>禁止领取奖励</td><td>领取奖励时</td><td>This reward can't be claimed right now. Please contact customer support.</td><td>暂时无法领取该奖励，请联系客服</td></tr>
+<tr><td>冻结资金</td><td>进游戏、提现时</td><td>Your account is under review. Games and withdrawals are temporarily unavailable. Please contact customer support.</td><td>您的账号正在审核中，暂时无法游戏和提现，请联系客服</td></tr>
+<tr><td>超过单日提款次数上限</td><td>提交提现时</td><td>You've reached today's withdrawal limit. Please try again tomorrow.</td><td>今日提款次数已达上限，请明天再试</td></tr>
+<tr><td>超过单日提款金额上限</td><td>提交提现时</td><td>Today's withdrawal limit is {limit}. You can withdraw up to {remaining} more today.</td><td>今日提款上限为 {limit}，今日还可提 {remaining}</td></tr>
+<tr><td>冻结账号</td><td>登录时</td><td>沿用现网封禁的登录提示</td><td>不新增</td></tr>
+</table>
+<p>金额超限时接口随错误码返回当日上限和今日剩余可提金额，前台填进文案，币种跟站点；次数超限不显示数字。</p>
 
 <h2>4. 黑名单</h2>
 <table><tr><th>项</th><th>规则</th></tr>
@@ -494,11 +504,13 @@ a.lk{color:var(--pri);cursor:pointer;text-decoration:none;margin:0 4px}a.lk.r{co
 <tr><td>14</td><td>拒绝出款不选原因</td><td>不能提交；选「其他」不填备注也不能提交</td></tr>
 <tr><td>15</td><td>拒绝时勾选打标签、加入黑名单</td><td>会员带上标签；黑名单多一条，来源「出款审核」；金额退回余额</td></tr>
 <tr><td>16</td><td>带风险标签的会员提链上小额（不超过免审上限）</td><td>不自动出款，转人工审核</td></tr>
-<tr><td>17</td><td>超过单日提款次数或金额上限</td><td>不能创单，有提示</td></tr>
-<tr><td>18</td><td>被禁止游戏 / 禁止领取奖励 / 冻结资金 / 冻结账号的会员</td><td>前台对应操作被拦并有提示；其他操作正常</td></tr>
+<tr><td>17</td><td>超过单日提款次数或金额上限</td><td>不能创单，提示文案与「前台提示」表一致</td></tr>
+<tr><td>18</td><td>被禁止游戏 / 禁止领取奖励 / 冻结资金 / 冻结账号的会员</td><td>前台对应操作被拦，提示文案与「前台提示」表一致，不出现标签名和命中原因；其他操作正常</td></tr>
 <tr><td>19</td><td>会员详情</td><td>会员列表「限制状态」列、会员详情页面、会员 ID 弹窗的「限制状态」都显示生效中的限制；任一处解除后三处都消失。新增页面里的会员 ID 都能点开弹窗</td></tr>
 <tr><td>20</td><td>提款风控报表</td><td>各列数字与出款订单按日统计一致</td></tr>
-<tr><td>21</td><td>「非本站地区IP」允许地区只勾一个地区，会员用其他地区的 IP 登录</td><td>会员被打上「非本站地区IP」；允许地区一个都不勾时，任何地区登录都不打标签</td></tr></table>
+<tr><td>21</td><td>「非本站地区IP」允许地区只勾一个地区，会员用其他地区的 IP 登录</td><td>会员被打上「非本站地区IP」；允许地区一个都不勾时，任何地区登录都不打标签</td></tr>
+<tr><td>22</td><td>被禁止游戏的会员登录后点试玩；被禁止领取奖励的会员点免费转盘、充值转盘的抽奖</td><td>试玩不能进；抽奖被拦，抽奖次数不减少、不出结果</td></tr>
+<tr><td>23</td><td>会员登录后停留在页面，后台冻结该账号</td><td>会员下一次操作时退出到登录页；再次登录失败并有提示</td></tr></table>
 <h2>2. 需求完整性</h2>
 <table><tr><th>项</th><th>结论</th></tr>
 <tr><td>权限</td><td>标签管理和风控管理下 3 个页面各有查看、编辑权限点；处置记录的「确认执行 / 忽略 / 解除」单独一个权限点；提款风控报表有查看权限点。超级管理员默认全有</td></tr>
@@ -511,7 +523,7 @@ a.lk{color:var(--pri);cursor:pointer;text-decoration:none;margin:0 4px}a.lk.r{co
 <tr><td>奖励汇总</td><td>「奖励占比高」按会员账变流水汇总；算不出来时该检查项判「未通过」，证据写「无法核对」</td></tr>
 <tr><td>口径与单位</td><td>金额跟站点币种；日期、自然日按站点时区</td></tr>
 <tr><td>批量操作</td><td>本期不做监控项、处置记录的批量操作；黑名单批量新增沿用现网</td></tr>
-<tr><td>多语言 / 多站点</td><td>后台各站点通用，按站点一套配置；前台新增的限制提示按站点语言提供</td></tr>
+<tr><td>多语言 / 多站点</td><td>后台各站点通用，按站点一套配置；前台新增的限制提示由前台语言包提供，文案见「处理方式口径 › 前台提示」</td></tr>
 <tr><td>特殊模式</td><td>游客登录的账号是正式会员，可以充值、提现，和其他会员一样受监控项、限制状态、审核检查约束</td></tr>
 <tr><td>生效范围</td><td>配置保存后立即生效；监控项对保存后的扫描和新发生的行为生效，不回溯处理历史已打标的会员</td></tr>
 <tr><td>检查结果保存</td><td>每次检查（提交时、审核员打开详情时、出款前）的结果都随订单保存，不覆盖上一次：检查项、通过 / 未通过、证据、当时的参数值、检查时间。审核提示（可快速放行 / 需重点审核）作为订单上的独立字段保存</td></tr>
