@@ -94,8 +94,8 @@
         <div class="bar"><button class="btn" id="bRefresh">刷新</button><button class="btn p" id="bSave">保存</button></div>
         <div class="card">
           <div class="fi"><label><span style="color:var(--red)">*</span> 站点名称：</label><div>
-            <input class="inp" id="inName" maxlength="30" placeholder="请输入站点名称"><span class="tip" title="原：无（站点名称写死在前台代码）。&#10;现：新增，放第一行，前台标签页标题、主屏幕名称、下载条读这里。">新</span>
-            <div class="cur">前台浏览器标签页标题、添加到主屏幕的 APP 名称、下载条应用名使用</div>
+            <input class="inp" id="inName" maxlength="30" placeholder="请输入站点名称"><span class="tip" title="原：无（站点名称写死在前台代码）。&#10;现：新增，放第一行，作为全站平台名称变量。">新</span>
+            <div class="cur">全站显示平台名称的地方统一读取这个变量（如浏览器标签页标题）</div>
           </div></div>
           <div class="fi"><label>网站LOGO：</label><div>
             <div class="up"><div class="pv lg"><img id="pvLogo" alt="网站LOGO"></div><button class="btn p" data-up="logo">上传图片</button></div>
@@ -123,21 +123,21 @@
       <div class="phone">
         <div class="fh"><span>☰</span><img class="mk feLogo" alt=""><span class="bal">₱ 230.00</span></div>
         <div class="ph" style="height:140px"></div><div class="games"><div></div><div></div><div></div><div></div><div></div><div></div></div>
-        <div class="dl"><img class="mk feIcon" alt=""><div><b><span class="feName">77Slot</span> App</b>Add to Home Screen</div><span class="g">Install</span></div>
+        <div class="dl"><img class="mk feIcon" alt=""><div><b>77slot App</b>Add to Home Screen</div><span class="g">Install</span></div>
         <div class="tabbar"><span>Home</span><span>Reward</span><span>Deposit</span><span>Forum</span><span>Account</span></div>
       </div>
-      <div class="cap"><b>站点名称</b>：下载条应用名。<br><b>网站 LOGO</b>：顶部、侧栏、底部、登录 / 注册、下载页、PWA 安装弹窗、推荐二维码、游戏页公共头部。<br><b>APP 图标</b>：移动端下载条、下载页、登录确认、PWA 安装弹窗。</div>
+      <div class="cap"><b>网站 LOGO</b>：顶部、侧栏、底部、登录 / 注册、下载页、PWA 安装弹窗、推荐二维码、游戏页公共头部。<br><b>APP 图标</b>：移动端下载条、下载页、登录确认、PWA 安装弹窗。</div>
     </div>
     <div>
       <div class="phone home">
         <div class="hgrid"><div class="app"><i></i>Photos</div><div class="app"><i></i>Camera</div><div class="app"><i></i>Maps</div><div class="app"><i></i>Notes</div>
-        <div class="app"><img class="mk feIcon" alt=""><span class="feName">77Slot</span></div><div class="app"><i></i>Clock</div><div class="app"><i></i>Wallet</div><div class="app"><i></i>Settings</div></div>
+        <div class="app"><img class="mk feIcon" alt="">77slot</div><div class="app"><i></i>Clock</div><div class="app"><i></i>Wallet</div><div class="app"><i></i>Settings</div></div>
       </div>
-      <div class="cap"><b>添加到主屏幕后的 APP 图标和名称</b>（图标：PWA manifest 192 / 512、Apple Touch Icon；名称：manifest name / short_name）。已经装到桌面的玩家，手机系统会缓存旧图标，需要删掉重新添加才会变。</div>
+      <div class="cap"><b>添加到主屏幕后的 APP 图标</b>（PWA manifest 192 / 512、Apple Touch Icon）。已经装到桌面的玩家，手机系统会缓存旧图标，需要删掉重新添加才会变。</div>
     </div>
     <div>
       <div class="browser"><div class="btab"><img class="mk feIcon" alt=""><span class="feName">77Slot</span></div><div class="burl"><div>77slot.com</div></div><div style="height:120px;background:#0f1116"></div></div>
-      <div class="cap"><b>浏览器标签页</b>：图标（favicon）用 APP 图标，由开发缩放生成，不单独上传；标题用站点名称。</div>
+      <div class="cap"><b>浏览器标签页</b>：图标（favicon）用 APP 图标，由开发缩放生成，不单独上传；标题用站点名称（全站平台名称变量，这里只举标签页标题一处）。</div>
     </div>
   </div>
 </section>
@@ -157,7 +157,7 @@
 
   <h2>三、前台使用位置</h2>
   <table><tr><th style="width:110px">配置</th><th>前台位置</th><th style="width:230px">现网写死的文件</th></tr>
-  <tr><td>站点名称</td><td>浏览器标签页标题（<code>&lt;title&gt;</code>）、PWA manifest <code>name</code> / <code>short_name</code>（添加到主屏幕的 APP 名称）、Apple 主屏幕名称、移动端下载条应用名</td><td><code>index.html</code> title、<code>vite.config.js</code> manifest（现网 <code>77Slot</code>）</td></tr>
+  <tr><td>站点名称</td><td>全站平台名称变量：前台所有显示平台名称的地方统一读取这个变量，不再写死在代码里，如浏览器标签页标题（<code>&lt;title&gt;</code>）</td><td>代码里写死的平台名（现网 <code>77Slot</code>），如 <code>index.html</code> title</td></tr>
   <tr><td>网站LOGO</td><td>顶部、侧栏、底部、登录 / 注册、下载页、PWA 安装弹窗、推荐二维码、游戏页公共头部（统一入口 <code>SITE_LOGO_URL</code>）</td><td><code>77slot.1.png</code>（648 × 177）</td></tr>
   <tr><td>APP图标</td><td>PWA manifest 192 / 512 图标、Apple Touch Icon、移动端下载条、登录确认、下载页应用图标</td><td><code>pwa-icon-v2-512x512.png</code>、<code>pwa-icon-v2-192x192.png</code></td></tr>
   <tr><td>APP图标</td><td>浏览器 favicon</td><td><code>77slot.1.ico</code>（256 × 256）</td></tr></table>
@@ -168,7 +168,7 @@
     <li>没配置过的站点用现网名称和图片作为默认值（上表「现网写死的文件」），上线后前台显示不变。</li>
     <li>保存后玩家刷新页面即显示新名称、新图。</li>
     <li>APP 图标只传一张 512 × 512，192 × 192 图标和 favicon 由开发按这张缩放生成。</li>
-    <li>PWA manifest 现在是构建时写死（<code>vite.config.js</code>），需要改成按站点配置动态输出名称和图标地址。已经添加到桌面的玩家名称和图标由手机系统缓存，需重新添加才会更新，这是系统限制，不算问题。</li>
+    <li>PWA manifest 现在是构建时写死（<code>vite.config.js</code>），需要改成按站点配置动态输出图标地址。已经添加到桌面的玩家图标由手机系统缓存，需重新添加才会更新，这是系统限制，不算问题。</li>
     <li>权限：新菜单加入「系统角色」权限分配，默认只给超级管理员。</li><li>保存记入「后台人员操作日志」，带操作人和时间。</li>
   </ol>
 
@@ -185,7 +185,7 @@
   <tr><td>4</td><td>换 APP 图标并保存</td><td>下载条、下载页、登录确认、浏览器 favicon 变成新图；新添加到主屏幕的图标是新图</td></tr>
   <tr><td>5</td><td>A 站点改图</td><td>B 站点前台不变</td></tr>
   <tr><td>6</td><td>保存后查后台人员操作日志</td><td>有本次修改记录，带操作人和时间</td></tr>
-  <tr><td>7</td><td>改站点名称并保存，前台刷新</td><td>浏览器标签页标题、下载条应用名变成新名称；新添加到主屏幕的 APP 名称是新名称</td></tr>
+  <tr><td>7</td><td>改站点名称并保存，前台刷新</td><td>全站显示平台名称的地方（如浏览器标签页标题）变成新名称</td></tr>
   <tr><td>8</td><td>站点名称清空后保存</td><td>提示「请输入站点名称」，不保存</td></tr></table>
 
   <h2>七、不做</h2>
