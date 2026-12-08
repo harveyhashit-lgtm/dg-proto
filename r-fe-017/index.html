@@ -143,10 +143,8 @@
 </table>
 
 <h2>3. 接口</h2>
-<p>现网 <code>GET /api/v1/bonus/continuous-deposit/brackets?activityNo=ACT10001</code> 只返回一套 <code>ranges</code>（12-08 正式站查到全是 1%，就是法币那一套），没有币种字段。这次需要后端按币种返回两套：</p>
-<p><code>{ fiat: { ranges:[{minAmount,maxAmount,ratios[5]}] }, crypto: { ranges:[...] } }</code>，没配的币种返回空。</p>
-<p>Moss 12-08 16:32 发过《五连充-C端对接说明》，字段如果已经给了就按对接说明来，上面的结构只是示意。</p>
-
+<p>后端已改好（Moss《五连充-C端对接说明》），前端直接接：<code>GET /api/v1/bonus/continuous-deposit/brackets</code> 同时下发 <code>fiatRanges</code>（法币）和 <code>cryptoRanges</code>（虚拟币），各 5 行 × 5 列；<code>ratios</code> 已经是百分数，直接拼 %，不要再乘 100。旧字段 <code>ranges</code> 只是兼容，做切换不要读它。</p>
+<p>两套的金额门槛可能不一样，切换币种时 1st–5th、比例标题、档位表都要换成该币种那一套，不能共用一份金额范围。打勾进度仍看大厅接口 <code>progress.doneStep</code>，和币种无关。</p>
 <h2>4. 不改</h2>
 <p>后台配置页、派奖逻辑、活动规则（Rules）页、其他活动类型都不动。</p>
 
