@@ -39,6 +39,9 @@ tr.hl td{background:#f2fbf9}
 /* 弹窗 */
 .mask{position:fixed;inset:0;background:rgba(0,0,0,.45);display:none;align-items:flex-start;justify-content:center;z-index:50;overflow:auto;padding:30px 12px}
 .mask.on{display:flex}
+.mask.inline{position:relative;inset:auto;z-index:auto;overflow:visible;padding:22px 16px;border-radius:10px}
+.mask.inline .dlg{width:100%;max-width:960px}
+.mask.inline .form{max-height:none}
 .dlg{width:960px;max-width:100%;background:#fff;border-radius:12px;box-shadow:0 10px 40px rgba(0,0,0,.25)}
 .dlg h3{margin:0;font-size:16px;padding:18px 20px 10px;display:flex;justify-content:space-between}
 .dlg h3 span{cursor:pointer;color:#909399;font-weight:400}
@@ -136,7 +139,7 @@ tr.hl td{background:#f2fbf9}
 </style></head><body>
 <div class="top">
   <h1>连续存款：前台显示法币与虚拟币比例 + 奖励上限</h1>
-  <div class="sub">前台 › Promotion 横幅、活动详情弹窗 ・ 运营管理后台 › 活动列表 › 「连续存款奖励 02」 ・ 更新日期 2026-12-08（v1.1 并入奖励上限） ・ 金额与比例为示例，正式数值由运营在后台填写</div>
+  <div class="sub">前台 › Promotion 横幅、活动详情弹窗 ・ 运营管理后台 › 活动列表 › 「连续存款奖励 02」 ・ 更新日期 2026-12-08 ・ 金额与比例为示例，正式数值由运营在后台填写</div>
   <div class="mtabs"><button class="mtab on" data-p="p2">前台效果</button><button class="mtab" data-p="p1">后台原型</button><button class="mtab" data-p="p3">需求说明</button><button class="mtab" data-p="p4">验收与开发测试</button></div>
 </div>
 <!-- ============ 前台效果 ============ -->
@@ -168,7 +171,7 @@ tr.hl td{background:#f2fbf9}
           <div class="panel">
             <div class="chips" id="chips"></div>
             <h5 id="nthTitle"></h5>
-            <div class="kv new" id="limitRow"><span>Bonus Limit:<span class="tip" data-t="原：无这一行（slotceo 现网出现过来源不明的 Bonus Limit $999.99）。&#10;现：读后台当前币种第 N 次的奖励上限；该次不封顶时不显示这一行。">新</span></span><b id="limitVal"></b></div>
+            <div class="kv new" id="limitRow"><span>Bonus Limit:<span class="tip" data-t="原：部分站点弹窗有「Bonus Limit」行，显示固定金额 $999.99，不读后台配置；没有这一行的站点不显示。&#10;现：读后台当前币种第 N 次的奖励上限；该次不封顶时不显示这一行。">改</span></span><b id="limitVal"></b></div>
             <div class="kv"><span>Bonus Turnover:</span><b id="turnVal"></b></div>
             <div class="rt" id="rt"></div>
           </div>
@@ -187,7 +190,7 @@ tr.hl td{background:#f2fbf9}
 
 <!-- ============ 后台原型 ============ -->
 <section class="pane" id="p1">
-  <div class="devnote">本页由现网「活动列表 › 编辑活动」改版（原有弹窗修改，非新增页面），只改活动类型「连续存款奖励 02」的「活动配置」页：金额范围表下面加一行「奖励上限」。<br>橙色底 = 本期新增，悬停「新」角标看原来怎样、现在怎样。其余字段按现网逐项复刻，行为不变。点列表里 ACT10001 的「编辑」打开弹窗，改比例或上限保存后切到「前台效果」看联动（横幅、弹窗、Bonus Limit 都读这里的配置）。</div>
+  <div class="devnote">本页由现网「活动列表 › 编辑活动」改版（原有弹窗修改，非新增页面），只改活动类型「连续存款奖励 02」的「活动配置」页：金额范围表下面加一行「奖励上限」。<br>橙色底 = 本期新增，悬停「新」角标看原来怎样、现在怎样。其余字段按现网逐项复刻，行为不变。编辑弹窗已直接展开（「活动配置」页），改比例或上限保存后切到「前台效果」看联动（横幅、弹窗、Bonus Limit 都读这里的配置）。</div>
   <div class="adm">
     <div class="side">
       <div class="logo"><i>77</i><div><b>77Slot</b><small>运营管理后台</small></div></div>
@@ -199,25 +202,8 @@ tr.hl td{background:#f2fbf9}
     <div class="main">
       <div class="hd">运营管理后台 / <b>活动列表</b><span style="margin-left:auto">美东时间：2026-12-07 11:19:16</span><span>币种 $（USD）</span></div>
       <div class="body">
-        <div class="card">
-          <div class="chead"><h4>活动配置</h4><span class="sp"></span><button class="btn p" disabled>新建活动</button><button class="btn" disabled>新建展示类活动</button><button class="btn" disabled>刷新C端缓存</button><button class="btn" disabled>刷新</button></div>
-          <div class="tw"><table>
-            <thead><tr><th>活动编号</th><th>后台名称</th><th>客户端名称</th><th>活动文案</th><th>类型</th><th>状态</th><th>派发</th><th>流水倍数</th><th>流水基数</th><th>最低 VIP</th><th>需登录展示</th><th>账号去重</th><th>排序</th><th>开始</th><th>结束</th><th>最近更新</th><th class="op">操作</th></tr></thead>
-            <tbody>
-              <tr><td>ACT10017</td><td>Free Spin</td><td>免费转盘</td><td>已配置</td><td>免费转盘</td><td><span class="stag st-on">开启</span></td><td>—</td><td>2</td><td>赠送金额</td><td>0</td><td>不登录</td><td>未开启</td><td>0</td><td>—</td><td>—</td><td>—</td><td class="op"><a class="lk">编辑</a><a class="lk">关闭</a><a class="lk">订单</a></td></tr>
-              <tr><td>ACT10003</td><td>Daily Rebate 2%</td><td>Daily Rebate 2%</td><td>已配置</td><td>每日返水</td><td><span class="stag st-on">开启</span></td><td>手动领取</td><td>1</td><td>赠送金额</td><td>0</td><td>不登录</td><td>未开启</td><td>0</td><td>—</td><td>—</td><td>—</td><td class="op"><a class="lk">编辑</a><a class="lk">关闭</a><a class="lk">订单</a></td></tr>
-              <tr><td>ACT10002</td><td>Register Bonuses</td><td>Register Bonus</td><td>已配置</td><td>注册奖励</td><td><span class="stag st-on">开启</span></td><td>手动领取</td><td>8</td><td>赠送金额</td><td>0</td><td>不登录</td><td>同IP+同设备</td><td>998</td><td>—</td><td>—</td><td>—</td><td class="op"><a class="lk">编辑</a><a class="lk">关闭</a><a class="lk">订单</a></td></tr>
-              <tr class="hl"><td>ACT10001</td><td>850% Extra First 5 Deposits</td><td>850% Extra First 5 Deposits</td><td>已配置</td><td>连续存款奖励 02</td><td><span class="stag st-on">开启</span></td><td>手动领取</td><td>8</td><td>本金+赠送</td><td>0</td><td>不登录</td><td>未开启</td><td>999</td><td>—</td><td>—</td><td>2026-11-12 06:06:32</td><td class="op"><a class="lk" id="openEdit">编辑</a><a class="lk">关闭</a><a class="lk">订单</a></td></tr>
-            </tbody></table></div>
-          <div class="hint" style="margin-top:8px">列表只截取部分行示意，列表本身不改。</div>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
-
 <!-- 编辑弹窗 -->
-<div class="mask" id="mask"><div class="dlg">
+<div class="mask inline on" id="mask"><div class="dlg">
   <h3><b>编辑活动 · ACT10001</b><span id="dclose">✕</span></h3>
   <div class="dtabs"><button data-d="d1">文案与图片</button><button data-d="d2" class="on">活动配置</button></div>
   <div class="form">
@@ -255,18 +241,36 @@ tr.hl td{background:#f2fbf9}
   </div>
   <div class="ft"><button class="btn" id="dcancel">取消</button><button class="btn p" id="dsave">保存</button></div>
 </div></div>
+        <div class="hint" style="margin:14px 0 6px">下面是弹窗后面的活动列表（不改），点 ACT10001 的「编辑」会回到上面的编辑弹窗并恢复已保存的配置。</div>
+        <div class="card">
+          <div class="chead"><h4>活动配置</h4><span class="sp"></span><button class="btn p" disabled>新建活动</button><button class="btn" disabled>新建展示类活动</button><button class="btn" disabled>刷新C端缓存</button><button class="btn" disabled>刷新</button></div>
+          <div class="tw"><table>
+            <thead><tr><th>活动编号</th><th>后台名称</th><th>客户端名称</th><th>活动文案</th><th>类型</th><th>状态</th><th>派发</th><th>流水倍数</th><th>流水基数</th><th>最低 VIP</th><th>需登录展示</th><th>账号去重</th><th>排序</th><th>开始</th><th>结束</th><th>最近更新</th><th class="op">操作</th></tr></thead>
+            <tbody>
+              <tr><td>ACT10017</td><td>Free Spin</td><td>免费转盘</td><td>已配置</td><td>免费转盘</td><td><span class="stag st-on">开启</span></td><td>—</td><td>2</td><td>赠送金额</td><td>0</td><td>不登录</td><td>未开启</td><td>0</td><td>—</td><td>—</td><td>—</td><td class="op"><a class="lk">编辑</a><a class="lk">关闭</a><a class="lk">订单</a></td></tr>
+              <tr><td>ACT10003</td><td>Daily Rebate 2%</td><td>Daily Rebate 2%</td><td>已配置</td><td>每日返水</td><td><span class="stag st-on">开启</span></td><td>手动领取</td><td>1</td><td>赠送金额</td><td>0</td><td>不登录</td><td>未开启</td><td>0</td><td>—</td><td>—</td><td>—</td><td class="op"><a class="lk">编辑</a><a class="lk">关闭</a><a class="lk">订单</a></td></tr>
+              <tr><td>ACT10002</td><td>Register Bonuses</td><td>Register Bonus</td><td>已配置</td><td>注册奖励</td><td><span class="stag st-on">开启</span></td><td>手动领取</td><td>8</td><td>赠送金额</td><td>0</td><td>不登录</td><td>同IP+同设备</td><td>998</td><td>—</td><td>—</td><td>—</td><td class="op"><a class="lk">编辑</a><a class="lk">关闭</a><a class="lk">订单</a></td></tr>
+              <tr class="hl"><td>ACT10001</td><td>850% Extra First 5 Deposits</td><td>850% Extra First 5 Deposits</td><td>已配置</td><td>连续存款奖励 02</td><td><span class="stag st-on">开启</span></td><td>手动领取</td><td>8</td><td>本金+赠送</td><td>0</td><td>不登录</td><td>未开启</td><td>999</td><td>—</td><td>—</td><td>2026-11-12 06:06:32</td><td class="op"><a class="lk" id="openEdit">编辑</a><a class="lk">关闭</a><a class="lk">订单</a></td></tr>
+            </tbody></table></div>
+          <div class="hint" style="margin-top:8px">列表只截取部分行示意，列表本身不改。</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
 <div class="toast" id="toast">保存成功</div>
 <!-- ============ 需求说明 ============ -->
 <section class="pane" id="p3"><div class="doc">
 <h2>1. 改什么</h2>
-<p>连续存款活动（类型「连续存款奖励 02」）两件事一起做：① 后台按「参与币种」配了法币、虚拟币两套比例，前台只显示法币一套（slotceo 现网法币 1%、虚拟币 12%，前台全是 +1%），改成两套都展示、虚拟币优先；② 每一次充值加奖励上限，赠送到上限就不再增加（原 R-ADM-013 并入本需求）。</p>
+<p>连续存款活动（类型「连续存款奖励 02」）两件事一起做：① 后台按「参与币种」配了法币、虚拟币两套比例，前台只显示法币一套（现网示例：法币 1%、虚拟币 12%，前台全是 +1%），改成两套都展示、虚拟币优先；② 每一次充值加奖励上限，赠送到上限就不再增加。</p>
 <table><tr><th style="width:190px">位置</th><th style="width:80px">改动</th><th>现在 → 改成</th></tr>
 <tr><td>后台 › 活动列表 › 编辑活动 › 活动配置</td><td>新增一行</td><td>金额范围表最下面加「奖励上限」行，第 1–5 次各一个输入框，法币、虚拟币各一份，跟着「参与币种」切换</td></tr>
 <tr><td>金额范围说明文字</td><td>修改</td><td>「活动进行中只能改比例」→「只能改比例和奖励上限」；追加「奖励上限：该次赠送最多发放的金额，空 = 不封顶；调整只影响之后新产生的订单。」</td></tr>
 <tr><td>流水基数说明文字</td><td>修改</td><td>追加「奖励金额为封顶后实际派发的金额。」</td></tr>
 <tr><td>派奖（后端）</td><td>修改</td><td>赠送按上限截断；档位接口下发两套上限</td></tr>
 <tr><td>Promotion 页横幅</td><td>修改</td><td>每格只显示法币比例 → 第一行金色 <code>Crypto +12%</code>，下面小字 <code>Fiat +1%</code></td></tr>
-<tr><td>活动详情弹窗 Bonus 页</td><td>新增</td><td>1st–5th 上方加「Crypto / Fiat」切换，Crypto 在前、默认选中；比例标题下加「Bonus Limit」行</td></tr>
+<tr><td>活动详情弹窗 Bonus 页</td><td>新增 / 修改</td><td>1st–5th 上方新增「Crypto / Fiat」切换，Crypto 在前、默认选中；比例标题下的「Bonus Limit」行改为读后台奖励上限（现网部分站点显示固定 $999.99）</td></tr>
 <tr><td>档位表表头</td><td>修改</td><td>Deposit Amount ($) → Deposit Amount</td></tr>
 <tr><td>其他字段、文案与图片页、Rules 页、「连续存款奖励」（v1）、其他活动</td><td>不改</td><td></td></tr></table>
 
@@ -293,15 +297,15 @@ tr.hl td{background:#f2fbf9}
 <tr><td>6</td><td>游客和登录用户一样；Crypto、Fiat、Bonus Limit 走前台语言包。</td></tr></table>
 
 <h2>4. 接口</h2>
-<p><code>GET /api/v1/bonus/continuous-deposit/brackets</code>：两套比例后端已改好（Moss《五连充-C端对接说明》），读 <code>fiatRanges</code> / <code>cryptoRanges</code>，不要读兼容字段 <code>ranges</code>；<code>ratios</code> 已是百分数直接拼 %，不要乘 100；两套金额门槛可能不同，不能共用。</p>
-<p>本次后端新增：同一接口下发两套上限，例 <code>fiatCaps</code> / <code>cryptoCaps</code>（各 5 个，对应第 1–5 次，空串 = 不封顶），字段名以 Moss 给的为准。前端读到空就不显示 Bonus Limit。</p>
+<p><code>GET /api/v1/bonus/continuous-deposit/brackets</code>：两套比例后端已提供（见《五连充-C端对接说明》），读 <code>fiatRanges</code> / <code>cryptoRanges</code>，不要读兼容字段 <code>ranges</code>；<code>ratios</code> 已是百分数直接拼 %，不要乘 100；两套金额门槛可能不同，不能共用。</p>
+<p>本次后端新增：同一接口下发两套上限，例 <code>fiatCaps</code> / <code>cryptoCaps</code>（各 5 个，对应第 1–5 次，空串 = 不封顶），字段名以后端接口为准。前端读到空就不显示 Bonus Limit。</p>
 
 <h2>5. 已拍板</h2>
 <table><tr><th style="width:36px">#</th><th>结论</th></tr>
-<tr><td>1</td><td>横幅两种比例都显示，虚拟币第一行、法币小字（D-032，12-08 追加虚拟币优先）</td></tr>
+<tr><td>1</td><td>横幅两种比例都显示，虚拟币第一行、法币小字</td></tr>
 <tr><td>2</td><td>弹窗默认选 Crypto，不按用户上次充值币种</td></tr>
 <tr><td>3</td><td>表头去掉「($)」，金额只写数字</td></tr>
-<tr><td>4</td><td>上限按每一次设，空 = 不封顶，流水按封顶后算，不封顶前台不显示，订单不标「已封顶」（D-031）</td></tr></table>
+<tr><td>4</td><td>上限按每一次设，空 = 不封顶，流水按封顶后算，不封顶前台不显示，订单不标「已封顶」</td></tr></table>
 </div></section>
 
 <!-- ============ 验收 ============ -->
@@ -326,8 +330,18 @@ tr.hl td{background:#f2fbf9}
 <tr><td>14</td><td>档位表表头</td><td>Deposit Amount，不带 $</td></tr>
 <tr><td>15</td><td>切换语言</td><td>Crypto / Fiat / Bonus Limit 按语言包显示</td></tr>
 <tr><td>16</td><td>H5 和 PWA</td><td>横幅两行不溢出（390 宽手机屏）</td></tr></table>
-<h2>3. 开发测试重点</h2>
-<p>1. 截断只作用于赠送金额，打码量用截断后的金额算。2. 法币、虚拟币两份比例和上限分开存、分开取，不要串。3. 已有订单快照不随配置变化。4. 上限为空与现网完全一致，回归现有连续存款活动。5.「连续存款奖励」（v1）已有每档奖励上限截断逻辑，可复用。6. 现网弹窗出现过来源不明的 Bonus Limit $999.99，改为读上限字段，空就不显示。</p>
+<h2>3. 需求完整性</h2>
+<table><tr><th style="width:130px">项</th><th>结论</th></tr>
+<tr><td>权限</td><td>沿用活动编辑权限，不加权限点</td></tr>
+<tr><td>操作留痕</td><td>沿用列表「最近更新 / 最近操作人」和后台操作日志</td></tr>
+<tr><td>上线与在途</td><td>上线时上限全部为空，派奖与现网一致；已发订单（含待领取）按出单时快照</td></tr>
+<tr><td>口径与单位</td><td>比例为百分数；金额跟随法币 / 虚拟币各自币种，只写数字</td></tr>
+<tr><td>批量操作</td><td>不做，随活动逐条配置</td></tr>
+<tr><td>多语言 / 多站点</td><td>Crypto、Fiat、Bonus Limit 走前台语言包；各站点通用</td></tr>
+<tr><td>特殊模式</td><td>游客看到的比例、上限和登录用户一样；游客不能充值，不涉及派奖</td></tr>
+<tr><td>生效范围</td><td>保存后前台刷新即显示新配置；派奖对之后新产生的订单生效</td></tr></table>
+<h2>4. 开发测试重点</h2>
+<p>1. 截断只作用于赠送金额，打码量用截断后的金额算。2. 法币、虚拟币两份比例和上限分开存、分开取，不要串。3. 已有订单快照不随配置变化。4. 上限为空与现网完全一致，回归现有连续存款活动。5.「连续存款奖励」（v1）已有每档奖励上限截断逻辑，可复用。6. Bonus Limit 只读后台上限字段，空就不显示；现网弹窗里固定显示的 Bonus Limit $999.99 不再使用。</p>
 </div></section>
 
 <script>
@@ -354,8 +368,8 @@ function readInputs(){
   document.querySelectorAll('#rngBody input[data-cap]').forEach(i=>{const v=i.value.trim();d.cap[+i.dataset.cap]=v===''?null:v});
 }
 const okCap=v=>v==null||(/^\d+(\.\d{1,2})?$/.test(String(v))&&Number(v)>0);
-$('openEdit').onclick=openDlg;
-const close=()=>$('mask').classList.remove('on');
+$('openEdit').onclick=()=>{openDlg();$('mask').scrollIntoView({behavior:'smooth'})};
+const close=()=>openDlg();
 $('dclose').onclick=close;$('dcancel').onclick=close;
 document.querySelectorAll('#cur span').forEach(s=>s.onclick=()=>{readInputs();cur=s.dataset.c;setSeg();renderRange()});
 document.querySelectorAll('.dtabs button').forEach(b=>b.onclick=()=>{document.querySelectorAll('.dtabs button').forEach(x=>x.classList.toggle('on',x===b));document.querySelectorAll('.dp').forEach(p=>p.classList.toggle('on',p.id===b.dataset.d))});
@@ -367,7 +381,7 @@ $('dsave').onclick=()=>{
   document.querySelectorAll('#rngBody input[data-cap]').forEach(i=>i.classList.toggle('bad',!okCap(i.value.trim()===''?null:i.value.trim())));
   if(bad){$('capErr').style.display='block';return}
   ['fiat','crypto'].forEach(c=>{data[c].ratio=draft[c].ratio.map(r=>r.map(Number));data[c].cap=draft[c].cap.map(v=>v==null?null:Number(v))});
-  close();const t=$('toast');t.style.display='block';setTimeout(()=>t.style.display='none',1400);renderFE();
+  draft=JSON.parse(JSON.stringify(data));renderRange();const t=$('toast');t.style.display='block';setTimeout(()=>t.style.display='none',1400);renderFE();
 };
 const same=(a,b)=>JSON.stringify(a)===JSON.stringify(b);
 const maxOf=(d,j)=>Math.max(...d.ratio.map(r=>r[j]));
@@ -411,6 +425,7 @@ function calc(){
 }
 $('cAmt').oninput=calc;
 document.querySelectorAll('.mtab').forEach(t=>t.onclick=()=>{document.querySelectorAll('.mtab,.pane').forEach(x=>x.classList.remove('on'));t.classList.add('on');$(t.dataset.p).classList.add('on')});
+openDlg();
 renderFE();
 </script>
 </body></html>
