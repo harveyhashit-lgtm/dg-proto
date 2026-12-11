@@ -1,0 +1,468 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="robots" content="noindex,nofollow"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>投手后台一期</title>
+<style>
+:root{--bg:#eef2f6;--card:#fff;--ink:#15202b;--ink2:#4a5d6e;--td:#606266;--line:#ebeef5;--th:#f3f6f9;--pri:#0d9488;--pri-soft:#e6f4f2;--warn:#c2410c;--warn-soft:#fff1e8;--red:#d64545;
+--new:#a8481f;--new-soft:#fbe9dc;--f:"Plus Jakarta Sans","IBM Plex Sans","Segoe UI","PingFang SC","Microsoft YaHei",sans-serif}
+*{box-sizing:border-box}body{margin:0;font-family:var(--f);background:#f7f5f0;color:var(--ink);font-size:14px}
+.top{background:#fff;border-bottom:1px solid #e4ded1;padding:18px 24px 0}
+.top h1{font-size:20px;margin:0 0 4px}.top .sub{color:#5c584e;font-size:13px;margin-bottom:12px}
+.mtabs{display:flex;gap:4px;overflow-x:auto}.mtab{padding:9px 16px;border:0;background:none;font:inherit;cursor:pointer;color:#5c584e;border-bottom:2px solid transparent;white-space:nowrap}
+.mtab.on{color:#211f1a;font-weight:600;border-color:#a8481f}
+.pane{display:none;padding:20px 24px 60px}.pane.on{display:block}
+.tip{display:inline-block;background:var(--new);color:#fff;font-size:11px;border-radius:3px;padding:0 5px;margin-left:4px;line-height:17px;vertical-align:middle;cursor:help;font-weight:400}
+.tip.g{background:#2f7d4f}
+.devnote{background:#fffbea;border:1px dashed #d9b84a;color:#6b5a1d;border-radius:6px;padding:8px 12px;font-size:12.5px;margin:0 0 12px;line-height:1.7}
+/* ---- 后台复刻 ---- */
+.adm{display:flex;border-radius:10px;overflow:hidden;box-shadow:0 2px 12px rgba(0,0,0,.08);min-height:820px;background:var(--bg)}
+.side{width:248px;flex:none;background:linear-gradient(#0f333f,#041d29);color:rgba(255,255,255,.82);font-size:14px;padding:14px 10px}
+.logo{display:flex;gap:10px;align-items:center;padding:4px 6px 18px}.logo i{width:38px;height:38px;border-radius:9px;background:#0d9488;color:#fff;display:grid;place-items:center;font-style:normal;font-weight:700}
+.logo b{display:block;color:#fff;font-size:16px}.logo small{color:#8fb1bc;font-size:12px}
+.mi{height:44px;padding:0 12px;border-radius:8px;display:flex;align-items:center;gap:10px}.mi>.ar{margin-left:auto;font-size:12px;opacity:.8}.mi.sub{height:50px;padding-left:44px;font-size:13px}
+.mi svg{width:16px;height:16px;flex:none;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.mi.go{cursor:pointer}.mi.go:hover{background:rgba(255,255,255,.06)}
+.mi.act{background:linear-gradient(90deg,rgba(13,148,136,.34),rgba(13,148,136,.16));color:#fff;font-weight:600;box-shadow:inset 2px 0 0 #2dd4bf}
+.mi.dim{opacity:.55}
+.side{display:flex;flex-direction:column}.fold{margin-top:auto;border:1px solid rgba(255,255,255,.14);border-radius:8px;padding:8px 12px;font-size:12px;color:rgba(255,255,255,.7);background:rgba(255,255,255,.04)}
+.main{flex:1;min-width:0}
+.hd{min-height:56px;background:rgba(255,255,255,.86);display:flex;align-items:center;padding:0 20px;gap:14px;font-size:13.5px;color:var(--ink2);border-bottom:1px solid #e3e8ee;flex-wrap:wrap}
+.hd b{color:var(--ink)}.hd .chip{border:1px solid #cfe9e5;color:#0d9488;background:#eef8f6;border-radius:10px;padding:0 8px;font-size:12px;line-height:18px}.hd .chip.y{border-color:#f0d9a8;color:#c27a0c;background:#fff8ea}.hd .chip.w{border-color:#dfe5ec;color:#4a5d6e;background:#f5f7fa;font-family:ui-monospace,Menlo,monospace}
+.hd .hb{font-size:16px;color:var(--ink)}.hd .av{width:26px;height:26px;border-radius:50%;background:#0d9488;color:#fff;display:grid;place-items:center;font-size:12px;font-weight:600}
+.ptabs{display:flex;gap:6px;align-items:center;padding:6px 12px;background:#fff;border-bottom:1px solid #e3e8ee;overflow-x:auto}
+.ptab{height:28px;padding:0 10px;border:1px solid #dfe5ec;border-radius:8px;font-size:13px;color:#4a5d6e;display:flex;align-items:center;gap:8px;cursor:pointer;white-space:nowrap;background:#fff}
+.ptab.on{background:#ebf6f5;border-color:#7dbebd;color:#0d9488}.ptab .x{color:#9aa8b5;font-size:12px}
+.body{padding:20px 22px 28px}
+.pg{display:none}.pg.on{display:block}
+.tabsrow{display:flex;align-items:center;gap:26px;border-bottom:1px solid #dfe5ec;margin-bottom:12px}
+.tabsrow span.t{padding:10px 0;cursor:pointer;color:var(--ink2)}.tabsrow span.t.on{color:var(--ink);font-weight:600;border-bottom:2px solid var(--pri)}
+.tabsrow .r{margin-left:auto;display:flex;gap:8px;padding-bottom:6px}
+.btn{height:32px;padding:0 15px;border-radius:4px;border:1px solid #dcdfe6;background:#fff;font:inherit;font-size:14px;color:#606266;cursor:pointer;white-space:nowrap}
+.btn.p{background:var(--pri);border-color:var(--pri);color:#fff}.btn.d{background:#fff;border-color:#f3b4b4;color:var(--red)}.btn.dp{background:var(--red);border-color:var(--red);color:#fff}
+.card{background:#fff;border-radius:12px;border:1px solid #e3e8ee;padding:16px 18px;margin-bottom:14px}
+.ptitle{display:flex;align-items:center;gap:10px;background:#fff;border:1px solid #e3e8ee;border-radius:12px;padding:12px 14px;margin-bottom:14px;font-size:15px;font-weight:600}.ptitle small{font-weight:400;font-size:12px;color:#4a5d6e;background:#eef2f6;border-radius:10px;padding:1px 8px}.ptitle .r{margin-left:auto}
+.topbtns{display:flex;justify-content:flex-end;gap:10px;margin-bottom:12px}
+.card h4{margin:0 0 12px;font-size:15px}
+.filters{display:grid;grid-template-columns:repeat(4,1fr);gap:14px 18px}.filters label{display:block;font-size:12px;font-weight:600;color:var(--ink);margin-bottom:6px}
+.inp{height:32px;border-radius:4px;box-shadow:inset 0 0 0 1px #dcdfe6;display:flex;align-items:center;padding:0 11px;color:#a8abb2;font-size:13.5px;background:#fff;justify-content:space-between}
+.inp.v{color:#303133}
+select.sel,input.inp2,textarea.inp2{width:100%;height:32px;border-radius:4px;border:1px solid #dcdfe6;padding:0 11px;font:inherit;font-size:14px;outline:none;background:#fff;color:#303133}
+textarea.inp2{height:64px;padding:6px 11px}
+select.sel:focus,input.inp2:focus{border-color:var(--pri)}
+.newbox{background:var(--new-soft);border-radius:6px;padding:6px 8px;margin:-6px -8px}
+.fbtns{border-top:1px solid #eef1f4;margin-top:14px;padding-top:12px;display:flex;gap:10px}
+.tw{overflow-x:auto;border-radius:12px;background:#fff;border:1px solid #e3e8ee}
+table.g{border-collapse:collapse;font-size:14px;white-space:nowrap;min-width:100%}
+table.g th{background:var(--th);color:var(--ink2);font-size:13px;font-weight:600;height:52px;padding:0 14px;text-align:center}
+table.g td{color:var(--td);height:57px;padding:6px 14px;border-bottom:1px solid var(--line);text-align:center}
+table.g tbody tr:nth-child(even) td{background:#fafbfc}table.g tbody tr:nth-child(even) td.new{background:#f7e3d4}table.g td b.n{color:var(--pri)}
+table.g td.l{text-align:left;white-space:normal;min-width:220px}
+table.g th.new,table.g td.new{background:var(--new-soft)}
+table.g th.op,table.g td.op{position:sticky;right:0;background:#fff;box-shadow:-1px 0 0 #e3e8ee,-6px 0 8px rgba(0,0,0,.04)}table.g th.op{background:var(--th)}table.g tbody tr:nth-child(even) td.op{background:#fafbfc}
+a.lk{color:var(--pri);cursor:pointer;text-decoration:none;margin:0 4px}a.lk.r{color:var(--red)}
+.stag{display:inline-block;font-size:12px;border-radius:9999px;padding:0 7px;line-height:18px;margin:1px 2px}.stag.sq{border-radius:4px}.o-info{color:#73767a;border:1px solid #b1b3b8;background:#fff}.o-ok{color:#67a63a;border:1px solid #a9d48a;background:#fff}
+.c-danger{color:#d64545;background:#fdecec;border:1px solid #f8c9c9}.c-warn{color:#c27a0c;background:#fdf3e1;border:1px solid #f5ddb0}.c-ok{color:#0d9488;background:var(--pri-soft);border:1px solid #bfe5df}.c-info{color:#73767a;background:#f4f4f5;border:1px solid #e3e4e6}.c-pri{color:#0d7c88;background:#e2f3f5;border:1px solid #b9dfe4}
+.pager{display:flex;justify-content:flex-end;gap:10px;align-items:center;padding:12px 14px;font-size:13px;color:#606266;background:#fafbfc;border-top:1px solid var(--line)}.pager .bx{height:28px;min-width:28px;padding:0 8px;border:1px solid #dcdfe6;border-radius:4px;display:inline-flex;align-items:center;justify-content:center;background:#fff}.pager .bx.on{background:var(--pri);border-color:var(--pri);color:#fff}.pager .bx.nb{border:0;background:none;color:#a8abb2}
+/* dialog */
+.mask{position:fixed;inset:0;background:rgba(0,0,0,.45);display:none;align-items:flex-start;justify-content:center;z-index:50;overflow:auto;padding:30px 12px}
+.mask.on{display:flex}#mMem{z-index:55}#mRel{z-index:60}a.mid{color:var(--pri);font-weight:700;cursor:pointer;text-decoration:none}a.mid:hover{text-decoration:underline}
+.dlg{width:880px;max-width:100%;background:#fff;border-radius:16px;box-shadow:0 10px 40px rgba(0,0,0,.25);padding:14px;margin:auto 0}.dlg.w{width:980px}.dlg.s{width:520px}.dlg.x{width:1200px}#memBody .cards{grid-template-columns:repeat(4,1fr)}
+.dlg h3{margin:0;font-size:15px;padding:14px 18px 14px;border-bottom:1px solid #e3e8ee;display:flex;justify-content:space-between;align-items:center}
+.dlg h3 span.x{cursor:pointer;color:#909399;font-weight:400;margin-top:-18px}
+.form{padding:18px 18px 8px}
+.fi{display:grid;grid-template-columns:120px 1fr;gap:0 12px;margin-bottom:14px;align-items:start}
+.fi>label{text-align:right;font-size:14px;color:#606266;line-height:32px}.fi>label em{color:var(--red);font-style:normal;margin-right:3px}
+.hint{font-size:12.5px;color:#909399;line-height:1.7;margin-top:4px}
+.fi.new{background:var(--new-soft);border-radius:8px;padding:10px 10px 10px 0;margin-left:-10px;margin-right:-10px}
+.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap;line-height:32px}.row input.inp2{width:110px}.row select.sel{width:auto;min-width:150px}
+.radio{display:flex;gap:20px;line-height:32px;flex-wrap:wrap}.radio label{cursor:pointer}
+.ft{display:flex;justify-content:flex-end;gap:10px;padding:14px 18px;background:#f7f8fa;border-top:1px solid #e3e8ee;border-radius:0 0 6px 6px}
+.err{color:var(--red);font-size:12px;margin-top:4px;display:none}
+.sec{font-weight:600;margin:6px 20px 0;padding:10px 0 6px;border-top:1px solid #eef1f4}
+.kv{display:grid;grid-template-columns:112px 1fr 112px 1fr;border:1px solid #dfe5ec;border-bottom:0;border-right:0;font-size:13px}
+.kv div{padding:10px 14px;border-bottom:1px solid #dfe5ec;border-right:1px solid #dfe5ec;color:var(--ink);min-width:0;word-break:break-all}.kv div:nth-child(odd){background:#f5f7fa;color:var(--ink2);font-size:12px;font-weight:600;display:flex;align-items:center}.kv div.full{grid-column:2 / -1}
+.sech{font-size:14px;font-weight:600;margin:18px 0 8px}
+.cards{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}.cards>div{border:1px solid #dfe5ec;border-radius:8px;padding:12px 14px;background:#f7f9fb}.cards small{display:block;color:var(--ink2);font-size:12px;margin-bottom:6px}.cards b{font-size:20px}.cards>div.new{background:var(--new-soft)}
+.sum5{display:grid;grid-template-columns:repeat(5,1fr);gap:12px;margin-bottom:14px}.sum5 div{background:#fff;border:1px solid #e3e8ee;border-radius:10px;padding:12px 14px;display:flex;justify-content:space-between;align-items:center;font-size:12px;font-weight:600}.sum5 b{font-size:16px}
+.seg{display:inline-flex;border:1px solid #dcdfe6;border-radius:4px;overflow:hidden;font-size:13px}.seg span{padding:0 10px;line-height:30px;border-right:1px solid #dcdfe6;color:#606266;background:#fff}.seg span:last-child{border:0}.seg span.on{background:var(--pri);color:#fff}
+.sw{appearance:none;width:38px;height:20px;border-radius:10px;background:#c9ced6;position:relative;cursor:pointer;vertical-align:middle;margin:0 8px 0 0;transition:.2s}.sw:checked{background:var(--pri)}.sw:before{content:"";position:absolute;width:16px;height:16px;border-radius:50%;background:#fff;top:2px;left:2px;transition:.2s}.sw:checked:before{left:20px}
+.bar{height:8px;border-radius:4px;background:var(--pri);margin:4px 0 6px}
+.sum{display:grid;grid-template-columns:repeat(6,1fr);gap:12px}.sum div{background:#fff;border-radius:12px;padding:12px 14px;box-shadow:0 1px 2px rgba(21,32,43,.05)}.sum small{display:block;color:var(--ink2);font-size:12.5px;margin-bottom:4px}.sum b{font-size:18px}
+.rule{display:grid;grid-template-columns:26px 210px 1fr;gap:6px 10px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line)}
+.rule .d{grid-column:3;color:#909399;font-size:12.5px}
+.rgrp{margin-top:14px;padding:6px 10px;background:#f5f7fa;border-radius:4px;font-size:13px;font-weight:600;color:#606266}
+.toast{position:fixed;top:24px;left:50%;transform:translateX(-50%);background:#15202b;color:#fff;padding:9px 18px;border-radius:6px;font-size:13.5px;z-index:99;display:none}
+/* 文档 */
+.doc{max-width:1100px;background:#fff;border:1px solid #e4ded1;border-radius:10px;padding:22px 28px;line-height:1.75}
+.doc h2{font-size:17px;margin:22px 0 8px;border-left:3px solid #a8481f;padding-left:8px}.doc h2:first-child{margin-top:0}
+.doc table{border-collapse:collapse;font-size:13.5px;margin:6px 0 10px;width:100%}.doc th,.doc td{text-align:left;padding:8px 10px;border:1px solid #e4ded1;color:#211f1a;vertical-align:top}
+.doc th{background:#f7f3ea;font-weight:600}
+.flow{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:8px 0}.flow span{border:1px solid #cfc7b4;border-radius:6px;padding:6px 10px;background:#faf8f4;font-size:13px}.flow i{color:#a8481f;font-style:normal}
+.struct{display:flex;gap:12px;flex-wrap:wrap;margin:6px 0 12px}.struct div{border:1px solid #cfc7b4;border-radius:8px;padding:10px 12px;background:#faf8f4;min-width:210px;flex:1}
+@media(max-width:900px){.adm{flex-direction:column}.side{width:auto}.filters{grid-template-columns:1fr 1fr}.sum,.cards,.sum5{grid-template-columns:1fr 1fr}.kv{grid-template-columns:112px 1fr}.kv div.full{grid-column:2}.fi{grid-template-columns:1fr}.fi>label{text-align:left}.rule{grid-template-columns:26px 1fr}.rule>div:nth-child(3),.rule .d{grid-column:2}.pane{padding:14px 10px 50px}}
+.demo{display:flex;gap:10px;align-items:center;flex-wrap:wrap;background:#fff;border:1px solid #e4ded1;border-radius:8px;padding:8px 12px;margin-bottom:12px;font-size:13px}
+.demo b{font-weight:600}.demo .seg span{cursor:pointer}.seg span.on{background:var(--pri);color:#fff}
+.mi .tip{margin-left:6px}
+.mgrp{margin-top:2px}
+.ms{position:relative}.ms .inp{cursor:pointer;min-width:200px}.ms .dd{position:absolute;top:34px;left:0;z-index:20;background:#fff;border:1px solid #e4e7ed;border-radius:4px;box-shadow:0 4px 12px rgba(0,0,0,.1);padding:6px 0;min-width:220px;display:none}
+.ms .dd.on{display:block}.ms .dd label{display:flex;gap:8px;align-items:center;padding:6px 12px;font-weight:400;margin:0;font-size:13.5px;color:#606266;cursor:pointer}.ms .dd label:hover{background:#f5f7fa}
+table.g tr[style] td{background:var(--new-soft)!important}table.g td small{display:block;color:#a8abb2;font-size:11.5px;line-height:14px}
+table.g th.grp{height:34px;border-bottom:1px solid #e3e8ee}
+table.g td.hot{background:rgba(13,148,136,.08)}
+.cell{line-height:16px}
+.tree{border:1px solid #dcdfe6;border-radius:4px;max-height:430px;overflow:auto;padding:8px 10px;font-size:13.5px}
+.tree div{line-height:28px;display:flex;align-items:center;gap:6px}.tree .l2{padding-left:22px}.tree .l3{padding-left:44px}
+.tree input{margin:0}
+.note-card{max-width:880px}
+.note-card ul{margin:6px 0 0;padding-left:18px;line-height:1.9;color:#4a5d6e}
+.lgd{font-size:12px;color:#909399;margin:8px 2px 0}
+.hidden{display:none!important}
+.ent td{padding:4px 8px;height:44px}.ent input{width:120px;height:30px;border:1px solid #dcdfe6;border-radius:4px;padding:0 8px;font:inherit;font-size:13px}
+.ent input.bad{border-color:var(--red)}.ent .e{color:var(--red);font-size:11px;display:block;text-align:left}
+
+
+/* 侧栏独立滚动 */
+.adm{height:calc(100vh - 40px);min-height:600px}.side{overflow-y:auto;scrollbar-width:thin}.side>*{flex-shrink:0}.side .fold{position:sticky;bottom:0;background:#05202c}.main{overflow-y:auto}.hd{position:sticky;top:0;z-index:5}
+@media(max-width:900px){.adm{height:auto}.side{max-height:320px}.main{overflow:visible}}
+</style></head><body>
+<div class="top">
+  <h1>投手后台一期：开放现有菜单、数据按绑定渠道隔离、核心指标报表、首页看板</h1>
+  <div class="sub">运营管理后台 › 首页 / 系统管理 / 业务报表 ・ 更新日期 2026-12-11 ・ 只涉及后台和后端 ・ 列表数据为示例值</div>
+  <div class="mtabs"><button class="mtab on" data-p="p1">后台原型</button><button class="mtab" data-p="p2">需求说明</button><button class="mtab" data-p="p3">验收与开发测试</button></div>
+</div>
+
+<section class="pane on" id="p1">
+  <div class="devnote">左侧菜单带「新」= 新增页面，带「改」= 现网页面有修改；表头橙色底 = 新增列 / 新增筛选。鼠标悬停在「新」「改」上看改动说明。现网页面只开放给投手、界面不改的，点进去是说明卡片。</div>
+  <div class="demo"><b>演示视角</b><span class="seg" id="role"><span data-r="super" class="on">超级管理员</span><span data-r="mb">投手（绑定 PH01、PH02）</span></span><span style="color:#909399">切到投手：菜单只剩投手可见项，渠道下拉只列绑定渠道，写操作按钮隐藏</span></div>
+  <div class="adm">
+    <div class="side" id="side"></div>
+    <div class="main">
+      <div class="hd"><span class="hb">☰</span>运营管理后台 / <b id="crumb">首页</b><span style="margin-left:auto">站点时间：2026-12-11 15:20:08</span><span class="av" id="av">超</span><span id="who">超级管理员</span></div>
+      <div class="body">
+
+<!-- 说明卡片：现网页面 -->
+<div class="pg" id="pg-note"><div class="card note-card"><h4 id="noteT"></h4><div id="noteB"></div></div></div>
+
+<!-- 平台运营报表 -->
+<div class="pg" id="pg-plat">
+  <div class="devnote">本页由现网「平台运营报表」菜单改版（原有菜单修改，非新增页面）：筛选区新增「推广渠道」「设备」；表格在「活跃玩家」后新增 6 列；其余筛选和列保留不变。</div>
+  <div class="card">
+    <div class="filters" style="grid-template-columns:auto 1fr 1fr auto;align-items:end">
+      <div><label>日期</label><span class="seg"><span>今天</span><span>近 3 天</span><span class="on">近 7 天</span><span>近 30 天</span><span>自定义</span></span></div>
+      <div class="newbox"><label>推广渠道 <span class="tip g" title="原：无渠道筛选，只能看全站。&#10;现：新增，可多选；按会员归属渠道统计。投手只能选绑定渠道，「全部渠道」= 全部绑定渠道合计。">新</span></label><div class="ms" data-k="plat"></div></div>
+      <div class="newbox"><label>设备 <span class="tip g" title="原：无。&#10;现：新增，按会员注册设备：全部 / Android / iOS / PC。">新</span></label><select class="sel" data-dev="plat"><option>全部</option><option>Android</option><option>iOS</option><option>PC</option></select></div>
+      <div style="display:flex;gap:8px"><button class="btn p" onclick="R()">查询</button><button class="btn" onclick="toast('已导出（示例）')">导出</button></div>
+    </div>
+    <div class="hint">当天为实时值，派彩落库有延迟，次日 00:05 封账后定稿</div>
+  </div>
+  <div class="tw"><table class="g"><thead id="thPlat"></thead><tbody id="tbPlat"></tbody></table></div>
+  <div class="lgd">选了渠道时，场馆费用、其他经营成本等不能按渠道拆分的列显示「—」，不参与合计。</div>
+</div>
+
+<!-- 留存 / LTV 共用 -->
+<div class="pg" id="pg-cohort">
+  <div class="ptitle"><span id="coT"></span><small id="coS"></small></div>
+  <div class="card">
+    <div class="filters" style="grid-template-columns:auto 1fr 1fr auto;align-items:end">
+      <div><label>日期</label><span class="seg"><span class="on">近 7 天</span><span>近 30 天</span><span>本月</span><span>上月</span><span>自定义</span></span></div>
+      <div><label>推广渠道</label><div class="ms" data-k="co"></div></div>
+      <div><label>设备</label><select class="sel" data-dev="co"><option>全部</option><option>Android</option><option>iOS</option><option>PC</option></select></div>
+      <div style="display:flex;gap:8px"><button class="btn p" onclick="R()">查询</button><button class="btn" onclick="R()">重置</button><button class="btn" onclick="toast('已导出（示例）')">导出</button></div>
+    </div>
+  </div>
+  <div class="tw"><table class="g"><thead id="thCo"></thead><tbody id="tbCo"></tbody></table></div>
+  <div class="lgd" id="coL"></div>
+</div>
+
+<!-- 首页看板 -->
+<div class="pg" id="pg-dash">
+  <div class="ptitle">首页<span class="tip g" title="原：无首页，登录后进会员列表。&#10;现：新增一级菜单「首页」，排第一个，登录后默认打开；12 张指标卡片，按日期、推广渠道看。">新</span><small>当天为实时值；卡片下方小字 = 较前一日</small></div>
+  <div class="card">
+    <div class="filters" style="grid-template-columns:220px 1fr auto;align-items:end">
+      <div><label>日期</label><select class="sel" id="dashD" onchange="R()"></select></div>
+      <div><label>推广渠道</label><div class="ms" data-k="dash"></div></div>
+      <div><button class="btn p" onclick="R()">查询</button></div>
+    </div>
+  </div>
+  <div class="sum" id="dashCards" style="grid-template-columns:repeat(4,1fr)"></div>
+</div>
+
+<!-- 系统角色 -->
+<div class="pg" id="pg-roles">
+  <div class="devnote">本页为现网「系统角色」菜单（原有菜单修改，非新增页面）。本页只改「投手」一行的菜单权限（橙色底、带「改」）：点该行「修改」，弹窗里打勾 = 投手默认勾选，带「新」= 本期新增菜单。其它角色不动。</div>
+  <div class="topbtns"><button class="btn">刷新</button><button class="btn p">新增</button></div>
+  <div class="tw"><table class="g"><thead><tr><th>权限字符</th><th>角色名称</th><th>显示顺序</th><th>状态</th><th>备注</th><th>更新时间</th><th class="op">操作</th></tr></thead><tbody id="tbRoles"></tbody></table></div>
+</div>
+
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="pane" id="p2"><div class="doc">
+<h2>1. 改什么</h2>
+<p>1. 「投手」角色开放现有菜单，投手看到的所有页面<b>数据只限本人绑定渠道</b>。现有接口已按绑定渠道过滤的沿用，没有的补上。<br>2. 平台运营报表补 7 个指标，加「推广渠道」「设备」筛选。<br>3. 业务报表新增 6 张核心指标报表：新增活跃留存、新增付费留存、首充留存、注册 LTV、付费 LTV、首充 LTV。<br>4. 新增一级菜单「首页」看板。<br>本期只涉及后台和后端，不涉及前台。</p>
+<div class="struct"><div><b>菜单与权限</b><br>投手角色默认勾选；新菜单加入权限树</div><div><b>数据隔离</b><br>服务端按投手绑定渠道过滤</div><div><b>核心指标报表</b><br>平台运营报表补列 · 留存 ×3 · LTV ×3</div><div><b>首页看板</b><br>12 张指标卡片</div></div>
+
+<h2>2. 菜单与投手权限</h2>
+<table><tr><th>一级菜单</th><th>二级菜单</th><th>处置</th><th>投手默认勾选</th></tr>
+<tr><td>首页</td><td>—</td><td>新增</td><td>勾</td></tr>
+<tr><td>会员管理</td><td>会员列表</td><td>现有</td><td>勾（不勾「查看会员联系方式」及会员写操作）</td></tr>
+<tr><td>财务订单管理</td><td>三方存款订单 / 三方出款订单</td><td>现有</td><td>勾（不勾「审核出款」等写操作）</td></tr>
+<tr><td>游戏管理</td><td>投注记录</td><td>现有</td><td>勾</td></tr>
+<tr><td>运营配置</td><td>渠道管理</td><td>现有</td><td>勾（不勾「渠道写操作」，只读）</td></tr>
+<tr><td>运营配置</td><td>渠道回传记录</td><td>现有</td><td>勾</td></tr>
+<tr><td>业务报表</td><td>平台运营报表</td><td>修改</td><td>勾</td></tr>
+<tr><td>业务报表</td><td>推广渠道报表</td><td>现有</td><td>已勾</td></tr>
+<tr><td>业务报表</td><td>留存报表_bet</td><td>现有</td><td>勾</td></tr>
+<tr><td>业务报表</td><td>新增活跃留存 / 新增付费留存 / 首充留存</td><td>新增</td><td>勾</td></tr>
+<tr><td>业务报表</td><td>注册 LTV / 付费 LTV / 首充 LTV</td><td>新增</td><td>勾</td></tr></table>
+<p>「首页」加入权限树第一个；6 张新报表排在「留存报表_bet」后面，顺序同上表。投手角色默认勾选按上表直接改好；其它角色新菜单默认只给超级管理员。</p>
+
+<h2>3. 数据隔离（投手角色）</h2>
+<table><tr><th>规则</th><th>说明</th></tr>
+<tr><td>数据范围</td><td>投手数据范围 = 管理员上的「绑定渠道」。其它角色不受限。</td></tr>
+<tr><td>会员归属渠道</td><td>= 会员归因里的渠道编号（推广渠道报表现有口径）。</td></tr>
+<tr><td>会员 / 订单 / 注单 / 报表</td><td>会员列表、三方存款订单、三方出款订单、投注记录、平台运营报表、留存报表_bet、首页看板、新增 6 张报表：只统计 / 显示归属绑定渠道的会员及其订单、注单。</td></tr>
+<tr><td>渠道类页面</td><td>渠道管理、渠道回传记录：只显示绑定渠道的行；AccessToken 沿用现网脱敏显示。</td></tr>
+<tr><td>渠道下拉</td><td>各页「推广渠道」下拉只列绑定渠道；默认「全部」= 全部绑定渠道合计。</td></tr>
+<tr><td>服务端过滤</td><td>接口传入其它渠道编号或不传，都只返回绑定渠道数据；不能只靠前端传参。</td></tr>
+<tr><td>导出</td><td>与列表同范围。</td></tr>
+<tr><td>绑定要求</td><td>投手账号至少绑定一个渠道（现网创建管理员已校验）。</td></tr></table>
+<div class="flow"><span>投手登录</span><i>→</i><span>请求任一页面接口</span><i>→</i><span>服务端取该账号绑定渠道</span><i>→</i><span>按会员归属渠道过滤后返回</span></div>
+
+<h2>4. 平台运营报表（修改）</h2>
+<p>本页由现网「平台运营报表」菜单改版（原有菜单修改，非新增页面）。</p><table><tr><th>区域</th><th>现网功能</th><th>处置</th></tr><tr><td>筛选区</td><td>日期快捷（今天 / 近 3 天 / 近 7 天 / 近 30 天 / 自定义）、查询、导出</td><td>保留；新增「推广渠道」「设备」</td></tr><tr><td>提示</td><td>当天实时值、次日 00:05 封账</td><td>保留</td></tr><tr><td>表格</td><td>日期 … 平台经营利润，共 23 列</td><td>保留；「活跃玩家」后新增 6 列</td></tr></table><p>以下 6 列插在「活跃玩家」后面：</p>
+<table><tr><th>新增列</th><th>口径</th></tr>
+<tr><td>付费人数</td><td>当日存款成功会员数（去重）</td></tr><tr><td>付费率</td><td>付费人数 ÷ 活跃玩家</td></tr><tr><td>ARPU</td><td>成功存款金额 ÷ 活跃玩家</td></tr><tr><td>ARPPU</td><td>成功存款金额 ÷ 付费人数</td></tr><tr><td>充值成功率（次数）</td><td>成功存款笔数 ÷ 存款下单笔数</td></tr><tr><td>充值成功率（人数）</td><td>存款成功人数 ÷ 存款下单人数</td></tr></table>
+<table><tr><th>新增筛选</th><th>规则</th></tr><tr><td>推广渠道</td><td>全部渠道 / 各渠道，可多选；按会员归属渠道统计</td></tr><tr><td>设备</td><td>全部 / Android / iOS / PC；按会员注册设备</td></tr></table>
+<p>选了渠道时，「场馆费用、其他经营成本」等无法按渠道拆分的成本列显示「—」，不参与合计。</p>
+
+<h2>5. 新增报表</h2>
+<p><b>共用规则</b>：按站点时区按日统计，金额按站点币种、保留 2 位小数，比率保留 2 位小数百分比；筛选：日期范围（近 7 天 / 近 30 天 / 本月 / 上月 / 自定义，默认近 7 天）、推广渠道、设备；按钮：查询、重置、导出；按日期倒序；未到的日期单元格显示空，不显示 0；当天为实时值，次日 00:05 封账。</p>
+<p><b>5.1 留存（3 张）</b>　列：日期 / 人数（新增活跃留存叫「注册人数」，新增付费留存叫「新增付费人数」，首充留存叫「首充人数」）/ D1 … D30 / D40 / D50 / … / D120（D30 之后每 10 天一列）。单元格显示百分比，下方小字显示人数。Dn 留存率 = 第 n 天计入人数 ÷ 第二列人数。</p>
+<table><tr><th>报表</th><th>第二列人数（日期 = 这批会员的起始日）</th><th>第 n 天计入条件</th></tr>
+<tr><td>新增活跃留存</td><td>当日注册会员</td><td>起始日后第 n 天有登录</td></tr>
+<tr><td>新增付费留存</td><td>当日注册且当日首次存款成功的会员</td><td>起始日后第 n 天有登录</td></tr>
+<tr><td>首充留存</td><td>当日完成生涯首次存款的会员（不论注册日）</td><td>起始日后第 n 天有存款成功</td></tr></table>
+<p><b>5.2 LTV（3 张）</b>　列：日期 / 人数（叫法同 5.1）/ LTV / LTV-1 … LTV-30 / LTV-40 / … / LTV-120。人数口径同 5.1（注册 LTV = 当日注册；付费 LTV = 当日注册且当日首存；首充 LTV = 当日生涯首存）。</p>
+<table><tr><th>列</th><th>口径</th></tr><tr><td>LTV-n</td><td>这批会员从起始日（含当天）到起始日后第 n 天（含）的累计成功存款金额 ÷ 人数</td></tr><tr><td>LTV</td><td>截至今天的累计成功存款金额 ÷ 人数</td></tr></table>
+
+<h2>6. 首页看板（新增）</h2>
+<p>一级菜单「首页」排第一个，登录后台后默认打开。筛选：日期（单日，默认今天）、推广渠道。每张卡片显示数值，下方小字「较前一日 ±x%」，前一日为 0 时显示「—」。</p>
+<table><tr><th>卡片</th><th>口径</th></tr>
+<tr><td>注册人数</td><td>当日注册会员数</td></tr><tr><td>新增活跃人数</td><td>当日注册且当日有登录的会员数</td></tr><tr><td>活跃人数</td><td>同平台运营报表「活跃玩家」</td></tr><tr><td>付费人数</td><td>当日存款成功会员数（去重）</td></tr><tr><td>留存人数</td><td>前一日注册、当日有登录的会员数</td></tr><tr><td>生涯首充人数</td><td>当日完成生涯首次存款的会员数</td></tr><tr><td>生涯首充金额</td><td>上述会员当日首笔存款金额合计</td></tr><tr><td>新用户首充人数</td><td>当日注册且当日首次存款成功的会员数</td></tr><tr><td>新用户首充金额</td><td>上述会员当日首笔存款金额合计</td></tr><tr><td>存款总额</td><td>当日成功存款金额</td></tr><tr><td>存款成功订单数</td><td>当日成功存款笔数</td></tr><tr><td>活动彩金</td><td>当日活动红利发放金额（同活动红利报表口径）</td></tr></table>
+
+<h2>7. 接口</h2>
+<table><tr><th>接口</th><th>说明</th></tr>
+<tr><td>平台运营报表 查询 / 导出</td><td>新增入参 <code>channelCodes[]</code>、<code>device</code>；新增出参 付费人数、付费率、ARPU、ARPPU、充值成功率（次数 / 人数）</td></tr>
+<tr><td>留存 查询 / 导出</td><td>入参 <code>type</code>（active / paid / firstDeposit）、日期范围、<code>channelCodes[]</code>、<code>device</code></td></tr>
+<tr><td>LTV 查询 / 导出</td><td>入参 <code>type</code>（register / paid / firstDeposit）、同上</td></tr>
+<tr><td>首页看板 查询</td><td>入参 <code>date</code>、<code>channelCodes[]</code>；出参 12 项指标当日值与前一日值</td></tr>
+<tr><td>现有：会员列表、三方存款、三方出款、投注记录、渠道管理、渠道回传记录、留存报表_bet</td><td>投手账号按第 3 节服务端过滤</td></tr></table>
+
+<h2>8. 本期不做</h2>
+<p>成本日报、广告 LTV、Meta 广告户与广告日报、PWA 数据统计、趋势图表、导出中心（下一期）；AppsFlyer / Adjust 上报记录（不排期）。</p>
+</div></section>
+
+<section class="pane" id="p3"><div class="doc">
+<h2>1. 验收用例</h2>
+<table><tr><th>#</th><th>步骤</th><th>预期</th></tr>
+<tr><td>1</td><td>投手 A 绑定渠道 PH01、PH02，登录</td><td>菜单为需求说明第 2 节勾选项；默认打开首页；无任何写操作按钮</td></tr>
+<tr><td>2</td><td>投手 A 打开会员列表</td><td>只显示归属 PH01 / PH02 的会员；手机号脱敏</td></tr>
+<tr><td>3</td><td>投手 A 打开三方存款、三方出款、投注记录</td><td>只显示上述会员的订单 / 注单；无审核出款按钮</td></tr>
+<tr><td>4</td><td>投手 A 调接口传 PH03 或不传渠道</td><td>只返回 PH01 / PH02 数据</td></tr>
+<tr><td>5</td><td>投手 A 打开渠道管理、渠道回传记录</td><td>只看到 PH01 / PH02；渠道管理无新增 / 编辑 / 删除 / 一键测试</td></tr>
+<tr><td>6</td><td>超管打开平台运营报表，选渠道 PH01</td><td>新增 6 列按口径计算正确；场馆费用等不可拆成本显示「—」</td></tr>
+<tr><td>7</td><td>构造：某日 PH01 注册 10 人，第 1 天 3 人登录</td><td>新增活跃留存该日 D1 = 30.00%（3 人）</td></tr>
+<tr><td>8</td><td>同批 10 人中 4 人当日首存，第 2 天其中 2 人登录</td><td>新增付费留存 新增付费人数 4，D2 = 50.00%</td></tr>
+<tr><td>9</td><td>某日 5 人生涯首存，第 1 天 1 人再存款</td><td>首充留存 D1 = 20.00%</td></tr>
+<tr><td>10</td><td>第 8 条 10 人起始日到第 3 天累计存款 500</td><td>注册 LTV-3 = 50.00</td></tr>
+<tr><td>11</td><td>首页看板选今天、渠道「全部」</td><td>12 张卡片按口径计算正确，与平台运营报表同日数据一致</td></tr>
+<tr><td>12</td><td>投手打开首页看板</td><td>只统计绑定渠道；渠道下拉只有绑定渠道</td></tr>
+<tr><td>13</td><td>前一日某指标为 0</td><td>「较前一日」显示「—」</td></tr>
+<tr><td>14</td><td>任一新报表导出</td><td>导出内容与列表一致，投手导出只含绑定渠道</td></tr></table>
+<h2>2. 需求完整性自查</h2>
+<table><tr><th>检查项</th><th>结论</th></tr>
+<tr><td>权限</td><td>适用：调整投手角色默认勾选，新菜单加入权限树；只读靠不勾写操作权限位实现，不新增权限位</td></tr>
+<tr><td>操作留痕</td><td>不涉及新配置；角色权限修改沿用「后台人员操作日志」</td></tr>
+<tr><td>边界状态与在途用户</td><td>已登录的投手下次请求起按新权限和绑定渠道过滤；没有归因渠道的会员（自然注册等）不属于任何渠道，投手看不到；新报表上线后历史日期也可查询</td></tr>
+<tr><td>口径与单位</td><td>按站点时区按日统计，金额按站点币种</td></tr>
+<tr><td>批量操作</td><td>不涉及</td></tr>
+<tr><td>多语言 / 多环境</td><td>后台中文；各站点通用，按站点各自统计</td></tr>
+<tr><td>特殊模式</td><td>游客登录的账号是正式会员，按归因渠道同样统计和过滤</td></tr>
+<tr><td>生效范围</td><td>上线即生效；改投手绑定渠道后，下次请求起按新渠道过滤</td></tr></table>
+<h2>3. 开发测试重点</h2>
+<p>1. <b>过滤在服务端</b>：用投手账号直接调接口改渠道参数，必须拿不到绑定渠道以外的数据（含导出）。<br>2. <b>会员归属渠道口径统一</b>：会员、订单、注单、所有报表都按会员归因渠道算，和推广渠道报表对得上。<br>3. <b>留存 / LTV 起始日</b>：起始日当天不算 D1；LTV-n 含起始日当天的存款。<br>4. <b>首页看板与报表一致</b>：同日同渠道的注册、首充、存款与平台运营报表一致。</p>
+</div></section>
+
+<!-- 修改角色 -->
+<div class="mask" id="mRole"><div class="dlg">
+  <h3>修改角色<span class="x" onclick="cl('mRole')">×</span></h3>
+  <div class="form">
+    <div class="fi"><label><em>*</em>角色名称</label><input class="inp2" value="投手"></div>
+    <div class="fi"><label><em>*</em>权限字符</label><input class="inp2" value="media_buyer" disabled style="background:#f5f7fa;color:#a8abb2"></div>
+    <div class="fi"><label><em>*</em>显示顺序</label><input class="inp2" value="50" style="width:160px"></div>
+    <div class="fi"><label>状态</label><div class="radio"><label><input type="radio" name="rs" checked> 正常</label><label><input type="radio" name="rs"> 停用</label></div></div>
+    <div class="fi"><label>备注</label><textarea class="inp2">builtin</textarea></div>
+    <div class="fi"><label>菜单权限</label><div><div class="row" style="margin-bottom:6px"><label><input type="checkbox" checked> 父子联动</label><button class="btn">折叠</button><button class="btn">全选</button><button class="btn">全不选</button></div>
+      <div class="tree" id="tree"></div>
+      <div class="hint">打勾 = 投手默认勾选（本期直接改好）；「新」+ 橙色底 = 本期新增菜单；「改」= 现有菜单本期改为投手默认勾选。未展开的分组（支付配置管理、代理中心等）投手不勾，原样保留。</div></div></div>
+  </div>
+  <div class="ft"><button class="btn" onclick="cl('mRole')">取消</button><button class="btn p" onclick="cl('mRole');toast('已保存（示例）')">确定</button></div>
+</div></div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+const $=id=>document.getElementById(id);const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+function toast(t){const e=$('toast');e.textContent=t;e.style.display='block';clearTimeout(toast.t);toast.t=setTimeout(()=>e.style.display='none',2200)}
+function cl(id){$(id).classList.remove('on')}
+const f2=n=>n==null||!isFinite(n)?'—':n.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});
+const pc=n=>n==null||!isFinite(n)?'—':(n*100).toFixed(2)+'%';
+const int=n=>n==null?'—':Math.round(n).toLocaleString('en-US');
+const dv=(a,b)=>b?a/b:null;
+
+/* ---------- 视角 ---------- */
+let ROLE='super';
+const ALLCH=['PH01','PH02','PH03','PH04','PH05','PH06'];const BOUND=['PH01','PH02'];
+const myCh=()=>ROLE==='mb'?BOUND:ALLCH;
+const sel={plat:[],co:[],dash:[]};
+const curCh=k=>sel[k].length?sel[k]:myCh();
+
+/* ---------- 示例数据 ---------- */
+const TODAY=new Date('2026-12-11T00:00:00');
+const dstr=i=>{const d=new Date(TODAY);d.setDate(d.getDate()-i);return d.toISOString().slice(0,10)};
+const DAYS=[0,1,2,3,4,5,6].map(dstr);
+function rng(s){let h=2166136261;for(const c of s)h=Math.imul(h^c.charCodeAt(0),16777619);return()=>{h=Math.imul(h^h>>>15,2246822507);h=Math.imul(h^h>>>13,3266489909);return((h^=h>>>16)>>>0)/4294967296}}
+const M={};
+for(const ch of ALLCH)for(let i=0;i<60;i++){const d=dstr(i),r=rng(ch+d),w=ch==='PH01'?1.4:ch==='PH02'?1.1:0.8;
+ const reg=Math.round((10+r()*30)*w),dau=Math.round(reg*2.6+r()*40*w),firstNew=Math.round(reg*(.2+r()*.12)),firstAll=firstNew+Math.round(r()*4),payers=firstAll+Math.round(r()*10*w);
+ const oUsers=payers+Math.round(r()*6+2),orders=Math.round(oUsers*(1.5+r())),succ=Math.round(payers*(1.2+r()*.6));
+ const firstAmtNew=firstNew*(40+r()*90),firstAmtAll=firstAmtNew+(firstAll-firstNew)*(40+r()*80),dep=firstAmtAll+(succ-firstAll)*(50+r()*120);
+ const wdU=Math.round(payers*(.25+r()*.2)),wdN=wdU+Math.round(r()*3),wd=dep*(.35+r()*.35),bet=dep*(4+r()*3),pay=bet*(.93+r()*.05);
+ const bonusN=Math.round(payers*(.6+r())),bonus=dep*(.05+r()*.06),comN=Math.round(r()*5),com=dep*.02*r(),venue=(bet-pay)*.12,fee=dep*.03+wd*.01,other=dep*.01;
+ M[ch+d]={reg,dau,active:Math.round(dau*.62),firstNew,firstAll,payers,oUsers,orders,succ,firstAmtNew,firstAmtAll,dep,wdU,wdN,wd,bet,pay,bonusN,bonus,comN,com,venue,fee,other,seed:r()};}
+const sum=(chs,d,k)=>chs.reduce((a,c)=>a+M[c+d][k],0);
+
+/* ---------- 菜单 ---------- */
+const TIP={
+ plat:'原：只能看全站；列从「新增玩家」到「平台经营利润」。&#10;现：新增「推广渠道」「设备」筛选；「活跃玩家」后新增 付费人数、付费率、ARPU、ARPPU、充值成功率（次数 / 人数）6 列。投手可见，数据只限绑定渠道。',
+ ret:'原：无。&#10;现：新增留存矩阵，D1–D30 逐天，之后 D40–D120 每 10 天一列。',
+ ltv:'原：无。&#10;现：新增 LTV 报表，LTV-1–LTV-30 逐天，之后 LTV-40–LTV-120 每 10 天一列。',
+ open:'原：投手角色看不到本页。&#10;现：投手可见，界面不变，数据只显示绑定渠道（服务端过滤）；不给写操作。',
+ dash:'原：无。&#10;现：新增一级菜单「首页」，排第一个，登录后默认打开。投手可见，数据只限绑定渠道。',
+ roles:'原：投手角色只勾了推广渠道报表。&#10;现：投手默认勾选本期开放的菜单；新菜单和「成本日报写操作」加入权限树。'};
+const COH={
+ ret_active:{t:'新增活跃留存',s:'统计对象 = 当日注册会员；第 n 天有登录计入',kind:'ret'},
+ ret_paid:{t:'新增付费留存',s:'统计对象 = 当日注册且当日首次存款成功的会员；第 n 天有登录计入',kind:'ret'},
+ ret_first:{t:'首充留存',s:'统计对象 = 当日完成生涯首次存款的会员（不论注册日）；第 n 天有存款成功计入',kind:'ret'},
+ ltv_reg:{t:'注册 LTV',s:'统计对象 = 当日注册会员；LTV-n = 起始日至第 n 天累计成功存款 ÷ 人数',kind:'ltv'},
+ ltv_paid:{t:'付费 LTV',s:'统计对象 = 当日注册且当日首存的会员；LTV-n 同上',kind:'ltv'},
+ ltv_first:{t:'首充 LTV',s:'统计对象 = 当日生涯首存的会员；LTV-n 同上',kind:'ltv'}};
+const NOTE={
+ players:['会员列表','现网页面，界面不改。投手可见：',['只显示归属绑定渠道的会员（会员归属渠道 = 会员归因里的渠道编号）。','不勾「查看会员联系方式」，手机号 / 邮箱保持脱敏；不勾修改密码、修改出款账户、踢下线、封禁等写操作。','「推广渠道」筛选下拉只列绑定渠道。']],
+ bets:['投注记录','现网页面，界面不改。投手可见：',['只显示归属绑定渠道会员的注单，汇总行同范围。']],
+ dep:['三方存款订单','现网页面，界面不改。投手可见（只读）：',['只显示归属绑定渠道会员的存款订单，统计卡片同范围。','不勾人工补单等写操作。']],
+ wd:['三方出款订单','现网页面，界面不改。投手可见（只读）：',['只显示归属绑定渠道会员的出款订单。','不勾「审核出款」，不显示审核、拒绝按钮。']],
+ ch:['渠道管理','现网页面，界面不改。投手可见（只读）：',['只显示绑定渠道的行；AccessToken 沿用现网脱敏显示。','不勾「渠道写操作」：不显示新增渠道、编辑、删除、一键测试。']],
+ adrec:['渠道回传记录','现网页面，界面不改。投手可见：',['会员归因、回传流水两个页签都只显示绑定渠道的记录。']],
+ chrep:['推广渠道报表','现网页面，投手已开放，不改。',['已按绑定渠道过滤（现网）。']],
+ retbet:['留存报表_bet','现网页面，界面不改。投手可见：',['只统计归属绑定渠道的会员；「推广渠道」下拉只列绑定渠道。']]};
+const MENU=[
+ ['首页',[['dash','首页',1,'新','dash']]],
+ ['会员管理',[['players','会员列表',1,'改','open'],['x','VIP 管理'],['x','黑名单管理'],['x','标签管理'],['x','账变记录']]],
+ ['游戏管理',[['x','游戏厂商'],['x','游戏列表'],['bets','投注记录',1,'改','open']]],
+ ['财务订单管理',[['x','人工调账'],['x','人工补单'],['dep','三方存款订单',1,'改','open'],['wd','三方出款订单',1,'改','open'],['x','打码量管理']]],
+ ['运营配置',[['x','活动列表'],['x','广告图管理'],['ch','渠道管理',1,'改','open'],['adrec','渠道回传记录',1,'改','open'],['x','落地页配置']]],
+ ['业务报表',[['plat','平台运营报表',1,'改','plat'],['x','活动红利报表'],['chrep','推广渠道报表',1],['retbet','留存报表_bet',1,'改','open'],
+   ['ret_active','新增活跃留存',1,'新','ret'],['ret_paid','新增付费留存',1,'新','ret'],['ret_first','首充留存',1,'新','ret'],
+   ['ltv_reg','注册 LTV',1,'新','ltv'],['ltv_paid','付费 LTV',1,'新','ltv'],['ltv_first','首充 LTV',1,'新','ltv'],
+   ['x','游戏厂商报表']]],
+ ['系统管理',[['x','站点配置'],['x','后台人员操作日志'],['x','管理员'],['roles','系统角色',0,'改','roles'],['x','菜单管理']]]];
+let PG='dash';
+function drawSide(){let h='<div class="logo"><i>77</i><div><b>77Slot</b><small>运营管理后台</small></div></div>';
+ for(const [g,items] of MENU){const vis=items.filter(it=>ROLE==='super'?true:it[2]);if(!vis.length)continue;
+  h+=`<div class="mi">${g}<span class="ar">⌃</span></div>`;
+  for(const it of vis){const go=it[0]!=='x';const tg=it[3]?`<span class="tip${it[3]==='新'?' g':''}" title="${TIP[it[4]]}">${it[3]}</span>`:'';
+   h+=`<div class="mi sub ${go?'go':'dim'}${it[0]===PG?' act':''}" ${go?`data-pg="${it[0]}"`:''}>${it[1]}${tg}</div>`}}
+ h+='<div class="fold">« 收起菜单</div>';$('side').innerHTML=h;
+ document.querySelectorAll('#side .go').forEach(e=>e.onclick=()=>go(e.dataset.pg));}
+function go(p){PG=p;document.querySelectorAll('.pg').forEach(e=>e.classList.remove('on'));
+ let name='';for(const [,its] of MENU)for(const it of its)if(it[0]===p)name=it[1];$('crumb').textContent=name;
+ if(NOTE[p]){$('pg-note').classList.add('on');const n=NOTE[p];$('noteT').textContent=n[0];$('noteB').innerHTML=`<div>${n[1]}</div><ul>${n[2].map(x=>`<li>${x}</li>`).join('')}</ul><div class="hint" style="margin-top:10px">${ROLE==='mb'?'当前投手视角：数据范围 = PH01、PH02。':'切到投手视角可看可见菜单。'}</div>`}
+ else if(COH[p]){$('pg-cohort').classList.add('on')}
+ else $('pg-'+p).classList.add('on');
+ drawSide();R();}
+
+/* ---------- 渠道多选 ---------- */
+function drawMs(){document.querySelectorAll('.ms').forEach(m=>{const k=m.dataset.k;sel[k]=sel[k].filter(c=>myCh().includes(c));
+ const txt=sel[k].length?sel[k].join('、'):(ROLE==='mb'?'全部渠道（PH01、PH02）':'全部渠道');
+ m.innerHTML=`<div class="inp v">${txt}<span>⌄</span></div><div class="dd">${myCh().map(c=>`<label><input type="checkbox" value="${c}" ${sel[k].includes(c)?'checked':''}> ${c}</label>`).join('')}</div>`;
+ m.querySelector('.inp').onclick=e=>{e.stopPropagation();m.querySelector('.dd').classList.toggle('on')};
+ m.querySelectorAll('input').forEach(i=>i.onchange=()=>{sel[k]=[...m.querySelectorAll('input:checked')].map(x=>x.value);m.querySelector('.inp').firstChild.textContent=sel[k].length?sel[k].join('、'):(ROLE==='mb'?'全部渠道（PH01、PH02）':'全部渠道');R()});
+ m.querySelector('.dd').onclick=e=>e.stopPropagation();});}
+document.addEventListener('click',()=>document.querySelectorAll('.ms .dd').forEach(d=>d.classList.remove('on')));
+
+/* ---------- 平台运营报表 ---------- */
+const NEWC=['付费人数','付费率','ARPU','ARPPU','充值成功率（次数）','充值成功率（人数）'];
+const NEWTIP={付费人数:'当日存款成功会员数（去重）',付费率:'付费人数 ÷ 活跃玩家',ARPU:'成功存款金额 ÷ 活跃玩家',ARPPU:'成功存款金额 ÷ 付费人数','充值成功率（次数）':'成功存款笔数 ÷ 存款下单笔数','充值成功率（人数）':'存款成功人数 ÷ 存款下单人数'};
+function rPlat(){const chs=curCh('plat'),part=sel.plat.length>0||ROLE==='mb';
+ $('thPlat').innerHTML='<tr><th>日期</th><th>新增玩家</th><th>活跃玩家</th>'+NEWC.map(c=>`<th class="new">${c} <span class="tip g" title="原：无。&#10;现：新增列，${NEWTIP[c]}">新</span></th>`).join('')+'<th>新增首存</th><th>存款人数</th><th>成功存款笔数</th><th>成功存款金额</th><th>取款人数</th><th>成功取款笔数</th><th>成功取款金额</th><th>资金净流入</th><th>投注额（含未结算）</th><th>已结算派彩</th><th>GGR</th><th>红利笔数</th><th>红利成本</th><th>佣金笔数</th><th>代理佣金</th><th>场馆费用</th><th>支付渠道费用</th><th>其他经营成本</th><th>经营成本合计</th><th>平台经营利润</th></tr>';
+ $('tbPlat').innerHTML=DAYS.map(d=>{const s=k=>sum(chs,d,k);const dep=s('dep'),dau=s('active'),pay=s('payers'),ggr=s('bet')-s('pay');
+  const venue=part?null:s('venue'),other=part?null:s('other'),cost=s('bonus')+s('com')+s('fee')+(venue||0)+(other||0);
+  return `<tr><td>${d}</td><td>${int(s('reg'))}</td><td>${int(dau)}</td><td class="new">${int(pay)}</td><td class="new">${pc(dv(pay,dau))}</td><td class="new">${f2(dv(dep,dau))}</td><td class="new">${f2(dv(dep,pay))}</td><td class="new">${pc(dv(s('succ'),s('orders')))}</td><td class="new">${pc(dv(pay,s('oUsers')))}</td>
+  <td>${int(s('firstAll'))}</td><td>${int(pay)}</td><td>${int(s('succ'))}</td><td>${f2(dep)}</td><td>${int(s('wdU'))}</td><td>${int(s('wdN'))}</td><td>${f2(s('wd'))}</td><td>${f2(dep-s('wd'))}</td><td>${f2(s('bet'))}</td><td>${f2(s('pay'))}</td><td>${f2(ggr)}</td><td>${int(s('bonusN'))}</td><td>${f2(s('bonus'))}</td><td>${int(s('comN'))}</td><td>${f2(s('com'))}</td><td>${venue==null?'—':f2(venue)}</td><td>${f2(s('fee'))}</td><td>${other==null?'—':f2(other)}</td><td>${f2(cost)}</td><td>${f2(ggr-cost)}</td></tr>`}).join('');}
+
+/* ---------- 留存 / LTV ---------- */
+const COLS=[...Array(30)].map((_,i)=>i+1).concat([40,50,60,70,80,90,100,110,120]);
+const daysAgo=d=>Math.round((TODAY-new Date(d+'T00:00:00'))/864e5);
+function rCo(){const c=COH[PG];if(!c)return;$('coT').textContent=c.t;$('coS').innerHTML=c.s+` <span class="tip g" title="${TIP[c.kind]}">新</span>`;
+ const chs=curCh('co'),ret=c.kind==='ret';const baseK={ret_active:'reg',ret_paid:'firstNew',ret_first:'firstAll',ltv_reg:'reg',ltv_paid:'firstNew',ltv_first:'firstAll'}[PG];
+ const BN={ret_active:'注册人数',ret_paid:'新增付费人数',ret_first:'首充人数',ltv_reg:'注册人数',ltv_paid:'新增付费人数',ltv_first:'首充人数'}[PG];
+ $('thCo').innerHTML=`<tr><th>日期</th><th>${BN}</th>${ret?'':'<th>LTV</th>'}${COLS.map(n=>`<th>${ret?'D':'LTV-'}${n}</th>`).join('')}</tr>`;
+ $('tbCo').innerHTML=DAYS.map(d=>{const base=sum(chs,d,baseK),age=daysAgo(d),seed=M[chs[0]+d].seed;
+  const amt0=baseK==='reg'?sum(chs,d,'firstAmtNew'):baseK==='firstNew'?sum(chs,d,'firstAmtNew'):sum(chs,d,'firstAmtAll');
+  const ltv=n=>base?amt0/base*(1+.55*Math.log(1+n)*(0.9+seed*.2)):null;
+  const cells=COLS.map(n=>{if(n>age)return '<td></td>';
+   if(ret){const k={ret_active:.36,ret_paid:.58,ret_first:.3}[PG];const cnt=Math.round(base*Math.min(1,k*Math.pow(n,-.42)*(0.85+seed*.3)));return `<td class="cell${n===1?' hot':''}">${pc(dv(cnt,base))}<small>${cnt} 人</small></td>`}
+   return `<td>${f2(ltv(n))}</td>`}).join('');
+  return `<tr><td>${d}</td><td>${int(base)}</td>${ret?'':`<td><b class="n">${f2(ltv(age))}</b></td>`}${cells}</tr>`}).join('');
+ $('coL').textContent=ret?'单元格 = 留存率，下方小字 = 人数；未到的日期为空。':'「LTV」列 = 截至今天的累计成功存款 ÷ 第二列人数；未到的日期为空。';}
+
+/* ---------- 首页看板 ---------- */
+const DCARD=[['注册人数','reg','i'],['新增活跃人数','newAct','i'],['活跃人数','active','i'],['付费人数','payers','i'],['留存人数','keep','i'],['生涯首充人数','firstAll','i'],['生涯首充金额','firstAmtAll','m'],['新用户首充人数','firstNew','i'],['新用户首充金额','firstAmtNew','m'],['存款总额','dep','m'],['存款成功订单数','succ','i'],['活动彩金','bonus','m']];
+const DTIP={newAct:'当日注册且当日有登录',keep:'前一日注册、当日有登录',active:'同平台运营报表「活跃玩家」',payers:'当日存款成功会员数（去重）',firstAll:'当日完成生涯首次存款',firstNew:'当日注册且当日首次存款成功',bonus:'当日活动红利发放金额'};
+const dval=(chs,d,k)=>k==='newAct'?Math.round(sum(chs,d,'reg')*.82):k==='keep'?Math.round(sum(chs,dstr(daysAgo(d)+1),'reg')*.34):sum(chs,d,k);
+function rDash(){if(!$('dashD').options.length)$('dashD').innerHTML=DAYS.map((d,i)=>`<option value="${d}">${d}${i?'':'（今天）'}</option>`).join('');
+ const d=$('dashD').value,p=dstr(daysAgo(d)+1),chs=curCh('dash');
+ $('dashCards').innerHTML=DCARD.map(c=>{const v=dval(chs,d,c[1]),o=dval(chs,p,c[1]),ch=o?(v-o)/o:null;
+  return `<div><small>${c[0]}${DTIP[c[1]]?` <span title="${DTIP[c[1]]}" style="cursor:help;color:#a8abb2">ⓘ</span>`:''}</small><b style="font-size:22px">${c[2]==='m'?f2(v):int(v)}</b><small style="margin-top:4px;color:${ch==null?'#a8abb2':ch>=0?'#0d9488':'#d64545'}">较前一日 ${ch==null?'—':(ch>=0?'+':'')+(ch*100).toFixed(2)+'%'}</small></div>`}).join('');}
+
+/* ---------- 系统角色 ---------- */
+const ROLES=[['super','超级管理员',1,'builtin'],['channel','渠道',8,'—'],['support','客服',10,'builtin'],['builtin','出款',15,'builtin'],['risk','风控',20,'builtin'],['finance','财务',30,'builtin'],['ops','运营',40,'builtin'],['media_buyer','投手',50,'builtin']];
+function rRoles(){$('tbRoles').innerHTML=ROLES.map(r=>`<tr${r[0]==='media_buyer'?' style="background:var(--new-soft)"':''}><td>${r[0]}</td><td>${r[1]}${r[0]==='media_buyer'?' <span class="tip" title="本期改动：投手角色的菜单权限。点本行「修改」查看。">改</span>':''}</td><td>${r[2]}</td><td><span class="stag c-ok">正常</span></td><td>${r[3]}</td><td>${r[0]==='media_buyer'?'2026-12-11T07:20:08Z':'2026-11-12T14:23:51Z'}</td><td class="op">${r[0]==='media_buyer'?'<a class="lk" onclick="openRole()">修改</a><span class="tip" title="原：投手角色只勾了「推广渠道报表」。&#10;现：点「修改」看菜单权限，投手默认勾选本期开放的菜单（会员列表、三方存款 / 出款订单、投注记录、渠道管理只读、渠道回传记录、平台运营报表、留存报表_bet）和新增的首页、6 张报表。">改</span>':'<a class="lk">修改</a>'}<a class="lk r">删除</a></td></tr>`).join('')}
+const TREE=[
+ [1,'首页',1,1],
+ [1,'会员管理',0],[2,'会员列表',1,2],[3,'查看会员联系方式',0],[3,'修改会员密码',0],[3,'修改会员出款账户',0],[3,'踢会员下线',0],[2,'VIP 管理',0],[2,'黑名单管理',0],[2,'标签管理',0],[2,'账变记录',0],[2,'活跃用户日志',0],[2,'站内通知',0],[2,'短信记录',0],[2,'封禁会员',0],[2,'玩家 RTP 控制',0],[2,'发送站内通知',0],
+ [1,'游戏管理',0],[2,'游戏厂商',0],[2,'游戏列表',0],[2,'分区标签',0],[2,'新手保护配置',0],[2,'游戏平台配置',0],[2,'投注记录',1,2],
+ [1,'财务订单管理',0],[2,'人工调账',0],[2,'人工补单',0],[2,'三方存款订单',1,2],[2,'三方出款订单',1,2],[3,'审核出款',0],[2,'打码量管理',0],
+ [1,'运营配置',0],[2,'活动列表',0],[2,'渠道管理',1,2],[3,'渠道写操作',0],[2,'渠道回传记录',1,2],[2,'落地页配置',0],
+ [1,'业务报表',0],[2,'平台运营报表',1,2],[2,'活动红利报表',0],[2,'推广渠道报表',1],[2,'留存报表_bet',1,2],
+ [2,'新增活跃留存',1,1],[2,'新增付费留存',1,1],[2,'首充留存',1,1],[2,'注册 LTV',1,1],[2,'付费 LTV',1,1],[2,'首充 LTV',1,1],[2,'游戏厂商报表',0],
+ [1,'系统管理',0],[2,'报表只读',0],[3,'推广渠道报表只读',1]];
+function openRole(){$('tree').innerHTML=TREE.map(t=>`<div class="l${t[0]}"${t[3]===1?' style="background:var(--new-soft);border-radius:4px"':''}><input type="checkbox" ${t[2]?'checked':''}>${t[1]}${t[3]===2?' <span class="tip" title="原：投手不勾。&#10;现：投手默认勾选。">改</span>':t[3]?' <span class="tip g" title="原：无。&#10;现：本期新增菜单。">新</span>':''}</div>`).join('');
+ const box=$('tree');[...box.children].forEach((e,i)=>{if(TREE[i][0]===1){const kids=[];for(let j=i+1;j<TREE.length&&TREE[j][0]>1;j++)kids.push(TREE[j][2]);const inp=e.querySelector('input');if(kids.every(Boolean))inp.checked=true;else if(kids.some(Boolean))inp.indeterminate=true}});
+ $('mRole').classList.add('on')}
+
+/* ---------- 渲染 ---------- */
+function R(){if(PG==='dash')rDash();else if(PG==='plat')rPlat();else if(COH[PG])rCo();else if(PG==='roles')rRoles();
+ document.querySelectorAll('.w').forEach(b=>b.classList.toggle('hidden',ROLE!=='super'));}
+document.querySelectorAll('#role span').forEach(s=>s.onclick=()=>{ROLE=s.dataset.r;document.querySelectorAll('#role span').forEach(x=>x.classList.toggle('on',x===s));
+ $('who').textContent=ROLE==='super'?'超级管理员':'投手01';$('av').textContent=ROLE==='super'?'超':'投';
+ if(ROLE==='mb'&&PG==='roles')PG='dash';drawMs();go(PG)});
+document.querySelectorAll('.mtab').forEach(b=>b.onclick=()=>{document.querySelectorAll('.mtab').forEach(x=>x.classList.toggle('on',x===b));document.querySelectorAll('.pane').forEach(p=>p.classList.toggle('on',p.id===b.dataset.p))});
+document.querySelectorAll('[data-dev]').forEach(s=>s.onchange=R);
+drawMs();go('dash');
+
+</script>
+</body></html>
