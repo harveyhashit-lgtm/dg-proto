@@ -267,14 +267,14 @@ table.g td.hot{background:rgba(13,148,136,.08)}
 <tr><td>留存 查询 / 导出</td><td>入参 <code>type</code>（active / paid / firstDeposit）、日期范围、<code>channelCodes[]</code>、<code>device</code></td></tr>
 <tr><td>LTV 查询 / 导出</td><td>入参 <code>type</code>（register / paid / firstDeposit）、同上</td></tr>
 <tr><td>首页看板 查询</td><td>入参 <code>startDate</code>、<code>endDate</code>、<code>channelCodes[]</code>、<code>device</code>；出参 12 项指标区间值与上一周期值</td></tr>
-<tr><td>推广渠道报表 / 留存报表_bet 查询 / 导出</td><td>新增入参 <code>device</code>（全部设备 / Android / iOS / PC / H5 / PWA），按会员注册设备过滤，导出同范围</td></tr>
+<tr><td>推广渠道报表 / 留存报表_bet 查询 / 导出</td><td>新增入参 <code>device</code>（全部设备 / Android / iOS / PC / H5 / PWA），按会员注册设备过滤，导出同范围；推广渠道报表传了具体设备时，「区间访问人数」「直推注册率」返回空，页面和导出显示「—」</td></tr>
 <tr><td>现有：会员列表、三方存款、三方出款、投注记录、渠道管理、渠道回传记录、留存报表_bet</td><td>投手账号按第 3 节服务端过滤</td></tr></table>
 
 <h2>8. 本期不做</h2>
 <p>成本日报、广告 LTV、Meta 广告户与广告日报、PWA 数据统计、趋势图表、导出中心（下一期）；AppsFlyer / Adjust 上报记录（不排期）。</p>
 <h2>变更记录</h2>
 <table><tr><th>版本</th><th>日期</th><th>改了什么</th></tr>
-<tr><td>v1.5</td><td>2026-12-14</td><td>首页看板、推广渠道报表、留存报表_bet 新增「设备」筛选（选项按现网：全部设备 / Android / iOS / PC / H5 / PWA）；接口加入参 <code>device</code></td></tr>
+<tr><td>v1.5</td><td>2026-12-14</td><td>首页看板、推广渠道报表、留存报表_bet 新增「设备」筛选（选项按现网：全部设备 / Android / iOS / PC / H5 / PWA）；接口加入参 <code>device</code>；推广渠道报表选了设备时「区间访问人数」「直推注册率」显示「—」（访问数据没有设备信息）</td></tr>
 <tr><td>v1.4</td><td>2026-12-14</td><td>首页看板日期由单日改为日期区间 + 快捷（今天 / 昨天 / 近 7 天 / 近 30 天 / 本月 / 上月）；多天时活跃、付费人数按区间去重，其余相加；对比改为上一周期；接口入参改 <code>startDate</code> / <code>endDate</code></td></tr>
 <tr><td>v1.3</td><td>2026-12-13</td><td>平台运营报表「活跃玩家」前新增「登录人数」列；付费率、ARPU 分母改为登录人数</td></tr>
 <tr><td>v1.2</td><td>2026-12-12</td><td>「活跃」口径改为当日有游戏行为（投注记录有注单），不再按登录 / Token 刷新</td></tr>
@@ -302,6 +302,7 @@ table.g td.hot{background:rgba(13,148,136,.08)}
 <tr><td>15</td><td>首页看板手动选开始、结束日</td><td>快捷按钮取消选中，按所选区间统计</td></tr>
 <tr><td>16</td><td>首页看板、推广渠道报表、留存报表_bet 设备选 Android</td><td>只统计注册设备为 Android 的会员；与平台运营报表同日、同渠道、同设备的注册、首充、存款一致；导出同范围</td></tr>
 <tr><td>17</td><td>投手在上述三页选设备</td><td>仍只统计绑定渠道内、该设备的会员</td></tr>
+<tr><td>18</td><td>推广渠道报表设备选 Android，再切回全部设备</td><td>选 Android 时「区间访问人数」「直推注册率」显示「—」（页面和导出），其余列照常；切回全部设备后这两列恢复数值</td></tr>
 <tr><td>14</td><td>任一新报表导出</td><td>导出内容与列表一致，投手导出只含绑定渠道</td></tr></table>
 <h2>2. 需求完整性自查</h2>
 <table><tr><th>检查项</th><th>结论</th></tr>
@@ -371,7 +372,7 @@ const TIP={
  plat:'原：只能看全站；列从「新增玩家」到「平台经营利润」。&#10;现：新增「推广渠道」「设备」筛选；「活跃玩家」前新增「登录人数」，后新增 付费人数、付费率、ARPU、ARPPU、充值成功率（次数 / 人数）6 列。投手可见，数据只限绑定渠道。',
  ret:'原：无。&#10;现：新增留存矩阵，D1–D30 逐天，之后 D40–D120 每 10 天一列。',
  ltv:'原：无。&#10;现：新增 LTV 报表，LTV-1–LTV-30 逐天，之后 LTV-40–LTV-120 每 10 天一列。',
- chrep:'原：筛选为统计日期、统计口径、推广渠道 / 域名、埋点类型。&#10;现：新增「设备」筛选（按会员注册设备：全部设备 / Android / iOS / PC / H5 / PWA）。投手已开放，数据只限绑定渠道（现网）。',
+ chrep:'原：筛选为统计日期、统计口径、推广渠道 / 域名、埋点类型。&#10;现：新增「设备」筛选（按会员注册设备：全部设备 / Android / iOS / PC / H5 / PWA）；选了设备时「区间访问人数」「直推注册率」显示「—」：访问数据采集时没有记设备，拆不出来；选「全部设备」时照常显示。投手已开放，数据只限绑定渠道（现网）。',
  retbet:'原：投手角色看不到本页；筛选为首存业务日区间、推广渠道。&#10;现：投手可见，数据只显示绑定渠道（服务端过滤），不给写操作；新增「设备」筛选（按会员注册设备：全部设备 / Android / iOS / PC / H5 / PWA）。',
  open:'原：投手角色看不到本页。&#10;现：投手可见，界面不变，数据只显示绑定渠道（服务端过滤）；不给写操作。',
  dash:'原：无。&#10;现：新增一级菜单「首页」，排第一个，登录后默认打开，按日期区间（带快捷日期）、推广渠道、设备看。投手可见，数据只限绑定渠道。',
@@ -390,7 +391,7 @@ const NOTE={
  wd:['三方出款订单','现网页面，界面不改。投手可见（只读）：',['只显示归属绑定渠道会员的出款订单。','不勾「审核出款」，不显示审核、拒绝按钮。']],
  ch:['渠道管理','现网页面，界面不改。投手可见（只读）：',['只显示绑定渠道的行；AccessToken 沿用现网脱敏显示。','不勾「渠道写操作」：不显示新增渠道、编辑、删除、一键测试。']],
  adrec:['渠道回传记录','现网页面，界面不改。投手可见：',['会员归因、回传流水两个页签都只显示绑定渠道的记录。']],
- chrep:['推广渠道报表','现网页面，投手已开放。本次改动：',['新增「设备」筛选，按会员注册设备：全部设备 / Android / iOS / PC / H5 / PWA，口径同平台运营报表；选了设备时所有人数、金额只统计该设备的会员。','已按绑定渠道过滤（现网）。'],'<div class="devnote" style="margin-top:10px">筛选区按现网字段画出，本次只新增「设备」（带「新」）；汇总与表格现网不变。</div><div class="filters" style="display:flex;flex-wrap:wrap;gap:14px 18px;align-items:end"><div><label>统计日期</label><span style="display:inline-flex;gap:8px;align-items:center"><span class="seg"><span>今日</span><span>昨日</span><span>近 3 天</span><span class="on">近 7 天</span><span>近 30 天</span><span>自定义</span></span><input class="sel" style="width:110px" value="2026-12-05" readonly> 至 <input class="sel" style="width:110px" value="2026-12-11" readonly></span></div><div><label>统计口径</label><span class="seg"><span class="on">渠道</span><span>域名</span></span></div><div><label>推广渠道</label><select class="sel"><option>全部渠道</option><option>无渠道</option></select></div><div><label>埋点类型</label><select class="sel"><option>全部埋点类型</option><option>Facebook</option><option>TikTok</option><option>Bigo Ads</option><option>常规推广</option></select></div><div class="newbox"><label>设备 <span class="tip g" title="原：无。&#10;现：新增，按会员注册设备：全部设备 / Android / iOS / PC / H5 / PWA，口径同平台运营报表。">新</span><span class="vtag" title="v1.5（2026-12-14）：新增「设备」筛选，选项按现网：全部设备 / Android / iOS / PC / H5 / PWA，默认全部设备。">v1.5</span></label><select class="sel"><option>全部设备</option><option>Android</option><option>iOS</option><option>PC</option><option>H5</option><option>PWA</option></select></div></div>'],
+ chrep:['推广渠道报表','现网页面，投手已开放。本次改动：',['新增「设备」筛选，按会员注册设备：全部设备 / Android / iOS / PC / H5 / PWA，口径同平台运营报表；选了设备时所有人数、金额只统计该设备的会员。','选了设备时「区间访问人数」「直推注册率」显示「—」：访问数据采集时没有记设备，拆不出来；选「全部设备」时照常显示。','已按绑定渠道过滤（现网）。'],'<div class="devnote" style="margin-top:10px">筛选区按现网字段画出，本次只新增「设备」（带「新」）；汇总与表格字段现网不变，选了设备时「区间访问人数」「直推注册率」显示「—」。</div><div class="filters" style="display:flex;flex-wrap:wrap;gap:14px 18px;align-items:end"><div><label>统计日期</label><span style="display:inline-flex;gap:8px;align-items:center"><span class="seg"><span>今日</span><span>昨日</span><span>近 3 天</span><span class="on">近 7 天</span><span>近 30 天</span><span>自定义</span></span><input class="sel" style="width:110px" value="2026-12-05" readonly> 至 <input class="sel" style="width:110px" value="2026-12-11" readonly></span></div><div><label>统计口径</label><span class="seg"><span class="on">渠道</span><span>域名</span></span></div><div><label>推广渠道</label><select class="sel"><option>全部渠道</option><option>无渠道</option></select></div><div><label>埋点类型</label><select class="sel"><option>全部埋点类型</option><option>Facebook</option><option>TikTok</option><option>Bigo Ads</option><option>常规推广</option></select></div><div class="newbox"><label>设备 <span class="tip g" title="原：无。&#10;现：新增，按会员注册设备：全部设备 / Android / iOS / PC / H5 / PWA，口径同平台运营报表。">新</span><span class="vtag" title="v1.5（2026-12-14）：新增「设备」筛选，选项按现网：全部设备 / Android / iOS / PC / H5 / PWA，默认全部设备。">v1.5</span></label><select class="sel"><option>全部设备</option><option>Android</option><option>iOS</option><option>PC</option><option>H5</option><option>PWA</option></select></div></div>'],
  retbet:['留存报表_bet','现网页面。投手可见，本次改动：',['新增「设备」筛选，按会员注册设备：全部设备 / Android / iOS / PC / H5 / PWA，口径同平台运营报表；选了设备时只统计该设备的会员。','只统计归属绑定渠道的会员；「推广渠道」下拉只列绑定渠道。'],'<div class="devnote" style="margin-top:10px">筛选区按现网字段画出，本次只新增「设备」（带「新」）；卡片明细、横向展开和表格现网不变。</div><div class="filters" style="display:flex;flex-wrap:wrap;gap:14px 18px;align-items:end"><div><label>首存业务日</label><span style="display:inline-flex;gap:8px;align-items:center"><span class="seg"><span>近 3 天</span><span class="on">近 7 天</span><span>近 30 天</span><span>本月</span><span>上月</span></span><input class="sel" style="width:110px" value="2026-12-05" readonly> ~ <input class="sel" style="width:110px" value="2026-12-11" readonly></span></div><div><label>推广渠道</label><select class="sel"><option>全部渠道</option><option>无渠道</option></select></div><div class="newbox"><label>设备 <span class="tip g" title="原：无。&#10;现：新增，按会员注册设备：全部设备 / Android / iOS / PC / H5 / PWA，口径同平台运营报表。">新</span><span class="vtag" title="v1.5（2026-12-14）：新增「设备」筛选，选项按现网：全部设备 / Android / iOS / PC / H5 / PWA，默认全部设备。">v1.5</span></label><select class="sel"><option>全部设备</option><option>Android</option><option>iOS</option><option>PC</option><option>H5</option><option>PWA</option></select></div><div><label>展示方式</label><span class="seg"><span class="on">卡片明细</span><span>横向展开</span></span></div><div><button class="btn">导出</button></div></div>']};
 const VMENU={dash:'v1.5：新增「设备」筛选。&#10;v1.4：日期改为区间 + 快捷日期。',chrep:'v1.5：新增「设备」筛选。',retbet:'v1.5：新增「设备」筛选。'};
 const MENU=[
