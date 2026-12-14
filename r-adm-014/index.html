@@ -42,6 +42,7 @@
 .ptitle{display:flex;align-items:center;gap:10px;background:#fff;border:1px solid #e3e8ee;border-radius:12px;padding:12px 14px;margin-bottom:14px;font-size:15px;font-weight:600}.ptitle small{font-weight:400;font-size:12px;color:#4a5d6e;background:#eef2f6;border-radius:10px;padding:1px 8px}.ptitle .r{margin-left:auto}
 .topbtns{display:flex;justify-content:flex-end;gap:10px;margin-bottom:12px}
 .card h4{margin:0 0 12px;font-size:15px}
+.vtag{display:inline-block;background:#2563eb;color:#fff;font-size:10.5px;border-radius:3px;padding:0 4px;margin-left:4px;line-height:16px;vertical-align:middle;cursor:help;font-weight:500}.vlog{background:#eef4ff;border:1px solid #c7d7fe;border-radius:8px;padding:10px 14px;margin:0 0 12px;font-size:13px;line-height:1.8;color:#1e3a8a}.vlog ul{margin:4px 0 0;padding-left:18px}.vlog a{color:#2563eb;cursor:pointer;margin-left:6px;text-decoration:underline}.vlog details{margin-top:4px;color:#475569}.vlog summary{cursor:pointer}
 .filters[style*="flex"]>div{min-width:150px}.filters{display:grid;grid-template-columns:repeat(4,1fr);gap:14px 18px}.filters label{display:block;font-size:12px;font-weight:600;color:var(--ink);margin-bottom:6px}
 .inp{height:32px;border-radius:4px;box-shadow:inset 0 0 0 1px #dcdfe6;display:flex;align-items:center;padding:0 11px;color:#a8abb2;font-size:13.5px;background:#fff;justify-content:space-between}
 .inp.v{color:#303133}
@@ -126,12 +127,20 @@ table.g td.hot{background:rgba(13,148,136,.08)}
 </style></head><body>
 <div class="top">
   <h1>投手后台一期：开放现有菜单、数据按绑定渠道隔离、核心指标报表、首页看板</h1>
-  <div class="sub">运营管理后台 › 首页 / 系统管理 / 业务报表 ・ 更新日期 2026-12-11 ・ 只涉及后台和后端 ・ 列表数据为示例值</div>
+  <div class="sub">运营管理后台 › 首页 / 系统管理 / 业务报表 ・ 当前版本 v1.5 ・ 更新日期 2026-12-14 ・ 只涉及后台和后端 ・ 列表数据为示例值</div>
   <div class="mtabs"><button class="mtab on" data-p="p1">后台原型</button><button class="mtab" data-p="p2">需求说明</button><button class="mtab" data-p="p3">验收与开发测试</button></div>
 </div>
 
 <section class="pane on" id="p1">
-  <div class="devnote">左侧菜单带「新」= 新增页面，带「改」= 现网页面有修改；表头橙色底 = 新增列 / 新增筛选。鼠标悬停在「新」「改」上看改动说明。现网页面只开放给投手、界面不改的，点进去是说明卡片。</div>
+  <div class="devnote">左侧菜单带「新」= 新增页面，带「改」= 现网页面有修改；表头橙色底 = 新增列 / 新增筛选。鼠标悬停在「新」「改」上看改动说明；蓝色「v1.x」= 建单后各版本改到的地方。现网页面只开放给投手、界面不改的，点进去是说明卡片。</div>
+  <div class="vlog"><b>本版改动 v1.5（2026-12-14）</b>　蓝色「v1.x」角标 = 该版本改到的地方，悬停看说明。
+    <ul><li>首页看板、推广渠道报表、留存报表_bet 新增「设备」筛选<a onclick="go('dash')">首页</a><a onclick="go('chrep')">推广渠道报表</a><a onclick="go('retbet')">留存报表_bet</a></li>
+    <li>设备选项统一按现网：全部设备 / Android / iOS / PC / H5 / PWA，默认全部设备（平台运营报表、6 张新报表同步改）<a onclick="go('plat')">平台运营报表</a><a onclick="go('ret_active')">新增活跃留存</a></li></ul>
+    <details><summary>之前版本</summary><ul>
+    <li><b>v1.4（12-14）</b>首页看板日期由单日改为日期区间 + 快捷（今天 / 昨天 / 近 7 天 / 近 30 天 / 本月 / 上月）；多天时活跃、付费人数按区间去重，其余相加；对比改为上一周期<a onclick="go('dash')">首页</a></li>
+    <li><b>v1.3（12-13）</b>平台运营报表「活跃玩家」前新增「登录人数」列；付费率、ARPU 分母改为登录人数<a onclick="go('plat')">平台运营报表</a></li>
+    <li><b>v1.2（12-12）</b>「活跃」口径改为当日有游戏行为（投注记录有注单）；影响活跃玩家、首页活跃 / 新增活跃 / 留存人数、新增活跃留存、新增付费留存（只改口径，界面不变）</li>
+    </ul></details></div>
   <div class="demo"><b>演示视角</b><span class="seg" id="role"><span data-r="super" class="on">超级管理员</span><span data-r="mb">投手（绑定 PH01、PH02）</span></span><span style="color:#909399">切到投手：菜单只剩投手可见项，渠道下拉只列绑定渠道，写操作按钮隐藏</span></div>
   <div class="adm">
     <div class="side" id="side"></div>
@@ -149,7 +158,7 @@ table.g td.hot{background:rgba(13,148,136,.08)}
     <div class="filters" style="grid-template-columns:auto 1fr 1fr auto;align-items:end">
       <div><label>日期</label><span class="seg"><span>今天</span><span>近 3 天</span><span class="on">近 7 天</span><span>近 30 天</span><span>自定义</span></span></div>
       <div class="newbox"><label>推广渠道 <span class="tip g" title="原：无渠道筛选，只能看全站。&#10;现：新增，可多选；按会员归属渠道统计。投手只能选绑定渠道，「全部渠道」= 全部绑定渠道合计。">新</span></label><div class="ms" data-k="plat"></div></div>
-      <div class="newbox"><label>设备 <span class="tip g" title="原：无。&#10;现：新增，按会员注册设备：全部设备 / Android / iOS / PC / H5 / PWA。">新</span></label><select class="sel" data-dev="plat"><option>全部设备</option><option>Android</option><option>iOS</option><option>PC</option><option>H5</option><option>PWA</option></select></div>
+      <div class="newbox"><label>设备 <span class="tip g" title="原：无。&#10;现：新增，按会员注册设备：全部设备 / Android / iOS / PC / H5 / PWA。">新</span><span class="vtag" title="v1.5（2026-12-14）：设备选项改为按现网：全部设备 / Android / iOS / PC / H5 / PWA（原写的是 全部 / Android / iOS / PC）。">v1.5</span></label><select class="sel" data-dev="plat"><option>全部设备</option><option>Android</option><option>iOS</option><option>PC</option><option>H5</option><option>PWA</option></select></div>
       <div style="display:flex;gap:8px"><button class="btn p" onclick="R()">查询</button><button class="btn" onclick="toast('已导出（示例）')">导出</button></div>
     </div>
     <div class="hint">当天为实时值，派彩落库有延迟，次日 00:05 封账后定稿</div>
@@ -165,7 +174,7 @@ table.g td.hot{background:rgba(13,148,136,.08)}
     <div class="filters" style="grid-template-columns:auto 1fr 1fr auto;align-items:end">
       <div><label>日期</label><span class="seg"><span class="on">近 7 天</span><span>近 30 天</span><span>本月</span><span>上月</span><span>自定义</span></span></div>
       <div><label>推广渠道</label><div class="ms" data-k="co"></div></div>
-      <div><label>设备</label><select class="sel" data-dev="co"><option>全部设备</option><option>Android</option><option>iOS</option><option>PC</option><option>H5</option><option>PWA</option></select></div>
+      <div><label>设备<span class="vtag" title="v1.5（2026-12-14）：设备选项改为按现网：全部设备 / Android / iOS / PC / H5 / PWA（原写的是 全部 / Android / iOS / PC）。">v1.5</span></label><select class="sel" data-dev="co"><option>全部设备</option><option>Android</option><option>iOS</option><option>PC</option><option>H5</option><option>PWA</option></select></div>
       <div style="display:flex;gap:8px"><button class="btn p" onclick="R()">查询</button><button class="btn" onclick="R()">重置</button><button class="btn" onclick="toast('已导出（示例）')">导出</button></div>
     </div>
   </div>
@@ -178,9 +187,9 @@ table.g td.hot{background:rgba(13,148,136,.08)}
   <div class="ptitle">首页<span class="tip g" title="原：无首页，登录后进会员列表。&#10;现：新增一级菜单「首页」，排第一个，登录后默认打开；12 张指标卡片，按日期区间、推广渠道看。">新</span><small>当天为实时值；卡片下方小字 = 较上一周期（同样天数、紧挨在前）</small></div>
   <div class="card">
     <div class="filters" style="grid-template-columns:auto 1fr 160px auto;align-items:end">
-      <div><label>日期 <span class="tip g" title="原：单日下拉，只能选一天。&#10;现：改为日期区间（开始 ~ 结束），加快捷：今天 / 昨天 / 近 7 天 / 近 30 天 / 本月 / 上月，默认今天；手动改日期即为自定义。">改</span></label><span style="display:inline-flex;gap:8px;align-items:center;flex-wrap:wrap"><span class="seg" id="dashQ"></span><input type="date" class="sel" id="dashS" style="width:140px" onchange="dashCustom()"> ~ <input type="date" class="sel" id="dashE" style="width:140px" onchange="dashCustom()"></span></div>
+      <div><label>日期 <span class="tip g" title="原：单日下拉，只能选一天。&#10;现：改为日期区间（开始 ~ 结束），加快捷：今天 / 昨天 / 近 7 天 / 近 30 天 / 本月 / 上月，默认今天；手动改日期即为自定义。">改</span><span class="vtag" title="v1.4（2026-12-14）：单日改为日期区间 + 快捷日期；多天时对比改为上一周期。">v1.4</span></label><span style="display:inline-flex;gap:8px;align-items:center;flex-wrap:wrap"><span class="seg" id="dashQ"></span><input type="date" class="sel" id="dashS" style="width:140px" onchange="dashCustom()"> ~ <input type="date" class="sel" id="dashE" style="width:140px" onchange="dashCustom()"></span></div>
       <div><label>推广渠道</label><div class="ms" data-k="dash"></div></div>
-      <div class="newbox"><label>设备 <span class="tip g" title="原：无。&#10;现：新增，按会员注册设备：全部设备 / Android / iOS / PC / H5 / PWA，口径同平台运营报表。">新</span></label><select class="sel" data-dev="dash" id="dashDev"><option>全部设备</option><option>Android</option><option>iOS</option><option>PC</option><option>H5</option><option>PWA</option></select></div>
+      <div class="newbox"><label>设备 <span class="tip g" title="原：无。&#10;现：新增，按会员注册设备：全部设备 / Android / iOS / PC / H5 / PWA，口径同平台运营报表。">新</span><span class="vtag" title="v1.5（2026-12-14）：新增「设备」筛选，选项按现网：全部设备 / Android / iOS / PC / H5 / PWA，默认全部设备。">v1.5</span></label><select class="sel" data-dev="dash" id="dashDev"><option>全部设备</option><option>Android</option><option>iOS</option><option>PC</option><option>H5</option><option>PWA</option></select></div>
       <div><button class="btn p" onclick="R()">查询</button></div>
     </div>
   </div>
@@ -264,6 +273,14 @@ table.g td.hot{background:rgba(13,148,136,.08)}
 
 <h2>8. 本期不做</h2>
 <p>成本日报、广告 LTV、Meta 广告户与广告日报、PWA 数据统计、趋势图表、导出中心（下一期）；AppsFlyer / Adjust 上报记录（不排期）。</p>
+<h2>变更记录</h2>
+<table><tr><th>版本</th><th>日期</th><th>改了什么</th></tr>
+<tr><td>v1.5</td><td>2026-12-14</td><td>首页看板、推广渠道报表、留存报表_bet 新增「设备」筛选；设备选项统一按现网：全部设备 / Android / iOS / PC / H5 / PWA（平台运营报表、6 张新报表同步）；接口加入参 <code>device</code></td></tr>
+<tr><td>v1.4</td><td>2026-12-14</td><td>首页看板日期由单日改为日期区间 + 快捷（今天 / 昨天 / 近 7 天 / 近 30 天 / 本月 / 上月）；多天时活跃、付费人数按区间去重，其余相加；对比改为上一周期；接口入参改 <code>startDate</code> / <code>endDate</code></td></tr>
+<tr><td>v1.3</td><td>2026-12-13</td><td>平台运营报表「活跃玩家」前新增「登录人数」列；付费率、ARPU 分母改为登录人数</td></tr>
+<tr><td>v1.2</td><td>2026-12-12</td><td>「活跃」口径改为当日有游戏行为（投注记录有注单），不再按登录 / Token 刷新</td></tr>
+<tr><td>v1.1</td><td>2026-12-11</td><td>平台运营报表全部列、留存 / LTV、首页看板卡片补齐计算公式与数据来源</td></tr>
+<tr><td>v1.0</td><td>2026-12-11</td><td>一期定稿：现有菜单开放 + 数据隔离 + 核心指标报表 + 首页看板</td></tr></table>
 </div></section>
 
 <section class="pane" id="p3"><div class="doc">
@@ -374,8 +391,9 @@ const NOTE={
  wd:['三方出款订单','现网页面，界面不改。投手可见（只读）：',['只显示归属绑定渠道会员的出款订单。','不勾「审核出款」，不显示审核、拒绝按钮。']],
  ch:['渠道管理','现网页面，界面不改。投手可见（只读）：',['只显示绑定渠道的行；AccessToken 沿用现网脱敏显示。','不勾「渠道写操作」：不显示新增渠道、编辑、删除、一键测试。']],
  adrec:['渠道回传记录','现网页面，界面不改。投手可见：',['会员归因、回传流水两个页签都只显示绑定渠道的记录。']],
- chrep:['推广渠道报表','现网页面，投手已开放。本次改动：',['新增「设备」筛选，按会员注册设备：全部设备 / Android / iOS / PC / H5 / PWA，口径同平台运营报表；选了设备时所有人数、金额只统计该设备的会员。','已按绑定渠道过滤（现网）。'],'<div class="devnote" style="margin-top:10px">筛选区按现网字段画出，本次只新增「设备」（带「新」）；汇总与表格现网不变。</div><div class="filters" style="display:flex;flex-wrap:wrap;gap:14px 18px;align-items:end"><div><label>统计日期</label><span style="display:inline-flex;gap:8px;align-items:center"><span class="seg"><span>今日</span><span>昨日</span><span>近 3 天</span><span class="on">近 7 天</span><span>近 30 天</span><span>自定义</span></span><input class="sel" style="width:110px" value="2026-12-05" readonly> 至 <input class="sel" style="width:110px" value="2026-12-11" readonly></span></div><div><label>统计口径</label><span class="seg"><span class="on">渠道</span><span>域名</span></span></div><div><label>推广渠道</label><select class="sel"><option>全部渠道</option><option>无渠道</option></select></div><div><label>埋点类型</label><select class="sel"><option>全部埋点类型</option><option>Facebook</option><option>TikTok</option><option>Bigo Ads</option><option>常规推广</option></select></div><div class="newbox"><label>设备 <span class="tip g" title="原：无。&#10;现：新增，按会员注册设备：全部设备 / Android / iOS / PC / H5 / PWA，口径同平台运营报表。">新</span></label><select class="sel"><option>全部设备</option><option>Android</option><option>iOS</option><option>PC</option><option>H5</option><option>PWA</option></select></div></div>'],
- retbet:['留存报表_bet','现网页面。投手可见，本次改动：',['新增「设备」筛选，按会员注册设备：全部设备 / Android / iOS / PC / H5 / PWA，口径同平台运营报表；选了设备时只统计该设备的会员。','只统计归属绑定渠道的会员；「推广渠道」下拉只列绑定渠道。'],'<div class="devnote" style="margin-top:10px">筛选区按现网字段画出，本次只新增「设备」（带「新」）；卡片明细、横向展开和表格现网不变。</div><div class="filters" style="display:flex;flex-wrap:wrap;gap:14px 18px;align-items:end"><div><label>首存业务日</label><span style="display:inline-flex;gap:8px;align-items:center"><span class="seg"><span>近 3 天</span><span class="on">近 7 天</span><span>近 30 天</span><span>本月</span><span>上月</span></span><input class="sel" style="width:110px" value="2026-12-05" readonly> ~ <input class="sel" style="width:110px" value="2026-12-11" readonly></span></div><div><label>推广渠道</label><select class="sel"><option>全部渠道</option><option>无渠道</option></select></div><div class="newbox"><label>设备 <span class="tip g" title="原：无。&#10;现：新增，按会员注册设备：全部设备 / Android / iOS / PC / H5 / PWA，口径同平台运营报表。">新</span></label><select class="sel"><option>全部设备</option><option>Android</option><option>iOS</option><option>PC</option><option>H5</option><option>PWA</option></select></div><div><label>展示方式</label><span class="seg"><span class="on">卡片明细</span><span>横向展开</span></span></div><div><button class="btn">导出</button></div></div>']};
+ chrep:['推广渠道报表','现网页面，投手已开放。本次改动：',['新增「设备」筛选，按会员注册设备：全部设备 / Android / iOS / PC / H5 / PWA，口径同平台运营报表；选了设备时所有人数、金额只统计该设备的会员。','已按绑定渠道过滤（现网）。'],'<div class="devnote" style="margin-top:10px">筛选区按现网字段画出，本次只新增「设备」（带「新」）；汇总与表格现网不变。</div><div class="filters" style="display:flex;flex-wrap:wrap;gap:14px 18px;align-items:end"><div><label>统计日期</label><span style="display:inline-flex;gap:8px;align-items:center"><span class="seg"><span>今日</span><span>昨日</span><span>近 3 天</span><span class="on">近 7 天</span><span>近 30 天</span><span>自定义</span></span><input class="sel" style="width:110px" value="2026-12-05" readonly> 至 <input class="sel" style="width:110px" value="2026-12-11" readonly></span></div><div><label>统计口径</label><span class="seg"><span class="on">渠道</span><span>域名</span></span></div><div><label>推广渠道</label><select class="sel"><option>全部渠道</option><option>无渠道</option></select></div><div><label>埋点类型</label><select class="sel"><option>全部埋点类型</option><option>Facebook</option><option>TikTok</option><option>Bigo Ads</option><option>常规推广</option></select></div><div class="newbox"><label>设备 <span class="tip g" title="原：无。&#10;现：新增，按会员注册设备：全部设备 / Android / iOS / PC / H5 / PWA，口径同平台运营报表。">新</span><span class="vtag" title="v1.5（2026-12-14）：新增「设备」筛选，选项按现网：全部设备 / Android / iOS / PC / H5 / PWA，默认全部设备。">v1.5</span></label><select class="sel"><option>全部设备</option><option>Android</option><option>iOS</option><option>PC</option><option>H5</option><option>PWA</option></select></div></div>'],
+ retbet:['留存报表_bet','现网页面。投手可见，本次改动：',['新增「设备」筛选，按会员注册设备：全部设备 / Android / iOS / PC / H5 / PWA，口径同平台运营报表；选了设备时只统计该设备的会员。','只统计归属绑定渠道的会员；「推广渠道」下拉只列绑定渠道。'],'<div class="devnote" style="margin-top:10px">筛选区按现网字段画出，本次只新增「设备」（带「新」）；卡片明细、横向展开和表格现网不变。</div><div class="filters" style="display:flex;flex-wrap:wrap;gap:14px 18px;align-items:end"><div><label>首存业务日</label><span style="display:inline-flex;gap:8px;align-items:center"><span class="seg"><span>近 3 天</span><span class="on">近 7 天</span><span>近 30 天</span><span>本月</span><span>上月</span></span><input class="sel" style="width:110px" value="2026-12-05" readonly> ~ <input class="sel" style="width:110px" value="2026-12-11" readonly></span></div><div><label>推广渠道</label><select class="sel"><option>全部渠道</option><option>无渠道</option></select></div><div class="newbox"><label>设备 <span class="tip g" title="原：无。&#10;现：新增，按会员注册设备：全部设备 / Android / iOS / PC / H5 / PWA，口径同平台运营报表。">新</span><span class="vtag" title="v1.5（2026-12-14）：新增「设备」筛选，选项按现网：全部设备 / Android / iOS / PC / H5 / PWA，默认全部设备。">v1.5</span></label><select class="sel"><option>全部设备</option><option>Android</option><option>iOS</option><option>PC</option><option>H5</option><option>PWA</option></select></div><div><label>展示方式</label><span class="seg"><span class="on">卡片明细</span><span>横向展开</span></span></div><div><button class="btn">导出</button></div></div>']};
+const VMENU={dash:'v1.5：新增「设备」筛选。&#10;v1.4：日期改为区间 + 快捷日期。',chrep:'v1.5：新增「设备」筛选。',retbet:'v1.5：新增「设备」筛选。',plat:'v1.5：设备选项改为现网 6 项。&#10;v1.3：新增「登录人数」列。',ret_active:'v1.5：设备选项改为现网 6 项。',ret_paid:'v1.5：设备选项改为现网 6 项。',ret_first:'v1.5：设备选项改为现网 6 项。',ltv_reg:'v1.5：设备选项改为现网 6 项。',ltv_paid:'v1.5：设备选项改为现网 6 项。',ltv_first:'v1.5：设备选项改为现网 6 项。'};
 const MENU=[
  ['首页',[['dash','首页',1,'新','dash']]],
  ['会员管理',[['players','会员列表',1,'改','open'],['x','VIP 管理'],['x','黑名单管理'],['x','标签管理'],['x','账变记录']]],
@@ -392,7 +410,8 @@ function drawSide(){let h='<div class="logo"><i>77</i><div><b>77Slot</b><small>�
  for(const [g,items] of MENU){const vis=items.filter(it=>ROLE==='super'?true:it[2]);if(!vis.length)continue;
   h+=`<div class="mi">${g}<span class="ar">⌃</span></div>`;
   for(const it of vis){const go=it[0]!=='x';const tg=it[3]?`<span class="tip${it[3]==='新'?' g':''}" title="${TIP[it[4]]}">${it[3]}</span>`:'';
-   h+=`<div class="mi sub ${go?'go':'dim'}${it[0]===PG?' act':''}" ${go?`data-pg="${it[0]}"`:''}>${it[1]}${tg}</div>`}}
+   const vt=VMENU[it[0]]?`<span class="vtag" title="${VMENU[it[0]]}">v1.5</span>`:'';
+   h+=`<div class="mi sub ${go?'go':'dim'}${it[0]===PG?' act':''}" ${go?`data-pg="${it[0]}"`:''}>${it[1]}${tg}${vt}</div>`}}
  h+='<div class="fold">« 收起菜单</div>';$('side').innerHTML=h;
  document.querySelectorAll('#side .go').forEach(e=>e.onclick=()=>go(e.dataset.pg));}
 function go(p){PG=p;document.querySelectorAll('.pg').forEach(e=>e.classList.remove('on'));
@@ -415,7 +434,7 @@ document.addEventListener('click',()=>document.querySelectorAll('.ms .dd').forEa
 const NEWC=['付费人数','付费率','ARPU','ARPPU','充值成功率（次数）','充值成功率（人数）'];
 const NEWTIP={付费人数:'当日存款成功会员数（去重）；来源：三方存款订单（状态 = 成功）',付费率:'付费人数 ÷ 登录人数；来源：本表两列计算',ARPU:'成功存款金额 ÷ 登录人数；来源：本表两列计算',ARPPU:'成功存款金额 ÷ 付费人数；来源：本表两列计算','充值成功率（次数）':'成功存款笔数 ÷ 存款下单笔数；来源：三方存款订单（下单笔数 = 当日全部状态订单）','充值成功率（人数）':'存款成功人数 ÷ 存款下单人数；来源：三方存款订单（下单人数 = 当日有下单的会员去重）'};
 function rPlat(){const chs=curCh('plat'),part=sel.plat.length>0||ROLE==='mb';
- $('thPlat').innerHTML='<tr><th title="业务日（站点时区自然日）；当天实时，次日 00:05 封账&#10;来源：—">日期</th><th title="当日注册会员数&#10;来源：会员列表（注册时间）">新增玩家</th><th class="new">登录人数 <span class="tip g" title="原：无。&#10;现：新增列，当日有登录或 Token 刷新的会员数（去重），含当日新注册；来源：活跃用户日志（账号登录 + Token 刷新）；作为付费率、ARPU 的分母">新</span></th><th title="当日有活跃记录的会员数（去重），含当日新注册&#10;来源：投注记录">活跃玩家</th>'+NEWC.map(c=>`<th class="new">${c} <span class="tip g" title="原：无。&#10;现：新增列，${NEWTIP[c]}">新</span></th>`).join('')+'<th title="当日完成生涯首次成功存款的会员数（是否只算当日注册的会员，后端按现网确认）&#10;来源：三方存款订单">新增首存</th><th title="当日存款成功会员数（去重）&#10;来源：三方存款订单（状态 = 成功）">存款人数</th><th title="当日成功存款订单数&#10;来源：三方存款订单（状态 = 成功）">成功存款笔数</th><th title="当日成功存款订单金额合计&#10;来源：三方存款订单（状态 = 成功）">成功存款金额</th><th title="当日取款成功会员数（去重）&#10;来源：三方出款订单（状态 = 成功）">取款人数</th><th title="当日成功取款订单数&#10;来源：三方出款订单（状态 = 成功）">成功取款笔数</th><th title="当日成功取款订单金额合计&#10;来源：三方出款订单（状态 = 成功）">成功取款金额</th><th title="成功存款金额 − 成功取款金额&#10;来源：本表两列计算">资金净流入</th><th title="业务日内注单投注金额合计，按投注落库时刻归日，未派彩的局也计入&#10;来源：投注记录">投注额（含未结算）</th><th title="业务日内注单派彩金额合计，按派彩落库时刻归日&#10;来源：投注记录">已结算派彩</th><th title="投注额 − 已结算派彩&#10;来源：本表两列计算">GGR</th><th title="当日已到账红利笔数&#10;来源：活动红利报表（VIP / 活动 / 返水 / 榜单赛）">红利笔数</th><th title="当日已到账红利金额合计（= 活动红利报表「每日合计」）&#10;来源：活动红利报表">红利成本</th><th title="当日代理佣金记录笔数&#10;来源：代理佣金记录">佣金笔数</th><th title="当日代理佣金金额合计&#10;来源：代理佣金记录">代理佣金</th><th title="Σ（各游戏厂商当日 GGR × 该厂商「厂商费率」）；GGR 为负时怎么算按现网，后端确认&#10;来源：投注记录 + 游戏厂商（厂商费率）">场馆费用</th><th title="Σ（每笔成功订单金额 × 通道百分比费率 + 固定金额费率）；是否含出款手续费按现网，后端确认&#10;来源：三方存款 / 出款订单 + 充值 / 出款通道配置（通道费率）">支付渠道费用</th><th title="现网字段，来源后端补充&#10;来源：后端确认">其他经营成本</th><th title="红利成本 + 代理佣金 + 场馆费用 + 支付渠道费用 + 其他经营成本（取款是资金流出，不计入）&#10;来源：本表各列计算">经营成本合计</th><th title="GGR − 经营成本合计&#10;来源：本表两列计算">平台经营利润</th></tr>';
+ $('thPlat').innerHTML='<tr><th title="业务日（站点时区自然日）；当天实时，次日 00:05 封账&#10;来源：—">日期</th><th title="当日注册会员数&#10;来源：会员列表（注册时间）">新增玩家</th><th class="new">登录人数 <span class="tip g" title="原：无。&#10;现：新增列，当日有登录或 Token 刷新的会员数（去重），含当日新注册；来源：活跃用户日志（账号登录 + Token 刷新）；作为付费率、ARPU 的分母">新</span><span class="vtag" title="v1.3（2026-12-13）：新增「登录人数」列，作为付费率、ARPU 的分母。">v1.3</span></th><th title="当日有活跃记录的会员数（去重），含当日新注册&#10;来源：投注记录">活跃玩家</th>'+NEWC.map(c=>`<th class="new">${c} <span class="tip g" title="原：无。&#10;现：新增列，${NEWTIP[c]}">新</span></th>`).join('')+'<th title="当日完成生涯首次成功存款的会员数（是否只算当日注册的会员，后端按现网确认）&#10;来源：三方存款订单">新增首存</th><th title="当日存款成功会员数（去重）&#10;来源：三方存款订单（状态 = 成功）">存款人数</th><th title="当日成功存款订单数&#10;来源：三方存款订单（状态 = 成功）">成功存款笔数</th><th title="当日成功存款订单金额合计&#10;来源：三方存款订单（状态 = 成功）">成功存款金额</th><th title="当日取款成功会员数（去重）&#10;来源：三方出款订单（状态 = 成功）">取款人数</th><th title="当日成功取款订单数&#10;来源：三方出款订单（状态 = 成功）">成功取款笔数</th><th title="当日成功取款订单金额合计&#10;来源：三方出款订单（状态 = 成功）">成功取款金额</th><th title="成功存款金额 − 成功取款金额&#10;来源：本表两列计算">资金净流入</th><th title="业务日内注单投注金额合计，按投注落库时刻归日，未派彩的局也计入&#10;来源：投注记录">投注额（含未结算）</th><th title="业务日内注单派彩金额合计，按派彩落库时刻归日&#10;来源：投注记录">已结算派彩</th><th title="投注额 − 已结算派彩&#10;来源：本表两列计算">GGR</th><th title="当日已到账红利笔数&#10;来源：活动红利报表（VIP / 活动 / 返水 / 榜单赛）">红利笔数</th><th title="当日已到账红利金额合计（= 活动红利报表「每日合计」）&#10;来源：活动红利报表">红利成本</th><th title="当日代理佣金记录笔数&#10;来源：代理佣金记录">佣金笔数</th><th title="当日代理佣金金额合计&#10;来源：代理佣金记录">代理佣金</th><th title="Σ（各游戏厂商当日 GGR × 该厂商「厂商费率」）；GGR 为负时怎么算按现网，后端确认&#10;来源：投注记录 + 游戏厂商（厂商费率）">场馆费用</th><th title="Σ（每笔成功订单金额 × 通道百分比费率 + 固定金额费率）；是否含出款手续费按现网，后端确认&#10;来源：三方存款 / 出款订单 + 充值 / 出款通道配置（通道费率）">支付渠道费用</th><th title="现网字段，来源后端补充&#10;来源：后端确认">其他经营成本</th><th title="红利成本 + 代理佣金 + 场馆费用 + 支付渠道费用 + 其他经营成本（取款是资金流出，不计入）&#10;来源：本表各列计算">经营成本合计</th><th title="GGR − 经营成本合计&#10;来源：本表两列计算">平台经营利润</th></tr>';
  $('tbPlat').innerHTML=DAYS.map(d=>{const s=k=>sum(chs,d,k);const dep=s('dep'),login=s('dau'),dau=s('active'),pay=s('payers'),ggr=s('bet')-s('pay');
   const venue=part?null:s('venue'),other=part?null:s('other'),cost=s('bonus')+s('com')+s('fee')+(venue||0)+(other||0);
   return `<tr><td>${d}</td><td>${int(s('reg'))}</td><td class="new">${int(login)}</td><td>${int(dau)}</td><td class="new">${int(pay)}</td><td class="new">${pc(dv(pay,login))}</td><td class="new">${f2(dv(dep,login))}</td><td class="new">${f2(dv(dep,pay))}</td><td class="new">${pc(dv(s('succ'),s('orders')))}</td><td class="new">${pc(dv(pay,s('oUsers')))}</td>
