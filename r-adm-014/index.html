@@ -134,8 +134,7 @@ table.g td.hot{background:rgba(13,148,136,.08)}
 <section class="pane on" id="p1">
   <div class="devnote">左侧菜单带「新」= 新增页面，带「改」= 现网页面有修改；表头橙色底 = 新增列 / 新增筛选。鼠标悬停在「新」「改」上看改动说明；蓝色「v1.x」= 建单后各版本改到的地方。现网页面只开放给投手、界面不改的，点进去是说明卡片。</div>
   <div class="vlog"><b>本版改动 v1.5（2026-12-14）</b>　蓝色「v1.x」角标 = 该版本改到的地方，悬停看说明。
-    <ul><li>首页看板、推广渠道报表、留存报表_bet 新增「设备」筛选<a onclick="go('dash')">首页</a><a onclick="go('chrep')">推广渠道报表</a><a onclick="go('retbet')">留存报表_bet</a></li>
-    <li>设备选项统一按现网：全部设备 / Android / iOS / PC / H5 / PWA，默认全部设备（平台运营报表、6 张新报表同步改）<a onclick="go('plat')">平台运营报表</a><a onclick="go('ret_active')">新增活跃留存</a></li></ul>
+    <ul><li>首页看板、推广渠道报表、留存报表_bet 新增「设备」筛选<a onclick="go('dash')">首页</a><a onclick="go('chrep')">推广渠道报表</a><a onclick="go('retbet')">留存报表_bet</a></li></ul>
     <details><summary>之前版本</summary><ul>
     <li><b>v1.4（12-14）</b>首页看板日期由单日改为日期区间 + 快捷（今天 / 昨天 / 近 7 天 / 近 30 天 / 本月 / 上月）；多天时活跃、付费人数按区间去重，其余相加；对比改为上一周期<a onclick="go('dash')">首页</a></li>
     <li><b>v1.3（12-13）</b>平台运营报表「活跃玩家」前新增「登录人数」列；付费率、ARPU 分母改为登录人数<a onclick="go('plat')">平台运营报表</a></li>
@@ -158,7 +157,7 @@ table.g td.hot{background:rgba(13,148,136,.08)}
     <div class="filters" style="grid-template-columns:auto 1fr 1fr auto;align-items:end">
       <div><label>日期</label><span class="seg"><span>今天</span><span>近 3 天</span><span class="on">近 7 天</span><span>近 30 天</span><span>自定义</span></span></div>
       <div class="newbox"><label>推广渠道 <span class="tip g" title="原：无渠道筛选，只能看全站。&#10;现：新增，可多选；按会员归属渠道统计。投手只能选绑定渠道，「全部渠道」= 全部绑定渠道合计。">新</span></label><div class="ms" data-k="plat"></div></div>
-      <div class="newbox"><label>设备 <span class="tip g" title="原：无。&#10;现：新增，按会员注册设备：全部设备 / Android / iOS / PC / H5 / PWA。">新</span><span class="vtag" title="v1.5（2026-12-14）：设备选项改为按现网：全部设备 / Android / iOS / PC / H5 / PWA（原写的是 全部 / Android / iOS / PC）。">v1.5</span></label><select class="sel" data-dev="plat"><option>全部设备</option><option>Android</option><option>iOS</option><option>PC</option><option>H5</option><option>PWA</option></select></div>
+      <div class="newbox"><label>设备 <span class="tip g" title="原：无。&#10;现：新增，按会员注册设备：全部设备 / Android / iOS / PC / H5 / PWA。">新</span></label><select class="sel" data-dev="plat"><option>全部设备</option><option>Android</option><option>iOS</option><option>PC</option><option>H5</option><option>PWA</option></select></div>
       <div style="display:flex;gap:8px"><button class="btn p" onclick="R()">查询</button><button class="btn" onclick="toast('已导出（示例）')">导出</button></div>
     </div>
     <div class="hint">当天为实时值，派彩落库有延迟，次日 00:05 封账后定稿</div>
@@ -174,7 +173,7 @@ table.g td.hot{background:rgba(13,148,136,.08)}
     <div class="filters" style="grid-template-columns:auto 1fr 1fr auto;align-items:end">
       <div><label>日期</label><span class="seg"><span class="on">近 7 天</span><span>近 30 天</span><span>本月</span><span>上月</span><span>自定义</span></span></div>
       <div><label>推广渠道</label><div class="ms" data-k="co"></div></div>
-      <div><label>设备<span class="vtag" title="v1.5（2026-12-14）：设备选项改为按现网：全部设备 / Android / iOS / PC / H5 / PWA（原写的是 全部 / Android / iOS / PC）。">v1.5</span></label><select class="sel" data-dev="co"><option>全部设备</option><option>Android</option><option>iOS</option><option>PC</option><option>H5</option><option>PWA</option></select></div>
+      <div><label>设备</label><select class="sel" data-dev="co"><option>全部设备</option><option>Android</option><option>iOS</option><option>PC</option><option>H5</option><option>PWA</option></select></div>
       <div style="display:flex;gap:8px"><button class="btn p" onclick="R()">查询</button><button class="btn" onclick="R()">重置</button><button class="btn" onclick="toast('已导出（示例）')">导出</button></div>
     </div>
   </div>
@@ -275,7 +274,7 @@ table.g td.hot{background:rgba(13,148,136,.08)}
 <p>成本日报、广告 LTV、Meta 广告户与广告日报、PWA 数据统计、趋势图表、导出中心（下一期）；AppsFlyer / Adjust 上报记录（不排期）。</p>
 <h2>变更记录</h2>
 <table><tr><th>版本</th><th>日期</th><th>改了什么</th></tr>
-<tr><td>v1.5</td><td>2026-12-14</td><td>首页看板、推广渠道报表、留存报表_bet 新增「设备」筛选；设备选项统一按现网：全部设备 / Android / iOS / PC / H5 / PWA（平台运营报表、6 张新报表同步）；接口加入参 <code>device</code></td></tr>
+<tr><td>v1.5</td><td>2026-12-14</td><td>首页看板、推广渠道报表、留存报表_bet 新增「设备」筛选（选项按现网：全部设备 / Android / iOS / PC / H5 / PWA）；接口加入参 <code>device</code></td></tr>
 <tr><td>v1.4</td><td>2026-12-14</td><td>首页看板日期由单日改为日期区间 + 快捷（今天 / 昨天 / 近 7 天 / 近 30 天 / 本月 / 上月）；多天时活跃、付费人数按区间去重，其余相加；对比改为上一周期；接口入参改 <code>startDate</code> / <code>endDate</code></td></tr>
 <tr><td>v1.3</td><td>2026-12-13</td><td>平台运营报表「活跃玩家」前新增「登录人数」列；付费率、ARPU 分母改为登录人数</td></tr>
 <tr><td>v1.2</td><td>2026-12-12</td><td>「活跃」口径改为当日有游戏行为（投注记录有注单），不再按登录 / Token 刷新</td></tr>
@@ -393,7 +392,7 @@ const NOTE={
  adrec:['渠道回传记录','现网页面，界面不改。投手可见：',['会员归因、回传流水两个页签都只显示绑定渠道的记录。']],
  chrep:['推广渠道报表','现网页面，投手已开放。本次改动：',['新增「设备」筛选，按会员注册设备：全部设备 / Android / iOS / PC / H5 / PWA，口径同平台运营报表；选了设备时所有人数、金额只统计该设备的会员。','已按绑定渠道过滤（现网）。'],'<div class="devnote" style="margin-top:10px">筛选区按现网字段画出，本次只新增「设备」（带「新」）；汇总与表格现网不变。</div><div class="filters" style="display:flex;flex-wrap:wrap;gap:14px 18px;align-items:end"><div><label>统计日期</label><span style="display:inline-flex;gap:8px;align-items:center"><span class="seg"><span>今日</span><span>昨日</span><span>近 3 天</span><span class="on">近 7 天</span><span>近 30 天</span><span>自定义</span></span><input class="sel" style="width:110px" value="2026-12-05" readonly> 至 <input class="sel" style="width:110px" value="2026-12-11" readonly></span></div><div><label>统计口径</label><span class="seg"><span class="on">渠道</span><span>域名</span></span></div><div><label>推广渠道</label><select class="sel"><option>全部渠道</option><option>无渠道</option></select></div><div><label>埋点类型</label><select class="sel"><option>全部埋点类型</option><option>Facebook</option><option>TikTok</option><option>Bigo Ads</option><option>常规推广</option></select></div><div class="newbox"><label>设备 <span class="tip g" title="原：无。&#10;现：新增，按会员注册设备：全部设备 / Android / iOS / PC / H5 / PWA，口径同平台运营报表。">新</span><span class="vtag" title="v1.5（2026-12-14）：新增「设备」筛选，选项按现网：全部设备 / Android / iOS / PC / H5 / PWA，默认全部设备。">v1.5</span></label><select class="sel"><option>全部设备</option><option>Android</option><option>iOS</option><option>PC</option><option>H5</option><option>PWA</option></select></div></div>'],
  retbet:['留存报表_bet','现网页面。投手可见，本次改动：',['新增「设备」筛选，按会员注册设备：全部设备 / Android / iOS / PC / H5 / PWA，口径同平台运营报表；选了设备时只统计该设备的会员。','只统计归属绑定渠道的会员；「推广渠道」下拉只列绑定渠道。'],'<div class="devnote" style="margin-top:10px">筛选区按现网字段画出，本次只新增「设备」（带「新」）；卡片明细、横向展开和表格现网不变。</div><div class="filters" style="display:flex;flex-wrap:wrap;gap:14px 18px;align-items:end"><div><label>首存业务日</label><span style="display:inline-flex;gap:8px;align-items:center"><span class="seg"><span>近 3 天</span><span class="on">近 7 天</span><span>近 30 天</span><span>本月</span><span>上月</span></span><input class="sel" style="width:110px" value="2026-12-05" readonly> ~ <input class="sel" style="width:110px" value="2026-12-11" readonly></span></div><div><label>推广渠道</label><select class="sel"><option>全部渠道</option><option>无渠道</option></select></div><div class="newbox"><label>设备 <span class="tip g" title="原：无。&#10;现：新增，按会员注册设备：全部设备 / Android / iOS / PC / H5 / PWA，口径同平台运营报表。">新</span><span class="vtag" title="v1.5（2026-12-14）：新增「设备」筛选，选项按现网：全部设备 / Android / iOS / PC / H5 / PWA，默认全部设备。">v1.5</span></label><select class="sel"><option>全部设备</option><option>Android</option><option>iOS</option><option>PC</option><option>H5</option><option>PWA</option></select></div><div><label>展示方式</label><span class="seg"><span class="on">卡片明细</span><span>横向展开</span></span></div><div><button class="btn">导出</button></div></div>']};
-const VMENU={dash:'v1.5：新增「设备」筛选。&#10;v1.4：日期改为区间 + 快捷日期。',chrep:'v1.5：新增「设备」筛选。',retbet:'v1.5：新增「设备」筛选。',plat:'v1.5：设备选项改为现网 6 项。&#10;v1.3：新增「登录人数」列。',ret_active:'v1.5：设备选项改为现网 6 项。',ret_paid:'v1.5：设备选项改为现网 6 项。',ret_first:'v1.5：设备选项改为现网 6 项。',ltv_reg:'v1.5：设备选项改为现网 6 项。',ltv_paid:'v1.5：设备选项改为现网 6 项。',ltv_first:'v1.5：设备选项改为现网 6 项。'};
+const VMENU={dash:'v1.5：新增「设备」筛选。&#10;v1.4：日期改为区间 + 快捷日期。',chrep:'v1.5：新增「设备」筛选。',retbet:'v1.5：新增「设备」筛选。'};
 const MENU=[
  ['首页',[['dash','首页',1,'新','dash']]],
  ['会员管理',[['players','会员列表',1,'改','open'],['x','VIP 管理'],['x','黑名单管理'],['x','标签管理'],['x','账变记录']]],
