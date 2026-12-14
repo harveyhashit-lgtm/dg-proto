@@ -175,10 +175,10 @@ table.g td.hot{background:rgba(13,148,136,.08)}
 
 <!-- 首页看板 -->
 <div class="pg" id="pg-dash">
-  <div class="ptitle">首页<span class="tip g" title="原：无首页，登录后进会员列表。&#10;现：新增一级菜单「首页」，排第一个，登录后默认打开；12 张指标卡片，按日期、推广渠道看。">新</span><small>当天为实时值；卡片下方小字 = 较前一日</small></div>
+  <div class="ptitle">首页<span class="tip g" title="原：无首页，登录后进会员列表。&#10;现：新增一级菜单「首页」，排第一个，登录后默认打开；12 张指标卡片，按日期区间、推广渠道看。">新</span><small>当天为实时值；卡片下方小字 = 较上一周期（同样天数、紧挨在前）</small></div>
   <div class="card">
-    <div class="filters" style="grid-template-columns:220px 1fr auto;align-items:end">
-      <div><label>日期</label><select class="sel" id="dashD" onchange="R()"></select></div>
+    <div class="filters" style="grid-template-columns:auto 1fr auto;align-items:end">
+      <div><label>日期 <span class="tip g" title="原：单日下拉，只能选一天。&#10;现：改为日期区间（开始 ~ 结束），加快捷：今天 / 昨天 / 近 7 天 / 近 30 天 / 本月 / 上月，默认今天；手动改日期即为自定义。">改</span></label><span style="display:inline-flex;gap:8px;align-items:center;flex-wrap:wrap"><span class="seg" id="dashQ"></span><input type="date" class="sel" id="dashS" style="width:140px" onchange="dashCustom()"> ~ <input type="date" class="sel" id="dashE" style="width:140px" onchange="dashCustom()"></span></div>
       <div><label>推广渠道</label><div class="ms" data-k="dash"></div></div>
       <div><button class="btn p" onclick="R()">查询</button></div>
     </div>
@@ -247,7 +247,9 @@ table.g td.hot{background:rgba(13,148,136,.08)}
 <p><b>5.3 留存 / LTV 字段公式与数据来源</b></p><table><tr><th>列</th><th>计算公式</th><th>数据来源</th></tr><tr><td>日期</td><td>这批会员的起始日（站点时区）</td><td>—</td></tr><tr><td>注册人数（新增活跃留存 / 注册 LTV）</td><td>当日注册会员数</td><td>会员列表（注册时间）</td></tr><tr><td>新增付费人数（新增付费留存 / 付费 LTV）</td><td>当日注册且当日首次存款成功的会员数</td><td>会员列表 + 三方存款订单（状态 = 成功）</td></tr><tr><td>首充人数（首充留存 / 首充 LTV）</td><td>当日完成生涯首次成功存款的会员数（不论注册日）</td><td>三方存款订单（状态 = 成功）</td></tr><tr><td>Dn（新增活跃留存、新增付费留存）</td><td>起始日后第 n 天有活跃记录的人数 ÷ 第二列人数</td><td>投注记录</td></tr><tr><td>Dn（首充留存）</td><td>起始日后第 n 天有成功存款的人数 ÷ 第二列人数</td><td>三方存款订单（状态 = 成功）</td></tr><tr><td>LTV-n</td><td>这批会员从起始日（含）到起始日后第 n 天（含）的累计成功存款金额 ÷ 第二列人数</td><td>三方存款订单（状态 = 成功）</td></tr><tr><td>LTV</td><td>这批会员截至今天的累计成功存款金额 ÷ 第二列人数</td><td>三方存款订单（状态 = 成功）</td></tr></table>
 
 <h2>6. 首页看板（新增）</h2>
-<p>一级菜单「首页」排第一个，登录后台后默认打开。筛选：日期（单日，默认今天）、推广渠道。每张卡片显示数值，下方小字「较前一日 ±x%」，前一日为 0 时显示「—」。</p>
+<p>一级菜单「首页」排第一个，登录后台后默认打开。筛选：<b>日期区间</b>（开始 ~ 结束，快捷：今天 / 昨天 / 近 7 天 / 近 30 天 / 本月 / 上月，默认今天；手动改日期即为自定义）、推广渠道。</p>
+<p>区间统计：表中「当日」读作「区间内」。活跃人数、付费人数按区间去重；留存人数 = 区间内每天「前一日注册、当日有活跃记录」人数相加；其余人数、笔数、金额为区间内各天相加。</p>
+<p>每张卡片显示数值，下方小字对比上一周期：选一天时为「较前一日 ±x%」；选多天时为「较上一周期 ±x%」，上一周期 = 紧挨在开始日前、天数相同的区间（例：近 7 天对比再往前 7 天；本月 1–11 日对比上月 20–30 日）。上一周期为 0 时显示「—」。</p>
 <table><tr><th>卡片</th><th>计算公式</th><th>数据来源</th></tr><tr><td>注册人数</td><td>当日注册会员数</td><td>会员列表（注册时间）</td></tr><tr><td>新增活跃人数</td><td>当日注册且当日有活跃记录的会员数</td><td>会员列表 + 投注记录</td></tr><tr><td>活跃人数</td><td>当日有活跃记录的会员数（去重）= 平台运营报表「活跃玩家」</td><td>投注记录</td></tr><tr><td>付费人数</td><td>当日存款成功会员数（去重）</td><td>三方存款订单（状态 = 成功）</td></tr><tr><td>留存人数</td><td>前一日注册、当日有活跃记录的会员数</td><td>会员列表 + 投注记录</td></tr><tr><td>生涯首充人数</td><td>当日完成生涯首次成功存款的会员数</td><td>三方存款订单（状态 = 成功）</td></tr><tr><td>生涯首充金额</td><td>上述会员当日首笔成功存款金额合计</td><td>三方存款订单（状态 = 成功）</td></tr><tr><td>新用户首充人数</td><td>当日注册且当日首次存款成功的会员数</td><td>会员列表 + 三方存款订单</td></tr><tr><td>新用户首充金额</td><td>上述会员当日首笔成功存款金额合计</td><td>三方存款订单（状态 = 成功）</td></tr><tr><td>存款总额</td><td>当日成功存款金额合计</td><td>三方存款订单（状态 = 成功）</td></tr><tr><td>存款成功订单数</td><td>当日成功存款订单数</td><td>三方存款订单（状态 = 成功）</td></tr><tr><td>活动彩金</td><td>当日已到账红利金额合计（= 平台运营报表「红利成本」）</td><td>活动红利报表</td></tr></table>
 
 <h2>7. 接口</h2>
@@ -255,7 +257,7 @@ table.g td.hot{background:rgba(13,148,136,.08)}
 <tr><td>平台运营报表 查询 / 导出</td><td>新增入参 <code>channelCodes[]</code>、<code>device</code>；新增出参 登录人数、付费人数、付费率、ARPU、ARPPU、充值成功率（次数 / 人数）</td></tr>
 <tr><td>留存 查询 / 导出</td><td>入参 <code>type</code>（active / paid / firstDeposit）、日期范围、<code>channelCodes[]</code>、<code>device</code></td></tr>
 <tr><td>LTV 查询 / 导出</td><td>入参 <code>type</code>（register / paid / firstDeposit）、同上</td></tr>
-<tr><td>首页看板 查询</td><td>入参 <code>date</code>、<code>channelCodes[]</code>；出参 12 项指标当日值与前一日值</td></tr>
+<tr><td>首页看板 查询</td><td>入参 <code>startDate</code>、<code>endDate</code>、<code>channelCodes[]</code>；出参 12 项指标区间值与上一周期值</td></tr>
 <tr><td>现有：会员列表、三方存款、三方出款、投注记录、渠道管理、渠道回传记录、留存报表_bet</td><td>投手账号按第 3 节服务端过滤</td></tr></table>
 
 <h2>8. 本期不做</h2>
@@ -277,7 +279,9 @@ table.g td.hot{background:rgba(13,148,136,.08)}
 <tr><td>10</td><td>第 8 条 10 人起始日到第 3 天累计存款 500</td><td>注册 LTV-3 = 50.00</td></tr>
 <tr><td>11</td><td>首页看板选今天、渠道「全部」</td><td>12 张卡片按口径计算正确，与平台运营报表同日数据一致</td></tr>
 <tr><td>12</td><td>投手打开首页看板</td><td>只统计绑定渠道；渠道下拉只有绑定渠道</td></tr>
-<tr><td>13</td><td>前一日某指标为 0</td><td>「较前一日」显示「—」</td></tr>
+<tr><td>13</td><td>上一周期某指标为 0</td><td>对比小字显示「—」</td></tr>
+<tr><td>14</td><td>首页看板点「近 7 天」</td><td>开始 / 结束日自动填好；活跃人数、付费人数为 7 天去重，其余为 7 天相加；小字为「较上一周期」，对比再往前 7 天</td></tr>
+<tr><td>15</td><td>首页看板手动选开始、结束日</td><td>快捷按钮取消选中，按所选区间统计</td></tr>
 <tr><td>14</td><td>任一新报表导出</td><td>导出内容与列表一致，投手导出只含绑定渠道</td></tr></table>
 <h2>2. 需求完整性自查</h2>
 <table><tr><th>检查项</th><th>结论</th></tr>
@@ -329,11 +333,11 @@ const curCh=k=>sel[k].length?sel[k]:myCh();
 
 /* ---------- 示例数据 ---------- */
 const TODAY=new Date('2026-12-11T00:00:00');
-const dstr=i=>{const d=new Date(TODAY);d.setDate(d.getDate()-i);return d.toISOString().slice(0,10)};
+const dstr=i=>{const d=new Date(TODAY);d.setDate(d.getDate()-i);return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`};
 const DAYS=[0,1,2,3,4,5,6].map(dstr);
 function rng(s){let h=2166136261;for(const c of s)h=Math.imul(h^c.charCodeAt(0),16777619);return()=>{h=Math.imul(h^h>>>15,2246822507);h=Math.imul(h^h>>>13,3266489909);return((h^=h>>>16)>>>0)/4294967296}}
 const M={};
-for(const ch of ALLCH)for(let i=0;i<60;i++){const d=dstr(i),r=rng(ch+d),w=ch==='PH01'?1.4:ch==='PH02'?1.1:0.8;
+for(const ch of ALLCH)for(let i=0;i<100;i++){const d=dstr(i),r=rng(ch+d),w=ch==='PH01'?1.4:ch==='PH02'?1.1:0.8;
  const reg=Math.round((10+r()*30)*w),dau=Math.round(reg*2.6+r()*40*w),firstNew=Math.round(reg*(.2+r()*.12)),firstAll=firstNew+Math.round(r()*4),payers=firstAll+Math.round(r()*10*w);
  const oUsers=payers+Math.round(r()*6+2),orders=Math.round(oUsers*(1.5+r())),succ=Math.round(payers*(1.2+r()*.6));
  const firstAmtNew=firstNew*(40+r()*90),firstAmtAll=firstAmtNew+(firstAll-firstNew)*(40+r()*80),dep=firstAmtAll+(succ-firstAll)*(50+r()*120);
@@ -348,7 +352,7 @@ const TIP={
  ret:'原：无。&#10;现：新增留存矩阵，D1–D30 逐天，之后 D40–D120 每 10 天一列。',
  ltv:'原：无。&#10;现：新增 LTV 报表，LTV-1–LTV-30 逐天，之后 LTV-40–LTV-120 每 10 天一列。',
  open:'原：投手角色看不到本页。&#10;现：投手可见，界面不变，数据只显示绑定渠道（服务端过滤）；不给写操作。',
- dash:'原：无。&#10;现：新增一级菜单「首页」，排第一个，登录后默认打开。投手可见，数据只限绑定渠道。',
+ dash:'原：无。&#10;现：新增一级菜单「首页」，排第一个，登录后默认打开，按日期区间（带快捷日期）看。投手可见，数据只限绑定渠道。',
  roles:'原：投手角色只勾了推广渠道报表。&#10;现：投手默认勾选本期开放的菜单；新菜单和「成本日报写操作」加入权限树。'};
 const COH={
  ret_active:{t:'新增活跃留存',s:'统计对象 = 当日注册会员；第 n 天有投注计入',kind:'ret'},
@@ -429,12 +433,22 @@ function rCo(){const c=COH[PG];if(!c)return;$('coT').textContent=c.t;$('coS').in
 
 /* ---------- 首页看板 ---------- */
 const DCARD=[['注册人数','reg','i'],['新增活跃人数','newAct','i'],['活跃人数','active','i'],['付费人数','payers','i'],['留存人数','keep','i'],['生涯首充人数','firstAll','i'],['生涯首充金额','firstAmtAll','m'],['新用户首充人数','firstNew','i'],['新用户首充金额','firstAmtNew','m'],['存款总额','dep','m'],['存款成功订单数','succ','i'],['活动彩金','bonus','m']];
-const DTIP={reg:'当日注册会员数；来源：会员列表（注册时间）',newAct:'当日注册且当日有活跃记录的会员数；来源：会员列表 + 投注记录',active:'当日有活跃记录的会员数（去重）= 平台运营报表「活跃玩家」；来源：投注记录',payers:'当日存款成功会员数（去重）；来源：三方存款订单（状态 = 成功）',keep:'前一日注册、当日有活跃记录的会员数；来源：会员列表 + 投注记录',firstAll:'当日完成生涯首次成功存款的会员数；来源：三方存款订单（状态 = 成功）',firstAmtAll:'上述会员当日首笔成功存款金额合计；来源：三方存款订单（状态 = 成功）',firstNew:'当日注册且当日首次存款成功的会员数；来源：会员列表 + 三方存款订单',firstAmtNew:'上述会员当日首笔成功存款金额合计；来源：三方存款订单（状态 = 成功）',dep:'当日成功存款金额合计；来源：三方存款订单（状态 = 成功）',succ:'当日成功存款订单数；来源：三方存款订单（状态 = 成功）',bonus:'当日已到账红利金额合计（= 平台运营报表「红利成本」）；来源：活动红利报表'};
+const DTIP={reg:'当日注册会员数；来源：会员列表（注册时间）',newAct:'当日注册且当日有活跃记录的会员数；来源：会员列表 + 投注记录',active:'当日有活跃记录的会员数（去重）= 平台运营报表「活跃玩家」；选多天时按区间去重；来源：投注记录',payers:'当日存款成功会员数（去重）；选多天时按区间去重；来源：三方存款订单（状态 = 成功）',keep:'前一日注册、当日有活跃记录的会员数；来源：会员列表 + 投注记录',firstAll:'当日完成生涯首次成功存款的会员数；来源：三方存款订单（状态 = 成功）',firstAmtAll:'上述会员当日首笔成功存款金额合计；来源：三方存款订单（状态 = 成功）',firstNew:'当日注册且当日首次存款成功的会员数；来源：会员列表 + 三方存款订单',firstAmtNew:'上述会员当日首笔成功存款金额合计；来源：三方存款订单（状态 = 成功）',dep:'当日成功存款金额合计；来源：三方存款订单（状态 = 成功）',succ:'当日成功存款订单数；来源：三方存款订单（状态 = 成功）',bonus:'当日已到账红利金额合计（= 平台运营报表「红利成本」）；来源：活动红利报表'};
 const dval=(chs,d,k)=>k==='newAct'?Math.round(sum(chs,d,'reg')*.82):k==='keep'?Math.round(sum(chs,dstr(daysAgo(d)+1),'reg')*.34):sum(chs,d,k);
-function rDash(){if(!$('dashD').options.length)$('dashD').innerHTML=DAYS.map((d,i)=>`<option value="${d}">${d}${i?'':'（今天）'}</option>`).join('');
- const d=$('dashD').value,p=dstr(daysAgo(d)+1),chs=curCh('dash');
- $('dashCards').innerHTML=DCARD.map(c=>{const v=dval(chs,d,c[1]),o=dval(chs,p,c[1]),ch=o?(v-o)/o:null;
-  return `<div><small>${c[0]}${DTIP[c[1]]?` <span title="${DTIP[c[1]]}" style="cursor:help;color:#a8abb2">ⓘ</span>`:''}</small><b style="font-size:22px">${c[2]==='m'?f2(v):int(v)}</b><small style="margin-top:4px;color:${ch==null?'#a8abb2':ch>=0?'#0d9488':'#d64545'}">较前一日 ${ch==null?'—':(ch>=0?'+':'')+(ch*100).toFixed(2)+'%'}</small></div>`}).join('');}
+const DQ=[['今天',0,0],['昨天',1,1],['近 7 天',6,0],['近 30 天',29,0],['本月','m0'],['上月','m1']];
+let dashQ='今天';
+function qRange(q){const t=DQ.find(x=>x[0]===q);if(typeof t[1]==='number')return[dstr(t[1]),dstr(t[2])];
+ const y=TODAY.getFullYear(),m=TODAY.getMonth();if(t[1]==='m0')return[`${y}-${String(m+1).padStart(2,'0')}-01`,dstr(0)];
+ const ld=new Date(y,m,0),pad=n=>String(n).padStart(2,'0');return[`${ld.getFullYear()}-${pad(ld.getMonth()+1)}-01`,`${ld.getFullYear()}-${pad(ld.getMonth()+1)}-${pad(ld.getDate())}`];}
+function dashPick(q){dashQ=q;const[a,b]=qRange(q);$('dashS').value=a;$('dashE').value=b;rDash();}
+function dashCustom(){if($('dashS').value>$('dashE').value){const t=$('dashS').value;$('dashS').value=$('dashE').value;$('dashE').value=t;}dashQ='';rDash();}
+const DUP={active:1,payers:1};
+function rangeVal(chs,a,n,k){let v=0;for(let i=0;i<n;i++)v+=dval(chs,dstr(a+i),k);return DUP[k]&&n>1?Math.round(v*(.55+.45/n)):v;}
+function rDash(){if(!$('dashS').value){$('dashS').min=$('dashE').min=dstr(45);$('dashS').max=$('dashE').max=dstr(0);dashPick('今天');return;}
+ $('dashQ').innerHTML=DQ.map(q=>`<span class="${q[0]===dashQ?'on':''}" style="cursor:pointer;white-space:nowrap" onclick="dashPick('${q[0]}')">${q[0]}</span>`).join('');
+ const a=daysAgo($('dashE').value),n=daysAgo($('dashS').value)-a+1,chs=curCh('dash'),lbl=n===1?'较前一日':'较上一周期';
+ $('dashCards').innerHTML=DCARD.map(c=>{const v=rangeVal(chs,a,n,c[1]),o=rangeVal(chs,a+n,n,c[1]),ch=o?(v-o)/o:null;
+  return `<div><small>${c[0]}${DTIP[c[1]]?` <span title="${DTIP[c[1]]}" style="cursor:help;color:#a8abb2">ⓘ</span>`:''}</small><b style="font-size:22px">${c[2]==='m'?f2(v):int(v)}</b><small style="margin-top:4px;color:${ch==null?'#a8abb2':ch>=0?'#0d9488':'#d64545'}">${lbl} ${ch==null?'—':(ch>=0?'+':'')+(ch*100).toFixed(2)+'%'}</small></div>`}).join('');}
 
 /* ---------- 系统角色 ---------- */
 const ROLES=[['super','超级管理员',1,'builtin'],['channel','渠道',8,'—'],['support','客服',10,'builtin'],['builtin','出款',15,'builtin'],['risk','风控',20,'builtin'],['finance','财务',30,'builtin'],['ops','运营',40,'builtin'],['media_buyer','投手',50,'builtin']];
