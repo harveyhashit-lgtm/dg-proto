@@ -42,7 +42,7 @@
 .ptitle{display:flex;align-items:center;gap:10px;background:#fff;border:1px solid #e3e8ee;border-radius:12px;padding:12px 14px;margin-bottom:14px;font-size:15px;font-weight:600}.ptitle small{font-weight:400;font-size:12px;color:#4a5d6e;background:#eef2f6;border-radius:10px;padding:1px 8px}.ptitle .r{margin-left:auto}
 .topbtns{display:flex;justify-content:flex-end;gap:10px;margin-bottom:12px}
 .card h4{margin:0 0 12px;font-size:15px}
-.filters{display:grid;grid-template-columns:repeat(4,1fr);gap:14px 18px}.filters label{display:block;font-size:12px;font-weight:600;color:var(--ink);margin-bottom:6px}
+.filters[style*="flex"]>div{min-width:150px}.filters{display:grid;grid-template-columns:repeat(4,1fr);gap:14px 18px}.filters label{display:block;font-size:12px;font-weight:600;color:var(--ink);margin-bottom:6px}
 .inp{height:32px;border-radius:4px;box-shadow:inset 0 0 0 1px #dcdfe6;display:flex;align-items:center;padding:0 11px;color:#a8abb2;font-size:13.5px;background:#fff;justify-content:space-between}
 .inp.v{color:#303133}
 select.sel,input.inp2,textarea.inp2{width:100%;height:32px;border-radius:4px;border:1px solid #dcdfe6;padding:0 11px;font:inherit;font-size:14px;outline:none;background:#fff;color:#303133}
@@ -83,7 +83,7 @@ a.lk{color:var(--pri);cursor:pointer;text-decoration:none;margin:0 4px}a.lk.r{co
 .sech{font-size:14px;font-weight:600;margin:18px 0 8px}
 .cards{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}.cards>div{border:1px solid #dfe5ec;border-radius:8px;padding:12px 14px;background:#f7f9fb}.cards small{display:block;color:var(--ink2);font-size:12px;margin-bottom:6px}.cards b{font-size:20px}.cards>div.new{background:var(--new-soft)}
 .sum5{display:grid;grid-template-columns:repeat(5,1fr);gap:12px;margin-bottom:14px}.sum5 div{background:#fff;border:1px solid #e3e8ee;border-radius:10px;padding:12px 14px;display:flex;justify-content:space-between;align-items:center;font-size:12px;font-weight:600}.sum5 b{font-size:16px}
-.seg{display:inline-flex;border:1px solid #dcdfe6;border-radius:4px;overflow:hidden;font-size:13px}.seg span{padding:0 10px;line-height:30px;border-right:1px solid #dcdfe6;color:#606266;background:#fff}.seg span:last-child{border:0}.seg span.on{background:var(--pri);color:#fff}
+.seg{display:inline-flex;border:1px solid #dcdfe6;border-radius:4px;overflow:hidden;font-size:13px}.seg span{white-space:nowrap;padding:0 10px;line-height:30px;border-right:1px solid #dcdfe6;color:#606266;background:#fff}.seg span:last-child{border:0}.seg span.on{background:var(--pri);color:#fff}
 .sw{appearance:none;width:38px;height:20px;border-radius:10px;background:#c9ced6;position:relative;cursor:pointer;vertical-align:middle;margin:0 8px 0 0;transition:.2s}.sw:checked{background:var(--pri)}.sw:before{content:"";position:absolute;width:16px;height:16px;border-radius:50%;background:#fff;top:2px;left:2px;transition:.2s}.sw:checked:before{left:20px}
 .bar{height:8px;border-radius:4px;background:var(--pri);margin:4px 0 6px}
 .sum{display:grid;grid-template-columns:repeat(6,1fr);gap:12px}.sum div{background:#fff;border-radius:12px;padding:12px 14px;box-shadow:0 1px 2px rgba(21,32,43,.05)}.sum small{display:block;color:var(--ink2);font-size:12.5px;margin-bottom:4px}.sum b{font-size:18px}
@@ -177,9 +177,10 @@ table.g td.hot{background:rgba(13,148,136,.08)}
 <div class="pg" id="pg-dash">
   <div class="ptitle">首页<span class="tip g" title="原：无首页，登录后进会员列表。&#10;现：新增一级菜单「首页」，排第一个，登录后默认打开；12 张指标卡片，按日期区间、推广渠道看。">新</span><small>当天为实时值；卡片下方小字 = 较上一周期（同样天数、紧挨在前）</small></div>
   <div class="card">
-    <div class="filters" style="grid-template-columns:auto 1fr auto;align-items:end">
+    <div class="filters" style="grid-template-columns:auto 1fr 160px auto;align-items:end">
       <div><label>日期 <span class="tip g" title="原：单日下拉，只能选一天。&#10;现：改为日期区间（开始 ~ 结束），加快捷：今天 / 昨天 / 近 7 天 / 近 30 天 / 本月 / 上月，默认今天；手动改日期即为自定义。">改</span></label><span style="display:inline-flex;gap:8px;align-items:center;flex-wrap:wrap"><span class="seg" id="dashQ"></span><input type="date" class="sel" id="dashS" style="width:140px" onchange="dashCustom()"> ~ <input type="date" class="sel" id="dashE" style="width:140px" onchange="dashCustom()"></span></div>
       <div><label>推广渠道</label><div class="ms" data-k="dash"></div></div>
+      <div class="newbox"><label>设备 <span class="tip g" title="原：无。&#10;现：新增，按会员注册设备：全部 / Android / iOS / PC，口径同平台运营报表。">新</span></label><select class="sel" data-dev="dash" id="dashDev"><option>全部</option><option>Android</option><option>iOS</option><option>PC</option></select></div>
       <div><button class="btn p" onclick="R()">查询</button></div>
     </div>
   </div>
@@ -200,7 +201,7 @@ table.g td.hot{background:rgba(13,148,136,.08)}
 
 <section class="pane" id="p2"><div class="doc">
 <h2>1. 改什么</h2>
-<p>1. 「投手」角色开放现有菜单，投手看到的所有页面<b>数据只限本人绑定渠道</b>。现有接口已按绑定渠道过滤的沿用，没有的补上。<br>2. 平台运营报表补 7 个指标，加「推广渠道」「设备」筛选。<br>3. 业务报表新增 6 张核心指标报表：新增活跃留存、新增付费留存、首充留存、注册 LTV、付费 LTV、首充 LTV。<br>4. 新增一级菜单「首页」看板。<br>本期只涉及后台和后端，不涉及前台。</p>
+<p>1. 「投手」角色开放现有菜单，投手看到的所有页面<b>数据只限本人绑定渠道</b>。现有接口已按绑定渠道过滤的沿用，没有的补上。<br>2. 平台运营报表补 7 个指标，加「推广渠道」「设备」筛选；推广渠道报表、留存报表_bet、首页看板也加「设备」筛选。<br>3. 业务报表新增 6 张核心指标报表：新增活跃留存、新增付费留存、首充留存、注册 LTV、付费 LTV、首充 LTV。<br>4. 新增一级菜单「首页」看板。<br>本期只涉及后台和后端，不涉及前台。</p>
 <div class="struct"><div><b>菜单与权限</b><br>投手角色默认勾选；新菜单加入权限树</div><div><b>数据隔离</b><br>服务端按投手绑定渠道过滤</div><div><b>核心指标报表</b><br>平台运营报表补列 · 留存 ×3 · LTV ×3</div><div><b>首页看板</b><br>12 张指标卡片</div></div>
 
 <h2>2. 菜单与投手权限</h2>
@@ -212,8 +213,8 @@ table.g td.hot{background:rgba(13,148,136,.08)}
 <tr><td>运营配置</td><td>渠道管理</td><td>现有</td><td>勾（不勾「渠道写操作」，只读）</td></tr>
 <tr><td>运营配置</td><td>渠道回传记录</td><td>现有</td><td>勾</td></tr>
 <tr><td>业务报表</td><td>平台运营报表</td><td>修改</td><td>勾</td></tr>
-<tr><td>业务报表</td><td>推广渠道报表</td><td>现有</td><td>已勾</td></tr>
-<tr><td>业务报表</td><td>留存报表_bet</td><td>现有</td><td>勾</td></tr>
+<tr><td>业务报表</td><td>推广渠道报表</td><td>现有（加设备筛选）</td><td>已勾</td></tr>
+<tr><td>业务报表</td><td>留存报表_bet</td><td>现有（加设备筛选）</td><td>勾</td></tr>
 <tr><td>业务报表</td><td>新增活跃留存 / 新增付费留存 / 首充留存</td><td>新增</td><td>勾</td></tr>
 <tr><td>业务报表</td><td>注册 LTV / 付费 LTV / 首充 LTV</td><td>新增</td><td>勾</td></tr></table>
 <p>「首页」加入权限树第一个；6 张新报表排在「留存报表_bet」后面，顺序同上表。投手角色默认勾选按上表直接改好；其它角色新菜单默认只给超级管理员。</p>
@@ -247,7 +248,7 @@ table.g td.hot{background:rgba(13,148,136,.08)}
 <p><b>5.3 留存 / LTV 字段公式与数据来源</b></p><table><tr><th>列</th><th>计算公式</th><th>数据来源</th></tr><tr><td>日期</td><td>这批会员的起始日（站点时区）</td><td>—</td></tr><tr><td>注册人数（新增活跃留存 / 注册 LTV）</td><td>当日注册会员数</td><td>会员列表（注册时间）</td></tr><tr><td>新增付费人数（新增付费留存 / 付费 LTV）</td><td>当日注册且当日首次存款成功的会员数</td><td>会员列表 + 三方存款订单（状态 = 成功）</td></tr><tr><td>首充人数（首充留存 / 首充 LTV）</td><td>当日完成生涯首次成功存款的会员数（不论注册日）</td><td>三方存款订单（状态 = 成功）</td></tr><tr><td>Dn（新增活跃留存、新增付费留存）</td><td>起始日后第 n 天有活跃记录的人数 ÷ 第二列人数</td><td>投注记录</td></tr><tr><td>Dn（首充留存）</td><td>起始日后第 n 天有成功存款的人数 ÷ 第二列人数</td><td>三方存款订单（状态 = 成功）</td></tr><tr><td>LTV-n</td><td>这批会员从起始日（含）到起始日后第 n 天（含）的累计成功存款金额 ÷ 第二列人数</td><td>三方存款订单（状态 = 成功）</td></tr><tr><td>LTV</td><td>这批会员截至今天的累计成功存款金额 ÷ 第二列人数</td><td>三方存款订单（状态 = 成功）</td></tr></table>
 
 <h2>6. 首页看板（新增）</h2>
-<p>一级菜单「首页」排第一个，登录后台后默认打开。筛选：<b>日期区间</b>（开始 ~ 结束，快捷：今天 / 昨天 / 近 7 天 / 近 30 天 / 本月 / 上月，默认今天；手动改日期即为自定义）、推广渠道。</p>
+<p>一级菜单「首页」排第一个，登录后台后默认打开。筛选：<b>日期区间</b>（开始 ~ 结束，快捷：今天 / 昨天 / 近 7 天 / 近 30 天 / 本月 / 上月，默认今天；手动改日期即为自定义）、推广渠道、<b>设备</b>（全部 / Android / iOS / PC，按会员注册设备，默认全部；选了设备时 12 张卡片都只统计该设备的会员，上一周期同范围）。</p>
 <p>区间统计：表中「当日」读作「区间内」。活跃人数、付费人数按区间去重；留存人数 = 区间内每天「前一日注册、当日有活跃记录」人数相加；其余人数、笔数、金额为区间内各天相加。</p>
 <p>每张卡片显示数值，下方小字对比上一周期：选一天时为「较前一日 ±x%」；选多天时为「较上一周期 ±x%」，上一周期 = 紧挨在开始日前、天数相同的区间（例：近 7 天对比再往前 7 天；本月 1–11 日对比上月 20–30 日）。上一周期为 0 时显示「—」。</p>
 <table><tr><th>卡片</th><th>计算公式</th><th>数据来源</th></tr><tr><td>注册人数</td><td>当日注册会员数</td><td>会员列表（注册时间）</td></tr><tr><td>新增活跃人数</td><td>当日注册且当日有活跃记录的会员数</td><td>会员列表 + 投注记录</td></tr><tr><td>活跃人数</td><td>当日有活跃记录的会员数（去重）= 平台运营报表「活跃玩家」</td><td>投注记录</td></tr><tr><td>付费人数</td><td>当日存款成功会员数（去重）</td><td>三方存款订单（状态 = 成功）</td></tr><tr><td>留存人数</td><td>前一日注册、当日有活跃记录的会员数</td><td>会员列表 + 投注记录</td></tr><tr><td>生涯首充人数</td><td>当日完成生涯首次成功存款的会员数</td><td>三方存款订单（状态 = 成功）</td></tr><tr><td>生涯首充金额</td><td>上述会员当日首笔成功存款金额合计</td><td>三方存款订单（状态 = 成功）</td></tr><tr><td>新用户首充人数</td><td>当日注册且当日首次存款成功的会员数</td><td>会员列表 + 三方存款订单</td></tr><tr><td>新用户首充金额</td><td>上述会员当日首笔成功存款金额合计</td><td>三方存款订单（状态 = 成功）</td></tr><tr><td>存款总额</td><td>当日成功存款金额合计</td><td>三方存款订单（状态 = 成功）</td></tr><tr><td>存款成功订单数</td><td>当日成功存款订单数</td><td>三方存款订单（状态 = 成功）</td></tr><tr><td>活动彩金</td><td>当日已到账红利金额合计（= 平台运营报表「红利成本」）</td><td>活动红利报表</td></tr></table>
@@ -257,7 +258,8 @@ table.g td.hot{background:rgba(13,148,136,.08)}
 <tr><td>平台运营报表 查询 / 导出</td><td>新增入参 <code>channelCodes[]</code>、<code>device</code>；新增出参 登录人数、付费人数、付费率、ARPU、ARPPU、充值成功率（次数 / 人数）</td></tr>
 <tr><td>留存 查询 / 导出</td><td>入参 <code>type</code>（active / paid / firstDeposit）、日期范围、<code>channelCodes[]</code>、<code>device</code></td></tr>
 <tr><td>LTV 查询 / 导出</td><td>入参 <code>type</code>（register / paid / firstDeposit）、同上</td></tr>
-<tr><td>首页看板 查询</td><td>入参 <code>startDate</code>、<code>endDate</code>、<code>channelCodes[]</code>；出参 12 项指标区间值与上一周期值</td></tr>
+<tr><td>首页看板 查询</td><td>入参 <code>startDate</code>、<code>endDate</code>、<code>channelCodes[]</code>、<code>device</code>；出参 12 项指标区间值与上一周期值</td></tr>
+<tr><td>推广渠道报表 / 留存报表_bet 查询 / 导出</td><td>新增入参 <code>device</code>（全部 / Android / iOS / PC），按会员注册设备过滤，导出同范围</td></tr>
 <tr><td>现有：会员列表、三方存款、三方出款、投注记录、渠道管理、渠道回传记录、留存报表_bet</td><td>投手账号按第 3 节服务端过滤</td></tr></table>
 
 <h2>8. 本期不做</h2>
@@ -282,6 +284,8 @@ table.g td.hot{background:rgba(13,148,136,.08)}
 <tr><td>13</td><td>上一周期某指标为 0</td><td>对比小字显示「—」</td></tr>
 <tr><td>14</td><td>首页看板点「近 7 天」</td><td>开始 / 结束日自动填好；活跃人数、付费人数为 7 天去重，其余为 7 天相加；小字为「较上一周期」，对比再往前 7 天</td></tr>
 <tr><td>15</td><td>首页看板手动选开始、结束日</td><td>快捷按钮取消选中，按所选区间统计</td></tr>
+<tr><td>16</td><td>首页看板、推广渠道报表、留存报表_bet 设备选 Android</td><td>只统计注册设备为 Android 的会员；与平台运营报表同日、同渠道、同设备的注册、首充、存款一致；导出同范围</td></tr>
+<tr><td>17</td><td>投手在上述三页选设备</td><td>仍只统计绑定渠道内、该设备的会员</td></tr>
 <tr><td>14</td><td>任一新报表导出</td><td>导出内容与列表一致，投手导出只含绑定渠道</td></tr></table>
 <h2>2. 需求完整性自查</h2>
 <table><tr><th>检查项</th><th>结论</th></tr>
@@ -351,8 +355,10 @@ const TIP={
  plat:'原：只能看全站；列从「新增玩家」到「平台经营利润」。&#10;现：新增「推广渠道」「设备」筛选；「活跃玩家」前新增「登录人数」，后新增 付费人数、付费率、ARPU、ARPPU、充值成功率（次数 / 人数）6 列。投手可见，数据只限绑定渠道。',
  ret:'原：无。&#10;现：新增留存矩阵，D1–D30 逐天，之后 D40–D120 每 10 天一列。',
  ltv:'原：无。&#10;现：新增 LTV 报表，LTV-1–LTV-30 逐天，之后 LTV-40–LTV-120 每 10 天一列。',
+ chrep:'原：筛选为统计日期、统计口径、推广渠道 / 域名、埋点类型。&#10;现：新增「设备」筛选（按会员注册设备：全部 / Android / iOS / PC）。投手已开放，数据只限绑定渠道（现网）。',
+ retbet:'原：投手角色看不到本页；筛选为首存业务日区间、推广渠道。&#10;现：投手可见，数据只显示绑定渠道（服务端过滤），不给写操作；新增「设备」筛选（按会员注册设备：全部 / Android / iOS / PC）。',
  open:'原：投手角色看不到本页。&#10;现：投手可见，界面不变，数据只显示绑定渠道（服务端过滤）；不给写操作。',
- dash:'原：无。&#10;现：新增一级菜单「首页」，排第一个，登录后默认打开，按日期区间（带快捷日期）看。投手可见，数据只限绑定渠道。',
+ dash:'原：无。&#10;现：新增一级菜单「首页」，排第一个，登录后默认打开，按日期区间（带快捷日期）、推广渠道、设备看。投手可见，数据只限绑定渠道。',
  roles:'原：投手角色只勾了推广渠道报表。&#10;现：投手默认勾选本期开放的菜单；新菜单和「成本日报写操作」加入权限树。'};
 const COH={
  ret_active:{t:'新增活跃留存',s:'统计对象 = 当日注册会员；第 n 天有投注计入',kind:'ret'},
@@ -368,15 +374,15 @@ const NOTE={
  wd:['三方出款订单','现网页面，界面不改。投手可见（只读）：',['只显示归属绑定渠道会员的出款订单。','不勾「审核出款」，不显示审核、拒绝按钮。']],
  ch:['渠道管理','现网页面，界面不改。投手可见（只读）：',['只显示绑定渠道的行；AccessToken 沿用现网脱敏显示。','不勾「渠道写操作」：不显示新增渠道、编辑、删除、一键测试。']],
  adrec:['渠道回传记录','现网页面，界面不改。投手可见：',['会员归因、回传流水两个页签都只显示绑定渠道的记录。']],
- chrep:['推广渠道报表','现网页面，投手已开放，不改。',['已按绑定渠道过滤（现网）。']],
- retbet:['留存报表_bet','现网页面，界面不改。投手可见：',['只统计归属绑定渠道的会员；「推广渠道」下拉只列绑定渠道。']]};
+ chrep:['推广渠道报表','现网页面，投手已开放。本次改动：',['新增「设备」筛选，按会员注册设备：全部 / Android / iOS / PC，口径同平台运营报表；选了设备时所有人数、金额只统计该设备的会员。','已按绑定渠道过滤（现网）。'],'<div class="devnote" style="margin-top:10px">筛选区按现网字段画出，本次只新增「设备」（带「新」）；汇总与表格现网不变。</div><div class="filters" style="display:flex;flex-wrap:wrap;gap:14px 18px;align-items:end"><div><label>统计日期</label><span style="display:inline-flex;gap:8px;align-items:center"><span class="seg"><span>今日</span><span>昨日</span><span>近 3 天</span><span class="on">近 7 天</span><span>近 30 天</span><span>自定义</span></span><input class="sel" style="width:110px" value="2026-12-05" readonly> 至 <input class="sel" style="width:110px" value="2026-12-11" readonly></span></div><div><label>统计口径</label><span class="seg"><span class="on">渠道</span><span>域名</span></span></div><div><label>推广渠道</label><select class="sel"><option>全部渠道</option><option>无渠道</option></select></div><div><label>埋点类型</label><select class="sel"><option>全部埋点类型</option><option>Facebook</option><option>TikTok</option><option>Bigo Ads</option><option>常规推广</option></select></div><div class="newbox"><label>设备 <span class="tip g" title="原：无。&#10;现：新增，按会员注册设备：全部 / Android / iOS / PC，口径同平台运营报表。">新</span></label><select class="sel"><option>全部</option><option>Android</option><option>iOS</option><option>PC</option></select></div></div>'],
+ retbet:['留存报表_bet','现网页面。投手可见，本次改动：',['新增「设备」筛选，按会员注册设备：全部 / Android / iOS / PC，口径同平台运营报表；选了设备时只统计该设备的会员。','只统计归属绑定渠道的会员；「推广渠道」下拉只列绑定渠道。'],'<div class="devnote" style="margin-top:10px">筛选区按现网字段画出，本次只新增「设备」（带「新」）；卡片明细、横向展开和表格现网不变。</div><div class="filters" style="display:flex;flex-wrap:wrap;gap:14px 18px;align-items:end"><div><label>首存业务日</label><span style="display:inline-flex;gap:8px;align-items:center"><span class="seg"><span>近 3 天</span><span class="on">近 7 天</span><span>近 30 天</span><span>本月</span><span>上月</span></span><input class="sel" style="width:110px" value="2026-12-05" readonly> ~ <input class="sel" style="width:110px" value="2026-12-11" readonly></span></div><div><label>推广渠道</label><select class="sel"><option>全部渠道</option><option>无渠道</option></select></div><div class="newbox"><label>设备 <span class="tip g" title="原：无。&#10;现：新增，按会员注册设备：全部 / Android / iOS / PC，口径同平台运营报表。">新</span></label><select class="sel"><option>全部</option><option>Android</option><option>iOS</option><option>PC</option></select></div><div><label>展示方式</label><span class="seg"><span class="on">卡片明细</span><span>横向展开</span></span></div><div><button class="btn">导出</button></div></div>']};
 const MENU=[
  ['首页',[['dash','首页',1,'新','dash']]],
  ['会员管理',[['players','会员列表',1,'改','open'],['x','VIP 管理'],['x','黑名单管理'],['x','标签管理'],['x','账变记录']]],
  ['游戏管理',[['x','游戏厂商'],['x','游戏列表'],['bets','投注记录',1,'改','open']]],
  ['财务订单管理',[['x','人工调账'],['x','人工补单'],['dep','三方存款订单',1,'改','open'],['wd','三方出款订单',1,'改','open'],['x','打码量管理']]],
  ['运营配置',[['x','活动列表'],['x','广告图管理'],['ch','渠道管理',1,'改','open'],['adrec','渠道回传记录',1,'改','open'],['x','落地页配置']]],
- ['业务报表',[['plat','平台运营报表',1,'改','plat'],['x','活动红利报表'],['chrep','推广渠道报表',1],['retbet','留存报表_bet',1,'改','open'],
+ ['业务报表',[['plat','平台运营报表',1,'改','plat'],['x','活动红利报表'],['chrep','推广渠道报表',1,'改','chrep'],['retbet','留存报表_bet',1,'改','retbet'],
    ['ret_active','新增活跃留存',1,'新','ret'],['ret_paid','新增付费留存',1,'新','ret'],['ret_first','首充留存',1,'新','ret'],
    ['ltv_reg','注册 LTV',1,'新','ltv'],['ltv_paid','付费 LTV',1,'新','ltv'],['ltv_first','首充 LTV',1,'新','ltv'],
    ['x','游戏厂商报表']]],
@@ -391,7 +397,7 @@ function drawSide(){let h='<div class="logo"><i>77</i><div><b>77Slot</b><small>�
  document.querySelectorAll('#side .go').forEach(e=>e.onclick=()=>go(e.dataset.pg));}
 function go(p){PG=p;document.querySelectorAll('.pg').forEach(e=>e.classList.remove('on'));
  let name='';for(const [,its] of MENU)for(const it of its)if(it[0]===p)name=it[1];$('crumb').textContent=name;
- if(NOTE[p]){$('pg-note').classList.add('on');const n=NOTE[p];$('noteT').textContent=n[0];$('noteB').innerHTML=`<div>${n[1]}</div><ul>${n[2].map(x=>`<li>${x}</li>`).join('')}</ul><div class="hint" style="margin-top:10px">${ROLE==='mb'?'当前投手视角：数据范围 = PH01、PH02。':'切到投手视角可看可见菜单。'}</div>`}
+ if(NOTE[p]){$('pg-note').classList.add('on');const n=NOTE[p];$('noteT').textContent=n[0];$('noteB').innerHTML=`${n[3]||''}<div${n[3]?' style="margin-top:12px"':''}>${n[1]}</div><ul>${n[2].map(x=>`<li>${x}</li>`).join('')}</ul><div class="hint" style="margin-top:10px">${ROLE==='mb'?'当前投手视角：数据范围 = PH01、PH02。':'切到投手视角可看可见菜单。'}</div>`}
  else if(COH[p]){$('pg-cohort').classList.add('on')}
  else $('pg-'+p).classList.add('on');
  drawSide();R();}
@@ -443,7 +449,8 @@ function qRange(q){const t=DQ.find(x=>x[0]===q);if(typeof t[1]==='number')return
 function dashPick(q){dashQ=q;const[a,b]=qRange(q);$('dashS').value=a;$('dashE').value=b;rDash();}
 function dashCustom(){if($('dashS').value>$('dashE').value){const t=$('dashS').value;$('dashS').value=$('dashE').value;$('dashE').value=t;}dashQ='';rDash();}
 const DUP={active:1,payers:1};
-function rangeVal(chs,a,n,k){let v=0;for(let i=0;i<n;i++)v+=dval(chs,dstr(a+i),k);return DUP[k]&&n>1?Math.round(v*(.55+.45/n)):v;}
+const DEVF={全部:1,Android:.55,iOS:.35,PC:.1};
+function rangeVal(chs,a,n,k){let v=0;for(let i=0;i<n;i++)v+=dval(chs,dstr(a+i),k);v=DUP[k]&&n>1?v*(.55+.45/n):v;const f=DEVF[$('dashDev').value];return DCARD.find(c=>c[1]===k)[2]==='m'?v*f:Math.round(v*f);}
 function rDash(){if(!$('dashS').value){$('dashS').min=$('dashE').min=dstr(45);$('dashS').max=$('dashE').max=dstr(0);dashPick('今天');return;}
  $('dashQ').innerHTML=DQ.map(q=>`<span class="${q[0]===dashQ?'on':''}" style="cursor:pointer;white-space:nowrap" onclick="dashPick('${q[0]}')">${q[0]}</span>`).join('');
  const a=daysAgo($('dashE').value),n=daysAgo($('dashS').value)-a+1,chs=curCh('dash'),lbl=n===1?'较前一日':'较上一周期';
