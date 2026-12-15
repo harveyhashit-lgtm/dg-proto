@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>R-FE-020 前台报错提示统一 v0.2</title>
+<style>
+:root{--bg:#f6f7f9;--card:#fff;--ink:#1d2330;--mut:#6b7280;--line:#e5e7eb;--acc:#2563eb}
+*{box-sizing:border-box}body{margin:0;font:14px/1.6 -apple-system,BlinkMacSystemFont,"PingFang SC","Segoe UI",sans-serif;background:var(--bg);color:var(--ink)}
+.wrap{max-width:1180px;margin:0 auto;padding:24px 20px 60px;display:grid;grid-template-columns:minmax(0,1fr) 380px;gap:24px;align-items:start}
+.doc{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:24px 28px}
+h1{font-size:22px;margin:0 0 12px}h2{font-size:17px;margin:28px 0 10px;padding-top:12px;border-top:1px solid var(--line)}h3{font-size:15px;margin:18px 0 8px}
+.ver{display:inline-block;margin-left:10px;font-size:12px;background:var(--acc);color:#fff;border-radius:999px;padding:1px 10px;vertical-align:middle}
+table{border-collapse:collapse;width:100%;margin:8px 0 14px;font-size:13px}th,td{border:1px solid var(--line);padding:6px 8px;text-align:left;vertical-align:top}th{background:#f3f4f6;font-weight:600}
+code{background:#f1f5f9;border-radius:4px;padding:0 4px;font-size:12px}
+.side{position:sticky;top:16px}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px}
+.panel h3{margin:0 0 4px}.hint{color:var(--mut);font-size:12px;margin:0 0 10px}
+.phone{position:relative;height:300px;border-radius:24px;background:linear-gradient(160deg,#141a2b,#24304d);overflow:hidden;margin-bottom:12px;border:6px solid #0d1220}
+.phone .bar{color:#cbd5e1;font-size:12px;padding:12px 16px}
+.toast{position:absolute;left:12px;right:12px;top:56px;padding:12px 14px;border-radius:10px;font-size:13px;line-height:1.45;color:#fff;box-shadow:0 8px 24px rgba(0,0,0,.35);opacity:0;transform:translateY(-8px);transition:.25s}
+.toast.show{opacity:1;transform:none}.toast.error{background:#dc2626}.toast.warning{background:#d97706}
+.toast.old{top:auto;bottom:16px;background:#475569}
+.toast small{display:block;opacity:.8;font-size:11px;margin-bottom:2px}
+.list button{display:block;width:100%;text-align:left;border:1px solid var(--line);background:#fff;border-radius:8px;padding:7px 10px;margin:0 0 6px;cursor:pointer;font-size:13px}
+.list button.on{border-color:var(--acc);background:#eff6ff}
+@media(max-width:900px){.wrap{grid-template-columns:1fr}.side{position:static}}
+</style></head><body>
+<div class="wrap">
+<div class="doc"><h1>R-FE-020 前台报错提示统一（错误码对照用户可懂文案）<span class="ver">v0.2</span></h1>
+<h2>一、问题</h2>
+<p>前台很多页面直接把接口返回的英文 <code>message</code> 弹给玩家，玩家看不懂。近 7 天（12-08 ~ 12-15，美国站 + 菲站）生产数据：</p>
+<table><thead><tr><th>场景</th><th>实际原因</th><th>次数 / 人数</th><th>玩家现在看到</th></tr></thead><tbody><tr><td>活动领取</td><td>同设备已有账号领过</td><td>2,269 次 / 428 人</td><td>This reward can no longer be claimed. The list has been refreshed.</td></tr><tr><td>活动领取</td><td>同 IP 已有账号领过</td><td>1,208 次 / 231 人</td><td>同上</td></tr><tr><td>充值</td><td>风控标签限制该通道</td><td>1,365 人</td><td>fiat deposit channel unavailable</td></tr><tr><td>充值</td><td>三方下单失败</td><td>133 次 / 46 人</td><td>可能透出三方原话（Parameter error、Unavailable PayType 等）</td></tr><tr><td>登录</td><td>账号不存在 / 密码错 / 未设密码 / 被禁用 / 太频繁</td><td>918 / 257 / 65 / 14 / 85 次</td><td>基本都显示成密码错误或接口原话</td></tr><tr><td>注册</td><td>同设备 / 同 IP 注册超上限</td><td>976 / 200 次</td><td>看不出原因</td></tr><tr><td>进游戏</td><td>游戏不存在、游戏服务不可用</td><td>171 / 180 次</td><td>Game launch failed</td></tr></tbody></table>
+<p>现网前台：语言包 <code>apiErrors</code> 只有 9 个错误码（风控 5 个、密码规则 4 个）；充值、提现兜底、签到、VIP 领取、登录注册弹窗、游戏页、推荐计算器会直接显示接口 <code>message</code>；<code>activity.orderNotClaimable</code> 的英文就是接口原话「activity order not claimable」。</p>
+<h2>二、改什么</h2>
+<ol><li><b>前台不再显示接口 <code>message</code>。</b> 所有玩家面的接口报错按错误码取语言包文案；没有对应的显示通用兜底文案。<code>message</code> 只用于排查。</li><li><b>后端每种拒绝原因返回固定的业务错误码</b>（snake_case，与 R-ADM-011 风控提示做法一致），不同原因不共用一个码。</li><li><b>错误码 → 文案对照表</b>，文案进前台语言包（en / tl-PH 等，按 R-FE-012 做法，新增语言只加语言包）。</li><li><b>通用兜底文案后附 Ref 编号</b>：后端在错误响应里返回一个短编号（与日志 <code>trace_id</code> 能对上），前台只在兜底文案后显示 <code>(Ref: xxxx)</code>，客服凭编号查日志。已对照的文案不附。</li><li>三方支付原话、内部状态码不透出到前台。</li></ol>
+<h3>开发配合（第一步）</h3>
+<table><thead><tr><th>谁</th><th>做什么</th></tr></thead><tbody><tr><td>后端</td><td>导出玩家面接口（领取、签到、VIP、充值、提现、登录注册、验证码、绑定、进游戏）的全部错误码，列成「接口、错误码、现有 message、触发原因」；同一个码对应多种原因的标出来并拆开</td></tr><tr><td>后端</td><td>说明现在接口 <code>message</code> 是按请求语言返回，还是仍为英文</td></tr><tr><td>前端</td><td>列出所有直接显示接口 <code>message</code> 的位置</td></tr><tr><td>产品</td><td>按清单逐条补文案，补进本文第三节</td></tr></tbody></table>
+<h2>三、首批对照表</h2>
+<p>提示沿用站点语言，此处给英文；错误码由后端定名。</p>
+<table><thead><tr><th>场景</th><th>原因</th><th>提示（EN）</th><th>提示后动作</th></tr></thead><tbody><tr><td>活动领取</td><td>同设备已领过</td><td>This bonus can only be claimed once per device.</td><td>刷新活动列表</td></tr><tr><td>活动领取</td><td>同 IP 已领过</td><td>This bonus can only be claimed once per network.</td><td>刷新活动列表</td></tr><tr><td>活动领取</td><td>已领过 / 订单已失效</td><td>This reward has already been claimed or has expired.</td><td>刷新活动列表</td></tr><tr><td>活动领取</td><td>活动未开始或已结束</td><td>This promotion is not available right now.</td><td>刷新活动列表</td></tr><tr><td>活动领取</td><td>风控禁止领奖</td><td>沿用现网 <code>apiErrors.risk_reward_blocked</code></td><td>—</td></tr><tr><td>充值</td><td>风控标签限制该通道</td><td>This payment method is not available for your account. Please try another method.</td><td>通道照常显示；留在充值页，可换通道</td></tr><tr><td>充值</td><td>三方下单失败</td><td>This payment method is temporarily unavailable. Please try another method.</td><td>留在充值页，可换通道</td></tr><tr><td>充值</td><td>充值受限（403）</td><td>沿用现网 Deposits restricted. Please contact support.</td><td>—</td></tr><tr><td>充值</td><td>操作太频繁（429）</td><td>沿用现网 Too many payment attempts. Please try again later.</td><td>—</td></tr><tr><td>充值</td><td>旧订单已过期</td><td>This deposit order has expired. Please create a new one.</td><td>回到充值页</td></tr><tr><td>登录</td><td>账号不存在</td><td>按 R-FE-013（引导注册）</td><td>—</td></tr><tr><td>登录</td><td>密码错误</td><td>Incorrect phone number or password.</td><td>—</td></tr><tr><td>登录</td><td>账号未设密码</td><td>This account has no password yet. Please sign in with Google / Telegram, or reset your password.</td><td>去找回密码</td></tr><tr><td>登录</td><td>账号已禁用</td><td>Your account is disabled. Please contact support.</td><td>—</td></tr><tr><td>登录 / 验证码</td><td>太频繁</td><td>Too many attempts. Please try again in {seconds}s.</td><td>倒计时</td></tr><tr><td>注册</td><td>同设备 / 同 IP 注册上限</td><td>Registration limit reached on this device. Please sign in to your existing account.</td><td>切到登录</td></tr><tr><td>注册 / 绑定</td><td>手机号 / 邮箱已被使用</td><td>This phone number / email is already in use.</td><td>—</td></tr><tr><td>进游戏</td><td>游戏不存在 / 下架</td><td>This game is unavailable right now. Please try another game.</td><td>关闭游戏</td></tr><tr><td>进游戏</td><td>游戏服务暂不可用</td><td>The game is under maintenance. Please try again later.</td><td>关闭游戏</td></tr><tr><td>所有场景</td><td>未定义的错误码</td><td>Something went wrong. Please try again or contact support. (Ref: {ref})</td><td>—</td></tr></tbody></table>
+<p>提现已有文案（未充值、提现中、未验证联系方式、打码未完成、低于最低额等）沿用现网，只把「没有对应文案就显示原话」改为显示兜底文案。清单导出后，其余错误码按同样格式补进本表。</p>
+<h2>四、不做</h2>
+<ul><li>不改风控、领取、充值的判断规则，只改提示。</li><li>不暴露风控标签名和具体风控规则。</li><li>后台不新增文案配置页，文案维护在前端语言包。</li></ul>
+<h2>五、验收</h2>
+<table><thead><tr><th>#</th><th>用例</th><th>预期</th></tr></thead><tbody><tr><td>A1</td><td>同设备第二个账号领注册礼</td><td>显示「This bonus can only be claimed once per device.」</td></tr><tr><td>A2</td><td>有风控标签的账号选被限制的通道充值</td><td>通道照常显示，选中后提示换一种方式，不出现「fiat deposit channel unavailable」</td></tr><tr><td>A3</td><td>三方下单失败</td><td>提示换一种方式，不出现三方原话</td></tr><tr><td>A4</td><td>登录：账号不存在 / 密码错误 / 未设密码 / 被禁用 / 太频繁</td><td>各自显示对应文案</td></tr><tr><td>A5</td><td>接口返回前台没有的错误码</td><td>显示通用兜底文案 + Ref 编号，用编号能在日志查到这次请求</td></tr><tr><td>A6</td><td>切到 Filipino 重复 A1–A5</td><td>显示 Filipino 文案</td></tr><tr><td>A7</td><td>PC、H5、PWA</td><td>一致</td></tr></tbody></table>
+<h2>变更记录</h2>
+<table><thead><tr><th>版本</th><th>日期</th><th>改动</th></tr></thead><tbody><tr><td>v0.2</td><td>2026-12-15</td><td>确认提示口径：领取 / 注册上限明说原因、风控限制通道照常显示后提示换方式、兜底附 Ref 编号；建单请开发导出错误码清单</td></tr><tr><td>v0.1</td><td>2026-12-15</td><td>首版</td></tr></tbody></table></div>
+<aside class="side"><div class="panel">
+<h3>提示效果对比</h3>
+<p class="hint">点左侧场景查看：上方为改后提示（站点语言），下方灰条为现网提示。说明为示意，样式沿用现网 toast。</p>
+<div class="phone"><div class="bar">9:41</div><div id="tNew" class="toast"></div><div id="tOld" class="toast old"></div></div>
+<div class="list" id="list"></div>
+</div></aside>
+</div>
+<script>
+const C=[["活动领取 · 同设备已领过", "warning", "This bonus can only be claimed once per device.", "This reward can no longer be claimed. The list has been refreshed."], ["活动领取 · 同 IP 已领过", "warning", "This bonus can only be claimed once per network.", "This reward can no longer be claimed. The list has been refreshed."], ["活动领取 · 已领过 / 已失效", "warning", "This reward has already been claimed or has expired.", "activity order not claimable"], ["充值 · 风控标签限制通道", "error", "This payment method is not available for your account. Please try another method.", "fiat deposit channel unavailable"], ["充值 · 三方下单失败", "error", "This payment method is temporarily unavailable. Please try another method.", "Parameter error"], ["充值 · 旧订单过期", "error", "This deposit order has expired. Please create a new one.", "（接口原话）"], ["登录 · 未设密码", "error", "This account has no password yet. Please sign in with Google / Telegram, or reset your password.", "Incorrect phone number or password."], ["登录 · 账号已禁用", "error", "Your account is disabled. Please contact support.", "（接口原话）"], ["登录 / 验证码 · 太频繁", "warning", "Too many attempts. Please try again in 58s.", "（接口原话）"], ["注册 · 设备 / IP 上限", "error", "Registration limit reached on this device. Please sign in to your existing account.", "（403，看不出原因）"], ["进游戏 · 游戏不存在", "error", "This game is unavailable right now. Please try another game.", "Game launch failed"], ["进游戏 · 服务不可用", "error", "The game is under maintenance. Please try again later.", "Game launch failed"], ["未定义的错误码（兜底）", "error", "Something went wrong. Please try again or contact support. (Ref: 7F3K9Q)", "（接口原话）"]];
+const L=document.getElementById('list'),N=document.getElementById('tNew'),O=document.getElementById('tOld');
+function show(i){const [n,t,m,o]=C[i];[...L.children].forEach((b,j)=>b.classList.toggle('on',j===i));
+N.className='toast '+t;N.innerHTML='<small>改后</small>'+m;O.className='toast old';O.innerHTML='<small>现网</small>'+o;
+requestAnimationFrame(()=>{N.classList.add('show');O.classList.add('show')});}
+C.forEach((c,i)=>{const b=document.createElement('button');b.textContent=c[0];b.onclick=()=>show(i);L.appendChild(b)});show(0);
+</script>
+</body></html>
