@@ -125,7 +125,7 @@
     <div class="row">端：<span class="seg" id="segDev"><span class="on" data-v="h5">H5</span><span data-v="pc">PC</span></span></div>
     <div class="row">当前现金余额 <input type="number" id="iBal" value="0" step="0.01" min="0"></div>
     <div class="row">字典阈值 <input type="number" id="iTh" value="1" step="0.01" min="0"></div>
-    <div class="hint" style="margin-top:6px">右边点任意游戏进入，再点左上「Exit」退出。余额低于阈值就会弹窗，改大余额再试则不弹。</div>
+    <div class="hint" style="margin-top:6px">页面打开时默认显示弹窗，方便看样式。关掉后可点任意游戏进入，再点左上「Exit」退出：余额低于阈值就会弹窗，改大余额再试则不弹。</div>
   </div>
 
   <h2>规则</h2>
@@ -277,6 +277,8 @@ document.querySelectorAll('#segDev span').forEach(s=>s.onclick=()=>{
   document.querySelectorAll('#segDev span').forEach(x=>x.classList.toggle('on',x===s));
   const v=s.dataset.v;$('dev').className='device '+v;$('devHint').textContent=v==='h5'?'H5 · 375 宽':'PC · 960 宽示意';
 });
+// 打开页面即显示弹窗，方便直接看样式
+$('mask').classList.add('show');
 </script>
 </body>
 </html>
