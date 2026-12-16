@@ -362,7 +362,7 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 </style>
 <header class="dh-header"><div class="dh-header-inner">
   <h1>提现金额明细：出款通道配置玩家手续费，提交前显示申请金额、手续费、实际扣款、预计到账</h1>
-  <div class="dh-meta"><span>模块：<b>前台 · 钱包 · 提现</b></span><span>适用：<b>PC + H5（含 PWA）</b></span><span>版本：<b>v0.3</b><span class="ver-b">v0.3</span></span><span>更新日期：<b>2026-12-16</b></span></div>
+  <div class="dh-meta"><span>模块：<b>前台 · 钱包 · 提现</b></span><span>适用：<b>PC + H5（含 PWA）</b></span><span>版本：<b>v0.4</b><span class="ver-b">v0.4</span></span><span>更新日期：<b>2026-12-16</b></span></div>
 </div></header>
 
 <nav class="dh-navbar"><div class="dh-navbar-inner dh-primary">
@@ -398,7 +398,13 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
     <button class="dh-tab" data-tab="qa" type="button"><span class="n">2</span>验收与开发测试</button>
   </nav>
   <div class="dh-panel active" data-panel="spec"><div class="req-block">
-    <div class="chg-card"><h4>v0.3 本版改动（2026-12-16）</h4><ol>
+    <div class="chg-card"><h4>v0.4 本版改动（2026-12-16）</h4><ol>
+      <li>手续费按提交时通道配置计算并记入订单，之后改配置不影响已提交订单。</li>
+      <li>玩家手续费固定金额单位为站点法币（USD），数字币通道同样按 USD 配置和显示。</li>
+      <li>玩家手续费沿用出款通道配置现有权限，修改记入后台人员操作日志。</li>
+      <li>新提示「Amount must be greater than the fee.」加入前台语言包。</li>
+    </ol></div>
+    <div class="chg-card" style="border-color:var(--doc-line)"><h4 style="color:var(--doc-ink-soft)">v0.3 改动（2026-12-16）</h4><ol>
       <li>定：汇率以提交时为准，明细仅供参考；最低提现额按申请金额比较；Withdrawable 与提交校验同一口径。</li>
     </ol></div>
     <div class="chg-card" style="border-color:var(--doc-line)"><h4 style="color:var(--doc-ink-soft)">v0.2 改动（2026-12-16）</h4><ol>
@@ -429,7 +435,7 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
       <tr><td><b>Withdrawal amount</b></td><td>玩家输入的金额，原样显示。</td></tr>
       <tr><td><b>Fee</b></td><td>按所选通道的玩家手续费计算，接口返回，显示 <code>-$4.00</code>；通道不收或为 0 时显示 <code>Free</code>。</td></tr>
       <tr><td><b>Deducted from balance</b></td><td>钱包实际扣款，按 USDT 显示 <code>200.21 USDT</code>，下面一行小字 <code>1 USD ≈ 1.0011 USDT</code>；钱包按 USDT 记账，扣款 = 申请金额 × 汇率，接口返回。</td></tr>
-      <tr><td><b>Estimated to receive</b></td><td>预计到账 = 申请金额 − 玩家手续费，接口返回；法币显示 <code>$196.00</code>，数字币显示 <code>≈ 196.00 USDT</code>。到账 ≤ 0 时提交置灰，提示 <code>Amount must be greater than the fee.</code>。卡片底部一行小字：<code>Final amount is subject to the payment provider.</code></td></tr>
+      <tr><td><b>Estimated to receive</b></td><td>预计到账 = 申请金额 − 玩家手续费，接口返回；法币显示 <code>$196.00</code>，数字币显示 <code>≈ 196.00 USDT</code>。到账 ≤ 0 时提交置灰，提示 <code>Amount must be greater than the fee.</code>（加入前台语言包，各语言站点按语言包显示）。卡片底部一行小字：<code>Final amount is subject to the payment provider.</code></td></tr>
       <tr><td><b>接口调用</b></td><td>输入停顿 300ms 后请求；新请求返回前旧结果丢弃；切换提现方式重新请求。</td></tr>
       <tr><td><b>接口失败</b></td><td>明细四行显示「—」，不拦提交；以后端提交时的校验为准。</td></tr>
       <tr><td><b>提交</b></td><td>提交流程、二次验证、成功提示不改；提交时后端按同一口径扣款，和明细一致。</td></tr>
@@ -441,8 +447,10 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
       <tr><td><b>位置</b></td><td>支付配置管理 › 出款通道配置 › 新增 / 编辑弹窗，放在「费率类型 / 百分比费率」下面，每条出款通道（法币、数字币）各配一份。</td></tr>
       <tr><td><b>玩家手续费类型</b></td><td>不收 / 百分比 / 固定金额 / 组合，默认「不收」；现有通道上线后都是「不收」，前台显示 Free。</td></tr>
       <tr><td><b>玩家手续费百分比 (%)</b></td><td>百分比、组合时必填，0–100，最多 2 位小数。</td></tr>
-      <tr><td><b>玩家手续费固定金额</b></td><td>固定金额、组合时必填，≥ 0，2 位小数，单位为通道币种。</td></tr>
+      <tr><td><b>玩家手续费固定金额</b></td><td>固定金额、组合时必填，≥ 0，2 位小数，单位为站点法币（USD），数字币通道也按 USD 配置和显示。</td></tr>
       <tr><td><b>计算</b></td><td>百分比：申请金额 × 百分比；固定：每笔固定金额；组合：申请金额 × 百分比 + 固定金额；结果保留 2 位小数，四舍五入。</td></tr>
+      <tr><td><b>权限与留痕</b></td><td>沿用出款通道配置现有权限；新增、修改玩家手续费记入「后台人员操作日志」（通道、原值、新值）。</td></tr>
+      <tr><td><b>在途订单</b></td><td>手续费按提交时该通道的配置计算并记入订单；之后修改配置，不影响已提交的订单（含待审核、出款中）。</td></tr>
       <tr><td><b>和「通道费率」的关系</b></td><td>「通道费率」是三方向我方收的成本，不变；玩家手续费单独配，两者互不影响。</td></tr>
     </table></div>
     <h3>扣法</h3>
@@ -477,6 +485,7 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
     <h3>变更记录</h3>
     <div class="tbl-wrap"><table class="dh-table-simple">
       <tr><th>版本</th><th>日期</th><th>改动</th></tr>
+      <tr><td>v0.4</td><td>2026-12-16</td><td>手续费按提交时配置记入订单；固定手续费单位 USD；沿用权限并记操作日志；新提示进语言包</td></tr>
       <tr><td>v0.3</td><td>2026-12-16</td><td>Q1–Q3 定：汇率以提交时为准、最低额按申请金额比、Withdrawable 与提交校验同口径</td></tr>
       <tr><td>v0.2</td><td>2026-12-16</td><td>出款通道新增玩家手续费（每通道一份）；从申请金额里扣；扣款按 USDT + 汇率显示；限额行两项都显示；出款订单记录手续费和到账金额</td></tr>
       <tr><td>v0.1</td><td>2026-12-15</td><td>首版</td></tr>
@@ -505,6 +514,9 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
       <tr><td>A15</td><td>上线后查看现有出款通道</td><td>玩家手续费均为「不收」，前台显示 Free</td></tr>
       <tr><td>A16</td><td>有未完成打码的会员</td><td>Withdrawable 与提交时允许的最大金额一致</td></tr>
       <tr><td>A17</td><td>最低 $100、手续费 2%，输入 100</td><td>可提交，到账 $98.00</td></tr>
+      <tr><td>A18</td><td>提交一笔后把该通道手续费由 2% 改为 5%</td><td>已提交订单手续费仍按 2%；新提交按 5%</td></tr>
+      <tr><td>A19</td><td>USDT 通道固定手续费 1.00，输入 200</td><td>Fee 显示 -$1.00，到账 ≈（200 − 1）× 汇率 USDT</td></tr>
+      <tr><td>A20</td><td>后台修改某通道玩家手续费</td><td>后台人员操作日志有记录（通道、原值、新值）</td></tr>
     </table></div>
     <h3>开发自测</h3>
     <div class="dh-prose"><ul><li>明细接口与提交接口的扣款口径用同一套计算，避免两处各算一遍。</li><li>切换 Fiat / Crypto、关闭重开钱包后状态正确。</li></ul></div>
@@ -520,7 +532,7 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
   function f2(n){return Number(n).toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});}
   var TIP_LIM='新增：金额框下方一行，左边最低提现额（按申请金额比较），右边当前可提现金额（与提交校验同一口径，已扣冻结和未完成打码）。';
   var TIP_BD='新增：金额明细卡。四行数值都由接口返回，前台不计算；手续费按所选通道后台配置的玩家手续费，从申请金额里扣；钱包扣款按 USDT 显示并附汇率；金额为空或接口失败显示「—」不拦提交。';
-  var TIP_FEE='新增：玩家手续费，向玩家收取，从申请金额里扣（到账 = 申请金额 − 玩家手续费）；默认不收，前台显示 Free。和上面的通道费率（三方向我方收的成本）无关。';
+  var TIP_FEE='新增：玩家手续费，向玩家收取，从申请金额里扣（到账 = 申请金额 − 玩家手续费）；固定金额单位为 USD；默认不收，前台显示 Free；按提交时配置记入订单，改配置不影响已提交订单。和上面的通道费率（三方向我方收的成本）无关。';
   var FEE={cashapp:{t:'percent',r:'2',f:''},paypal:{t:'none',r:'',f:''},usdt:{t:'fixed',r:'',f:'1.00'}};
   var CH={cashapp:{id:3,name:'ConaPay-CashApp',code:'conapay_cashapp',pm:'Cash App (cashapp) · 提现开',cur:'USD',min:'1',max:'10000',ft:'百分比',fr:'1.50'},paypal:{id:5,name:'Zeffra-PayPal',code:'zeffra_paypal',pm:'PayPal (paypal) · 提现开',cur:'USD',min:'1',max:'10000',ft:'组合',fr:'1.50 + 0.30'},usdt:{id:8,name:'USDT-TRC20',code:'usdt_trc20',pm:'USDT (trc20) · 提现开',cur:'USDT',min:'20',max:'50000',ft:'固定金额',fr:'1.00'}};
   var admCh='cashapp';
@@ -610,7 +622,7 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
       '<div class="grp">'+mk(TIP_FEE)+
       '<div class="fi"><label>玩家手续费类型</label><div class="ctl"><div class="radio" id="pfType">'+[['none','不收'],['percent','百分比'],['fixed','固定金额'],['combo','组合']].map(function(x){return '<span data-t="'+x[0]+'" class="'+(fe.t===x[0]?'on':'')+'"><i></i>'+x[1]+'</span>';}).join('')+'</div></div></div>'+
       (showR?'<div class="fi"><label>玩家手续费百分比 (%)</label><div class="ctl"><input id="pfR" type="number" step="0.01" value="'+fe.r+'"></div></div>':'')+
-      (showF?'<div class="fi"><label>玩家手续费固定金额</label><div class="ctl"><input id="pfF" type="number" step="0.01" value="'+fe.f+'"></div></div>':'')+
+      (showF?'<div class="fi"><label>玩家手续费固定金额 (USD)</label><div class="ctl"><input id="pfF" type="number" step="0.01" value="'+fe.f+'"></div></div>':'')+
       '<div class="fi"><label></label><div class="ctl"><div class="help" style="margin-top:-8px">向玩家收取，从申请金额中扣除：到账 = 申请金额 − 玩家手续费。不收时前台显示 Free。与上方通道费率（三方向我方收取的成本）无关。</div></div></div></div>'+
       '<div class="fi"><label>状态</label><div class="ctl"><div class="radio"><span class="on"><i></i>开启</span><span><i></i>关闭</span></div></div></div>'+
       '<div class="fi"><label>备注</label><div class="ctl"><input></div></div>'+
