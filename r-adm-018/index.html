@@ -140,7 +140,7 @@ input.inp2::placeholder{color:#a8abb2}
 </style>
 <div class="top">
   <h1>充提排行：按会员看累计充提、现金余额和近期 RTP</h1>
-  <div class="sub">运营管理后台 › 会员管理 › 充提排行（新增页面）・ v0.2・ 更新日期 2026-12-16 ・ 列表数据为示例值</div>
+  <div class="sub">运营管理后台 › 会员管理 › 充提排行（新增页面）・ v0.3・ 更新日期 2026-12-16 ・ 列表数据为示例值</div>
   <div class="mtabs"><button class="mtab on" data-p="p1">后台原型</button><button class="mtab" data-p="p2">需求说明</button><button class="mtab" data-p="p3">验收与开发测试</button></div>
 </div>
 
@@ -166,7 +166,7 @@ input.inp2::placeholder{color:#a8abb2}
           </div>
           <div class="fbtns"><button class="btn p" id="qBtn">查询</button><button class="btn" id="rBtn">重置</button></div>
         </div>
-        <div class="infobar"><i>i</i><div>注册时间只筛注册日；充值总额、提现总额为累计值，现金余额为当前值，RTP 和把数按所选窗口统计（截至昨日，美东时间），不随注册时间变化。把数 = 现金局数，不含捕鱼；同一局多次免费旋转只算一局。窗口内把数少于 20 的显示「样本不足」，不参与 RTP 筛选。<b>RTP 数据截至 2026-12-14（美东）</b></div></div>
+        <div class="infobar"><i>i</i><div>注册时间只筛注册日；充值总额、提现总额为累计值，现金余额为当前值，RTP 和把数按所选窗口统计（截至昨日，美东时间），不随注册时间变化。把数 = 现金局数，不含捕鱼；同一原注关联的多次派彩（含免费旋转）只算一局。窗口内把数少于 20 的显示「样本不足」，不参与 RTP 筛选。<b>RTP 数据截至 2026-12-14（美东）</b></div></div>
         <div class="lcard"><div class="lh">数据列表<small id="cnt"></small><span style="font-weight:400;font-size:12px;color:#909399">样本不足阈值：7 天 20 / 14 天 20 / 30 天 20</span><span class="r">⟳ ⚙</span></div>
           <div class="tw"><table class="g"><thead id="th"></thead><tbody id="tb"></tbody></table></div>
           <div class="pager" id="pager"></div></div>
@@ -204,11 +204,11 @@ input.inp2::placeholder{color:#a8abb2}
 <tr><td>注册日期</td><td>注册时间（美东）</td></tr>
 <tr><td>首充时间</td><td>第一笔成功充值时间；无充值显示「—」</td></tr>
 <tr><td>最后充值时间</td><td>同会员列表「最后充值时间」</td></tr>
-<tr><td>备注</td><td>会员备注；现网没有备注字段则去掉该列（Q3，待后端回复）</td></tr>
+<tr><td>备注</td><td>会员备注（admin_member_remark.remark），无备注显示「—」</td></tr>
 <tr><td>推广渠道</td><td>会员归属渠道；无渠道显示「—」</td></tr>
 <tr><td>下级人数</td><td>直属下级数，同代理列表「直属下级」</td></tr>
 <tr><td>RTP</td><td>窗口内 现金局派彩 ÷ 现金局投注 × 100%，2 位小数；把数不足阈值显示「样本不足」</td></tr>
-<tr><td>把数</td><td>窗口内现金局数，不含捕鱼；同一局多次免费旋转算一局</td></tr>
+<tr><td>把数</td><td>窗口内现金局数，不含捕鱼；同一原注关联的多次派彩算一局</td></tr>
 </table>
 <h2>其他规则</h2>
 <ul>
@@ -224,13 +224,12 @@ input.inp2::placeholder{color:#a8abb2}
 </table>
 <h2>不做</h2>
 <p>不做导出；不做列头排序切换；不改会员详情弹窗；不做 RTP 调控（另见游戏 RTP 需求）。</p>
-<h2>已定与待后端回复</h2>
-<p>12-16 确认：按本方案做。</p>
+<h2>已定问题</h2>
 <table><tr><th style="width:40px">#</th><th>问题</th><th>结论</th></tr>
-<tr><td>Q1</td><td>列是否还要增加</td><td>已定：按本页 13 列做</td></tr>
-<tr><td>Q2</td><td>RTP / 把数口径</td><td>口径同上。<b>待后端回复</b>：注单能否区分现金 / 彩金下注、能否识别免费旋转同一局；做不到的项按全部注单统计，页面提示写明实际口径</td></tr>
-<tr><td>Q3</td><td>「备注」取哪个字段</td><td><b>待后端回复</b>：有会员备注字段就取；没有就去掉该列，不新增备注功能</td></tr>
-<tr><td>Q4</td><td>按提现总额排序</td><td>已定：本期只按充值总额降序</td></tr>
+<tr><td>Q1</td><td>列是否还要增加</td><td>按本页 13 列做</td></tr>
+<tr><td>Q2</td><td>RTP / 把数口径</td><td>注单 cash_delta、bonus_delta 区分现金 / 彩金下注；同一原注关联的多次派彩合并算一局（无独立免费旋转标识）；捕鱼按游戏目录匹配排除，不沿用现有报表分类</td></tr>
+<tr><td>Q3</td><td>「备注」取哪个字段</td><td>会员备注 admin_member_remark.remark，无备注显示「—」</td></tr>
+<tr><td>Q4</td><td>按提现总额排序</td><td>本期只按充值总额降序</td></tr>
 </table>
 </div></section>
 
