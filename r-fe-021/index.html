@@ -335,21 +335,46 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 .fe .bd .foot{font-size:11px;color:var(--tx4);margin-top:6px;line-height:1.5}
 .fe .bd .skel{color:var(--tx4)}
 .fe.h5 .mcard .lg{font-size:14px;white-space:nowrap}.fe.h5 .mcard .lm{font-size:10px}
+.ver-b{display:inline-block;background:#1f6feb;color:#fff;font-size:11px;font-weight:700;border-radius:4px;padding:1px 6px;margin-left:8px;vertical-align:middle}
+.chg-card{border:1px solid #1f6feb;border-radius:8px;background:var(--doc-paper-raised);padding:10px 14px;margin:0 0 18px;max-width:1200px}
+.chg-card h4{margin:0 0 6px;color:#1f6feb;font-size:14px}.chg-card ol{margin:0;padding-left:20px;color:var(--doc-ink-soft);font-size:13.5px}
+.view-seg{margin-right:6px}
+.adm{display:none;width:640px;max-width:100%;background:#fff;color:#303133;border-radius:6px;box-shadow:0 8px 30px rgba(0,0,0,.25);font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;font-size:14px}
+.adm.on{display:block}
+.adm .ah{padding:16px 20px 10px;font-size:16px;font-weight:600;display:flex;align-items:center}.adm .ah .x{margin-left:auto;color:#909399;cursor:pointer}
+.adm .ab{padding:6px 20px 4px;max-height:640px;overflow:auto}
+.adm .fi{display:flex;align-items:flex-start;margin-bottom:16px;position:relative}
+.adm .fi>label{width:156px;flex:none;text-align:right;padding-right:12px;line-height:32px;color:#606266}
+.adm .fi .ctl{flex:1;min-width:0}
+.adm input,.adm select{width:100%;box-sizing:border-box;height:32px;border:1px solid #dcdfe6;border-radius:4px;padding:0 10px;font:inherit;color:#303133;background:#fff}
+.adm input:disabled{background:#f5f7fa;color:#a8abb2}
+.adm .help{font-size:12px;color:#909399;line-height:1.5;margin-top:4px}
+.adm .two{display:flex;gap:12px}.adm .two>div{flex:1}
+.adm .radio{display:flex;gap:18px;line-height:32px}.adm .radio span{display:inline-flex;align-items:center;gap:6px;cursor:pointer}
+.adm .radio i{width:14px;height:14px;border:1px solid #dcdfe6;border-radius:50%;display:inline-block;box-sizing:border-box}.adm .radio .on i{border:4px solid #409eff}
+.adm .grp{border:1px dashed #f0a020;border-radius:6px;padding:12px 10px 0;margin:4px 0 16px;background:#fffaf0;position:relative}
+.adm .grp .mk{position:absolute;top:-10px;left:10px}
+.adm .af{padding:10px 20px 16px;display:flex;justify-content:flex-end;gap:10px}
+.adm .btn{height:32px;padding:0 15px;border-radius:4px;border:1px solid #dcdfe6;background:#fff;font:inherit;cursor:pointer}.adm .btn.pri{background:#409eff;border-color:#409eff;color:#fff}
+.adm-cap{font-size:12px;color:var(--doc-ink-faint);margin-top:8px}
+.adm-sel{display:flex;gap:8px;align-items:center;margin-bottom:10px;font-size:13px;color:var(--doc-ink-soft)}
+.fe .bd .row .sub{display:block;font-size:11px;color:var(--tx4);font-weight:400;text-align:right}
 </style>
 <header class="dh-header"><div class="dh-header-inner">
-  <h1>提现金额明细：提交前显示申请金额、手续费、实际扣款、预计到账</h1>
-  <div class="dh-meta"><span>模块：<b>前台 · 钱包 · 提现</b></span><span>适用：<b>PC + H5（含 PWA）</b></span><span>版本：<b>v0.1（待确认）</b></span><span>更新日期：<b>2026-12-15</b></span></div>
+  <h1>提现金额明细：出款通道配置玩家手续费，提交前显示申请金额、手续费、实际扣款、预计到账</h1>
+  <div class="dh-meta"><span>模块：<b>前台 · 钱包 · 提现</b></span><span>适用：<b>PC + H5（含 PWA）</b></span><span>版本：<b>v0.2</b><span class="ver-b">v0.2</span></span><span>更新日期：<b>2026-12-16</b></span></div>
 </div></header>
 
 <nav class="dh-navbar"><div class="dh-navbar-inner dh-primary">
-  <button class="dh-primary-btn active" data-primary="proto" type="button">交互原型 <small>钱包提现，可输入演示</small></button>
+  <button class="dh-primary-btn active" data-primary="proto" type="button">交互原型 <small>前台提现 + 后台出款通道</small></button>
   <button class="dh-primary-btn" data-primary="docs" type="button">需求文档 <small>规则、接口与验收</small></button>
 </div></nav>
 
 <div class="dh-wrap"><main class="dh-main">
 <section class="dh-primary-panel active" data-primary-panel="proto">
   <div class="proto-intro">
-    <div class="grow">钱包「Withdraw」页结构不变，加两处：金额框下方一行「最低提现 / 可提现」，再下面一张金额明细卡。明细里的数全部由接口返回，前台不计算；下方面板用来模拟接口返回。默认：Cash App，余额 $666.88，输入 $200。</div>
+    <div class="grow">后台「出款通道配置」编辑弹窗新增玩家手续费；前台「Withdraw」页金额框下方加「最低提现 / 可提现」一行和金额明细卡，手续费按所选通道的配置从申请金额里扣。两边联动：在后台视图改某条通道的手续费，切回前台选该通道即可看到效果。默认：Cash App 收 2%，余额 $666.88，输入 $200。</div>
+    <span class="seg view-seg" id="viewSeg"><button type="button" data-view="fe" class="on">前台提现页</button><button type="button" data-view="adm">后台出款通道配置</button></span>
     <span class="seg" id="devSeg"><button type="button" data-dev="pc" class="on">PC</button><button type="button" data-dev="h5">H5</button></span>
     <label class="doc-check"><input type="checkbox" id="markToggle" checked> 显示本期改动标注</label>
     <button class="doc-btn" id="resetDemo" type="button">重置演示数据</button>
@@ -358,12 +383,12 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
     <h4>模拟接口返回（演示用，示例值）</h4>
     <label>可提现金额 $ <input type="number" id="pAvail" value="666.88" step="0.01"></label>
     <label>最低提现 $ <input type="number" id="pMin" value="100" step="1"></label>
-    <label>手续费比例 % <input type="number" id="pRate" value="2" step="0.1"></label>
-    <label>手续费扣法 <select id="pMode" style="border:1px solid var(--doc-line);border-radius:4px;padding:3px 4px;background:var(--doc-paper);color:var(--doc-ink)"><option value="in">从申请金额里扣</option><option value="out">另外从钱包扣</option><option value="none">不收</option></select></label>
+    <label>汇率 1 USD = <input type="number" id="pRate" value="1.00106" step="0.00001"> USDT</label>
     <label><span><input type="checkbox" id="pFail"> 明细接口失败</span></label>
-    <div class="note">手续费扣法待开发确认现网口径（Q1），这里三种都能切换看效果。USDT 汇率演示按 1 USDT = $1。</div>
+    <div class="note">手续费在「后台出款通道配置」视图里按通道配置（示例：Cash App 2%、PayPal 不收、USDT 固定 1.00）。钱包按 USDT 记账，扣款按汇率换算，示例值。</div>
   </div>
-  <div class="proto-stage"><div><div class="fe pc" id="fe"></div><div class="dev-cap" id="devCap">PC · 钱包弹窗 · Withdraw</div></div></div>
+  <div class="proto-stage"><div id="feWrap"><div class="fe pc" id="fe"></div><div class="dev-cap" id="devCap">PC · 钱包弹窗 · Withdraw</div></div>
+  <div id="admWrap" style="display:none"><div class="adm-sel">演示通道：<span class="seg" id="admCh"><button type="button" data-ch="cashapp" class="on">Cash App</button><button type="button" data-ch="paypal">PayPal</button><button type="button" data-ch="usdt">USDT</button></span></div><div class="adm on" id="adm"></div><div class="adm-cap">支付配置管理 › 出款通道配置 › 编辑。现网字段逐项保留，带「新增」的为本期加的。</div></div></div>
   <p class="proto-tip">带角标的是本期改动，悬停可看改动说明。系统提示沿用站点语言（英文）。</p>
 </section>
 
@@ -373,17 +398,25 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
     <button class="dh-tab" data-tab="qa" type="button"><span class="n">2</span>验收与开发测试</button>
   </nav>
   <div class="dh-panel active" data-panel="spec"><div class="req-block">
+    <div class="chg-card"><h4>v0.2 本版改动（2026-12-16）</h4><ol>
+      <li>新增：出款通道配置加「玩家手续费」（不收 / 百分比 / 固定金额 / 组合），每条通道各配一份，和「通道费率」分开。</li>
+      <li>手续费从申请金额里扣：钱包扣申请金额，到账 = 申请金额 − 玩家手续费；去掉「另外从钱包扣」。</li>
+      <li>钱包实际扣款按 USDT 显示，下面小字显示汇率。</li>
+      <li>限额行「最低提现」和「可提现」两个都显示（定稿）。</li>
+      <li>三方出款订单记录玩家手续费和到账金额，向三方代付按到账金额发起。</li>
+    </ol></div>
     <h2>背景</h2>
-    <div class="dh-prose"><p>商户运营反馈：玩家提现时只看到输入框和「Available」，不知道会扣多少手续费、钱包扣多少、实际到账多少，也不清楚最低提现额是按哪个数比的，容易发起不了或到账和预期不一致来问客服。</p>
+    <div class="dh-prose"><p>商户运营反馈：玩家提现时只看到输入框和「Available」，不知道会扣多少手续费、钱包扣多少、实际到账多少，也不清楚最低提现额是按哪个数比的，容易发起不了或到账和预期不一致来问客服。现网提现不向玩家收手续费，本期新增按出款通道配置的玩家手续费，并在提交前展示明细。</p>
     <p>现网提现页：选提现方式（法币 Cash App / PayPal，数字币 USDT 等）→ 输入金额（显示 Available、Max）→ 低于最低额时红字「Amount is below the minimum withdrawal amount.」→ 填收款信息 → Submit Withdrawal。没有手续费和到账金额的展示。</p></div>
 
     <h2>改什么</h2>
     <div class="dh-mind"><div class="mm"><div class="mm-root">提现页</div><div class="mm-branches">
+      <div class="mm-b"><span class="mm-node">后台出款通道 <span class="tag-new">新增</span></span><div class="mm-leaves"><span class="mm-leaf">玩家手续费类型 / 百分比 / 固定金额</span></div></div>
       <div class="mm-b"><span class="mm-node">金额输入框</span><div class="mm-leaves"><span class="mm-leaf">不改</span></div></div>
       <div class="mm-b"><span class="mm-node">限额行 <span class="tag-new">新增</span></span><div class="mm-leaves"><span class="mm-leaf">Minimum withdrawal（按申请金额比）</span><span class="mm-leaf">Withdrawable（当前可提现金额）</span></div></div>
       <div class="mm-b"><span class="mm-node">金额明细卡 <span class="tag-new">新增</span></span><div class="mm-leaves"><span class="mm-leaf">Withdrawal amount 申请金额</span><span class="mm-leaf">Fee 手续费</span><span class="mm-leaf">Deducted from balance 钱包实际扣款</span><span class="mm-leaf">Estimated to receive 预计到账</span></div></div>
       <div class="mm-b"><span class="mm-node">收款信息、提交</span><div class="mm-leaves"><span class="mm-leaf">不改</span></div></div>
-    </div></div><div class="cap">图：提现页组成，橙色标为本期新增</div></div>
+    </div></div><div class="cap">图：本期改动组成，橙色标为本期新增</div></div>
 
     <h3>显示规则</h3>
     <div class="tbl-wrap"><table class="dh-table-simple">
@@ -391,57 +424,81 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
       <tr><td><b>限额行</b></td><td>金额框下方一行，左 <code>Minimum withdrawal: $100.00</code>，右 <code>Withdrawable: $666.88</code>。最低额取现网口径（站点「最低取款金额」和通道下限取较高者），按<b>申请金额</b>比较；可提现金额即现网 Available 的值。切换提现方式时刷新。</td></tr>
       <tr><td><b>明细卡出现时机</b></td><td>选好提现方式、金额大于 0 时显示；金额为空或 0 时四行显示「—」。金额低于最低额、超过可提现或通道上限时，明细照常显示，同时保留现网红字，提交按钮置灰。</td></tr>
       <tr><td><b>Withdrawal amount</b></td><td>玩家输入的金额，原样显示。</td></tr>
-      <tr><td><b>Fee</b></td><td>接口返回的手续费，显示 <code>-$4.00</code>；为 0 时显示 <code>Free</code>。</td></tr>
-      <tr><td><b>Deducted from balance</b></td><td>提交成功后钱包实际扣掉的金额，接口返回。</td></tr>
-      <tr><td><b>Estimated to receive</b></td><td>预计到账金额，接口返回；法币显示 <code>$196.00</code>，数字币显示 <code>≈ 196.00 USDT</code>。卡片底部一行小字：<code>Final amount is subject to the payment provider.</code></td></tr>
+      <tr><td><b>Fee</b></td><td>按所选通道的玩家手续费计算，接口返回，显示 <code>-$4.00</code>；通道不收或为 0 时显示 <code>Free</code>。</td></tr>
+      <tr><td><b>Deducted from balance</b></td><td>钱包实际扣款，按 USDT 显示 <code>200.21 USDT</code>，下面一行小字 <code>1 USD ≈ 1.0011 USDT</code>；钱包按 USDT 记账，扣款 = 申请金额 × 汇率，接口返回。</td></tr>
+      <tr><td><b>Estimated to receive</b></td><td>预计到账 = 申请金额 − 玩家手续费，接口返回；法币显示 <code>$196.00</code>，数字币显示 <code>≈ 196.00 USDT</code>。到账 ≤ 0 时提交置灰，提示 <code>Amount must be greater than the fee.</code>。卡片底部一行小字：<code>Final amount is subject to the payment provider.</code></td></tr>
       <tr><td><b>接口调用</b></td><td>输入停顿 300ms 后请求；新请求返回前旧结果丢弃；切换提现方式重新请求。</td></tr>
       <tr><td><b>接口失败</b></td><td>明细四行显示「—」，不拦提交；以后端提交时的校验为准。</td></tr>
       <tr><td><b>提交</b></td><td>提交流程、二次验证、成功提示不改；提交时后端按同一口径扣款，和明细一致。</td></tr>
     </table></div>
 
-    <h3>手续费扣法（Q1，待确认）</h3>
+    <h3>玩家手续费配置（后台）<span class="tag-new">新增</span></h3>
     <div class="tbl-wrap"><table class="dh-table-simple">
-      <tr><th>扣法</th><th>钱包实际扣款</th><th>预计到账</th><th>例：申请 $200、手续费 2%</th></tr>
-      <tr><td>从申请金额里扣</td><td>= 申请金额</td><td>= 申请金额 − 手续费</td><td>扣 $200，到账 $196</td></tr>
-      <tr><td>另外从钱包扣</td><td>= 申请金额 + 手续费</td><td>= 申请金额</td><td>扣 $204，到账 $200</td></tr>
-      <tr><td>不收</td><td>= 申请金额</td><td>= 申请金额</td><td>Fee 显示 Free</td></tr>
+      <tr><th>项</th><th>规则</th></tr>
+      <tr><td><b>位置</b></td><td>支付配置管理 › 出款通道配置 › 新增 / 编辑弹窗，放在「费率类型 / 百分比费率」下面，每条出款通道（法币、数字币）各配一份。</td></tr>
+      <tr><td><b>玩家手续费类型</b></td><td>不收 / 百分比 / 固定金额 / 组合，默认「不收」；现有通道上线后都是「不收」，前台显示 Free。</td></tr>
+      <tr><td><b>玩家手续费百分比 (%)</b></td><td>百分比、组合时必填，0–100，最多 2 位小数。</td></tr>
+      <tr><td><b>玩家手续费固定金额</b></td><td>固定金额、组合时必填，≥ 0，2 位小数，单位为通道币种。</td></tr>
+      <tr><td><b>计算</b></td><td>百分比：申请金额 × 百分比；固定：每笔固定金额；组合：申请金额 × 百分比 + 固定金额；结果保留 2 位小数，四舍五入。</td></tr>
+      <tr><td><b>和「通道费率」的关系</b></td><td>「通道费率」是三方向我方收的成本，不变；玩家手续费单独配，两者互不影响。</td></tr>
     </table></div>
-    <div class="dh-callout warn">以现网后端实际扣款口径为准，本需求不新增手续费规则。出款通道配置里的「通道费率」是三方向我方收的成本，是否转嫁给玩家、按哪个配置收，由后端确认后写入。</div>
+    <h3>扣法</h3>
+    <div class="tbl-wrap"><table class="dh-table-simple">
+      <tr><th>项</th><th>规则</th><th>例：申请 $200、手续费 2%、汇率 1.00106</th></tr>
+      <tr><td>钱包实际扣款</td><td>= 申请金额 × 汇率（USDT）</td><td>200.21 USDT</td></tr>
+      <tr><td>玩家手续费</td><td>按通道配置计算</td><td>$4.00</td></tr>
+      <tr><td>预计到账</td><td>= 申请金额 − 玩家手续费</td><td>$196.00</td></tr>
+      <tr><td>可提现上限</td><td>不变，申请金额 ≤ 可提现金额即可</td><td>—</td></tr>
+    </table></div>
+    <h3>出款订单</h3>
+    <div class="dh-prose"><ul><li>三方出款订单记录「玩家手续费」和「到账金额」，详情里在「金额」后面显示这两项。</li><li>向三方发起代付的金额 = 到账金额。</li><li>拒绝出款 / 出款失败退回钱包的金额 = 当时冻结的全额（含手续费）。</li></ul></div>
 
     <h3>接口</h3>
     <div class="tbl-wrap"><table class="dh-table-simple">
       <tr><th></th><th>字段</th><th>说明</th></tr>
       <tr><td><b>入参</b></td><td><code>channelCode</code>、<code>amount</code></td><td>提现通道、申请金额（站点法币）。数字币已有估算接口的，可在该接口上加字段</td></tr>
-      <tr><td><b>出参</b></td><td><code>amount</code>、<code>fee</code>、<code>deductAmount</code>、<code>receiveAmount</code>、<code>receiveUnit</code>、<code>minAmount</code>、<code>withdrawableAmount</code></td><td>金额 2 位小数；<code>receiveUnit</code> 为 USD 或币种；最低额、可提现与提交校验同一口径</td></tr>
+      <tr><td><b>出参</b></td><td><code>amount</code>、<code>fee</code>、<code>deductAmount</code>、<code>deductUnit</code>、<code>rate</code>、<code>receiveAmount</code>、<code>receiveUnit</code>、<code>minAmount</code>、<code>withdrawableAmount</code></td><td>金额 2 位小数；<code>deductUnit</code> 为 USDT，<code>rate</code> 为 1 USD 兑 USDT 汇率；<code>receiveUnit</code> 为 USD 或币种；最低额、可提现与提交校验同一口径</td></tr>
+      <tr><td><b>后台</b></td><td>出款通道新增 / 编辑 / 列表接口加 <code>playerFeeType</code>（none / percent / fixed / combo）、<code>playerFeeRate</code>、<code>playerFeeFixed</code></td><td>出款订单列表 / 详情加 <code>playerFee</code>、<code>receiveAmount</code></td></tr>
     </table></div>
 
     <h3>不做</h3>
-    <div class="dh-prose"><p>不改手续费规则和配置；不改提交流程、收款信息、二次验证；不改充值页；不加提交确认弹窗。</p></div>
+    <div class="dh-prose"><p>不改「通道费率」；不改提交流程、收款信息、二次验证；不改充值页；不加提交确认弹窗；不做按会员 / VIP 区分手续费。</p></div>
 
-    <h3>待确认</h3>
+    <h3>待后端确认</h3>
     <div class="tbl-wrap"><table class="dh-table-simple">
       <tr><th>#</th><th>问题</th><th>找谁</th></tr>
-      <tr><td>Q1</td><td>现网提现是否向玩家收手续费？收的话按哪个配置、从申请金额里扣还是另外扣？</td><td>后端</td></tr>
-      <tr><td>Q2</td><td>最低提现额现网是按申请金额比较吗？（原型按申请金额写）</td><td>后端</td></tr>
+      <tr><td>Q1</td><td>钱包扣款用的汇率在什么时候取：明细请求时，还是提交时？两次不一致时以提交时为准，明细可能差几分</td><td>后端</td></tr>
+      <tr><td>Q2</td><td>最低提现额现网是按申请金额比较吗？（本文按申请金额写）</td><td>后端</td></tr>
       <tr><td>Q3</td><td>「Withdrawable」是否直接用现网 Available 的值（已扣未完成打码等）？</td><td>后端 / 前端</td></tr>
+    </table></div>
+    <h3>变更记录</h3>
+    <div class="tbl-wrap"><table class="dh-table-simple">
+      <tr><th>版本</th><th>日期</th><th>改动</th></tr>
+      <tr><td>v0.2</td><td>2026-12-16</td><td>出款通道新增玩家手续费（每通道一份）；从申请金额里扣；扣款按 USDT + 汇率显示；限额行两项都显示；出款订单记录手续费和到账金额</td></tr>
+      <tr><td>v0.1</td><td>2026-12-15</td><td>首版</td></tr>
     </table></div>
   </div></div>
 
   <div class="dh-panel" data-panel="qa"><div class="req-block">
     <h2>验收用例</h2>
-    <div class="dh-prose"><p>演示条件：可提现 $666.88、最低提现 $100、手续费 2%（示例值）。PC 和 H5 都要过一遍，PWA 抽查。</p></div>
+    <div class="dh-prose"><p>演示条件：可提现 $666.88、最低提现 $100、Cash App 玩家手续费 2%（示例值）。PC 和 H5 都要过一遍，PWA 抽查。</p></div>
     <div class="tbl-wrap"><table class="dh-table-simple">
       <tr><th>#</th><th>操作</th><th>期望</th></tr>
       <tr><td>A1</td><td>打开 Withdraw，选 Cash App</td><td>金额框下方显示 Minimum withdrawal 和 Withdrawable；明细四行为「—」</td></tr>
-      <tr><td>A2</td><td>输入 200</td><td>明细显示 $200.00 / -$4.00 / 扣款 / 到账，数值与接口返回一致</td></tr>
+      <tr><td>A2</td><td>输入 200</td><td>明细显示 $200.00 / -$4.00 / 200.21 USDT（附汇率）/ $196.00，与接口返回一致</td></tr>
       <tr><td>A3</td><td>输入 50（低于最低额）</td><td>明细照常显示；现网红字提示保留；提交置灰</td></tr>
       <tr><td>A4</td><td>输入 800（超过可提现）</td><td>明细照常显示；超额提示；提交置灰</td></tr>
-      <tr><td>A5</td><td>手续费为 0 的通道</td><td>Fee 显示 Free，扣款 = 到账 = 申请金额</td></tr>
+      <tr><td>A5</td><td>玩家手续费「不收」的通道（如 PayPal）</td><td>Fee 显示 Free，到账 = 申请金额</td></tr>
       <tr><td>A6</td><td>切到 PayPal / USDT</td><td>限额行、明细重新请求；USDT 到账显示 ≈ X USDT</td></tr>
-      <tr><td>A7</td><td>按明细金额提交</td><td>钱包实际扣款、订单金额、到账与明细一致（后台三方出款订单核对）</td></tr>
+      <tr><td>A7</td><td>按明细金额提交</td><td>钱包扣款、订单的玩家手续费和到账金额与明细一致；三方代付金额 = 到账金额（后台三方出款订单核对）</td></tr>
       <tr><td>A8</td><td>明细接口失败</td><td>明细显示「—」，可正常提交</td></tr>
       <tr><td>A9</td><td>快速连续输入</td><td>只显示最后一次输入的结果</td></tr>
       <tr><td>A10</td><td>H5 390px / PWA</td><td>无横向滚动，明细完整可见</td></tr>
+      <tr><td>A11</td><td>后台编辑出款通道，玩家手续费选「百分比」不填百分比保存</td><td>提示必填，不保存</td></tr>
+      <tr><td>A12</td><td>后台把 Cash App 改为「组合」2% + 1.00，前台输入 200</td><td>Fee 显示 -$5.00，到账 $195.00</td></tr>
+      <tr><td>A13</td><td>固定手续费大于等于申请金额</td><td>提示 Amount must be greater than the fee.，提交置灰</td></tr>
+      <tr><td>A14</td><td>后台拒绝出款</td><td>钱包退回冻结全额（含手续费）</td></tr>
+      <tr><td>A15</td><td>上线后查看现有出款通道</td><td>玩家手续费均为「不收」，前台显示 Free</td></tr>
     </table></div>
     <h3>开发自测</h3>
     <div class="dh-prose"><ul><li>明细接口与提交接口的扣款口径用同一套计算，避免两处各算一遍。</li><li>切换 Fiat / Crypto、关闭重开钱包后状态正确。</li></ul></div>
@@ -456,7 +513,12 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
   function $(id){return document.getElementById(id);}
   function f2(n){return Number(n).toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});}
   var TIP_LIM='新增：金额框下方一行，左边最低提现额（按申请金额比较），右边当前可提现金额（即现网 Available 的值）。';
-  var TIP_BD='新增：金额明细卡。四行数值都由接口返回，前台不计算；金额为空显示「—」；接口失败显示「—」不拦提交。';
+  var TIP_BD='新增：金额明细卡。四行数值都由接口返回，前台不计算；手续费按所选通道后台配置的玩家手续费，从申请金额里扣；钱包扣款按 USDT 显示并附汇率；金额为空或接口失败显示「—」不拦提交。';
+  var TIP_FEE='新增：玩家手续费，向玩家收取，从申请金额里扣（到账 = 申请金额 − 玩家手续费）；默认不收，前台显示 Free。和上面的通道费率（三方向我方收的成本）无关。';
+  var FEE={cashapp:{t:'percent',r:'2',f:''},paypal:{t:'none',r:'',f:''},usdt:{t:'fixed',r:'',f:'1.00'}};
+  var CH={cashapp:{id:3,name:'ConaPay-CashApp',code:'conapay_cashapp',pm:'Cash App (cashapp) · 提现开',cur:'USD',min:'1',max:'10000',ft:'百分比',fr:'1.50'},paypal:{id:5,name:'Zeffra-PayPal',code:'zeffra_paypal',pm:'PayPal (paypal) · 提现开',cur:'USD',min:'1',max:'10000',ft:'组合',fr:'1.50 + 0.30'},usdt:{id:8,name:'USDT-TRC20',code:'usdt_trc20',pm:'USDT (trc20) · 提现开',cur:'USDT',min:'20',max:'50000',ft:'固定金额',fr:'1.00'}};
+  var admCh='cashapp';
+  function feeOf(k,a){var c=FEE[k],r=parseFloat(c.r)||0,f=parseFloat(c.f)||0;var v=c.t==='percent'?a*r/100:c.t==='fixed'?f:c.t==='combo'?a*r/100+f:0;return Math.round(v*100)/100;}
   function mk(t){return '<span class="mk n" title="'+t+'">新增</span>';}
   /* 文档层 */
   document.querySelectorAll('.dh-primary-btn').forEach(function(b){b.onclick=function(){var n=b.getAttribute('data-primary');document.querySelectorAll('.dh-primary-btn').forEach(function(x){x.classList.toggle('active',x===b)});document.querySelectorAll('.dh-primary-panel').forEach(function(p){p.classList.toggle('active',p.getAttribute('data-primary-panel')===n)});window.scrollTo(0,0);};});
@@ -473,18 +535,18 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
   function P(id){return parseFloat($(id).value)||0;}
   function api(){ /* 模拟接口 */
     var a=parseFloat(S.amt)||0; if(!(a>0)) return null; if($('pFail').checked) return 'fail';
-    var mode=$('pMode').value, fee=mode==='none'?0:Math.round(a*P('pRate'))/100;
-    return {amount:a,fee:fee,deduct:mode==='out'?a+fee:a,receive:mode==='out'?a:a-fee,unit:M[S.m].unit};
+    var fee=feeOf(S.m,a), rate=P('pRate')||1;
+    return {amount:a,fee:fee,deduct:Math.round(a*rate*100)/100,rate:rate,receive:Math.round((a-fee)*100)/100,unit:M[S.m].unit};
   }
   function req(){clearTimeout(timer);S.loading=true;timer=setTimeout(function(){S.res=api();S.loading=false;draw();},300);}
   function bdHtml(){
     var r=S.res,dash='<span class="skel">—</span>';
     var ok=r&&r!=='fail';
-    var u=M[S.m].unit,rv=ok?(u==='USD'?'$'+f2(r.receive):'≈ '+f2(r.receive)+' '+u):dash;
+    var u=M[S.m].unit,rv=ok?(r.receive<=0?'$0.00':(u==='USD'?'$'+f2(r.receive):'≈ '+f2(r.receive*r.rate)+' '+u)):dash;
     return '<div class="bd">'+mk(TIP_BD)+
       '<div class="row"><span>Withdrawal amount</span><span class="v">'+(ok?'$'+f2(r.amount):dash)+'</span></div>'+
       '<div class="row"><span>Fee</span><span class="v'+(ok&&r.fee>0?' neg':'')+'">'+(ok?(r.fee>0?'-$'+f2(r.fee):'Free'):dash)+'</span></div>'+
-      '<div class="row"><span>Deducted from balance</span><span class="v">'+(ok?'$'+f2(r.deduct):dash)+'</span></div>'+
+      '<div class="row"><span>Deducted from balance</span><span class="v">'+(ok?f2(r.deduct)+' USDT<span class="sub">1 USD ≈ '+r.rate.toFixed(4)+' USDT</span>':dash)+'</span></div>'+
       '<div class="row t"><span>Estimated to receive</span><span class="v">'+rv+'</span></div>'+
       '<div class="foot">Final amount is subject to the payment provider.</div></div>';
   }
@@ -495,6 +557,7 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
     if(a>0&&a<min) err='Amount is below the minimum withdrawal amount.';
     else if(a>avail) err='Insufficient withdrawable balance.';
     else if(a>m.max) err='The maximum withdrawal amount for this method is $'+f2(m.max)+'.';
+    else if(a>0&&a-feeOf(S.m,a)<=0) err='Amount must be greater than the fee.';
     var dis=!(a>0)||!!err||!S.info;
     var hd='<div class="w-hd">'+(S.dev==='h5'?'<span class="back">‹</span>':'')+'<h3>Wallet</h3><span class="pill">History</span>'+(S.dev==='pc'?'<button class="xbtn">×</button>':'')+'</div>'+
       '<div class="w-tabs"><button class="w-tab">⬇ Deposit</button><button class="w-tab on">⬆ Withdraw</button></div>';
@@ -517,13 +580,45 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
     fe.querySelectorAll('[data-m]').forEach(function(b){b.onclick=function(){S.m=b.getAttribute('data-m');S.info=S.m==='cashapp'?'$slotsfan88':S.m==='paypal'?'player@example.com':S.info;draw();req();};});
     var inp=$('amtIn'); inp.oninput=function(){var v=inp.value.replace(/[^\d.]/g,'');var p=v.split('.');if(p.length>2)v=p[0]+'.'+p.slice(1).join('');if(p[1]&&p[1].length>2)v=p[0]+'.'+p[1].slice(0,2);S.amt=v;var pos=inp.selectionStart;draw();req();var n=$('amtIn');n.focus();try{n.setSelectionRange(pos,pos);}catch(e){}};
     $('maxBtn').onclick=function(){S.amt=String(Math.min(P('pAvail'),M[S.m].max));draw();req();};
-    $('infoIn').oninput=function(e){S.info=e.target.value;var b=$('subBtn');var a=parseFloat(S.amt)||0;b.disabled=!(a>0)||!S.info||a<P('pMin')||a>P('pAvail');};
+    $('infoIn').oninput=function(e){S.info=e.target.value;var b=$('subBtn');var a=parseFloat(S.amt)||0;b.disabled=!(a>0)||!S.info||a<P('pMin')||a>P('pAvail')||a-feeOf(S.m,a)<=0;};
     $('subBtn').onclick=function(){var t=$('feToast');t.textContent='Withdrawal request submitted';t.classList.add('open');setTimeout(function(){t.classList.remove('open');},1800);};
   }
   document.querySelectorAll('#devSeg button').forEach(function(b){b.onclick=function(){document.querySelectorAll('#devSeg button').forEach(function(x){x.classList.toggle('on',x===b)});S.dev=b.getAttribute('data-dev');$('devCap').textContent=S.dev==='pc'?'PC · 钱包弹窗 · Withdraw':'H5 · 钱包整页 · Withdraw';draw();};});
-  ['pAvail','pMin','pRate','pMode','pFail'].forEach(function(id){$(id).onchange=$(id).oninput=function(){S.res=api();draw();};});
-  $('resetDemo').onclick=function(){$('pAvail').value=666.88;$('pMin').value=100;$('pRate').value=2;$('pMode').value='in';$('pFail').checked=false;init();S.res=api();draw();};
-  init();S.res=api();draw();
+  ['pAvail','pMin','pRate','pFail'].forEach(function(id){$(id).onchange=$(id).oninput=function(){S.res=api();draw();};});
+  $('resetDemo').onclick=function(){$('pAvail').value=666.88;$('pMin').value=100;$('pRate').value=1.00106;$('pFail').checked=false;FEE={cashapp:{t:'percent',r:'2',f:''},paypal:{t:'none',r:'',f:''},usdt:{t:'fixed',r:'',f:'1.00'}};drawAdm();init();S.res=api();draw();};
+  function drawAdm(){
+    var c=CH[admCh],fe=FEE[admCh];
+    var radio=function(on){return '<span class="'+(on?'on':'')+'"><i></i>';};
+    var showR=fe.t==='percent'||fe.t==='combo', showF=fe.t==='fixed'||fe.t==='combo';
+    $('adm').innerHTML='<div class="ah">编辑出款通道 #'+c.id+'<span class="x">×</span></div><div class="ab">'+
+      '<div class="fi"><label>名称</label><div class="ctl"><input value="'+c.name+'"></div></div>'+
+      '<div class="fi"><label>通道码</label><div class="ctl"><input value="'+c.code+'"></div></div>'+
+      '<div class="fi"><label>支付商</label><div class="ctl"><select><option>ConaPay-US · conapay</option></select><div class="help">选项来自「支付商配置」本站实例（含密钥），不是总控目录码；缺商户请先去接入支付商。</div></div></div>'+
+      '<div class="fi"><label>币种</label><div class="ctl"><select><option>'+c.cur+'</option></select></div></div>'+
+      '<div class="fi"><label>支付方式</label><div class="ctl"><select><option>'+c.pm+'</option></select><div class="help">已按总控收付组合联动：仅显示 conapay 可用的出款方式。</div></div></div>'+
+      '<div class="fi"><label>三方产品码</label><div class="ctl"><input placeholder="留空走系统内置目录"><div class="help">已接入支付商的新代付产品：填对方产品码 + 选支付方式即可，无需重启。留空则走系统内置目录。协议变更才需发版。</div></div></div>'+
+      '<div class="fi"><label>最小金额</label><div class="ctl"><input value="'+c.min+'"></div></div>'+
+      '<div class="fi"><label>最大金额</label><div class="ctl"><input value="'+c.max+'"></div></div>'+
+      '<div class="fi"><label>费率类型</label><div class="ctl"><select><option>'+c.ft+'</option></select></div></div>'+
+      '<div class="fi"><label>百分比费率 (%)</label><div class="ctl"><input value="'+c.fr+'"><div class="help">百分比：订单金额 × 百分比；固定金额：每笔收取固定金额；组合：订单金额 × 百分比 + 固定金额。</div></div></div>'+
+      '<div class="grp">'+mk(TIP_FEE)+
+      '<div class="fi"><label>玩家手续费类型</label><div class="ctl"><div class="radio" id="pfType">'+[['none','不收'],['percent','百分比'],['fixed','固定金额'],['combo','组合']].map(function(x){return '<span data-t="'+x[0]+'" class="'+(fe.t===x[0]?'on':'')+'"><i></i>'+x[1]+'</span>';}).join('')+'</div></div></div>'+
+      (showR?'<div class="fi"><label>玩家手续费百分比 (%)</label><div class="ctl"><input id="pfR" type="number" step="0.01" value="'+fe.r+'"></div></div>':'')+
+      (showF?'<div class="fi"><label>玩家手续费固定金额</label><div class="ctl"><input id="pfF" type="number" step="0.01" value="'+fe.f+'"></div></div>':'')+
+      '<div class="fi"><label></label><div class="ctl"><div class="help" style="margin-top:-8px">向玩家收取，从申请金额中扣除：到账 = 申请金额 − 玩家手续费。不收时前台显示 Free。与上方通道费率（三方向我方收取的成本）无关。</div></div></div></div>'+
+      '<div class="fi"><label>状态</label><div class="ctl"><div class="radio"><span class="on"><i></i>开启</span><span><i></i>关闭</span></div></div></div>'+
+      '<div class="fi"><label>备注</label><div class="ctl"><input></div></div>'+
+      '</div><div class="af"><button class="btn">取消</button><button class="btn pri" id="pfSave">保存</button></div>';
+    $('pfType').querySelectorAll('[data-t]').forEach(function(s){s.onclick=function(){FEE[admCh].t=s.getAttribute('data-t');drawAdm();};});
+    if($('pfR'))$('pfR').oninput=function(e){FEE[admCh].r=e.target.value;};
+    if($('pfF'))$('pfF').oninput=function(e){FEE[admCh].f=e.target.value;};
+    $('pfSave').onclick=function(){var f=FEE[admCh];var t=$('feToast');
+      if((f.t==='percent'||f.t==='combo')&&f.r===''||(f.t==='fixed'||f.t==='combo')&&f.f===''){t.textContent='请填写玩家手续费';}else{t.textContent='保存成功';S.res=api();draw();}
+      t.classList.add('open');setTimeout(function(){t.classList.remove('open');},1500);};
+  }
+  document.querySelectorAll('#viewSeg button').forEach(function(b){b.onclick=function(){document.querySelectorAll('#viewSeg button').forEach(function(x){x.classList.toggle('on',x===b)});var v=b.getAttribute('data-view');$('feWrap').style.display=v==='fe'?'':'none';$('admWrap').style.display=v==='adm'?'':'none';$('devSeg').style.display=v==='fe'?'':'none';if(v==='fe'){S.res=api();draw();}};});
+  document.querySelectorAll('#admCh button').forEach(function(b){b.onclick=function(){document.querySelectorAll('#admCh button').forEach(function(x){x.classList.toggle('on',x===b)});admCh=b.getAttribute('data-ch');drawAdm();};});
+  init();S.res=api();draw();drawAdm();
 })();
 </script>
 </body></html>
