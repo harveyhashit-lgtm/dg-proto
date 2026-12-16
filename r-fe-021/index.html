@@ -362,7 +362,7 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 </style>
 <header class="dh-header"><div class="dh-header-inner">
   <h1>提现金额明细：出款通道配置玩家手续费，提交前显示申请金额、手续费、实际扣款、预计到账</h1>
-  <div class="dh-meta"><span>模块：<b>前台 · 钱包 · 提现</b></span><span>适用：<b>PC + H5（含 PWA）</b></span><span>版本：<b>v0.2</b><span class="ver-b">v0.2</span></span><span>更新日期：<b>2026-12-16</b></span></div>
+  <div class="dh-meta"><span>模块：<b>前台 · 钱包 · 提现</b></span><span>适用：<b>PC + H5（含 PWA）</b></span><span>版本：<b>v0.3</b><span class="ver-b">v0.3</span></span><span>更新日期：<b>2026-12-16</b></span></div>
 </div></header>
 
 <nav class="dh-navbar"><div class="dh-navbar-inner dh-primary">
@@ -398,7 +398,10 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
     <button class="dh-tab" data-tab="qa" type="button"><span class="n">2</span>验收与开发测试</button>
   </nav>
   <div class="dh-panel active" data-panel="spec"><div class="req-block">
-    <div class="chg-card"><h4>v0.2 本版改动（2026-12-16）</h4><ol>
+    <div class="chg-card"><h4>v0.3 本版改动（2026-12-16）</h4><ol>
+      <li>定：汇率以提交时为准，明细仅供参考；最低提现额按申请金额比较；Withdrawable 与提交校验同一口径。</li>
+    </ol></div>
+    <div class="chg-card" style="border-color:var(--doc-line)"><h4 style="color:var(--doc-ink-soft)">v0.2 改动（2026-12-16）</h4><ol>
       <li>新增：出款通道配置加「玩家手续费」（不收 / 百分比 / 固定金额 / 组合），每条通道各配一份，和「通道费率」分开。</li>
       <li>手续费从申请金额里扣：钱包扣申请金额，到账 = 申请金额 − 玩家手续费；去掉「另外从钱包扣」。</li>
       <li>钱包实际扣款按 USDT 显示，下面小字显示汇率。</li>
@@ -464,16 +467,17 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
     <h3>不做</h3>
     <div class="dh-prose"><p>不改「通道费率」；不改提交流程、收款信息、二次验证；不改充值页；不加提交确认弹窗；不做按会员 / VIP 区分手续费。</p></div>
 
-    <h3>待后端确认</h3>
+    <h3>已定问题</h3>
     <div class="tbl-wrap"><table class="dh-table-simple">
-      <tr><th>#</th><th>问题</th><th>找谁</th></tr>
-      <tr><td>Q1</td><td>钱包扣款用的汇率在什么时候取：明细请求时，还是提交时？两次不一致时以提交时为准，明细可能差几分</td><td>后端</td></tr>
-      <tr><td>Q2</td><td>最低提现额现网是按申请金额比较吗？（本文按申请金额写）</td><td>后端</td></tr>
-      <tr><td>Q3</td><td>「Withdrawable」是否直接用现网 Available 的值（已扣未完成打码等）？</td><td>后端 / 前端</td></tr>
+      <tr><th>#</th><th>问题</th><th>结论</th></tr>
+      <tr><td>Q1</td><td>汇率取值时点</td><td>明细按请求时汇率展示，仅供参考；提交时按提交时汇率扣款并以此为准，不锁汇率</td></tr>
+      <tr><td>Q2</td><td>最低提现额比较口径</td><td>按申请金额比较；到账低于最低额不拦</td></tr>
+      <tr><td>Q3</td><td>Withdrawable 取值</td><td>与提交校验同一口径（已扣冻结中金额和未完成打码），显示多少就能提多少；现网 Available 口径不一致时改用提交校验的值</td></tr>
     </table></div>
     <h3>变更记录</h3>
     <div class="tbl-wrap"><table class="dh-table-simple">
       <tr><th>版本</th><th>日期</th><th>改动</th></tr>
+      <tr><td>v0.3</td><td>2026-12-16</td><td>Q1–Q3 定：汇率以提交时为准、最低额按申请金额比、Withdrawable 与提交校验同口径</td></tr>
       <tr><td>v0.2</td><td>2026-12-16</td><td>出款通道新增玩家手续费（每通道一份）；从申请金额里扣；扣款按 USDT + 汇率显示；限额行两项都显示；出款订单记录手续费和到账金额</td></tr>
       <tr><td>v0.1</td><td>2026-12-15</td><td>首版</td></tr>
     </table></div>
@@ -499,6 +503,8 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
       <tr><td>A13</td><td>固定手续费大于等于申请金额</td><td>提示 Amount must be greater than the fee.，提交置灰</td></tr>
       <tr><td>A14</td><td>后台拒绝出款</td><td>钱包退回冻结全额（含手续费）</td></tr>
       <tr><td>A15</td><td>上线后查看现有出款通道</td><td>玩家手续费均为「不收」，前台显示 Free</td></tr>
+      <tr><td>A16</td><td>有未完成打码的会员</td><td>Withdrawable 与提交时允许的最大金额一致</td></tr>
+      <tr><td>A17</td><td>最低 $100、手续费 2%，输入 100</td><td>可提交，到账 $98.00</td></tr>
     </table></div>
     <h3>开发自测</h3>
     <div class="dh-prose"><ul><li>明细接口与提交接口的扣款口径用同一套计算，避免两处各算一遍。</li><li>切换 Fiat / Crypto、关闭重开钱包后状态正确。</li></ul></div>
@@ -512,7 +518,7 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 (function(){
   function $(id){return document.getElementById(id);}
   function f2(n){return Number(n).toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});}
-  var TIP_LIM='新增：金额框下方一行，左边最低提现额（按申请金额比较），右边当前可提现金额（即现网 Available 的值）。';
+  var TIP_LIM='新增：金额框下方一行，左边最低提现额（按申请金额比较），右边当前可提现金额（与提交校验同一口径，已扣冻结和未完成打码）。';
   var TIP_BD='新增：金额明细卡。四行数值都由接口返回，前台不计算；手续费按所选通道后台配置的玩家手续费，从申请金额里扣；钱包扣款按 USDT 显示并附汇率；金额为空或接口失败显示「—」不拦提交。';
   var TIP_FEE='新增：玩家手续费，向玩家收取，从申请金额里扣（到账 = 申请金额 − 玩家手续费）；默认不收，前台显示 Free。和上面的通道费率（三方向我方收的成本）无关。';
   var FEE={cashapp:{t:'percent',r:'2',f:''},paypal:{t:'none',r:'',f:''},usdt:{t:'fixed',r:'',f:'1.00'}};
