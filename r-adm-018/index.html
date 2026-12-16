@@ -140,7 +140,7 @@ input.inp2::placeholder{color:#a8abb2}
 </style>
 <div class="top">
   <h1>充提排行：按会员看累计充提、现金余额和近期 RTP</h1>
-  <div class="sub">运营管理后台 › 会员管理 › 充提排行（新增页面）・ v0.1（待确认）・ 更新日期 2026-12-15 ・ 列表数据为示例值</div>
+  <div class="sub">运营管理后台 › 会员管理 › 充提排行（新增页面）・ v0.2・ 更新日期 2026-12-16 ・ 列表数据为示例值</div>
   <div class="mtabs"><button class="mtab on" data-p="p1">后台原型</button><button class="mtab" data-p="p2">需求说明</button><button class="mtab" data-p="p3">验收与开发测试</button></div>
 </div>
 
@@ -204,7 +204,7 @@ input.inp2::placeholder{color:#a8abb2}
 <tr><td>注册日期</td><td>注册时间（美东）</td></tr>
 <tr><td>首充时间</td><td>第一笔成功充值时间；无充值显示「—」</td></tr>
 <tr><td>最后充值时间</td><td>同会员列表「最后充值时间」</td></tr>
-<tr><td>备注</td><td>会员备注（现网会员是否有备注字段待确认，Q3）</td></tr>
+<tr><td>备注</td><td>会员备注；现网没有备注字段则去掉该列（Q3，待后端回复）</td></tr>
 <tr><td>推广渠道</td><td>会员归属渠道；无渠道显示「—」</td></tr>
 <tr><td>下级人数</td><td>直属下级数，同代理列表「直属下级」</td></tr>
 <tr><td>RTP</td><td>窗口内 现金局派彩 ÷ 现金局投注 × 100%，2 位小数；把数不足阈值显示「样本不足」</td></tr>
@@ -224,12 +224,13 @@ input.inp2::placeholder{color:#a8abb2}
 </table>
 <h2>不做</h2>
 <p>不做导出；不做列头排序切换；不改会员详情弹窗；不做 RTP 调控（另见游戏 RTP 需求）。</p>
-<h2>待确认</h2>
-<table><tr><th style="width:40px">#</th><th>问题</th><th style="width:120px">找谁</th></tr>
-<tr><td>Q1</td><td>参考截图后半段列被截断（「下级」之后），是否还要其他列？原型按筛选项补了 RTP、把数</td><td>商户运营</td></tr>
-<tr><td>Q2</td><td>RTP、把数口径照参考页（现金局、不含捕鱼、免费旋转同局算一局、样本不足阈值 20 把）是否都要？我方注单能否区分现金局 / 彩金局、免费旋转同局</td><td>商户运营 / 后端</td></tr>
-<tr><td>Q3</td><td>「备注」取哪个字段？现网会员是否有备注</td><td>商户运营 / 后端</td></tr>
-<tr><td>Q4</td><td>默认按充值总额降序，是否也要能切换按提现总额排</td><td>商户运营</td></tr>
+<h2>已定与待后端回复</h2>
+<p>12-16 确认：按本方案做。</p>
+<table><tr><th style="width:40px">#</th><th>问题</th><th>结论</th></tr>
+<tr><td>Q1</td><td>列是否还要增加</td><td>已定：按本页 13 列做</td></tr>
+<tr><td>Q2</td><td>RTP / 把数口径</td><td>口径同上。<b>待后端回复</b>：注单能否区分现金 / 彩金下注、能否识别免费旋转同一局；做不到的项按全部注单统计，页面提示写明实际口径</td></tr>
+<tr><td>Q3</td><td>「备注」取哪个字段</td><td><b>待后端回复</b>：有会员备注字段就取；没有就去掉该列，不新增备注功能</td></tr>
+<tr><td>Q4</td><td>按提现总额排序</td><td>已定：本期只按充值总额降序</td></tr>
 </table>
 </div></section>
 
