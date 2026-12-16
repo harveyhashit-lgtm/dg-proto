@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>R-FE-022 退出游戏余额引导弹窗 · 原型 v1</title>
+<style>
+  :root{
+    --bg:#18191D;--card:#282933;--bar:#202129;--txt:#F3F3F5;--sub:#9297A3;--line:rgba(255,255,255,.08);
+    --primary:#05F26A;--btn:linear-gradient(#54FB92,#25F272 55%,#05EF65);--btn-txt:#08130D;
+    --gold:#FFD277;--gold-btn:linear-gradient(#FFE6A3,#FFC94D 55%,#F5A623);
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:#0b0c0e;color:var(--txt);font-family:proxima-nova,"SF Pro","PingFang SC",Arial,sans-serif;display:flex;gap:32px;justify-content:center;align-items:flex-start;padding:28px 16px;flex-wrap:wrap}
+
+  /* 左侧说明 */
+  .doc{width:380px;max-width:100%;font-size:14px;line-height:1.7;color:#c9cbd0}
+  .doc h1{font-size:18px;color:#fff;margin:0 0 6px}
+  .doc h2{font-size:14px;color:#fff;margin:18px 0 6px}
+  .doc ol{padding-left:18px;margin:4px 0}
+  .doc code{background:#24262b;padding:1px 5px;border-radius:4px;font-size:12px}
+  .badge{display:inline-block;background:#ff8a3d;color:#111;font-size:11px;font-weight:700;border-radius:4px;padding:0 5px;margin-left:4px;vertical-align:1px}
+  .todo{color:#ffb35c}
+  .sim{background:#17181b;border:1px dashed #4a4d54;border-radius:10px;padding:12px;margin:8px 0;font-size:13px}
+  .sim .row{display:flex;align-items:center;gap:8px;margin:6px 0}
+  .sim input[type=number]{width:90px;background:#24262b;border:1px solid #3a3c43;color:#fff;border-radius:6px;padding:4px 8px;font-size:13px}
+  .seg{display:inline-flex;background:#24262b;border-radius:8px;padding:3px}
+  .seg span{padding:4px 12px;border-radius:6px;cursor:pointer;color:#aaa}
+  .seg span.on{background:#3d4048;color:#fff}
+  .tbl{width:100%;border-collapse:collapse;font-size:12.5px;margin-top:4px}
+  .tbl td,.tbl th{border:1px solid #2e3036;padding:5px 7px;text-align:left;vertical-align:top}
+  .tbl th{background:#1d1e22;color:#fff;font-weight:600}
+
+  /* 设备框 */
+  .stage{display:flex;flex-direction:column;align-items:center;gap:10px}
+  .device{position:relative;background:var(--bg);overflow:hidden;border:1px solid #2a2c33;box-shadow:0 20px 60px #0009;transition:width .2s,height .2s}
+  .device.h5{width:375px;height:760px;border-radius:28px}
+  .device.pc{width:960px;height:600px;border-radius:12px}
+  .hint{font-size:12px;color:var(--sub)}
+
+  /* 大厅 */
+  .lobby{position:absolute;inset:0;display:flex;flex-direction:column}
+  .top{height:54px;display:flex;align-items:center;justify-content:space-between;padding:0 14px;background:#1A1A1B;border-bottom:1px solid var(--line);flex:none}
+  .logo{font-weight:800;font-size:18px;letter-spacing:.5px}
+  .logo i{font-style:normal;color:var(--primary)}
+  .bal{display:flex;align-items:center;gap:8px}
+  .bal .amt{background:rgba(255,255,255,.06);border-radius:8px;padding:6px 10px;font-weight:700;font-size:14px}
+  .bal .dep{background:var(--btn);color:var(--btn-txt);font-weight:700;border-radius:8px;padding:6px 12px;font-size:13px}
+  .content{flex:1;overflow:hidden;padding:14px}
+  .banner{height:120px;border-radius:12px;background:linear-gradient(120deg,#1d3a2c,#2a2149);display:flex;align-items:center;padding:0 18px;font-weight:800;font-size:20px;color:var(--gold)}
+  .sec{margin:16px 0 10px;font-weight:700;font-size:17px}
+  .games{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+  .pc .games{grid-template-columns:repeat(6,1fr)}
+  .g{background:var(--card);border-radius:10px;aspect-ratio:1/1.15;display:flex;flex-direction:column;justify-content:flex-end;padding:8px;font-size:12px;font-weight:600;cursor:pointer;position:relative;overflow:hidden}
+  .g:before{content:"";position:absolute;inset:0 0 34px;background:var(--c);opacity:.85}
+  .g span{position:relative}
+  .tabbar{height:62px;background:var(--bar);display:flex;justify-content:space-around;align-items:center;font-size:11px;color:#A7A8B2;flex:none}
+  .pc .tabbar{display:none}
+
+  /* 游戏中 */
+  .game{position:absolute;inset:0;background:#000;display:none;flex-direction:column}
+  .game.show{display:flex}
+  .gbar{height:46px;background:#111;display:flex;align-items:center;gap:10px;padding:0 12px;font-size:14px;flex:none}
+  .exit{background:rgba(255,255,255,.1);border-radius:8px;padding:6px 12px;cursor:pointer;font-weight:600}
+  .gview{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;background:radial-gradient(circle at 50% 40%,#3b1f5c,#0c0614 70%);color:#d9c8ff}
+  .reels{display:flex;gap:8px}
+  .reels div{width:60px;height:80px;background:#1b1029;border:2px solid #6b44a8;border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:30px}
+  .spin{background:var(--btn);color:var(--btn-txt);font-weight:800;border-radius:24px;padding:10px 32px;cursor:pointer;border:0;font-size:15px}
+  .gbal{font-size:13px;color:#aaa}
+
+  /* ===== 新增：余额引导弹窗（横版卡片） ===== */
+  .mask{position:absolute;inset:0;background:rgba(0,0,0,.72);display:none;align-items:center;justify-content:center;padding:18px;z-index:10;backdrop-filter:blur(2px)}
+  .mask.show{display:flex}
+  .dlg{position:relative;width:100%;max-width:345px;border-radius:22px;padding:24px 16px 18px;text-align:center;
+    background:radial-gradient(110% 60% at 50% 0%,rgba(5,242,106,.16),transparent 65%),rgba(31,34,41,.97);
+    border:1px solid rgba(255,255,255,.1);box-shadow:0 30px 80px rgba(0,0,0,.6);animation:pop .4s cubic-bezier(.2,1.3,.4,1)}
+  .pc .dlg{max-width:460px;padding:28px 22px 22px}
+  @keyframes pop{0%{transform:translateY(24px) scale(.9);opacity:0}100%{transform:none;opacity:1}}
+  .close{position:absolute;right:12px;top:12px;width:30px;height:30px;border-radius:50%;background:rgba(255,255,255,.08);display:flex;align-items:center;justify-content:center;cursor:pointer;color:#bbb;font-size:15px;z-index:2}
+  .dlg h3{margin:0 0 6px;font-size:22px;font-weight:800;color:#fff}
+  .dlg p{margin:0 0 12px;color:#A6A5AB;font-size:13.5px;line-height:1.5}
+  .chip{display:inline-flex;align-items:center;gap:6px;background:rgba(255,255,255,.06);border:1px solid var(--line);border-radius:20px;padding:5px 14px;font-size:13px;color:var(--sub);margin-bottom:16px}
+  .chip b{color:#fff;font-size:15px}
+  .cards{display:flex;flex-direction:column;gap:12px}
+  .pc .cards{gap:14px}
+  .card{position:relative;border-radius:16px;padding:12px 12px 12px 10px;display:flex;flex-direction:row;align-items:center;gap:10px;cursor:pointer;overflow:hidden;transition:transform .15s;text-align:left}
+  .card .txt{position:relative;flex:1;min-width:0}
+  .card:hover{transform:translateY(-3px)}
+  .card:active{transform:scale(.97)}
+  .card.gold{background:linear-gradient(165deg,#4a3a17,#2a2418 55%,#24252A);border:1px solid rgba(255,210,119,.45);box-shadow:0 8px 24px rgba(245,166,35,.15)}
+  .card.green{background:linear-gradient(165deg,#12452c,#1c2a24 55%,#24252A);border:1px solid rgba(5,242,106,.45);box-shadow:0 8px 24px rgba(5,242,106,.12)}
+  .card:before{content:"";position:absolute;width:130px;height:130px;top:50%;left:-40px;transform:translateY(-50%);border-radius:50%;filter:blur(12px)}
+  .card.gold:before{background:rgba(255,200,80,.28)}
+  .card.green:before{background:rgba(5,242,106,.22)}
+  .card svg{position:relative;flex:none;width:60px;height:60px;filter:drop-shadow(0 6px 10px rgba(0,0,0,.45));animation:bob 2.4s ease-in-out infinite}
+  .card.green svg{animation-delay:1.2s}
+  @keyframes bob{50%{transform:translateY(-4px)}}
+  .card .t{position:relative;font-size:16px;font-weight:800;color:#fff;margin-bottom:3px}
+  .card .d{position:relative;font-size:12px;color:#A6A5AB;line-height:1.35}
+  .card .go{position:relative;flex:none;min-width:92px;padding:0 14px;height:38px;border-radius:19px;font-size:14px;font-weight:800;display:flex;align-items:center;justify-content:center;overflow:hidden}
+  .card.gold .go{background:var(--gold-btn);color:#3a2500}
+  .card.green .go{background:var(--btn);color:var(--btn-txt)}
+  .card .go:after{content:"";position:absolute;top:0;left:-60%;width:40%;height:100%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.55),transparent);animation:shine 2.6s infinite}
+  .card.green .go:after{animation-delay:1.3s}
+  @keyframes shine{0%{left:-60%}50%,100%{left:130%}}
+  .dlg .tag{position:absolute;left:12px;top:12px;z-index:2}
+  /* 跳转后页面示意 */
+  .page{position:absolute;inset:0;background:#1A1A21;display:none;flex-direction:column;z-index:5}
+  .page.show{display:flex}
+  .page .ph{height:54px;display:flex;align-items:center;gap:12px;padding:0 14px;border-bottom:1px solid var(--line);font-weight:700}
+  .page .ph span{cursor:pointer;color:var(--sub)}
+  .page .pb{flex:1;display:flex;align-items:center;justify-content:center;color:var(--sub);font-size:14px;text-align:center;padding:20px}
+  .toast{position:absolute;left:50%;top:70px;transform:translateX(-50%);background:rgba(0,0,0,.8);border:1px solid #333;color:#ddd;font-size:12px;padding:6px 12px;border-radius:8px;display:none;z-index:20;white-space:nowrap}
+</style>
+</head>
+<body>
+
+<div class="doc">
+  <h1>R-FE-022 退出游戏余额引导弹窗 · 原型 v1</h1>
+  <div>橙色 <span class="badge">新</span> 为本期新增，其余为现网示意。适用全站，示例金额只写数字。</div>
+
+  <h2>演示</h2>
+  <div class="sim">
+    <div class="row">端：<span class="seg" id="segDev"><span class="on" data-v="h5">H5</span><span data-v="pc">PC</span></span></div>
+    <div class="row">当前现金余额 <input type="number" id="iBal" value="0" step="0.01" min="0"></div>
+    <div class="row">字典阈值 <input type="number" id="iTh" value="1" step="0.01" min="0"></div>
+    <div class="hint" style="margin-top:6px">右边点任意游戏进入，再点左上「Exit」退出。余额低于阈值就会弹窗，改大余额再试则不弹。</div>
+  </div>
+
+  <h2>规则</h2>
+  <ol>
+    <li>玩家从游戏退出、回到站内时，前端判断<b>现金余额</b>（奖金不算）。<b>现金余额 &lt; 阈值</b>则弹出引导弹窗，否则不弹<span class="badge">新</span>。</li>
+    <li>阈值放后台「数据字典」新增一项，运营在后台填写；示例默认 1<span class="badge">新</span>。</li>
+    <li>弹窗为两张横版卡片上下排：上面 <b>Deposit</b> 卡片跳充值页，下面 <b>Rewards</b> 卡片跳奖励页，整张卡片可点；右上角 × 关闭，留在当前页<span class="badge">新</span>。</li>
+    <li>余额读取退出后最新的现金余额（游戏结算后的值）。</li>
+    <li>退出游戏时如果「充值失败弹窗」补弹也满足条件，优先弹充值失败弹窗，本次不弹余额引导弹窗<span class="badge">新</span>。</li>
+    <li>弹窗文案进语言包，各站按站点语言显示。</li>
+    <li>PC、H5、PWA 都要有。</li>
+  </ol>
+
+  <h2>数据字典新增项</h2>
+  <table class="tbl">
+    <tr><th>项</th><th>说明</th></tr>
+    <tr><td>名称</td><td>退出游戏余额引导阈值<span class="badge">新</span></td></tr>
+    <tr><td>值</td><td>金额数字，现金余额低于此值时弹窗；示例 1</td></tr>
+    <tr><td>字典键名</td><td>后端定</td></tr>
+  </table>
+
+  <h2>弹窗文案（英文站）</h2>
+  <table class="tbl">
+    <tr><th>位置</th><th>文案</th></tr>
+    <tr><td>标题</td><td>Keep the Fun Going!</td></tr>
+    <tr><td>正文</td><td>Your balance is running low. Top up or claim a bonus to jump right back in.</td></tr>
+    <tr><td>余额胶囊</td><td>Balance <b>{当前现金余额}</b></td></tr>
+    <tr><td>卡片 1（上）</td><td>Deposit / Top up and keep playing / 按钮 Deposit Now → 充值页</td></tr>
+    <tr><td>卡片 2（下）</td><td>Rewards / Claim your available bonuses / 按钮 Claim → 奖励页</td></tr>
+  </table>
+
+</div>
+
+<div class="stage">
+  <div class="device h5" id="dev">
+    <!-- 大厅 -->
+    <div class="lobby">
+      <div class="top">
+        <div class="logo">LO<i>GO</i></div>
+        <div class="bal"><span class="amt" id="topBal">0.00</span><span class="dep">Deposit</span></div>
+      </div>
+      <div class="content">
+        <div class="banner">Welcome Bonus up to 200%</div>
+        <div class="sec">Popular</div>
+        <div class="games" id="games"></div>
+      </div>
+      <div class="tabbar"><span>Home</span><span>Casino</span><span>Rewards</span><span>Invite</span><span>Profile</span></div>
+    </div>
+
+    <!-- 游戏中 -->
+    <div class="game" id="game">
+      <div class="gbar"><span class="exit" onclick="exitGame()">← Exit</span><span id="gName">Fortune Gems</span></div>
+      <div class="gview">
+        <div class="reels"><div>💎</div><div>7</div><div>🍒</div></div>
+        <button class="spin">SPIN</button>
+        <div class="gbal">游戏画面示意 · Balance <span id="gBal">0.00</span></div>
+      </div>
+    </div>
+
+    <!-- 跳转页示意 -->
+    <div class="page" id="page">
+      <div class="ph"><span onclick="closePage()">←</span><b id="pTitle">Rewards</b></div>
+      <div class="pb" id="pBody"></div>
+    </div>
+
+    <!-- 新增：余额引导弹窗（横版卡片） -->
+    <div class="mask" id="mask">
+      <div class="dlg">
+        <span class="badge tag">新</span>
+        <div class="close" onclick="closeDlg()">✕</div>
+        <h3>Keep the Fun Going!</h3>
+        <p>Your balance is running low. Top up or claim a bonus to jump right back in.</p>
+        <div class="chip">Balance <b id="dBal">0.00</b></div>
+        <div class="cards">
+          <div class="card green" onclick="goPage('deposit')">
+            <svg viewBox="0 0 150 140">
+              <defs>
+                <radialGradient id="coin2" cx=".35" cy=".35" r=".7"><stop offset="0" stop-color="#FFF6CC"/><stop offset=".5" stop-color="#FFD277"/><stop offset="1" stop-color="#D98A12"/></radialGradient>
+                <linearGradient id="wal" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4b4e5a"/><stop offset="1" stop-color="#26272e"/></linearGradient>
+              </defs>
+              <ellipse cx="75" cy="122" rx="40" ry="10" fill="url(#coin2)" stroke="#B8730E" stroke-width="2"/>
+              <ellipse cx="75" cy="112" rx="40" ry="10" fill="url(#coin2)" stroke="#B8730E" stroke-width="2"/>
+              <ellipse cx="75" cy="102" rx="40" ry="10" fill="url(#coin2)" stroke="#B8730E" stroke-width="2"/>
+              <rect x="40" y="38" width="70" height="56" rx="10" fill="url(#wal)" stroke="#05F26A" stroke-width="2.5"/>
+              <rect x="82" y="56" width="32" height="20" rx="6" fill="#05F26A"/>
+              <circle cx="92" cy="66" r="4" fill="#08130D"/>
+              <circle cx="58" cy="28" r="15" fill="url(#coin2)" stroke="#B8730E" stroke-width="2"/>
+              <text x="58" y="34" text-anchor="middle" font-size="16" font-weight="900" fill="#9A5A00">$</text>
+              <path d="M120 20 l3 -8 l3 8 l8 3 l-8 3 l-3 8 l-3 -8 l-8 -3z" fill="#E9FFF1"/>
+            </svg>
+            <div class="txt"><div class="t">Deposit</div><div class="d">Top up and keep playing</div></div>
+            <div class="go">Deposit Now</div>
+          </div>
+          <div class="card gold" onclick="goPage('rewards')">
+            <svg viewBox="0 0 150 140">
+              <defs>
+                <linearGradient id="box" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3CF58A"/><stop offset="1" stop-color="#058F45"/></linearGradient>
+                <linearGradient id="lid" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6BFFA8"/><stop offset="1" stop-color="#11B85A"/></linearGradient>
+                <linearGradient id="rib" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFF0B8"/><stop offset="1" stop-color="#F5A623"/></linearGradient>
+                <radialGradient id="coin" cx=".35" cy=".35" r=".7"><stop offset="0" stop-color="#FFF6CC"/><stop offset=".5" stop-color="#FFD277"/><stop offset="1" stop-color="#D98A12"/></radialGradient>
+              </defs>
+              <rect x="34" y="70" width="82" height="62" rx="8" fill="url(#box)"/>
+              <rect x="68" y="70" width="14" height="62" fill="url(#rib)"/>
+              <rect x="26" y="52" width="98" height="24" rx="7" fill="url(#lid)"/>
+              <rect x="68" y="52" width="14" height="24" fill="url(#rib)"/>
+              <path d="M75 52 C55 22 36 36 50 50 Z" fill="url(#rib)" stroke="#D98A12" stroke-width="2"/>
+              <path d="M75 52 C95 22 114 36 100 50 Z" fill="url(#rib)" stroke="#D98A12" stroke-width="2"/>
+              <circle cx="75" cy="51" r="7" fill="#FFD277" stroke="#D98A12" stroke-width="2"/>
+              <circle cx="128" cy="36" r="10" fill="url(#coin)" stroke="#B8730E" stroke-width="2"/>
+              <path d="M22 40 l3 -8 l3 8 l8 3 l-8 3 l-3 8 l-3 -8 l-8 -3z" fill="#FFF6CC"/>
+            </svg>
+            <div class="txt"><div class="t">Rewards</div><div class="d">Claim your available bonuses</div></div>
+            <div class="go">Claim</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="toast" id="toast"></div>
+  </div>
+  <div class="hint" id="devHint">H5 · 375 宽</div>
+</div>
+
+<script>
+const $=id=>document.getElementById(id);
+const GAMES=[['Fortune Gems','#8a5cf6'],['Super Ace','#e0533d'],['Money Coming','#2bb673'],['Golden Empire','#e6a23c'],['Boxing King','#3d7be0'],['Crazy777','#d63d9a']];
+$('games').innerHTML=GAMES.map(([n,c])=>`<div class="g" style="--c:linear-gradient(135deg,${c},#1b1c22)" onclick="enterGame('${n}')"><span>${n}</span></div>`).join('');
+const fmt=v=>(Number(v)||0).toFixed(2);
+function syncBal(){const b=fmt($('iBal').value);$('topBal').textContent=b;$('gBal').textContent=b;$('dBal').textContent=b}
+$('iBal').oninput=syncBal;syncBal();
+function enterGame(n){$('gName').textContent=n;$('game').classList.add('show')}
+function exitGame(){
+  $('game').classList.remove('show');
+  const bal=Number($('iBal').value)||0, th=Number($('iTh').value)||0;
+  syncBal();
+  if(bal<th){$('mask').classList.remove('show');void $('mask').offsetWidth;$('mask').classList.add('show')}
+  else toast('余额 ≥ 阈值，不弹窗');
+}
+function closeDlg(){$('mask').classList.remove('show')}
+function goPage(t){
+  closeDlg();
+  $('pTitle').textContent=t==='rewards'?'Rewards':'Deposit';
+  $('pBody').textContent=t==='rewards'?'跳转到现网奖励页（示意）':'跳转到现网充值页（示意）';
+  $('page').classList.add('show');
+}
+function closePage(){$('page').classList.remove('show')}
+function toast(m){const t=$('toast');t.textContent=m;t.style.display='block';clearTimeout(t._h);t._h=setTimeout(()=>t.style.display='none',1600)}
+document.querySelectorAll('#segDev span').forEach(s=>s.onclick=()=>{
+  document.querySelectorAll('#segDev span').forEach(x=>x.classList.toggle('on',x===s));
+  const v=s.dataset.v;$('dev').className='device '+v;$('devHint').textContent=v==='h5'?'H5 · 375 宽':'PC · 960 宽示意';
+});
+</script>
+</body>
+</html>
