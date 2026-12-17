@@ -12,6 +12,7 @@
 .pane{display:none;padding:20px 24px 60px}.pane.on{display:block}
 .tip{display:inline-block;background:var(--new);color:#fff;font-size:11px;border-radius:3px;padding:0 5px;margin-left:4px;line-height:17px;vertical-align:middle;cursor:help;font-weight:400}
 .tip.g{background:#2f7d4f}
+.vtag{display:inline-block;background:#2563eb;color:#fff;font-size:10.5px;border-radius:3px;padding:0 4px;margin-left:4px;line-height:16px;vertical-align:middle;cursor:help;font-weight:500}.vlog{background:#eef4ff;border:1px solid #c7d7fe;border-radius:8px;padding:10px 14px;margin:0 0 12px;font-size:13px;line-height:1.8;color:#1e3a8a}.vlog ul{margin:4px 0 0;padding-left:18px}.vlog a{color:#2563eb;cursor:pointer;margin-left:6px;text-decoration:underline}
 .devnote{background:#fffbea;border:1px dashed #d9b84a;color:#6b5a1d;border-radius:6px;padding:8px 12px;font-size:12.5px;margin:0 0 12px;line-height:1.7}
 /* ---- 后台复刻 ---- */
 .adm{display:flex;border-radius:10px;overflow:hidden;box-shadow:0 2px 12px rgba(0,0,0,.08);min-height:820px;background:var(--bg)}
@@ -102,17 +103,19 @@ a.lk{color:var(--pri);cursor:pointer;text-decoration:none;margin:0 4px}a.lk.r{co
 </style></head><body>
 <div class="top">
   <h1>风控体系优化</h1>
-  <div class="sub">运营管理后台 › 风控管理 / 会员管理 / 财务订单管理 / 业务报表 ・ 更新日期 2026-12-07 ・ 列表数据、阈值数字均为示例值</div>
+  <div class="sub">运营管理后台 › 风控管理 / 会员管理 / 财务订单管理 / 业务报表 ・ v1.3 ・ 更新日期 2026-12-16 ・ 列表数据、阈值数字均为示例值</div>
   <div class="mtabs"><button class="mtab on" data-p="p1">后台原型</button><button class="mtab" data-p="p3">需求说明</button><button class="mtab" data-p="p4">验收与开发测试</button></div>
 </div>
 
 <section class="pane on" id="p1">
   <div class="devnote">新增一级菜单「风控管理」；「黑名单管理」从会员管理移入并改版；「标签管理」留在会员管理下改版。左侧菜单带「新」= 新增页面，带「改」= 现网页面改版，点菜单切换页面。<br>橙色底 = 本期新增的字段 / 列，悬停「新」「改」角标看原来和现在的区别；没标的字段、文案、顺序照现网。<br>金额只写数字，币种跟站点。阈值、时长的数字是示例：现有监控项的正式默认值填现网当前写死的值，新增监控项和审核检查项按本原型所填。</div>
+  <div class="vlog"><b>本版改动 v1.3（2026-12-16）</b>　蓝色「v1.3」角标 = 本版改到的地方，悬停看说明。
+    <ul><li>会员列表操作列新增「限制」：手动给会员加、改、解除限制（禁止游戏 / 禁止领取奖励 / 冻结资金 / 提款转人工审核）<a data-go="players">会员列表</a></li></ul></div>
   <div class="adm">
     <div class="side">
       <div class="logo"><i>77</i><div><b>77Slot</b><small>运营管理后台</small></div></div>
       <div class="mi" data-ic="user">会员管理<span class="ar">⌃</span></div>
-      <div class="mi sub go" data-pg="players" data-ic="user">会员列表<span class="tip" title="原：列表没有限制状态；会员详情只有风控标签。会员详情有两个入口：点「详情」进页面，点会员 ID 开弹窗（其他界面也能点），两个入口都保留。&#10;现：列表加「限制状态」列；会员详情页面和会员 ID 弹窗都加「限制状态」卡片和列表，可人工解除。点列表里的「详情」打开会员详情。">改</span></div>
+      <div class="mi sub go" data-pg="players" data-ic="user">会员列表<span class="tip" title="原：列表没有限制状态；会员详情只有风控标签。会员详情有两个入口：点「详情」进页面，点会员 ID 开弹窗（其他界面也能点），两个入口都保留。&#10;现：列表加「限制状态」列；会员详情页面和会员 ID 弹窗都加「限制状态」卡片和列表，可人工解除。点列表里的「详情」打开会员详情。">改</span><span class="vtag" title="v1.3：操作列新增「限制」，手动给会员加、改、解除限制。">v1.3</span></div>
       <div class="mi sub dim" data-ic="vip">VIP 管理</div>
       <div class="mi sub go act" data-pg="tags" data-ic="user">标签管理<span class="tip" title="原：标签只有名称、展示色、描述、启停。&#10;现：菜单位置不变，仍在会员管理下（黑名单管理移走后顺位上移）；加标签分类；自动标签即监控项，可配判定条件、处理范围、处理方式、执行方式、解除方式；新增 3 个监控项。">改</span></div>
       <div class="mi sub dim" data-ic="doc">账变记录</div><div class="mi sub dim" data-ic="user">活跃用户日志</div><div class="mi sub dim" data-ic="bell">站内通知</div><div class="mi sub dim" data-ic="user">短信记录</div>
@@ -229,7 +232,7 @@ a.lk{color:var(--pri);cursor:pointer;text-decoration:none;margin:0 4px}a.lk.r{co
   <div class="ptitle">会员数据<small>86 条</small><div class="r"><button class="btn">批量打标</button></div></div>
   <div class="tw"><table class="g"><thead><tr><th>会员 ID<span class="tip" title="原：点会员 ID 打开会员详情弹窗，弹窗里只有风控标签，看不到限制。&#10;现：入口和弹窗样式不变；弹窗聚合页加「限制状态」卡片和列表，可解除。">改</span></th><th>用户昵称</th><th>联系方式</th><th>注册方式</th><th>注册ip</th><th>注册域名</th><th>注册设备</th><th>设备号</th><th>邀请码</th><th>渠道</th><th>渠道投放</th><th>VIP</th><th>现金余额</th><th>彩金余额</th><th>历史充值</th><th>累计流水</th><th>首充金额</th><th>今日有效投注</th><th>今日盈亏</th><th>今日优惠</th><th>历史提现</th><th>总充提差</th><th>历史有效投注</th><th>历史盈亏</th><th>最后登录时间</th><th>最后充值时间</th><th>最后一次登录ip</th><th>上次登录设备</th><th>注册日期</th><th>会员状态</th><th>风控标签</th>
     <th class="new">限制状态<span class="tip g" title="原：无。列表只能看到会员状态（正常 / 封禁）和风控标签。&#10;现：显示会员当前生效中的限制（处理方式），没有时显示「—」。">新</span></th>
-    <th class="op">操作<span class="tip" title="原：「详情」进会员详情页面，页面里只有风控标签，看不到限制。&#10;现：入口不变，仍是页面；聚合页加「限制状态」卡片和列表，可解除。和点会员 ID 开的弹窗是两个入口，都保留。">改</span></th></tr></thead><tbody id="tbPl"></tbody></table><div class="pager" data-n="86"></div></div>
+    <th class="op">操作<span class="tip" title="原：「详情」进会员详情页面，页面里只有风控标签，看不到限制。&#10;现：入口不变，仍是页面；聚合页加「限制状态」卡片和列表，可解除。和点会员 ID 开的弹窗是两个入口，都保留。">改</span><span class="vtag" title="v1.2：限制只能由监控项命中后生成，后台只能解除。&#10;v1.3：新增「限制」，点开弹窗手动勾选禁止游戏、禁止领取奖励、冻结资金、提款转人工审核；勾上生效，取消勾选即解除，原因必填，写处置记录（来源「人工」）。">v1.3</span></th></tr></thead><tbody id="tbPl"></tbody></table><div class="pager" data-n="86"></div></div>
 </div>
 
 <!-- ===== 会员详情 ===== -->
@@ -375,6 +378,16 @@ a.lk{color:var(--pri);cursor:pointer;text-decoration:none;margin:0 4px}a.lk.r{co
   </div>
   <div class="ft"><button class="btn" data-close>取消</button><button class="btn dp" id="rejOk">确认拒绝</button></div>
 </div></div>
+<div class="mask" id="mLim"><div class="dlg" style="width:640px">
+  <h3><span><b id="limTitle">设置限制</b><span class="vtag" title="v1.3 新增弹窗。会员当前生效中的限制默认勾上（含监控项加的）；新勾选的保存后立即生效，取消勾选的保存后解除。">v1.3</span></span><span class="x" data-close>✕</span></h3>
+  <div class="form">
+    <div class="fi"><label>会员 ID</label><div style="line-height:32px" id="limUid"></div></div>
+    <div class="fi"><label>限制</label><div id="limBox"></div></div>
+    <div class="fi"><label>解除方式</label><div><div class="row"><select class="sel" id="limMode" style="width:180px"><option value="人工">人工解除</option><option value="到期">到期自动解除</option></select><span id="limHrWrap" style="display:none"><input class="inp2" id="limHr" value="24" style="width:90px;margin:0 6px"> 小时</span></div><div class="hint" style="margin:4px 0 0">只对本次新勾选的限制生效。</div><div class="err" id="limErrH">请输入 1–8760 的整数</div></div></div>
+    <div class="fi"><label><em>*</em>原因</label><div><textarea class="inp2" id="limReason" maxlength="255" placeholder="请输入原因"></textarea><div class="err" id="limErr">请输入原因</div></div></div>
+  </div>
+  <div class="ft"><button class="btn" data-close>取消</button><button class="btn p" id="limOk">保存</button></div>
+</div></div>
 <div class="toast" id="toast"></div>
 
 <!-- ============ 需求说明 ============ -->
@@ -471,6 +484,7 @@ a.lk{color:var(--pri);cursor:pointer;text-decoration:none;margin:0 4px}a.lk.r{co
 <tr><td>解除</td><td>必填原因；记录解除人、时间</td></tr>
 <tr><td>会员列表</td><td>列表在「风控标签」后新增「限制状态」列，显示生效中的处理方式，没有显示「—」</td></tr>
 <tr><td>会员详情</td><td>两个入口都保留：点「详情」进会员详情页面，点会员 ID 开会员详情弹窗。现网会员列表、标签管理会员标签记录的会员 ID 已能点；本期新增：三方出款订单列表、提款详情的用户 ID、关联账号、处置记录里的会员 ID 也能点，打开同一个弹窗。页面和弹窗的聚合页都新增「限制状态」卡片（放在风控标签卡片后）和限制状态列表，列出生效中的限制，可解除</td></tr>
+<tr><td>手动设置限制<span class="vtag" title="v1.3 新增">v1.3</span></td><td>会员列表操作列新增「限制」，点开弹窗「设置限制」。可勾选：禁止游戏、禁止领取奖励、冻结资金、提款转人工审核，可多选；会员当前生效中的这四类限制默认勾上（含监控项加的）。新勾选的保存后立即生效，取消勾选的保存后解除。解除方式（人工解除 / 到期自动解除 1–8760 小时）只对本次新勾选的生效。原因必填。每一项变动各写一条处置记录：新加的来源「人工」、命中证据写所填原因、执行人为操作人；解除的记解除人、原因、时间。各处理方式的效果和前台提示同第 3 节</td></tr>
 <tr><td>同一限制重复命中</td><td>会员已有相同处理方式生效中时，不重复生成限制，只追加一条处置记录，到期时间取较晚的</td></tr></table>
 
 <h2>7. 现网页面各区域处置</h2>
@@ -478,11 +492,18 @@ a.lk{color:var(--pri);cursor:pointer;text-decoration:none;margin:0 4px}a.lk.r{co
 <tr><td rowspan="3">标签管理</td><td>标签定义</td><td>保留；搜索加标签分类；列表加 6 列；编辑弹窗加监控项配置</td></tr>
 <tr><td>会员标签记录</td><td>保留；搜索加会员 ID、来源、打标时间；加导出；证据改可读文案；解除加必填原因</td></tr>
 <tr><td>新增标签</td><td>保留；加标签分类</td></tr>
-<tr><td>会员列表</td><td>搜索、列表、批量打标、详情、封禁</td><td>保留；列表加「限制状态」列</td></tr>
+<tr><td>会员列表</td><td>搜索、列表、批量打标、详情、封禁</td><td>保留；列表加「限制状态」列；操作列加「限制」<span class="vtag" title="v1.3 新增">v1.3</span></td></tr>
 <tr><td>会员详情</td><td>聚合页卡片、基本信息、代理关系、VIP 进度、出款账户信息记录</td><td>保留；页面和会员 ID 弹窗都加限制状态卡片和列表</td></tr>
 <tr><td>黑名单管理</td><td>搜索、列表、新增、批量新增</td><td>保留；类型、限制行为加选项；列表加来源</td></tr>
 <tr><td>三方出款订单</td><td>搜索、列表、详情、审核出款、拒绝出款</td><td>保留；加审核提示；详情加三块；拒绝加原因</td></tr>
 <tr><td>提现风控审核（未挂菜单的旧页面）</td><td>整页</td><td>删除</td></tr></table>
+
+<h2>变更记录</h2>
+<table><tr><th>日期</th><th>版本</th><th>说明</th></tr>
+<tr><td>2026-12-16</td><td>v1.3</td><td>会员列表操作列新增「限制」：手动给会员加、改、解除限制（禁止游戏 / 禁止领取奖励 / 冻结资金 / 提款转人工审核），原因必填，写处置记录。验收加第 24–26 条，权限加一个权限点</td></tr>
+<tr><td>2026-12-07</td><td>v1.2</td><td>补前台限制提示：接口返回错误码，前台按错误码显示语言包固定文案</td></tr>
+<tr><td>2026-12-07</td><td>v1.1</td><td>监控项「非本站国家IP」改为「非本站地区IP」，允许地区可配置</td></tr>
+<tr><td>2026-12-07</td><td>v1.0</td><td>首次发布</td></tr></table>
 </div></section>
 
 <section class="pane" id="p4"><div class="doc">
@@ -510,10 +531,13 @@ a.lk{color:var(--pri);cursor:pointer;text-decoration:none;margin:0 4px}a.lk.r{co
 <tr><td>20</td><td>提款风控报表</td><td>各列数字与出款订单按日统计一致</td></tr>
 <tr><td>21</td><td>「非本站地区IP」允许地区只勾一个地区，会员用其他地区的 IP 登录</td><td>会员被打上「非本站地区IP」；允许地区一个都不勾时，任何地区登录都不打标签</td></tr>
 <tr><td>22</td><td>被禁止游戏的会员登录后点试玩；被禁止领取奖励的会员点免费转盘、充值转盘的抽奖</td><td>试玩不能进；抽奖被拦，抽奖次数不减少、不出结果</td></tr>
-<tr><td>23</td><td>会员登录后停留在页面，后台冻结该账号</td><td>会员下一次操作时退出到登录页；再次登录失败并有提示</td></tr></table>
+<tr><td>23</td><td>会员登录后停留在页面，后台冻结该账号</td><td>会员下一次操作时退出到登录页；再次登录失败并有提示</td></tr>
+<tr><td>24<span class="vtag" title="v1.3 新增">v1.3</span></td><td>会员列表点「限制」，勾选「禁止游戏」，填原因保存</td><td>列表「限制状态」出现「禁止游戏」，会员详情页面和会员 ID 弹窗同步显示；处置记录多一条，来源「人工」；该会员前台点游戏被拦</td></tr>
+<tr><td>25<span class="vtag" title="v1.3 新增">v1.3</span></td><td>对已有限制的会员点「限制」，取消一项、勾选另一项，填原因保存</td><td>取消的那项在处置记录变「已解除」，新勾选的那项生效；「限制状态」三处同步</td></tr>
+<tr><td>26<span class="vtag" title="v1.3 新增">v1.3</span></td><td>「设置限制」不填原因点保存</td><td>不能提交，提示「请输入原因」</td></tr></table>
 <h2>2. 需求完整性</h2>
 <table><tr><th>项</th><th>结论</th></tr>
-<tr><td>权限</td><td>标签管理和风控管理下 3 个页面各有查看、编辑权限点；处置记录的「确认执行 / 忽略 / 解除」单独一个权限点；提款风控报表有查看权限点。超级管理员默认全有</td></tr>
+<tr><td>权限</td><td>标签管理和风控管理下 3 个页面各有查看、编辑权限点；处置记录的「确认执行 / 忽略 / 解除」单独一个权限点；提款风控报表有查看权限点；会员列表的「限制」单独一个权限点<span class="vtag" title="v1.3 新增">v1.3</span>。超级管理员默认全有</td></tr>
 <tr><td>操作留痕</td><td>监控项配置、提现审核规则、黑名单、解除、确认执行都写后台人员操作日志；敏感操作沿用钱包签名</td></tr>
 <tr><td>上线与在途</td><td>上线时：现有标签按第 2 节归类；所有监控项处理方式为「只打标签」；审核检查项全部不启用；数据字典 2 个新项为 0。除链上小额自动出款外，上线当下行为与现网一致，由运营逐项开启。链上小额自动出款的「没有风险标签、没有限制状态」两关上线即生效：带风险标签的会员提链上小额转人工审核。已有的待风控订单不受影响</td></tr>
 <tr><td>现网待风控规则</td><td>现网已有的进入「待风控」的规则保留，不删；审核详情里把它的原因也显示出来</td></tr>
@@ -655,7 +679,23 @@ document.addEventListener('click',e=>{const a=e.target.closest('[data-mem]');if(
 // 会员列表
 const PL=[[18756191,'user7pMUbn5z','邮箱：fdf***@gmail.com','邮箱','165.154.226.174','PC','9e948d67f2138eeb…','VIP 0','40.00','461.22','100.00','205.00','100.00','0.00','100.00','205.00','-60.00','2026-12-04 22:20:11','2026-12-02 17:21:40','2026-12-02 17:10:35',[1,3]],[98572412,'user83gv3Dxe','邮箱：tes***@gmail.com','邮箱','165.154.226.174','PC','61016bf4a9d625aa…','VIP 6','6350.00','0.00','2000.00','4200.00','500.00','0.00','2000.00','4200.00','1550.00','2026-12-04 21:50:02','2026-12-01 20:14:33','2026-11-19 18:17:44',[0]],[98414993,'userVuTAR9s4','手机号：639****1377','邮箱','212.87.192.58','PC','7ccb206638abf1c0…','VIP 6','900.00','0.00','1200.00','3600.00','200.00','200.00','1000.00','3600.00','-100.00','2026-12-04 20:30:10','2026-11-24 22:17:57','2026-11-18 19:00:21',[]],[46465542,'userZq1LmN8c','—','游客','203.177.42.16','H5','f5e89a68609f7302…','VIP 0','100.00','20.00','0.00','240.00','0.00','0.00','0.00','240.00','0.00','2026-12-04 19:58:40','—','2026-11-17 21:44:09',[]]];
 function renderPl(){$('tbPl').innerHTML=PL.map(r=>{const lim=disp.filter(d=>d[1]===r[0]&&d[6]==='生效中').map(d=>`<span class="stag c-danger">${d[4]}</span>`).join('')||'—';
- return `<tr><td>${mid(r[0])}</td><td>${r[1]}</td><td>${r[2]}</td><td>${r[3]}</td><td>${r[4]}</td><td>—</td><td>${r[5]}</td><td>${r[6]}</td><td>—</td><td>—</td><td>—</td><td>${r[7]}</td><td>${r[8]}</td><td>${r[9]}</td><td>${r[10]}</td><td>${r[11]}</td><td>${r[12]}</td><td>0.00</td><td>0.00</td><td>0.00</td><td>${r[13]}</td><td>${r[14]}</td><td>${r[15]}</td><td>${r[16]}</td><td>${r[17]}</td><td>${r[18]}</td><td>${r[4]}</td><td>${r[5]}</td><td>${r[19]}</td><td>正常</td><td>${r[20].map(k=>stag(tags[k])).join('')||'—'}</td><td class="new">${lim}</td><td class="op"><a class="lk" ${r[0]===18756191?'data-go="member"':'data-demo="1"'}>详情</a><a class="lk r">封禁</a></td></tr>`}).join('')}
+ return `<tr><td>${mid(r[0])}</td><td>${r[1]}</td><td>${r[2]}</td><td>${r[3]}</td><td>${r[4]}</td><td>—</td><td>${r[5]}</td><td>${r[6]}</td><td>—</td><td>—</td><td>—</td><td>${r[7]}</td><td>${r[8]}</td><td>${r[9]}</td><td>${r[10]}</td><td>${r[11]}</td><td>${r[12]}</td><td>0.00</td><td>0.00</td><td>0.00</td><td>${r[13]}</td><td>${r[14]}</td><td>${r[15]}</td><td>${r[16]}</td><td>${r[17]}</td><td>${r[18]}</td><td>${r[4]}</td><td>${r[5]}</td><td>${r[19]}</td><td>正常</td><td>${r[20].map(k=>stag(tags[k])).join('')||'—'}</td><td class="new">${lim}</td><td class="op"><a class="lk" ${r[0]===18756191?'data-go="member"':'data-demo="1"'}>详情</a><a class="lk" data-lim="${r[0]}">限制</a><a class="lk r">封禁</a></td></tr>`}).join('')}
+// v1.3 设置限制
+const LIM_ACTS=['禁止游戏','禁止领取奖励','冻结资金','提款转人工审核'];let limId=null,limSeq=0;
+const limCur=()=>disp.filter(d=>d[1]===limId&&d[6]==='生效中').map(d=>d[4]);
+document.addEventListener('click',e=>{const a=e.target.closest('[data-lim]');if(!a)return;limId=+a.dataset.lim;const cur=limCur();
+ $('limTitle').textContent='设置限制';$('limUid').textContent=limId;
+ $('limBox').innerHTML=LIM_ACTS.map(x=>`<label style="display:block;line-height:30px"><input type="checkbox" value="${x}" ${cur.includes(x)?'checked':''}> ${x}<span style="color:#909399;font-size:12.5px;margin-left:8px">${ACT_HINT[x]||''}</span></label>`).join('');
+ $('limMode').value='人工';$('limHrWrap').style.display='none';$('limHr').value=24;$('limReason').value='';$('limErr').style.display=$('limErrH').style.display='none';$('mLim').classList.add('on')});
+$('limMode').onchange=()=>{$('limHrWrap').style.display=$('limMode').value==='到期'?'':'none'};
+$('limOk').onclick=()=>{const cur=limCur(),now=[...$('limBox').querySelectorAll('input')].filter(i=>i.checked).map(i=>i.value),add=now.filter(x=>!cur.includes(x)),del=LIM_ACTS.filter(x=>cur.includes(x)&&!now.includes(x));
+ const v=$('limReason').value.trim(),due=$('limMode').value==='到期',h=+$('limHr').value;$('limErr').style.display=v?'none':'block';
+ const hBad=due&&add.length&&!(Number.isInteger(h)&&h>=1&&h<=8760);$('limErrH').style.display=hBad?'block':'none';if(!v||hBad)return;
+ if(!add.length&&!del.length){toast('限制没有变化');return}
+ const t='2026-12-16 15:20:08';
+ del.forEach(x=>disp.filter(d=>d[1]===limId&&d[6]==='生效中'&&d[4]===x).forEach(r=>{r[6]='已解除';r[10]='admin01';r[11]=esc(v);r[12]=t}));
+ add.forEach(x=>disp.unshift(['D20261216'+String(++limSeq).padStart(3,'0'),limId,'人工',esc(v),x,'人工确认','生效中','admin01',t,due?h+' 小时后到期':'—','—','—','—']));
+ $('mLim').classList.remove('on');renderDisp();toast('已保存')};
 // 解除
 let relCtx=null;
 document.addEventListener('click',e=>{const a=e.target.closest('[data-rel]');if(!a)return;relCtx=a;$('relTitle').textContent='解除';$('relText').textContent='确认解除'+a.dataset.t+'？'+(a.dataset.rel==='tag'?'解除后自动扫描不会重新打标。':'');$('relReason').value='';$('relErr').style.display='none';$('mRel').classList.add('on')});
