@@ -137,10 +137,13 @@ input.inp2::placeholder{color:#a8abb2}
 .ph{color:#a8abb2}
 .pgnew{outline:2px dashed var(--new);outline-offset:4px;border-radius:12px}
 .hide-tip .tip,.hide-tip .pgnew{display:none}
+.ver-b{display:inline-block;margin-left:6px;padding:0 8px;border-radius:10px;background:#2f6fed;color:#fff;font-size:12px;line-height:20px}
+.chg-card{margin:10px 0 0;padding:10px 14px;border:1px solid #9db8f5;border-radius:8px;background:#f3f7ff;font-size:13px;line-height:1.7}.chg-card h4{margin:0 0 4px;color:#2f6fed;font-size:13px}.chg-card ol{margin:0;padding-left:18px}
 </style>
 <div class="top">
   <h1>充提排行：按会员看累计充提、现金余额和近期 RTP</h1>
-  <div class="sub">运营管理后台 › 会员管理 › 充提排行（新增页面）・ v0.3・ 更新日期 2026-12-16 ・ 列表数据为示例值</div>
+  <div class="sub">运营管理后台 › 会员管理 › 充提排行（新增页面）<span class="ver-b">v0.4</span> ・ 更新日期 2026-12-17 ・ 列表数据为示例值</div>
+  <div class="chg-card"><h4>v0.4 本版改动（2026-12-17）</h4><ol><li>明确 RTP、把数只统计已结算的纯现金局：注单只扣现金（彩金扣减为 0）才算；现金和彩金一起扣的混合局、没有派彩记录的局都不算。</li></ol></div>
   <div class="mtabs"><button class="mtab on" data-p="p1">后台原型</button><button class="mtab" data-p="p2">需求说明</button><button class="mtab" data-p="p3">验收与开发测试</button></div>
 </div>
 
@@ -166,7 +169,7 @@ input.inp2::placeholder{color:#a8abb2}
           </div>
           <div class="fbtns"><button class="btn p" id="qBtn">查询</button><button class="btn" id="rBtn">重置</button></div>
         </div>
-        <div class="infobar"><i>i</i><div>注册时间只筛注册日；充值总额、提现总额为累计值，现金余额为当前值，RTP 和把数按所选窗口统计（截至昨日，美东时间），不随注册时间变化。把数 = 现金局数，不含捕鱼；同一原注关联的多次派彩（含免费旋转）只算一局。窗口内把数少于 20 的显示「样本不足」，不参与 RTP 筛选。<b>RTP 数据截至 2026-12-14（美东）</b></div></div>
+        <div class="infobar"><i>i</i><div>注册时间只筛注册日；充值总额、提现总额为累计值，现金余额为当前值，RTP 和把数按所选窗口统计（截至昨日，美东时间），不随注册时间变化。把数 = 已结算的纯现金局数（只扣现金的注单，混合扣现金与彩金的不算），不含捕鱼；同一原注关联的多次派彩（含免费旋转）只算一局。窗口内把数少于 20 的显示「样本不足」，不参与 RTP 筛选。<b>RTP 数据截至 2026-12-14（美东）</b></div></div>
         <div class="lcard"><div class="lh">数据列表<small id="cnt"></small><span style="font-weight:400;font-size:12px;color:#909399">样本不足阈值：7 天 20 / 14 天 20 / 30 天 20</span><span class="r">⟳ ⚙</span></div>
           <div class="tw"><table class="g"><thead id="th"></thead><tbody id="tb"></tbody></table></div>
           <div class="pager" id="pager"></div></div>
@@ -207,8 +210,8 @@ input.inp2::placeholder{color:#a8abb2}
 <tr><td>备注</td><td>会员备注（admin_member_remark.remark），无备注显示「—」</td></tr>
 <tr><td>推广渠道</td><td>会员归属渠道；无渠道显示「—」</td></tr>
 <tr><td>下级人数</td><td>直属下级数，同代理列表「直属下级」</td></tr>
-<tr><td>RTP</td><td>窗口内 现金局派彩 ÷ 现金局投注 × 100%，2 位小数；把数不足阈值显示「样本不足」</td></tr>
-<tr><td>把数</td><td>窗口内现金局数，不含捕鱼；同一原注关联的多次派彩算一局</td></tr>
+<tr><td>RTP</td><td>窗口内 纯现金局派彩 ÷ 纯现金局投注 × 100%，2 位小数；把数不足阈值显示「样本不足」</td></tr>
+<tr><td>把数</td><td>窗口内已结算的纯现金局数：注单只扣现金（彩金扣减为 0）才算，现金与彩金混合扣的局、没有派彩记录的局不算；不含捕鱼；同一原注关联的多次派彩算一局</td></tr>
 </table>
 <h2>其他规则</h2>
 <ul>
@@ -227,7 +230,7 @@ input.inp2::placeholder{color:#a8abb2}
 <h2>已定问题</h2>
 <table><tr><th style="width:40px">#</th><th>问题</th><th>结论</th></tr>
 <tr><td>Q1</td><td>列是否还要增加</td><td>按本页 13 列做</td></tr>
-<tr><td>Q2</td><td>RTP / 把数口径</td><td>注单 cash_delta、bonus_delta 区分现金 / 彩金下注；同一原注关联的多次派彩合并算一局（无独立免费旋转标识）；捕鱼按游戏目录匹配排除，不沿用现有报表分类</td></tr>
+<tr><td>Q2</td><td>RTP / 把数口径</td><td>注单 cash_delta、bonus_delta 区分现金 / 彩金下注，只算纯现金注单（bonus_delta 为 0），混合扣的不算；同一原注关联的多次派彩合并算一局（无独立免费旋转标识）；捕鱼按游戏目录匹配排除，不沿用现有报表分类</td></tr>
 <tr><td>Q3</td><td>「备注」取哪个字段</td><td>会员备注 admin_member_remark.remark，无备注显示「—」</td></tr>
 <tr><td>Q4</td><td>按提现总额排序</td><td>本期只按充值总额降序</td></tr>
 </table>
@@ -244,7 +247,7 @@ input.inp2::placeholder{color:#a8abb2}
 <tr><td>6</td><td>RTP 区间</td><td>RTP 大于 90、小于 120</td><td>只显示区间内会员；样本不足的不出现</td></tr>
 <tr><td>7</td><td>把数 ≥</td><td>填 100</td><td>只显示窗口把数 ≥ 100 的会员</td></tr>
 <tr><td>8</td><td>样本不足</td><td>窗口把数 &lt; 20 的会员</td><td>RTP 列显示「样本不足」</td></tr>
-<tr><td>9</td><td>RTP 核对</td><td>抽 3 个会员，用投注记录按窗口算现金局派彩 ÷ 投注</td><td>与列表 RTP 一致</td></tr>
+<tr><td>9</td><td>RTP 核对</td><td>抽 3 个会员，用投注记录按窗口算已结算纯现金局派彩 ÷ 投注</td><td>与列表 RTP 一致</td></tr>
 <tr><td>10</td><td>投手</td><td>投手账号打开</td><td>只看到绑定渠道会员；渠道下拉只有绑定渠道</td></tr>
 <tr><td>11</td><td>输入校验</td><td>RTP 填字母、把数填小数</td><td>提示格式错误，不发请求</td></tr>
 </table>

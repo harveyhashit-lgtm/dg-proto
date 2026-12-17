@@ -1,0 +1,303 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="robots" content="noindex,nofollow"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>充提排行</title>
+<style>
+:root{--bg:#eef2f6;--card:#fff;--ink:#15202b;--ink2:#4a5d6e;--td:#606266;--line:#ebeef5;--th:#f3f6f9;--pri:#0d9488;--pri-soft:#e6f4f2;--warn:#c2410c;--warn-soft:#fff1e8;--red:#d64545;
+--new:#a8481f;--new-soft:#fbe9dc;--f:"Plus Jakarta Sans","IBM Plex Sans","Segoe UI","PingFang SC","Microsoft YaHei",sans-serif}
+*{box-sizing:border-box}body{margin:0;font-family:var(--f);background:#f7f5f0;color:var(--ink);font-size:14px}
+.top{background:#fff;border-bottom:1px solid #e4ded1;padding:18px 24px 0}
+.top h1{font-size:20px;margin:0 0 4px}.top .sub{color:#5c584e;font-size:13px;margin-bottom:12px}
+.mtabs{display:flex;gap:4px;overflow-x:auto}.mtab{padding:9px 16px;border:0;background:none;font:inherit;cursor:pointer;color:#5c584e;border-bottom:2px solid transparent;white-space:nowrap}
+.mtab.on{color:#211f1a;font-weight:600;border-color:#a8481f}
+.pane{display:none;padding:20px 24px 60px}.pane.on{display:block}
+.tip{display:inline-block;background:var(--new);color:#fff;font-size:11px;border-radius:3px;padding:0 5px;margin-left:4px;line-height:17px;vertical-align:middle;cursor:help;font-weight:400}
+.tip.g{background:#2f7d4f}
+.devnote{background:#fffbea;border:1px dashed #d9b84a;color:#6b5a1d;border-radius:6px;padding:8px 12px;font-size:12.5px;margin:0 0 12px;line-height:1.7}
+/* ---- 后台复刻 ---- */
+.adm{display:flex;border-radius:10px;overflow:hidden;box-shadow:0 2px 12px rgba(0,0,0,.08);min-height:820px;background:var(--bg)}
+.side{width:248px;flex:none;background:linear-gradient(#0f333f,#041d29);color:rgba(255,255,255,.82);font-size:14px;padding:14px 10px}
+.logo{display:flex;gap:10px;align-items:center;padding:4px 6px 18px}.logo i{width:38px;height:38px;border-radius:9px;background:#0d9488;color:#fff;display:grid;place-items:center;font-style:normal;font-weight:700}
+.logo b{display:block;color:#fff;font-size:16px}.logo small{color:#8fb1bc;font-size:12px}
+.mi{height:44px;padding:0 12px;border-radius:8px;display:flex;align-items:center;gap:10px}.mi>.ar{margin-left:auto;font-size:12px;opacity:.8}.mi.sub{height:50px;padding-left:44px;font-size:13px}
+.mi svg{width:16px;height:16px;flex:none;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.mi.go{cursor:pointer}.mi.go:hover{background:rgba(255,255,255,.06)}
+.mi.act{background:linear-gradient(90deg,rgba(13,148,136,.34),rgba(13,148,136,.16));color:#fff;font-weight:600;box-shadow:inset 2px 0 0 #2dd4bf}
+.mi.dim{opacity:.55}
+.side{display:flex;flex-direction:column}.fold{margin-top:auto;border:1px solid rgba(255,255,255,.14);border-radius:8px;padding:8px 12px;font-size:12px;color:rgba(255,255,255,.7);background:rgba(255,255,255,.04)}
+.main{flex:1;min-width:0}
+.hd{min-height:56px;background:rgba(255,255,255,.86);display:flex;align-items:center;padding:0 20px;gap:14px;font-size:13.5px;color:var(--ink2);border-bottom:1px solid #e3e8ee;flex-wrap:wrap}
+.hd b{color:var(--ink)}.hd .chip{border:1px solid #cfe9e5;color:#0d9488;background:#eef8f6;border-radius:10px;padding:0 8px;font-size:12px;line-height:18px}.hd .chip.y{border-color:#f0d9a8;color:#c27a0c;background:#fff8ea}.hd .chip.w{border-color:#dfe5ec;color:#4a5d6e;background:#f5f7fa;font-family:ui-monospace,Menlo,monospace}
+.hd .hb{font-size:16px;color:var(--ink)}.hd .av{width:26px;height:26px;border-radius:50%;background:#0d9488;color:#fff;display:grid;place-items:center;font-size:12px;font-weight:600}
+.ptabs{display:flex;gap:6px;align-items:center;padding:6px 12px;background:#fff;border-bottom:1px solid #e3e8ee;overflow-x:auto}
+.ptab{height:28px;padding:0 10px;border:1px solid #dfe5ec;border-radius:8px;font-size:13px;color:#4a5d6e;display:flex;align-items:center;gap:8px;cursor:pointer;white-space:nowrap;background:#fff}
+.ptab.on{background:#ebf6f5;border-color:#7dbebd;color:#0d9488}.ptab .x{color:#9aa8b5;font-size:12px}
+.body{padding:20px 22px 28px}
+.pg{display:none}.pg.on{display:block}
+.tabsrow{display:flex;align-items:center;gap:26px;border-bottom:1px solid #dfe5ec;margin-bottom:12px}
+.tabsrow span.t{padding:10px 0;cursor:pointer;color:var(--ink2)}.tabsrow span.t.on{color:var(--ink);font-weight:600;border-bottom:2px solid var(--pri)}
+.tabsrow .r{margin-left:auto;display:flex;gap:8px;padding-bottom:6px}
+.btn{height:32px;padding:0 15px;border-radius:4px;border:1px solid #dcdfe6;background:#fff;font:inherit;font-size:14px;color:#606266;cursor:pointer;white-space:nowrap}
+.btn.p{background:var(--pri);border-color:var(--pri);color:#fff}.btn.d{background:#fff;border-color:#f3b4b4;color:var(--red)}.btn.dp{background:var(--red);border-color:var(--red);color:#fff}
+.card{background:#fff;border-radius:12px;border:1px solid #e3e8ee;padding:16px 18px;margin-bottom:14px}
+.ptitle{display:flex;align-items:center;gap:10px;background:#fff;border:1px solid #e3e8ee;border-radius:12px;padding:12px 14px;margin-bottom:14px;font-size:15px;font-weight:600}.ptitle small{font-weight:400;font-size:12px;color:#4a5d6e;background:#eef2f6;border-radius:10px;padding:1px 8px}.ptitle .r{margin-left:auto}
+.topbtns{display:flex;justify-content:flex-end;gap:10px;margin-bottom:12px}
+.card h4{margin:0 0 12px;font-size:15px}
+.filters{display:grid;grid-template-columns:repeat(4,1fr);gap:14px 18px}.filters label{display:block;font-size:12px;font-weight:600;color:var(--ink);margin-bottom:6px}
+.inp{height:32px;border-radius:4px;box-shadow:inset 0 0 0 1px #dcdfe6;display:flex;align-items:center;padding:0 11px;color:#a8abb2;font-size:13.5px;background:#fff;justify-content:space-between}
+.inp.v{color:#303133}
+select.sel,input.inp2,textarea.inp2{width:100%;height:32px;border-radius:4px;border:1px solid #dcdfe6;padding:0 11px;font:inherit;font-size:14px;outline:none;background:#fff;color:#303133}
+textarea.inp2{height:64px;padding:6px 11px}
+select.sel:focus,input.inp2:focus{border-color:var(--pri)}
+.newbox{background:var(--new-soft);border-radius:6px;padding:6px 8px;margin:-6px -8px}
+.fbtns{border-top:1px solid #eef1f4;margin-top:14px;padding-top:12px;display:flex;gap:10px}
+.tw{overflow-x:auto;border-radius:12px;background:#fff;border:1px solid #e3e8ee}
+table.g{border-collapse:collapse;font-size:14px;white-space:nowrap;min-width:100%}
+table.g th{background:var(--th);color:var(--ink2);font-size:13px;font-weight:600;height:52px;padding:0 14px;text-align:center}
+table.g td{color:var(--td);height:57px;padding:6px 14px;border-bottom:1px solid var(--line);text-align:center}
+table.g tbody tr:nth-child(even) td{background:#fafbfc}table.g tbody tr:nth-child(even) td.new{background:#f7e3d4}table.g td b.n{color:var(--pri)}
+table.g td.l{text-align:left;white-space:normal;min-width:220px}
+table.g th.new,table.g td.new{background:var(--new-soft)}
+table.g th.op,table.g td.op{position:sticky;right:0;background:#fff;box-shadow:-1px 0 0 #e3e8ee,-6px 0 8px rgba(0,0,0,.04)}table.g th.op{background:var(--th)}table.g tbody tr:nth-child(even) td.op{background:#fafbfc}
+a.lk{color:var(--pri);cursor:pointer;text-decoration:none;margin:0 4px}a.lk.r{color:var(--red)}
+.stag{display:inline-block;font-size:12px;border-radius:9999px;padding:0 7px;line-height:18px;margin:1px 2px}.stag.sq{border-radius:4px}.o-info{color:#73767a;border:1px solid #b1b3b8;background:#fff}.o-ok{color:#67a63a;border:1px solid #a9d48a;background:#fff}
+.c-danger{color:#d64545;background:#fdecec;border:1px solid #f8c9c9}.c-warn{color:#c27a0c;background:#fdf3e1;border:1px solid #f5ddb0}.c-ok{color:#0d9488;background:var(--pri-soft);border:1px solid #bfe5df}.c-info{color:#73767a;background:#f4f4f5;border:1px solid #e3e4e6}.c-pri{color:#0d7c88;background:#e2f3f5;border:1px solid #b9dfe4}
+.pager{display:flex;justify-content:flex-end;gap:10px;align-items:center;padding:12px 14px;font-size:13px;color:#606266;background:#fafbfc;border-top:1px solid var(--line)}.pager .bx{height:28px;min-width:28px;padding:0 8px;border:1px solid #dcdfe6;border-radius:4px;display:inline-flex;align-items:center;justify-content:center;background:#fff}.pager .bx.on{background:var(--pri);border-color:var(--pri);color:#fff}.pager .bx.nb{border:0;background:none;color:#a8abb2}
+/* dialog */
+.mask{position:fixed;inset:0;background:rgba(0,0,0,.45);display:none;align-items:flex-start;justify-content:center;z-index:50;overflow:auto;padding:30px 12px}
+.mask.on{display:flex}#mMem{z-index:55}#mRel{z-index:60}a.mid{color:var(--pri);font-weight:700;cursor:pointer;text-decoration:none}a.mid:hover{text-decoration:underline}
+.dlg{width:880px;max-width:100%;background:#fff;border-radius:16px;box-shadow:0 10px 40px rgba(0,0,0,.25);padding:14px;margin:auto 0}.dlg.w{width:980px}.dlg.s{width:520px}.dlg.x{width:1200px}#memBody .cards{grid-template-columns:repeat(4,1fr)}
+.dlg h3{margin:0;font-size:15px;padding:14px 18px 14px;border-bottom:1px solid #e3e8ee;display:flex;justify-content:space-between;align-items:center}
+.dlg h3 span.x{cursor:pointer;color:#909399;font-weight:400;margin-top:-18px}
+.form{padding:18px 18px 8px}
+.fi{display:grid;grid-template-columns:120px 1fr;gap:0 12px;margin-bottom:14px;align-items:start}
+.fi>label{text-align:right;font-size:14px;color:#606266;line-height:32px}.fi>label em{color:var(--red);font-style:normal;margin-right:3px}
+.hint{font-size:12.5px;color:#909399;line-height:1.7;margin-top:4px}
+.fi.new{background:var(--new-soft);border-radius:8px;padding:10px 10px 10px 0;margin-left:-10px;margin-right:-10px}
+.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap;line-height:32px}.row input.inp2{width:110px}.row select.sel{width:auto;min-width:150px}
+.radio{display:flex;gap:20px;line-height:32px;flex-wrap:wrap}.radio label{cursor:pointer}
+.ft{display:flex;justify-content:flex-end;gap:10px;padding:14px 18px;background:#f7f8fa;border-top:1px solid #e3e8ee;border-radius:0 0 6px 6px}
+.err{color:var(--red);font-size:12px;margin-top:4px;display:none}
+.sec{font-weight:600;margin:6px 20px 0;padding:10px 0 6px;border-top:1px solid #eef1f4}
+.kv{display:grid;grid-template-columns:112px 1fr 112px 1fr;border:1px solid #dfe5ec;border-bottom:0;border-right:0;font-size:13px}
+.kv div{padding:10px 14px;border-bottom:1px solid #dfe5ec;border-right:1px solid #dfe5ec;color:var(--ink);min-width:0;word-break:break-all}.kv div:nth-child(odd){background:#f5f7fa;color:var(--ink2);font-size:12px;font-weight:600;display:flex;align-items:center}.kv div.full{grid-column:2 / -1}
+.sech{font-size:14px;font-weight:600;margin:18px 0 8px}
+.cards{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}.cards>div{border:1px solid #dfe5ec;border-radius:8px;padding:12px 14px;background:#f7f9fb}.cards small{display:block;color:var(--ink2);font-size:12px;margin-bottom:6px}.cards b{font-size:20px}.cards>div.new{background:var(--new-soft)}
+.sum5{display:grid;grid-template-columns:repeat(5,1fr);gap:12px;margin-bottom:14px}.sum5 div{background:#fff;border:1px solid #e3e8ee;border-radius:10px;padding:12px 14px;display:flex;justify-content:space-between;align-items:center;font-size:12px;font-weight:600}.sum5 b{font-size:16px}
+.seg{display:inline-flex;border:1px solid #dcdfe6;border-radius:4px;overflow:hidden;font-size:13px}.seg span{padding:0 10px;line-height:30px;border-right:1px solid #dcdfe6;color:#606266;background:#fff}.seg span:last-child{border:0}.seg span.on{background:var(--pri);color:#fff}
+.sw{appearance:none;width:38px;height:20px;border-radius:10px;background:#c9ced6;position:relative;cursor:pointer;vertical-align:middle;margin:0 8px 0 0;transition:.2s}.sw:checked{background:var(--pri)}.sw:before{content:"";position:absolute;width:16px;height:16px;border-radius:50%;background:#fff;top:2px;left:2px;transition:.2s}.sw:checked:before{left:20px}
+.bar{height:8px;border-radius:4px;background:var(--pri);margin:4px 0 6px}
+.sum{display:grid;grid-template-columns:repeat(6,1fr);gap:12px}.sum div{background:#fff;border-radius:12px;padding:12px 14px;box-shadow:0 1px 2px rgba(21,32,43,.05)}.sum small{display:block;color:var(--ink2);font-size:12.5px;margin-bottom:4px}.sum b{font-size:18px}
+.rule{display:grid;grid-template-columns:26px 210px 1fr;gap:6px 10px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line)}
+.rule .d{grid-column:3;color:#909399;font-size:12.5px}
+.rgrp{margin-top:14px;padding:6px 10px;background:#f5f7fa;border-radius:4px;font-size:13px;font-weight:600;color:#606266}
+.toast{position:fixed;top:24px;left:50%;transform:translateX(-50%);background:#15202b;color:#fff;padding:9px 18px;border-radius:6px;font-size:13.5px;z-index:99;display:none}
+/* 文档 */
+.doc{max-width:1100px;background:#fff;border:1px solid #e4ded1;border-radius:10px;padding:22px 28px;line-height:1.75}
+.doc h2{font-size:17px;margin:22px 0 8px;border-left:3px solid #a8481f;padding-left:8px}.doc h2:first-child{margin-top:0}
+.doc table{border-collapse:collapse;font-size:13.5px;margin:6px 0 10px;width:100%}.doc th,.doc td{text-align:left;padding:8px 10px;border:1px solid #e4ded1;color:#211f1a;vertical-align:top}
+.doc th{background:#f7f3ea;font-weight:600}
+.flow{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:8px 0}.flow span{border:1px solid #cfc7b4;border-radius:6px;padding:6px 10px;background:#faf8f4;font-size:13px}.flow i{color:#a8481f;font-style:normal}
+.struct{display:flex;gap:12px;flex-wrap:wrap;margin:6px 0 12px}.struct div{border:1px solid #cfc7b4;border-radius:8px;padding:10px 12px;background:#faf8f4;min-width:210px;flex:1}
+@media(max-width:900px){.adm{flex-direction:column}.side{width:auto}.filters{grid-template-columns:1fr 1fr}.sum,.cards,.sum5{grid-template-columns:1fr 1fr}.kv{grid-template-columns:112px 1fr}.kv div.full{grid-column:2}.fi{grid-template-columns:1fr}.fi>label{text-align:left}.rule{grid-template-columns:26px 1fr}.rule>div:nth-child(3),.rule .d{grid-column:2}.pane{padding:14px 10px 50px}}
+.demo{display:flex;gap:10px;align-items:center;flex-wrap:wrap;background:#fff;border:1px solid #e4ded1;border-radius:8px;padding:8px 12px;margin-bottom:12px;font-size:13px}
+.demo b{font-weight:600}.demo .seg span{cursor:pointer}.seg span.on{background:var(--pri);color:#fff}
+.mi .tip{margin-left:6px}
+.mgrp{margin-top:2px}
+.ms{position:relative}.ms .inp{cursor:pointer;min-width:200px}.ms .dd{position:absolute;top:34px;left:0;z-index:20;background:#fff;border:1px solid #e4e7ed;border-radius:4px;box-shadow:0 4px 12px rgba(0,0,0,.1);padding:6px 0;min-width:220px;display:none}
+.ms .dd.on{display:block}.ms .dd label{display:flex;gap:8px;align-items:center;padding:6px 12px;font-weight:400;margin:0;font-size:13.5px;color:#606266;cursor:pointer}.ms .dd label:hover{background:#f5f7fa}
+table.g tr[style] td{background:var(--new-soft)!important}table.g td small{display:block;color:#a8abb2;font-size:11.5px;line-height:14px}
+table.g th.grp{height:34px;border-bottom:1px solid #e3e8ee}
+table.g td.hot{background:rgba(13,148,136,.08)}
+.cell{line-height:16px}
+.tree{border:1px solid #dcdfe6;border-radius:4px;max-height:430px;overflow:auto;padding:8px 10px;font-size:13.5px}
+.tree div{line-height:28px;display:flex;align-items:center;gap:6px}.tree .l2{padding-left:22px}.tree .l3{padding-left:44px}
+.tree input{margin:0}
+.note-card{max-width:880px}
+.note-card ul{margin:6px 0 0;padding-left:18px;line-height:1.9;color:#4a5d6e}
+.lgd{font-size:12px;color:#909399;margin:8px 2px 0}
+.hidden{display:none!important}
+.ent td{padding:4px 8px;height:44px}.ent input{width:120px;height:30px;border:1px solid #dcdfe6;border-radius:4px;padding:0 8px;font:inherit;font-size:13px}
+.ent input.bad{border-color:var(--red)}.ent .e{color:var(--red);font-size:11px;display:block;text-align:left}
+
+
+/* 侧栏独立滚动 */
+.adm{height:calc(100vh - 40px);min-height:600px}.side{overflow-y:auto;scrollbar-width:thin}.side>*{flex-shrink:0}.side .fold{position:sticky;bottom:0;background:#05202c}.main{overflow-y:auto}.hd{position:sticky;top:0;z-index:5}
+@media(max-width:900px){.adm{height:auto}.side{max-height:320px}.main{overflow:visible}}
+</style>
+</head><body>
+<style>
+.infobar{display:flex;gap:8px;align-items:flex-start;background:#f4f8fb;border:1px solid #dfe9f2;border-radius:10px;padding:10px 14px;font-size:12.5px;color:#4a5d6e;line-height:1.7;margin-bottom:14px}
+.infobar i{font-style:normal;width:18px;height:18px;border-radius:50%;background:#4a5d6e;color:#fff;display:grid;place-items:center;font-size:11px;flex:none;margin-top:2px}
+.lcard{background:#fff;border:1px solid #e3e8ee;border-radius:12px;overflow:hidden}
+.lcard .lh{display:flex;align-items:center;gap:8px;padding:12px 16px;border-bottom:1px solid var(--line);font-weight:600}.lh small{font-weight:400;color:#4a5d6e;background:#eef2f6;border-radius:10px;padding:1px 8px;font-size:12px}.lh .r{margin-left:auto;display:flex;gap:12px;color:#909399;font-weight:400}
+.lcard .tw{border:0;border-radius:0}
+table.g td.num{text-align:right}table.g td .na{color:#a8abb2;font-size:12.5px}
+.filters .inp2{height:32px}
+input.inp2::placeholder{color:#a8abb2}
+.ph{color:#a8abb2}
+.pgnew{outline:2px dashed var(--new);outline-offset:4px;border-radius:12px}
+.hide-tip .tip,.hide-tip .pgnew{display:none}
+</style>
+<div class="top">
+  <h1>充提排行：按会员看累计充提、现金余额和近期 RTP</h1>
+  <div class="sub">运营管理后台 › 会员管理 › 充提排行（新增页面）・ v0.3・ 更新日期 2026-12-16 ・ 列表数据为示例值</div>
+  <div class="mtabs"><button class="mtab on" data-p="p1">后台原型</button><button class="mtab" data-p="p2">需求说明</button><button class="mtab" data-p="p3">验收与开发测试</button></div>
+</div>
+
+<section class="pane on" id="p1">
+  <div class="devnote">左侧「会员管理」下新增菜单「充提排行」（标「新」）。筛选项可操作，点「查询」按条件过滤示例数据；点会员 ID 打开现网会员详情弹窗（本原型只放示意）。默认按充值总额从高到低排。</div>
+  <div class="demo"><b>演示</b><span class="seg" id="role"><span data-r="super" class="on">超管视角</span><span data-r="ads">投手视角（只绑定 FB-US01）</span></span><label style="margin-left:auto;display:flex;gap:6px;align-items:center"><input type="checkbox" id="tipT" checked>显示改动标注</label></div>
+  <div class="adm" id="adm">
+    <div class="side" id="side"></div>
+    <div class="main" id="main">
+      <div class="hd"><span class="hb">☰</span>运营管理后台 / 会员管理 / <b>充提排行</b><span style="margin-left:auto">美东时间：2026-12-15 08:57:20</span><span>$ USD</span><span class="av">S</span></div>
+      <div class="ptabs"><span class="ptab">首页<span class="x">×</span></span><span class="ptab">会员列表<span class="x">×</span></span><span class="ptab on">充提排行<span class="x">×</span></span></div>
+      <div class="body pgnew">
+        <div class="card">
+          <div class="filters">
+            <div><label>会员 ID</label><input class="inp2" id="fUid" placeholder="完整 UID"></div>
+            <div><label>推广渠道</label><select class="sel" id="fCh"></select></div>
+            <div><label>设备</label><select class="sel" id="fDev"><option value="">全部设备</option><option>Android</option><option>iOS</option><option>PC</option><option>H5</option><option>PWA</option></select></div>
+            <div><label>注册时间</label><div class="row" style="line-height:32px;flex-wrap:nowrap"><input class="inp2" type="date" id="fS" style="width:auto;flex:1"> – <input class="inp2" type="date" id="fE" style="width:auto;flex:1"></div></div>
+            <div><label>RTP 窗口</label><select class="sel" id="fWin"><option value="7">近 7 天</option><option value="14">近 14 天</option><option value="30">近 30 天</option></select></div>
+            <div><label>RTP 大于 %</label><input class="inp2" id="fGt" placeholder="可空"></div>
+            <div><label>RTP 小于 %</label><input class="inp2" id="fLt" placeholder="可空"></div>
+            <div><label>把数 ≥</label><input class="inp2" id="fRd" placeholder="可空"></div>
+          </div>
+          <div class="fbtns"><button class="btn p" id="qBtn">查询</button><button class="btn" id="rBtn">重置</button></div>
+        </div>
+        <div class="infobar"><i>i</i><div>注册时间只筛注册日；充值总额、提现总额为累计值，现金余额为当前值，RTP 和把数按所选窗口统计（截至昨日，美东时间），不随注册时间变化。把数 = 现金局数，不含捕鱼；同一原注关联的多次派彩（含免费旋转）只算一局。窗口内把数少于 20 的显示「样本不足」，不参与 RTP 筛选。<b>RTP 数据截至 2026-12-14（美东）</b></div></div>
+        <div class="lcard"><div class="lh">数据列表<small id="cnt"></small><span style="font-weight:400;font-size:12px;color:#909399">样本不足阈值：7 天 20 / 14 天 20 / 30 天 20</span><span class="r">⟳ ⚙</span></div>
+          <div class="tw"><table class="g"><thead id="th"></thead><tbody id="tb"></tbody></table></div>
+          <div class="pager" id="pager"></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="pane" id="p2"><div class="doc">
+<h2>背景</h2>
+<p>商户运营要快速找出「充得多 / 提得多」的会员，并结合近期 RTP 看是否是高回报玩家，用来做大户维护和风控判断。现网只能在会员列表逐个看历史充值、历史提现，没有按充提排序，也没有按窗口看的 RTP。商户给了参考页面（玩家管理 › 充提排名）。</p>
+<h2>改什么</h2>
+<div class="struct">
+<div><b>菜单</b><br>会员管理下新增「充提排行」<span class="tip">新</span>，放在「会员列表」后；系统角色权限树同步加此菜单。</div>
+<div><b>筛选</b><br>会员 ID、推广渠道、设备、注册时间、RTP 窗口、RTP 大于 / 小于 %、把数 ≥</div>
+<div><b>列表</b><br>13 列，默认按充值总额从高到低；会员 ID 点开现网会员详情弹窗</div>
+</div>
+<h2>筛选项</h2>
+<table><tr><th style="width:130px">字段</th><th>规则</th></tr>
+<tr><td>会员 ID</td><td>完整 UID，精确匹配</td></tr>
+<tr><td>推广渠道</td><td>下拉，选项同会员列表「推广渠道」；默认全部。参考页的「选择包」对应我方推广渠道</td></tr>
+<tr><td>设备</td><td>全部设备 / Android / iOS / PC / H5 / PWA，按会员注册设备，口径同首页看板</td></tr>
+<tr><td>注册时间</td><td>日期范围，按站点时区（美东）筛注册日，可空</td></tr>
+<tr><td>RTP 窗口</td><td>近 7 天 / 近 14 天 / 近 30 天，默认近 7 天；窗口截至昨日（美东），今天不算</td></tr>
+<tr><td>RTP 大于 / 小于 %</td><td>可空，数字，最多 2 位小数；两个都填时取区间。样本不足的会员不参与此筛选（填了任一项时不出现在结果里）</td></tr>
+<tr><td>把数 ≥</td><td>可空，正整数，按所选窗口的把数</td></tr>
+</table>
+<h2>列表字段</h2>
+<table><tr><th style="width:130px">列</th><th>口径 / 来源</th></tr>
+<tr><td>#</td><td>当前排序下的序号，翻页连续</td></tr>
+<tr><td>会员 ID</td><td>可点，打开现网会员详情弹窗（与三方出款订单会员 ID 同一个弹窗）</td></tr>
+<tr><td>提现总额</td><td>累计成功提现金额，同会员列表「历史提现」</td></tr>
+<tr><td>充值总额</td><td>累计成功充值金额，同会员列表「历史充值」</td></tr>
+<tr><td>现金余额</td><td>当前现金余额，同会员列表「现金余额」</td></tr>
+<tr><td>注册日期</td><td>注册时间（美东）</td></tr>
+<tr><td>首充时间</td><td>第一笔成功充值时间；无充值显示「—」</td></tr>
+<tr><td>最后充值时间</td><td>同会员列表「最后充值时间」</td></tr>
+<tr><td>备注</td><td>会员备注（admin_member_remark.remark），无备注显示「—」</td></tr>
+<tr><td>推广渠道</td><td>会员归属渠道；无渠道显示「—」</td></tr>
+<tr><td>下级人数</td><td>直属下级数，同代理列表「直属下级」</td></tr>
+<tr><td>RTP</td><td>窗口内 现金局派彩 ÷ 现金局投注 × 100%，2 位小数；把数不足阈值显示「样本不足」</td></tr>
+<tr><td>把数</td><td>窗口内现金局数，不含捕鱼；同一原注关联的多次派彩算一局</td></tr>
+</table>
+<h2>其他规则</h2>
+<ul>
+<li>默认排序：充值总额从高到低，相同时按会员 ID 升序。</li>
+<li>分页：默认 20 条 / 页，可选 20 / 50 / 100；表格沿用现网表头吸顶。</li>
+<li>投手账号：只看到绑定渠道的会员，推广渠道下拉只有绑定渠道（同投手后台数据隔离规则）。</li>
+<li>RTP、把数按日预计算，每天美东 00:05 封账后更新；页面提示「RTP 数据截至 X（美东）」。充值、提现、余额为实时值。</li>
+</ul>
+<h2>接口</h2>
+<table><tr><th style="width:80px"></th><th>字段</th></tr>
+<tr><td>入参</td><td><code>uid</code>、<code>channelCodes[]</code>、<code>device</code>、<code>regStart</code>、<code>regEnd</code>、<code>rtpWindow</code>（7 / 14 / 30）、<code>rtpGt</code>、<code>rtpLt</code>、<code>roundsGte</code>、<code>page</code>、<code>pageSize</code></td></tr>
+<tr><td>出参</td><td><code>total</code>、<code>rtpAsOf</code>；列表 <code>uid</code>、<code>withdrawTotal</code>、<code>depositTotal</code>、<code>cashBalance</code>、<code>registerTime</code>、<code>firstDepositTime</code>、<code>lastDepositTime</code>、<code>remark</code>、<code>channelName</code>、<code>directSubCount</code>、<code>rtp</code>（样本不足为 null）、<code>rounds</code></td></tr>
+</table>
+<h2>不做</h2>
+<p>不做导出；不做列头排序切换；不改会员详情弹窗；不做 RTP 调控（另见游戏 RTP 需求）。</p>
+<h2>已定问题</h2>
+<table><tr><th style="width:40px">#</th><th>问题</th><th>结论</th></tr>
+<tr><td>Q1</td><td>列是否还要增加</td><td>按本页 13 列做</td></tr>
+<tr><td>Q2</td><td>RTP / 把数口径</td><td>注单 cash_delta、bonus_delta 区分现金 / 彩金下注；同一原注关联的多次派彩合并算一局（无独立免费旋转标识）；捕鱼按游戏目录匹配排除，不沿用现有报表分类</td></tr>
+<tr><td>Q3</td><td>「备注」取哪个字段</td><td>会员备注 admin_member_remark.remark，无备注显示「—」</td></tr>
+<tr><td>Q4</td><td>按提现总额排序</td><td>本期只按充值总额降序</td></tr>
+</table>
+</div></section>
+
+<section class="pane" id="p3"><div class="doc">
+<h2>验收用例</h2>
+<table><tr><th style="width:40px">#</th><th style="width:200px">场景</th><th>操作</th><th>预期</th></tr>
+<tr><td>1</td><td>菜单与权限</td><td>超管看会员管理菜单；系统角色权限树</td><td>「充提排行」在会员列表后；权限树可勾选，未勾选的角色看不到</td></tr>
+<tr><td>2</td><td>默认列表</td><td>打开页面不填条件</td><td>按充值总额降序；充值总额、提现总额、现金余额与会员列表同一会员一致</td></tr>
+<tr><td>3</td><td>会员 ID</td><td>点任一会员 ID</td><td>打开会员详情弹窗，内容与三方出款订单点开的一致</td></tr>
+<tr><td>4</td><td>渠道 / 设备 / 注册时间</td><td>分别筛选</td><td>结果只含符合条件的会员；总条数正确</td></tr>
+<tr><td>5</td><td>RTP 窗口</td><td>近 7 / 14 / 30 天切换</td><td>RTP、把数随窗口变化；充提、余额不变</td></tr>
+<tr><td>6</td><td>RTP 区间</td><td>RTP 大于 90、小于 120</td><td>只显示区间内会员；样本不足的不出现</td></tr>
+<tr><td>7</td><td>把数 ≥</td><td>填 100</td><td>只显示窗口把数 ≥ 100 的会员</td></tr>
+<tr><td>8</td><td>样本不足</td><td>窗口把数 &lt; 20 的会员</td><td>RTP 列显示「样本不足」</td></tr>
+<tr><td>9</td><td>RTP 核对</td><td>抽 3 个会员，用投注记录按窗口算现金局派彩 ÷ 投注</td><td>与列表 RTP 一致</td></tr>
+<tr><td>10</td><td>投手</td><td>投手账号打开</td><td>只看到绑定渠道会员；渠道下拉只有绑定渠道</td></tr>
+<tr><td>11</td><td>输入校验</td><td>RTP 填字母、把数填小数</td><td>提示格式错误，不发请求</td></tr>
+</table>
+<h2>开发自测</h2>
+<ul style="line-height:1.9;margin:0;padding-left:18px"><li>会员量大时分页查询耗时（目标 2 秒内），RTP 按日预聚合。</li><li>封账前后 RTP 截止日期提示正确。</li></ul>
+</div></section>
+
+<div class="mask" id="mMem"><div class="dlg"><h3>会员详情 <span class="x" id="mx">×</span></h3><div style="padding:14px 18px"><div class="devnote" style="margin:0 0 10px">现网会员详情弹窗，不改；此处只示意。</div><div class="kv" id="memKv"></div></div></div></div>
+<div class="toast" id="toast"></div>
+<script>
+const $=id=>document.getElementById(id);
+function toast(t){const e=$('toast');e.textContent=t;e.style.display='block';clearTimeout(toast.t);toast.t=setTimeout(()=>e.style.display='none',2200)}
+document.querySelectorAll('.mtab').forEach(b=>b.onclick=()=>{document.querySelectorAll('.mtab').forEach(x=>x.classList.toggle('on',x===b));document.querySelectorAll('.pane').forEach(p=>p.classList.toggle('on',p.id===b.dataset.p))});
+const f2=n=>n.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});
+const pad=n=>String(n).padStart(2,'0');
+function rng(s){let h=2166136261;for(const c of s)h=Math.imul(h^c.charCodeAt(0),16777619);return()=>{h=Math.imul(h^h>>>15,2246822507);h=Math.imul(h^h>>>13,3266489909);return((h^=h>>>16)>>>0)/4294967296}}
+const TIPNEW='新增菜单：会员管理 › 充提排行。按会员看累计充值、提现、现金余额，以及近 7 / 14 / 30 天 RTP 和把数。';
+const MENU=[['首页',[]],['会员管理',['会员列表','充提排行','VIP 管理','VIP 奖励记录','账变记录','活跃用户日志','风控标签','站内通知','短信记录']],['风控管理',['黑名单管理','处置记录','提现审核规则']],['游戏管理',['游戏厂商','游戏列表','分区标签','投注记录','新手保护配置','游戏平台配置']],['支付配置管理',['支付方式管理','支付商配置','充值通道配置','出款通道配置','充提限制设置']],['财务订单管理',['人工调账','人工补单','三方存款订单','三方出款订单','打码量管理']],['运营配置',['活动列表','活动订单','广告图管理','榜单赛列表','榜单赛记录','转盘轮次台账','全站动态管理','渠道管理','渠道回传记录','落地页配置','数据字典','站点语言','在线客服']],['代理中心',['代理列表','代理佣金记录','代理等级配置','邀请奖励配置']],['业务报表',['平台运营报表','活动红利报表','推广渠道报表','留存报表_bet','新增活跃留存','新增付费留存','首充留存','注册 LTV','付费 LTV','首充 LTV','游戏厂商报表','提款风控报表']],['系统管理',['站点配置','后台人员操作日志','管理员','系统角色','菜单管理']]];
+function drawSide(){let h='<div class="logo"><i>A</i><div><b>运营管理后台</b><small>运营管理后台</small></div></div>';
+ for(const [g,items] of MENU){const open=g==='会员管理';h+=`<div class="mi${items.length&&!open?' dim':''}">${g}${items.length?'<span class="ar">'+(open?'⌃':'⌄')+'</span>':''}</div>`;
+  if(open)for(const n of items){const nw=n==='充提排行';h+=`<div class="mi sub${nw?' act':' dim'}">${n}${nw?`<span class="tip" title="${TIPNEW}">新</span>`:''}</div>`}}
+ h+='<div class="fold">« 收起菜单</div>';$('side').innerHTML=h}
+drawSide();
+const CHS=['FB-US01','FB-US02','TT-US01','—'],DEVS=['Android','iOS','PC','H5','PWA'];
+// 示例数据（演示用）
+const DATA=[];(function(){const r=rng('adm018');for(let i=0;i<86;i++){const dep=r()<.85?Math.round((10+r()*r()*2400)*100)/100:0;const wd=dep&&r()<.45?Math.round(dep*r()*1.4*100)/100:0;const d=new Date('2026-12-14T12:00:00');d.setMinutes(d.getMinutes()-Math.floor(r()*60*24*40));const reg=`${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())} ${pad(d.getHours())}:${pad(d.getMinutes())}:${pad(d.getSeconds())}`;
+ const fd=new Date(d.getTime()+Math.floor(r()*3600*1000*30)),ld=new Date(fd.getTime()+Math.floor(r()*3600*1000*60));const fmt=x=>`${x.getFullYear()}-${pad(x.getMonth()+1)}-${pad(x.getDate())} ${pad(x.getHours())}:${pad(x.getMinutes())}:${pad(x.getSeconds())}`;
+ const rd={7:Math.floor(r()*r()*900)};rd[14]=rd[7]+Math.floor(r()*300);rd[30]=rd[14]+Math.floor(r()*500);const base=70+r()*60;const rtp={7:base+(r()-.5)*30,14:base+(r()-.5)*15,30:base+(r()-.5)*8};
+ DATA.push({uid:String(60000000+Math.floor(r()*90000000)),dep,wd,cash:Math.round(r()*r()*300*100)/100,reg,regD:reg.slice(0,10),fd:dep?fmt(fd):'—',ld:dep?fmt(ld):'—',remark:r()<.12?['大户','重点维护','疑似套利'][Math.floor(r()*3)]:'',ch:CHS[Math.floor(r()*4)],dev:DEVS[Math.floor(r()*5)],sub:r()<.8?0:Math.floor(r()*6),rd,rtp})}})();
+let ROLE='super',SIZE=20,PAGE=1,ROWS=[],WIN=7;
+function fillCh(){$('fCh').innerHTML=ROLE==='ads'?'<option>FB-US01</option>':'<option value="">全部渠道</option>'+CHS.filter(c=>c!=='—').map(c=>`<option>${c}</option>`).join('')}
+function query(){const uid=$('fUid').value.trim(),ch=$('fCh').value,dev=$('fDev').value,s=$('fS').value,e=$('fE').value,gt=$('fGt').value.trim(),lt=$('fLt').value.trim(),rdv=$('fRd').value.trim();
+ const num=/^\d+(\.\d{1,2})?$/;if((gt&&!num.test(gt))||(lt&&!num.test(lt))){toast('RTP 请输入数字，最多 2 位小数');return}if(rdv&&!/^\d+$/.test(rdv)){toast('把数请输入正整数');return}
+ WIN=+$('fWin').value;const TH=20;
+ ROWS=DATA.filter(d=>(ROLE!=='ads'||d.ch==='FB-US01')&&(!uid||d.uid===uid)&&(!ch||d.ch===ch)&&(!dev||d.dev===dev)&&(!s||d.regD>=s)&&(!e||d.regD<=e)&&(!rdv||d.rd[WIN]>=+rdv)&&(!(gt||lt)||(d.rd[WIN]>=TH&&(!gt||d.rtp[WIN]>+gt)&&(!lt||d.rtp[WIN]<+lt))));
+ ROWS.sort((a,b)=>b.dep-a.dep||a.uid.localeCompare(b.uid));PAGE=1;draw()}
+const COLS=['#','会员 ID','提现总额','充值总额','现金余额','注册日期','首充时间','最后充值时间','备注','推广渠道','下级人数','RTP（近 '+'X'+' 天）','把数（近 X 天）'];
+function draw(){$('th').innerHTML='<tr>'+COLS.map(c=>`<th>${c.replace('X',WIN)}</th>`).join('')+'</tr>';
+ const st=(PAGE-1)*SIZE,pg=ROWS.slice(st,st+SIZE);
+ $('tb').innerHTML=pg.length?pg.map((d,i)=>`<tr><td>${st+i+1}</td><td><a class="mid" data-u="${d.uid}">${d.uid}</a></td><td class="num">${f2(d.wd)}</td><td class="num">${f2(d.dep)}</td><td class="num">${f2(d.cash)}</td><td>${d.reg}</td><td>${d.fd}</td><td>${d.ld}</td><td>${d.remark||''}</td><td>${d.ch}</td><td>${d.sub}</td><td>${d.rd[WIN]<20?'<span class="na">样本不足</span>':d.rtp[WIN].toFixed(2)+'%'}</td><td>${d.rd[WIN]}</td></tr>`).join(''):'<tr><td colspan="13" style="color:#909399">暂无数据</td></tr>';
+ $('cnt').textContent=ROWS.length+' 条';
+ const pages=Math.max(1,Math.ceil(ROWS.length/SIZE));
+ $('pager').innerHTML=`共 ${ROWS.length} 条 <select>${[20,50,100].map(s=>`<option value="${s}"${s===SIZE?' selected':''}>${s}条/页</option>`).join('')}</select>`+Array.from({length:pages},(_,i)=>`<span class="bx${i+1===PAGE?' on':''}" data-p="${i+1}" style="cursor:pointer">${i+1}</span>`).join('');
+ $('pager').querySelector('select').onchange=e=>{SIZE=+e.target.value;PAGE=1;draw()};
+ $('pager').querySelectorAll('[data-p]').forEach(x=>x.onclick=()=>{PAGE=+x.dataset.p;draw()});
+ $('tb').querySelectorAll('a.mid').forEach(a=>a.onclick=()=>openMem(a.dataset.u))}
+function openMem(u){const d=DATA.find(x=>x.uid===u);const kv=[['会员 ID',d.uid],['推广渠道',d.ch],['注册设备',d.dev],['注册时间',d.reg],['现金余额',f2(d.cash)],['历史充值',f2(d.dep)],['历史提现',f2(d.wd)],['总充提差',f2(d.dep-d.wd)]];
+ $('memKv').innerHTML=kv.map(([k,v])=>`<div>${k}</div><div>${v}</div>`).join('');$('mMem').classList.add('on')}
+$('mx').onclick=()=>$('mMem').classList.remove('on');$('mMem').onclick=e=>{if(e.target.id==='mMem')$('mMem').classList.remove('on')};
+$('qBtn').onclick=query;
+$('rBtn').onclick=()=>{['fUid','fS','fE','fGt','fLt','fRd'].forEach(i=>$(i).value='');$('fDev').value='';$('fWin').value='7';fillCh();query()};
+$('role').querySelectorAll('span').forEach(s=>s.onclick=()=>{$('role').querySelectorAll('span').forEach(x=>x.classList.toggle('on',x===s));ROLE=s.dataset.r;fillCh();query();toast(ROLE==='ads'?'投手视角：只看绑定渠道 FB-US01 的会员':'超管视角：全部渠道')});
+$('tipT').onchange=e=>document.body.classList.toggle('hide-tip',!e.target.checked);
+fillCh();query();
+</script>
+</body></html>
