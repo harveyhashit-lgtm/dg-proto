@@ -103,14 +103,14 @@ a.lk{color:var(--pri);cursor:pointer;text-decoration:none;margin:0 4px}a.lk.r{co
 </style></head><body>
 <div class="top">
   <h1>风控体系优化</h1>
-  <div class="sub">运营管理后台 › 风控管理 / 会员管理 / 财务订单管理 / 业务报表 ・ v1.3 ・ 更新日期 2026-12-16 ・ 列表数据、阈值数字均为示例值</div>
+  <div class="sub">运营管理后台 › 风控管理 / 会员管理 / 财务订单管理 / 业务报表 ・ v1.4 ・ 更新日期 2026-12-19 ・ 列表数据、阈值数字均为示例值</div>
   <div class="mtabs"><button class="mtab on" data-p="p1">后台原型</button><button class="mtab" data-p="p3">需求说明</button><button class="mtab" data-p="p4">验收与开发测试</button></div>
 </div>
 
 <section class="pane on" id="p1">
   <div class="devnote">新增一级菜单「风控管理」；「黑名单管理」从会员管理移入并改版；「标签管理」留在会员管理下改版。左侧菜单带「新」= 新增页面，带「改」= 现网页面改版，点菜单切换页面。<br>橙色底 = 本期新增的字段 / 列，悬停「新」「改」角标看原来和现在的区别；没标的字段、文案、顺序照现网。<br>金额只写数字，币种跟站点。阈值、时长的数字是示例：现有监控项的正式默认值填现网当前写死的值，新增监控项和审核检查项按本原型所填。</div>
-  <div class="vlog"><b>本版改动 v1.3（2026-12-16）</b>　蓝色「v1.3」角标 = 本版改到的地方，悬停看说明。
-    <ul><li>会员列表操作列新增「限制」：手动给会员加、改、解除限制（禁止游戏 / 禁止领取奖励 / 冻结资金 / 提款转人工审核）<a data-go="players">会员列表</a></li></ul></div>
+  <div class="vlog"><b>本版改动 v1.4（2026-12-19）</b>　蓝色「v1.4」角标 = 本版改到的地方，悬停看说明。
+    <ul><li>三方出款订单提款详情的「资金画像」新增「充值单情况」：充值成功、充值失败、充值超时的订单笔数<a data-go="wd">三方出款订单</a></li></ul></div>
   <div class="adm">
     <div class="side">
       <div class="logo"><i>77</i><div><b>77Slot</b><small>运营管理后台</small></div></div>
@@ -126,7 +126,7 @@ a.lk{color:var(--pri);cursor:pointer;text-decoration:none;margin:0 4px}a.lk.r{co
       <div class="mi" data-ic="grid">游戏管理<span class="ar">⌄</span></div><div class="mi" data-ic="card">支付配置管理<span class="ar">⌄</span></div>
       <div class="mi" data-ic="folder">财务订单管理<span class="ar">⌃</span></div>
       <div class="mi sub dim" data-ic="doc">人工调账</div><div class="mi sub dim" data-ic="down">人工补单</div><div class="mi sub dim" data-ic="down">三方存款订单</div>
-      <div class="mi sub go" data-pg="wd" data-ic="up">三方出款订单<span class="tip" title="原：列表「风控标签」列为空；详情看不到进入待风控的原因；拒绝不选原因。&#10;现：列表加「审核提示」列和筛选；详情加审核检查、资金画像、关联账号；拒绝必选原因，可同时打标签、加黑名单。">改</span></div>
+      <div class="mi sub go" data-pg="wd" data-ic="up">三方出款订单<span class="tip" title="原：列表「风控标签」列为空；详情看不到进入待风控的原因；拒绝不选原因。&#10;现：列表加「审核提示」列和筛选；详情加审核检查、资金画像、关联账号；拒绝必选原因，可同时打标签、加黑名单。">改</span><span class="vtag" title="v1.4：提款详情的「资金画像」新增「充值单情况」（充值成功 / 失败 / 超时笔数）。点列表「详情」查看。">v1.4</span></div>
       <div class="mi sub dim" data-ic="doc">打码量管理</div>
       <div class="mi" data-ic="gear">运营配置<span class="ar">⌄</span></div><div class="mi" data-ic="share">代理中心<span class="ar">⌄</span></div>
       <div class="mi" data-ic="chart">业务报表<span class="ar">⌃</span></div>
@@ -295,7 +295,7 @@ a.lk{color:var(--pri);cursor:pointer;text-decoration:none;margin:0 4px}a.lk.r{co
   <div class="card" style="padding:10px 12px;display:flex;gap:12px"><div class="inp" style="width:256px">按提现单号打开详情（仅链上）</div><button class="btn" style="color:#a8abb2">按单号查询</button></div>
   <div class="tw"><table class="g"><thead><tr><th>创建时间</th><th>订单号</th><th class="new">会员 ID<span class="tip g" title="原：这里的会员 ID 是纯文字，不能点。&#10;现：可点，打开会员详情弹窗（和会员列表点会员 ID 是同一个弹窗，含限制状态），审核时不用离开当前页面。">新</span></th><th>风控标签</th>
     <th class="new">审核提示<span class="tip g" title="原：无。&#10;现：按「提现审核规则」检查的结果：可快速放行 / 需重点审核（后面的数字是未通过的检查项数）。">新</span></th>
-    <th>渠道</th><th>支付商户</th><th>出款通道</th><th>通道编码</th><th>币种</th><th>取款金额</th><th>会员出款信息</th><th>审核人</th><th>状态</th><th>失败原因</th><th>TxHash</th><th>支付方式</th><th class="op">操作</th></tr></thead><tbody id="tbWd"></tbody></table><div class="pager" id="pgWd"></div></div>
+    <th>渠道</th><th>支付商户</th><th>出款通道</th><th>通道编码</th><th>币种</th><th>取款金额</th><th>会员出款信息</th><th>审核人</th><th>状态</th><th>失败原因</th><th>TxHash</th><th>支付方式</th><th class="op">操作<span class="vtag" title="v1.4：提款详情的「资金画像」新增「充值单情况」（充值成功 / 失败 / 超时笔数）。点列表「详情」查看。">v1.4</span></th></tr></thead><tbody id="tbWd"></tbody></table><div class="pager" id="pgWd"></div></div>
 </div>
 
 <!-- ===== 报表 ===== -->
@@ -460,6 +460,7 @@ a.lk{color:var(--pri);cursor:pointer;text-decoration:none;margin:0 4px}a.lk.r{co
 <tr><td>进入待风控</td><td>会员带有「提款转人工审核」限制，或命中的监控项执行方式为人工确认；现网已有的进入待风控的规则保留</td></tr>
 <tr><td>审核提示</td><td>已启用的检查项全部通过 = 可快速放行；任一未通过 = 需重点审核</td></tr>
 <tr><td>审核详情</td><td>新增三块：审核检查（逐项通过 / 未通过 + 证据）、资金画像、关联账号。字段「登录状态」改名为「订单状态」</td></tr>
+<tr><td>资金画像 · 充值单情况<span class="vtag" title="v1.4 新增">v1.4</span></td><td>资金画像里新增「充值单情况」，显示该会员充值订单的三个笔数：充值成功、充值失败、充值超时。按充值订单现有的订单状态统计，打开详情时取最新数据；没有时显示 0 笔</td></tr>
 <tr><td>拒绝出款</td><td>必选原因：打码不足 / 套利 / 关联账号 / 信息不符 / 其他（选其他必填备注）；可同时打标签、加入黑名单；金额退回余额</td></tr>
 <tr><td>链上小额自动出款</td><td>金额不超过「单笔免审出款上限」，且会员没有风险标签、没有限制状态、已启用的检查项全部通过，才自动出款；否则转人工</td></tr>
 <tr><td>法币提现</td><td>全部人工审核，不变</td></tr></table>
@@ -500,6 +501,7 @@ a.lk{color:var(--pri);cursor:pointer;text-decoration:none;margin:0 4px}a.lk.r{co
 
 <h2>变更记录</h2>
 <table><tr><th>日期</th><th>版本</th><th>说明</th></tr>
+<tr><td>2026-12-19</td><td>v1.4</td><td>三方出款订单提款详情的「资金画像」新增「充值单情况」：充值成功、充值失败、充值超时的订单笔数。验收加第 27 条</td></tr>
 <tr><td>2026-12-16</td><td>v1.3</td><td>会员列表操作列新增「限制」：手动给会员加、改、解除限制（禁止游戏 / 禁止领取奖励 / 冻结资金 / 提款转人工审核），原因必填，写处置记录。验收加第 24–26 条，权限加一个权限点</td></tr>
 <tr><td>2026-12-07</td><td>v1.2</td><td>补前台限制提示：接口返回错误码，前台按错误码显示语言包固定文案</td></tr>
 <tr><td>2026-12-07</td><td>v1.1</td><td>监控项「非本站国家IP」改为「非本站地区IP」，允许地区可配置</td></tr>
@@ -534,7 +536,8 @@ a.lk{color:var(--pri);cursor:pointer;text-decoration:none;margin:0 4px}a.lk.r{co
 <tr><td>23</td><td>会员登录后停留在页面，后台冻结该账号</td><td>会员下一次操作时退出到登录页；再次登录失败并有提示</td></tr>
 <tr><td>24<span class="vtag" title="v1.3 新增">v1.3</span></td><td>会员列表点「限制」，勾选「禁止游戏」，填原因保存</td><td>列表「限制状态」出现「禁止游戏」，会员详情页面和会员 ID 弹窗同步显示；处置记录多一条，来源「人工」；该会员前台点游戏被拦</td></tr>
 <tr><td>25<span class="vtag" title="v1.3 新增">v1.3</span></td><td>对已有限制的会员点「限制」，取消一项、勾选另一项，填原因保存</td><td>取消的那项在处置记录变「已解除」，新勾选的那项生效；「限制状态」三处同步</td></tr>
-<tr><td>26<span class="vtag" title="v1.3 新增">v1.3</span></td><td>「设置限制」不填原因点保存</td><td>不能提交，提示「请输入原因」</td></tr></table>
+<tr><td>26<span class="vtag" title="v1.3 新增">v1.3</span></td><td>「设置限制」不填原因点保存</td><td>不能提交，提示「请输入原因」</td></tr>
+<tr><td>27<span class="vtag" title="v1.4 新增">v1.4</span></td><td>会员有成功、失败、超时的充值订单各若干笔，打开该会员一笔提款的详情</td><td>资金画像的「充值单情况」显示充值成功、充值失败、充值超时三个笔数，和充值订单列表按该会员、按状态筛选出的笔数一致；没有的状态显示 0 笔</td></tr></table>
 <h2>2. 需求完整性</h2>
 <table><tr><th>项</th><th>结论</th></tr>
 <tr><td>权限</td><td>标签管理和风控管理下 3 个页面各有查看、编辑权限点；处置记录的「确认执行 / 忽略 / 解除」单独一个权限点；提款风控报表有查看权限点；会员列表的「限制」单独一个权限点<span class="vtag" title="v1.3 新增">v1.3</span>。超级管理员默认全有</td></tr>
@@ -712,6 +715,7 @@ const CHK={18756191:[['无充值提款',1,'首充 100.00，2026-12-02 17:21:40']
 98414993:[['无充值提款',1,'首充 200.00，2026-11-18 19:02:15'],['奖励占比高',1,'累计领取奖励 60.00 ÷ 累计充值 1200.00 = 5%'],['人工入账后提款',1,'近 7 天没有人工调账、人工补单'],['法币充值提虚拟币',1,'本笔提 PHP'],['大额提款',1,'提款 300.00，未超过 5000'],['提款超过充值倍数',1,'累计提款 500.00（含本笔）÷ 累计充值 1200.00 = 0.4 倍'],['首次提款',1,'已成功提款 1 次'],['新注册账号',1,'注册 16 天'],['出款信息变更',1,'和上一笔成功提款的出款信息一致'],['带风险标签',1,'没有风险标签'],['关联账号有风险',1,'没有关联账号']],
 46465542:[['无充值提款',0,'没有成功充值记录'],['奖励占比高',1,'累计充值为 0，本项不判'],['人工入账后提款',1,'近 7 天没有人工调账、人工补单'],['法币充值提虚拟币',1,'本笔提 PHP'],['大额提款',1,'提款 100.00，未超过 5000'],['提款超过充值倍数',1,'累计充值为 0，本项不判'],['首次提款',0,'没有成功提款记录，本笔是第一笔'],['新注册账号',1,'注册 17 天'],['出款信息变更',1,'首次提款，没有上一笔可比'],['带风险标签',1,'没有风险标签'],['关联账号有风险',1,'没有关联账号']]};
 const PROF={18756191:['100.00','0.00','100.00','606.22','606%','205.00'],98572412:['2000.00','0.00','2000.00','350.00','18%','4200.00'],98414993:['1200.00','200.00','1000.00','60.00','5%','3600.00'],46465542:['0.00','0.00','0.00','120.00','—','240.00']};
+const DEP={18756191:[1,0,2],98572412:[4,1,3],98414993:[6,0,1],46465542:[0,1,4]};
 const REL={18756191:[['同注册 IP','165.154.226.174',53339703,'300.00','0.00'],['同注册 IP','165.154.226.174',24821020,'100.00','200.00'],['同注册 IP','165.154.226.174',19788539,'0.00','0.00'],['同注册 IP','165.154.226.174',74851350,'100.00','0.00']],98572412:[['同设备','61016bf4a9d6…1a01',79024786,'500.00','100.00']],98414993:[],46465542:[]};
 const hintTag=n=>n?`<span class="stag c-danger">需重点审核 ${n}</span>`:'<span class="stag c-ok">可快速放行</span>';
 function renderWd(){const h=$('fHint').value;const l=wd.filter(r=>!h||(h==='需重点审核')===(r[4]>0));
@@ -722,8 +726,10 @@ function openWd(i){const r=wd[i];curWd=i;const c=CHK[r[2]],p=PROF[r[2]],rel=REL[
  $('wdBody').innerHTML=`<div class="kv" style="margin-bottom:6px"><div>出款账号</div><div>${r[11]}</div><div>金额</div><div>${r[10]}</div><div>创建时间</div><div>${r[0]}</div><div>币种</div><div>${r[9]}</div><div>编号</div><div>${r[1]}</div><div>商户单号</div><div>${r[1]}</div><div>method Code</div><div>gcash</div><div>支付商</div><div>—</div><div>订单类型</div><div><span class="stag sq c-info">法币</span></div><div>审核人</div><div>${r[12]}</div><div>订单状态<span class="tip" title="原：这个字段名写成了「登录状态」。&#10;现：改为「订单状态」。">改</span></div><div><span class="stag sq ${r[13]==='待风控'?'c-warn':r[13]==='已拒绝'?'c-danger':'c-ok'}">${r[13]}</span></div><div>用户 ID<span class="tip g" title="原：这里的会员 ID 是纯文字，不能点。&#10;现：可点，打开会员详情弹窗（和会员列表点会员 ID 是同一个弹窗，含限制状态），审核时不用离开当前页面。">新</span></div><div>${mid(r[2])}</div><div>支付商户</div><div>—</div><div>出款通道</div><div>—</div><div>通道编码</div><div>—</div><div>冻结金额</div><div>${r[10]}</div><div>汇率来源</div><div>ledger_1to1</div><div>产品</div><div>—</div><div>法币兑 USDT 汇率</div><div>1.00</div><div>后台备注</div><div>—</div><div>通知用户</div><div class="full">—</div></div>
  <div class="sec" style="margin:14px 0 0">审核检查 ${hintTag(r[4])}<span class="tip g" title="原：无，看不到订单为什么要重点审核。&#10;现：列出「提现审核规则」里已启用的每个检查项的结果和证据；打开详情时按最新数据重算。">新</span></div>
  <div class="tw"><table class="g"><thead><tr><th>检查项</th><th>结果</th><th>证据</th></tr></thead><tbody>${c.map(x=>`<tr><td>${x[0]}</td><td><span class="stag sq ${x[1]?'c-ok':'c-danger'}">${x[1]?'通过':'未通过'}</span></td><td class="l">${x[2]}</td></tr>`).join('')}</tbody></table></div>
- <div class="sec" style="margin:14px 0 8px">资金画像<span class="tip g" title="原：无，要去会员详情、账变记录分别查。&#10;现：在详情里直接显示会员的充提和奖励汇总。">新</span></div>
+ <div class="sec" style="margin:14px 0 8px">资金画像<span class="tip g" title="原：无，要去会员详情、账变记录分别查。&#10;现：在详情里直接显示会员的充提和奖励汇总。">新</span><span class="vtag" title="v1.4：新增「充值单情况」。">v1.4</span></div>
  <div class="cards" style="grid-template-columns:repeat(6,1fr)">${['累计充值','累计提款','充提差','领取奖励合计','奖励 ÷ 充值','近 7 天有效投注'].map((k,j)=>`<div><small>${k}</small><b style="font-size:16px">${p[j]}</b></div>`).join('')}</div>
+ <div style="margin:10px 0 6px;font-size:13px;color:#475569">充值单情况<span class="vtag" title="v1.4 新增。&#10;原：资金画像只有金额汇总，看不到会员充值单的成功、失败、超时情况。&#10;现：显示该会员充值订单里成功、失败、超时三种状态各有多少笔，打开详情时按最新数据统计。">v1.4</span></div>
+ <div class="cards" style="grid-template-columns:repeat(3,1fr)">${['充值成功','充值失败','充值超时'].map((k,j)=>`<div style="background:var(--new-soft)"><small>${k}</small><b style="font-size:16px">${DEP[r[2]][j]} 笔</b></div>`).join('')}</div>
  <div class="sec" style="margin:14px 0 0">关联账号<span class="tip g" title="原：无。&#10;现：列出与本会员同设备、同注册 IP 的其他会员，以及他们近 30 天的充值、提款。最多显示 50 个，按提款金额从大到小。">新</span></div>
  <div class="tw"><table class="g"><thead><tr><th>关联方式</th><th>关联值</th><th>会员 ID<span class="tip g" title="原：无（新增区块）。&#10;现：会员 ID 可点，打开会员详情弹窗（含限制状态）。">新</span></th><th>近 30 天充值</th><th>近 30 天提款</th></tr></thead><tbody>${rel.map(x=>`<tr>${x.map((y,j)=>`<td>${j===2?mid(y):y}</td>`).join('')}</tr>`).join('')||'<tr><td colspan="5">没有关联账号</td></tr>'}</tbody></table></div>`;
  $('wdFt').innerHTML=r[13]==='待风控'?`<button class="btn p" data-pass="${i}">审核出款</button><button class="btn d" data-rej="${i}">拒绝出款</button><button class="btn" data-close>关闭</button>`:'<button class="btn" data-close>关闭</button>';$('mWd').classList.add('on')}
