@@ -1,0 +1,401 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="robots" content="noindex,nofollow"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>首页看板与推广渠道报表补字段</title>
+<style>
+:root{--bg:#eef2f6;--card:#fff;--ink:#15202b;--ink2:#4a5d6e;--td:#606266;--line:#ebeef5;--th:#f3f6f9;--pri:#0d9488;--pri-soft:#e6f4f2;--warn:#c2410c;--warn-soft:#fff1e8;--red:#d64545;
+--new:#a8481f;--new-soft:#fbe9dc;--f:"Plus Jakarta Sans","IBM Plex Sans","Segoe UI","PingFang SC","Microsoft YaHei",sans-serif}
+*{box-sizing:border-box}body{margin:0;font-family:var(--f);background:#f7f5f0;color:var(--ink);font-size:14px}
+.top{background:#fff;border-bottom:1px solid #e4ded1;padding:18px 24px 0}
+.top h1{font-size:20px;margin:0 0 4px}.top .sub{color:#5c584e;font-size:13px;margin-bottom:12px}
+.mtabs{display:flex;gap:4px;overflow-x:auto}.mtab{padding:9px 16px;border:0;background:none;font:inherit;cursor:pointer;color:#5c584e;border-bottom:2px solid transparent;white-space:nowrap}
+.mtab.on{color:#211f1a;font-weight:600;border-color:#a8481f}
+.pane{display:none;padding:20px 24px 60px}.pane.on{display:block}
+.tip{display:inline-block;background:var(--new);color:#fff;font-size:11px;border-radius:3px;padding:0 5px;margin-left:4px;line-height:17px;vertical-align:middle;cursor:help;font-weight:400}
+.tip.g{background:#2f7d4f}
+.devnote{background:#fffbea;border:1px dashed #d9b84a;color:#6b5a1d;border-radius:6px;padding:8px 12px;font-size:12.5px;margin:0 0 12px;line-height:1.7}
+/* ---- 后台复刻 ---- */
+.adm{display:flex;border-radius:10px;overflow:hidden;box-shadow:0 2px 12px rgba(0,0,0,.08);min-height:820px;background:var(--bg)}
+.side{width:248px;flex:none;background:linear-gradient(#0f333f,#041d29);color:rgba(255,255,255,.82);font-size:14px;padding:14px 10px}
+.logo{display:flex;gap:10px;align-items:center;padding:4px 6px 18px}.logo i{width:38px;height:38px;border-radius:9px;background:#0d9488;color:#fff;display:grid;place-items:center;font-style:normal;font-weight:700}
+.logo b{display:block;color:#fff;font-size:16px}.logo small{color:#8fb1bc;font-size:12px}
+.mi{height:44px;padding:0 12px;border-radius:8px;display:flex;align-items:center;gap:10px}.mi>.ar{margin-left:auto;font-size:12px;opacity:.8}.mi.sub{height:50px;padding-left:44px;font-size:13px}
+.mi svg{width:16px;height:16px;flex:none;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.mi.go{cursor:pointer}.mi.go:hover{background:rgba(255,255,255,.06)}
+.mi.act{background:linear-gradient(90deg,rgba(13,148,136,.34),rgba(13,148,136,.16));color:#fff;font-weight:600;box-shadow:inset 2px 0 0 #2dd4bf}
+.mi.dim{opacity:.55}
+.side{display:flex;flex-direction:column}.fold{margin-top:auto;border:1px solid rgba(255,255,255,.14);border-radius:8px;padding:8px 12px;font-size:12px;color:rgba(255,255,255,.7);background:rgba(255,255,255,.04)}
+.main{flex:1;min-width:0}
+.hd{min-height:56px;background:rgba(255,255,255,.86);display:flex;align-items:center;padding:0 20px;gap:14px;font-size:13.5px;color:var(--ink2);border-bottom:1px solid #e3e8ee;flex-wrap:wrap}
+.hd b{color:var(--ink)}.hd .chip{border:1px solid #cfe9e5;color:#0d9488;background:#eef8f6;border-radius:10px;padding:0 8px;font-size:12px;line-height:18px}.hd .chip.y{border-color:#f0d9a8;color:#c27a0c;background:#fff8ea}.hd .chip.w{border-color:#dfe5ec;color:#4a5d6e;background:#f5f7fa;font-family:ui-monospace,Menlo,monospace}
+.hd .hb{font-size:16px;color:var(--ink)}.hd .av{width:26px;height:26px;border-radius:50%;background:#0d9488;color:#fff;display:grid;place-items:center;font-size:12px;font-weight:600}
+.ptabs{display:flex;gap:6px;align-items:center;padding:6px 12px;background:#fff;border-bottom:1px solid #e3e8ee;overflow-x:auto}
+.ptab{height:28px;padding:0 10px;border:1px solid #dfe5ec;border-radius:8px;font-size:13px;color:#4a5d6e;display:flex;align-items:center;gap:8px;cursor:pointer;white-space:nowrap;background:#fff}
+.ptab.on{background:#ebf6f5;border-color:#7dbebd;color:#0d9488}.ptab .x{color:#9aa8b5;font-size:12px}
+.body{padding:20px 22px 28px}
+.pg{display:none}.pg.on{display:block}
+.tabsrow{display:flex;align-items:center;gap:26px;border-bottom:1px solid #dfe5ec;margin-bottom:12px}
+.tabsrow span.t{padding:10px 0;cursor:pointer;color:var(--ink2)}.tabsrow span.t.on{color:var(--ink);font-weight:600;border-bottom:2px solid var(--pri)}
+.tabsrow .r{margin-left:auto;display:flex;gap:8px;padding-bottom:6px}
+.btn{height:32px;padding:0 15px;border-radius:4px;border:1px solid #dcdfe6;background:#fff;font:inherit;font-size:14px;color:#606266;cursor:pointer;white-space:nowrap}
+.btn.p{background:var(--pri);border-color:var(--pri);color:#fff}.btn.d{background:#fff;border-color:#f3b4b4;color:var(--red)}.btn.dp{background:var(--red);border-color:var(--red);color:#fff}
+.card{background:#fff;border-radius:12px;border:1px solid #e3e8ee;padding:16px 18px;margin-bottom:14px}
+.ptitle{display:flex;align-items:center;gap:10px;background:#fff;border:1px solid #e3e8ee;border-radius:12px;padding:12px 14px;margin-bottom:14px;font-size:15px;font-weight:600}.ptitle small{font-weight:400;font-size:12px;color:#4a5d6e;background:#eef2f6;border-radius:10px;padding:1px 8px}.ptitle .r{margin-left:auto}
+.topbtns{display:flex;justify-content:flex-end;gap:10px;margin-bottom:12px}
+.card h4{margin:0 0 12px;font-size:15px}
+.filters{display:grid;grid-template-columns:repeat(4,1fr);gap:14px 18px}.filters label{display:block;font-size:12px;font-weight:600;color:var(--ink);margin-bottom:6px}
+.inp{height:32px;border-radius:4px;box-shadow:inset 0 0 0 1px #dcdfe6;display:flex;align-items:center;padding:0 11px;color:#a8abb2;font-size:13.5px;background:#fff;justify-content:space-between}
+.inp.v{color:#303133}
+select.sel,input.inp2,textarea.inp2{width:100%;height:32px;border-radius:4px;border:1px solid #dcdfe6;padding:0 11px;font:inherit;font-size:14px;outline:none;background:#fff;color:#303133}
+textarea.inp2{height:64px;padding:6px 11px}
+select.sel:focus,input.inp2:focus{border-color:var(--pri)}
+.newbox{background:var(--new-soft);border-radius:6px;padding:6px 8px;margin:-6px -8px}
+.fbtns{border-top:1px solid #eef1f4;margin-top:14px;padding-top:12px;display:flex;gap:10px}
+.tw{overflow-x:auto;border-radius:12px;background:#fff;border:1px solid #e3e8ee}
+table.g{border-collapse:collapse;font-size:14px;white-space:nowrap;min-width:100%}
+table.g th{background:var(--th);color:var(--ink2);font-size:13px;font-weight:600;height:52px;padding:0 14px;text-align:center}
+table.g td{color:var(--td);height:57px;padding:6px 14px;border-bottom:1px solid var(--line);text-align:center}
+table.g tbody tr:nth-child(even) td{background:#fafbfc}table.g tbody tr:nth-child(even) td.new{background:#f7e3d4}table.g td b.n{color:var(--pri)}
+table.g td.l{text-align:left;white-space:normal;min-width:220px}
+table.g th.new,table.g td.new{background:var(--new-soft)}
+table.g th.op,table.g td.op{position:sticky;right:0;background:#fff;box-shadow:-1px 0 0 #e3e8ee,-6px 0 8px rgba(0,0,0,.04)}table.g th.op{background:var(--th)}table.g tbody tr:nth-child(even) td.op{background:#fafbfc}
+a.lk{color:var(--pri);cursor:pointer;text-decoration:none;margin:0 4px}a.lk.r{color:var(--red)}
+.stag{display:inline-block;font-size:12px;border-radius:9999px;padding:0 7px;line-height:18px;margin:1px 2px}.stag.sq{border-radius:4px}.o-info{color:#73767a;border:1px solid #b1b3b8;background:#fff}.o-ok{color:#67a63a;border:1px solid #a9d48a;background:#fff}
+.c-danger{color:#d64545;background:#fdecec;border:1px solid #f8c9c9}.c-warn{color:#c27a0c;background:#fdf3e1;border:1px solid #f5ddb0}.c-ok{color:#0d9488;background:var(--pri-soft);border:1px solid #bfe5df}.c-info{color:#73767a;background:#f4f4f5;border:1px solid #e3e4e6}.c-pri{color:#0d7c88;background:#e2f3f5;border:1px solid #b9dfe4}
+.pager{display:flex;justify-content:flex-end;gap:10px;align-items:center;padding:12px 14px;font-size:13px;color:#606266;background:#fafbfc;border-top:1px solid var(--line)}.pager .bx{height:28px;min-width:28px;padding:0 8px;border:1px solid #dcdfe6;border-radius:4px;display:inline-flex;align-items:center;justify-content:center;background:#fff}.pager .bx.on{background:var(--pri);border-color:var(--pri);color:#fff}.pager .bx.nb{border:0;background:none;color:#a8abb2}
+/* dialog */
+.mask{position:fixed;inset:0;background:rgba(0,0,0,.45);display:none;align-items:flex-start;justify-content:center;z-index:50;overflow:auto;padding:30px 12px}
+.mask.on{display:flex}#mMem{z-index:55}#mRel{z-index:60}a.mid{color:var(--pri);font-weight:700;cursor:pointer;text-decoration:none}a.mid:hover{text-decoration:underline}
+.dlg{width:880px;max-width:100%;background:#fff;border-radius:16px;box-shadow:0 10px 40px rgba(0,0,0,.25);padding:14px;margin:auto 0}.dlg.w{width:980px}.dlg.s{width:520px}.dlg.x{width:1200px}#memBody .cards{grid-template-columns:repeat(4,1fr)}
+.dlg h3{margin:0;font-size:15px;padding:14px 18px 14px;border-bottom:1px solid #e3e8ee;display:flex;justify-content:space-between;align-items:center}
+.dlg h3 span.x{cursor:pointer;color:#909399;font-weight:400;margin-top:-18px}
+.form{padding:18px 18px 8px}
+.fi{display:grid;grid-template-columns:120px 1fr;gap:0 12px;margin-bottom:14px;align-items:start}
+.fi>label{text-align:right;font-size:14px;color:#606266;line-height:32px}.fi>label em{color:var(--red);font-style:normal;margin-right:3px}
+.hint{font-size:12.5px;color:#909399;line-height:1.7;margin-top:4px}
+.fi.new{background:var(--new-soft);border-radius:8px;padding:10px 10px 10px 0;margin-left:-10px;margin-right:-10px}
+.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap;line-height:32px}.row input.inp2{width:110px}.row select.sel{width:auto;min-width:150px}
+.radio{display:flex;gap:20px;line-height:32px;flex-wrap:wrap}.radio label{cursor:pointer}
+.ft{display:flex;justify-content:flex-end;gap:10px;padding:14px 18px;background:#f7f8fa;border-top:1px solid #e3e8ee;border-radius:0 0 6px 6px}
+.err{color:var(--red);font-size:12px;margin-top:4px;display:none}
+.sec{font-weight:600;margin:6px 20px 0;padding:10px 0 6px;border-top:1px solid #eef1f4}
+.kv{display:grid;grid-template-columns:112px 1fr 112px 1fr;border:1px solid #dfe5ec;border-bottom:0;border-right:0;font-size:13px}
+.kv div{padding:10px 14px;border-bottom:1px solid #dfe5ec;border-right:1px solid #dfe5ec;color:var(--ink);min-width:0;word-break:break-all}.kv div:nth-child(odd){background:#f5f7fa;color:var(--ink2);font-size:12px;font-weight:600;display:flex;align-items:center}.kv div.full{grid-column:2 / -1}
+.sech{font-size:14px;font-weight:600;margin:18px 0 8px}
+.cards{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}.cards>div{border:1px solid #dfe5ec;border-radius:8px;padding:12px 14px;background:#f7f9fb}.cards small{display:block;color:var(--ink2);font-size:12px;margin-bottom:6px}.cards b{font-size:20px}.cards>div.new{background:var(--new-soft)}
+.sum5{display:grid;grid-template-columns:repeat(5,1fr);gap:12px;margin-bottom:14px}.sum5 div{background:#fff;border:1px solid #e3e8ee;border-radius:10px;padding:12px 14px;display:flex;justify-content:space-between;align-items:center;font-size:12px;font-weight:600}.sum5 b{font-size:16px}
+.seg{display:inline-flex;border:1px solid #dcdfe6;border-radius:4px;overflow:hidden;font-size:13px}.seg span{padding:0 10px;line-height:30px;border-right:1px solid #dcdfe6;color:#606266;background:#fff}.seg span:last-child{border:0}.seg span.on{background:var(--pri);color:#fff}
+.sw{appearance:none;width:38px;height:20px;border-radius:10px;background:#c9ced6;position:relative;cursor:pointer;vertical-align:middle;margin:0 8px 0 0;transition:.2s}.sw:checked{background:var(--pri)}.sw:before{content:"";position:absolute;width:16px;height:16px;border-radius:50%;background:#fff;top:2px;left:2px;transition:.2s}.sw:checked:before{left:20px}
+.bar{height:8px;border-radius:4px;background:var(--pri);margin:4px 0 6px}
+.sum{display:grid;grid-template-columns:repeat(6,1fr);gap:12px}.sum div{background:#fff;border-radius:12px;padding:12px 14px;box-shadow:0 1px 2px rgba(21,32,43,.05)}.sum small{display:block;color:var(--ink2);font-size:12.5px;margin-bottom:4px}.sum b{font-size:18px}
+.rule{display:grid;grid-template-columns:26px 210px 1fr;gap:6px 10px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line)}
+.rule .d{grid-column:3;color:#909399;font-size:12.5px}
+.rgrp{margin-top:14px;padding:6px 10px;background:#f5f7fa;border-radius:4px;font-size:13px;font-weight:600;color:#606266}
+.toast{position:fixed;top:24px;left:50%;transform:translateX(-50%);background:#15202b;color:#fff;padding:9px 18px;border-radius:6px;font-size:13.5px;z-index:99;display:none}
+/* 文档 */
+.doc{max-width:1100px;background:#fff;border:1px solid #e4ded1;border-radius:10px;padding:22px 28px;line-height:1.75}
+.doc h2{font-size:17px;margin:22px 0 8px;border-left:3px solid #a8481f;padding-left:8px}.doc h2:first-child{margin-top:0}
+.doc table{border-collapse:collapse;font-size:13.5px;margin:6px 0 10px;width:100%}.doc th,.doc td{text-align:left;padding:8px 10px;border:1px solid #e4ded1;color:#211f1a;vertical-align:top}
+.doc th{background:#f7f3ea;font-weight:600}
+.flow{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:8px 0}.flow span{border:1px solid #cfc7b4;border-radius:6px;padding:6px 10px;background:#faf8f4;font-size:13px}.flow i{color:#a8481f;font-style:normal}
+.struct{display:flex;gap:12px;flex-wrap:wrap;margin:6px 0 12px}.struct div{border:1px solid #cfc7b4;border-radius:8px;padding:10px 12px;background:#faf8f4;min-width:210px;flex:1}
+@media(max-width:900px){.adm{flex-direction:column}.side{width:auto}.filters{grid-template-columns:1fr 1fr}.sum,.cards,.sum5{grid-template-columns:1fr 1fr}.kv{grid-template-columns:112px 1fr}.kv div.full{grid-column:2}.fi{grid-template-columns:1fr}.fi>label{text-align:left}.rule{grid-template-columns:26px 1fr}.rule>div:nth-child(3),.rule .d{grid-column:2}.pane{padding:14px 10px 50px}}
+.demo{display:flex;gap:10px;align-items:center;flex-wrap:wrap;background:#fff;border:1px solid #e4ded1;border-radius:8px;padding:8px 12px;margin-bottom:12px;font-size:13px}
+.demo b{font-weight:600}.demo .seg span{cursor:pointer}.seg span.on{background:var(--pri);color:#fff}
+.mi .tip{margin-left:6px}
+.mgrp{margin-top:2px}
+.ms{position:relative}.ms .inp{cursor:pointer;min-width:200px}.ms .dd{position:absolute;top:34px;left:0;z-index:20;background:#fff;border:1px solid #e4e7ed;border-radius:4px;box-shadow:0 4px 12px rgba(0,0,0,.1);padding:6px 0;min-width:220px;display:none}
+.ms .dd.on{display:block}.ms .dd label{display:flex;gap:8px;align-items:center;padding:6px 12px;font-weight:400;margin:0;font-size:13.5px;color:#606266;cursor:pointer}.ms .dd label:hover{background:#f5f7fa}
+table.g tr[style] td{background:var(--new-soft)!important}table.g td small{display:block;color:#a8abb2;font-size:11.5px;line-height:14px}
+table.g th.grp{height:34px;border-bottom:1px solid #e3e8ee}
+table.g td.hot{background:rgba(13,148,136,.08)}
+.cell{line-height:16px}
+.tree{border:1px solid #dcdfe6;border-radius:4px;max-height:430px;overflow:auto;padding:8px 10px;font-size:13.5px}
+.tree div{line-height:28px;display:flex;align-items:center;gap:6px}.tree .l2{padding-left:22px}.tree .l3{padding-left:44px}
+.tree input{margin:0}
+.note-card{max-width:880px}
+.note-card ul{margin:6px 0 0;padding-left:18px;line-height:1.9;color:#4a5d6e}
+.lgd{font-size:12px;color:#909399;margin:8px 2px 0}
+.hidden{display:none!important}
+.ent td{padding:4px 8px;height:44px}.ent input{width:120px;height:30px;border:1px solid #dcdfe6;border-radius:4px;padding:0 8px;font:inherit;font-size:13px}
+.ent input.bad{border-color:var(--red)}.ent .e{color:var(--red);font-size:11px;display:block;text-align:left}
+
+
+/* 侧栏独立滚动 */
+.adm{height:calc(100vh - 40px);min-height:600px}.side{overflow-y:auto;scrollbar-width:thin}.side>*{flex-shrink:0}.side .fold{position:sticky;bottom:0;background:#05202c}.main{overflow-y:auto}.hd{position:sticky;top:0;z-index:5}
+@media(max-width:900px){.adm{height:auto}.side{max-height:320px}.main{overflow:visible}}
+</style>
+</head><body>
+<style>
+.infobar{display:flex;gap:8px;align-items:flex-start;background:#f4f8fb;border:1px solid #dfe9f2;border-radius:10px;padding:10px 14px;font-size:12.5px;color:#4a5d6e;line-height:1.7;margin-bottom:14px}
+.infobar i{font-style:normal;width:18px;height:18px;border-radius:50%;background:#4a5d6e;color:#fff;display:grid;place-items:center;font-size:11px;flex:none;margin-top:2px}
+.lcard{background:#fff;border:1px solid #e3e8ee;border-radius:12px;overflow:hidden}
+.lcard .lh{display:flex;align-items:center;gap:8px;padding:12px 16px;border-bottom:1px solid var(--line);font-weight:600}.lh small{font-weight:400;color:#4a5d6e;background:#eef2f6;border-radius:10px;padding:1px 8px;font-size:12px}.lh .r{margin-left:auto;display:flex;gap:12px;color:#909399;font-weight:400}
+.lcard .tw{border:0;border-radius:0}
+table.g td.num{text-align:right}table.g td .na{color:#a8abb2;font-size:12.5px}
+.filters .inp2{height:32px}
+input.inp2::placeholder{color:#a8abb2}
+.ph{color:#a8abb2}
+.pgnew{outline:2px dashed var(--new);outline-offset:4px;border-radius:12px}
+.hide-tip .tip,.hide-tip .pgnew{display:none}
+.ver-b{display:inline-block;margin-left:6px;padding:0 8px;border-radius:10px;background:#2f6fed;color:#fff;font-size:12px;line-height:20px}
+.chg-card{margin:10px 0 0;padding:10px 14px;border:1px solid #9db8f5;border-radius:8px;background:#f3f7ff;font-size:13px;line-height:1.7}.chg-card h4{margin:0 0 4px;color:#2f6fed;font-size:13px}.chg-card ol{margin:0;padding-left:18px}
+</style>
+<style>
+.hb-note{display:flex;align-items:center;gap:10px;background:#fff;border:1px solid #e3e8ee;border-radius:12px;padding:12px 14px;margin-bottom:14px;font-size:15px;font-weight:600}
+.hb-note small{font-weight:400;font-size:12px;color:#4a5d6e;background:#eef2f6;border-radius:10px;padding:2px 10px}
+.qbar{display:flex;flex-wrap:wrap;gap:12px 18px;align-items:flex-end}
+.qbar label{display:block;font-size:12px;font-weight:600;margin-bottom:6px}
+.presets{display:inline-flex;border:1px solid #dcdfe6;border-radius:4px;overflow:hidden}
+.presets span{padding:0 14px;line-height:32px;border-right:1px solid #dcdfe6;cursor:pointer;color:#606266;background:#fff;font-size:13.5px}
+.presets span:last-child{border:0}.presets span.on{background:var(--pri);color:#fff}
+.kcards{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.kc{background:#fff;border:1px solid #e3e8ee;border-radius:10px;padding:14px 16px;min-height:100px;position:relative}
+.kc .t{font-size:13.5px;color:var(--ink2);display:flex;align-items:center;gap:4px}
+.kc .t a{color:var(--pri);cursor:pointer;text-decoration:underline;text-underline-offset:3px}
+.kc .i{width:14px;height:14px;border-radius:50%;background:#b8c0c8;color:#fff;font-size:10px;display:inline-grid;place-items:center;cursor:help;font-style:normal}
+.kc .v{font-size:22px;font-weight:700;margin:8px 0 6px;color:var(--ink)}
+.kc .d{font-size:12px;color:#909399}.kc .d b{font-weight:500}.kc .d b.up{color:#0d9488}.kc .d b.dn{color:#d64545}
+.kc.new{background:var(--new-soft);border-color:#f0c9ad}
+.kc .pop{display:none;position:absolute;left:12px;top:36px;z-index:10;width:300px;background:#303133;color:#fff;font-size:12px;line-height:1.6;padding:8px 10px;border-radius:4px}
+.kc .i:hover+.pop{display:block}
+.dlg .meta{display:flex;gap:18px;flex-wrap:wrap;font-size:13px;color:#4a5d6e;margin-bottom:10px}
+.dlg .meta b{color:var(--ink);font-weight:600}
+.sumrow{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;margin-bottom:12px}
+.sumrow div{background:#f7f9fb;border:1px solid #dfe5ec;border-radius:8px;padding:10px 12px}.sumrow small{display:block;color:var(--ink2);font-size:12px}.sumrow b{font-size:17px}
+table.g tr.tot td{background:#f3f6f9;font-weight:600;color:var(--ink)}
+table.g td.neg{color:#d64545}
+.chsel{min-width:220px}
+</style>
+<div class="top">
+  <h1>首页看板与推广渠道报表补数据字段</h1>
+  <div class="sub">运营管理后台 › 首页（改）、业务报表 › 推广渠道报表（改）<span class="ver-b">v1.0</span> ・ 更新日期 2026-12-19 ・ 数据为示例值</div>
+  <div class="mtabs"><button class="mtab on" data-p="p1">后台原型</button><button class="mtab" data-p="p2">需求说明</button><button class="mtab" data-p="p3">验收与开发测试</button></div>
+</div>
+
+<section class="pane on" id="p1">
+  <div class="devnote">左侧菜单可切换「首页」和「推广渠道报表」。首页：现有 13 张卡片按现网复刻，橙底为新增的 8 张；标题带下划线的 4 张卡片可点开详情弹窗；鼠标移到 ⓘ 看口径。推广渠道报表：现有 20 列按现网复刻，橙底为新增的 4 列。日期、渠道、设备可切换，数值随之变化（示例数据）。</div>
+  <div class="demo"><b>演示</b><span class="seg" id="role"><span data-r="super" class="on">超管视角</span><span data-r="ads">投手视角（只绑定 bigo-pwa01）</span></span><label style="margin-left:auto;display:flex;gap:6px;align-items:center"><input type="checkbox" id="tipT" checked>显示改动标注</label></div>
+  <div class="adm" id="adm">
+    <div class="side" id="side"></div>
+    <div class="main" id="main">
+      <div class="hd"><span class="hb">☰</span>运营管理后台 / <b id="crumb">首页</b><span style="margin-left:auto">🇺🇸 美东时间：2026-12-18 09:12:44</span><span>$ USD</span><span class="chip">DEV</span><span class="chip">L3 op-sign 开</span><span class="chip y">super</span><span title="暂无待审核提现">🔔</span><span class="chip w">0x12ab…34cd</span><span class="av">S</span></div>
+      <div class="ptabs" id="ptabs"></div>
+
+      <!-- 首页 -->
+      <div class="body pg on" id="pgHome">
+        <div class="hb-note">首页 <small>当天为实时值；卡片下方小字 = 较上一周期（同样天数、紧挨在前）</small></div>
+        <div class="card">
+          <div class="qbar">
+            <div><label>日期区间（开始 ~ 结束，默认今天）</label><span class="presets" id="hPre"><span data-d="today" class="on">今天</span><span data-d="y">昨天</span><span data-d="7">近 7 天</span><span data-d="30">近 30 天</span><span data-d="m">本月</span><span data-d="lm">上月</span><span data-d="c">自定义</span></span></div>
+            <div><label>&nbsp;</label><div class="inp v" style="min-width:300px" id="hRange">2026-12-18　至　2026-12-18</div></div>
+          </div>
+          <div class="qbar" style="margin-top:12px">
+            <div><label>推广渠道</label><select class="sel chsel" id="hCh"></select></div>
+            <div><label>设备</label><select class="sel" id="hDev" style="width:140px"><option value="">全部设备</option><option>H5</option><option>PWA</option><option>PC</option></select></div>
+            <div style="font-size:12.5px;color:#4a5d6e;line-height:32px" id="hCmp">对比区间 2026-12-17 ~ 2026-12-17（1 天）</div>
+            <div style="margin-left:auto"><button class="btn p" id="hQ">查询</button></div>
+          </div>
+        </div>
+        <div class="kcards" id="kc"></div>
+      </div>
+
+      <!-- 推广渠道报表 -->
+      <div class="body pg" id="pgCh">
+        <div class="card">
+          <div class="filters">
+            <div><label>统计口径</label><select class="sel" id="cScope"><option>渠道</option><option>域名</option></select></div>
+            <div><label>推广渠道</label><select class="sel" id="cCh"></select></div>
+            <div><label>埋点类型</label><select class="sel"><option>全部埋点类型</option><option>Facebook</option><option>TikTok</option><option>Bigo Ads</option><option>常规推广</option></select></div>
+            <div><label>设备</label><select class="sel" id="cDev"><option value="">全部设备</option><option>H5</option><option>PWA</option><option>PC</option></select></div>
+          </div>
+          <div style="margin-top:12px"><label style="display:block;font-size:12px;font-weight:600;margin-bottom:6px">统计日期</label><span class="presets" id="cPre"><span data-d="today" class="on">今日</span><span data-d="y">昨日</span><span data-d="3">近 3 天</span><span data-d="7">近 7 天</span><span data-d="30">近 30 天</span><span data-d="c">自定义</span></span></div>
+          <div class="fbtns"><button class="btn p" id="cQ">查询</button><button class="btn" id="cR">重置</button></div>
+        </div>
+        <div class="lcard"><div class="lh" style="font-weight:400;color:#909399;font-size:13px" id="cCnt">渠道数据 8 条</div>
+          <div class="tw"><table class="g"><thead id="cTh"></thead><tbody id="cTb"></tbody></table></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="pane" id="p2"><div class="doc" id="docBox"></div></section>
+<section class="pane" id="p3"><div class="doc" id="accBox"></div></section>
+
+<div class="mask" id="mD"><div class="dlg x"><h3><span id="dT">详情</span><span class="x" id="dX">×</span></h3><div style="padding:14px 18px" id="dB"></div></div></div>
+<div class="mask" id="mMem"><div class="dlg"><h3>会员详情 <span class="x" id="mx">×</span></h3><div style="padding:14px 18px"><div class="devnote" style="margin:0 0 10px">现网会员详情弹窗，不改；此处只示意。</div><div class="kv" id="memKv"></div></div></div></div>
+<div class="toast" id="toast"></div>
+<script>
+const $=id=>document.getElementById(id);
+function toast(t){const e=$('toast');e.textContent=t;e.style.display='block';clearTimeout(toast.t);toast.t=setTimeout(()=>e.style.display='none',2200)}
+document.querySelectorAll('.mtab').forEach(b=>b.onclick=()=>{document.querySelectorAll('.mtab').forEach(x=>x.classList.toggle('on',x===b));document.querySelectorAll('.pane').forEach(p=>p.classList.toggle('on',p.id===b.dataset.p))});
+const f2=n=>Number(n).toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});
+const f0=n=>Math.round(n).toLocaleString('en-US');
+const pc=(a,b)=>b?(a/b*100).toFixed(2)+'%':'—';
+function rng(s){let h=2166136261;for(const c of s)h=Math.imul(h^c.charCodeAt(0),16777619);return()=>{h=Math.imul(h^h>>>15,2246822507);h=Math.imul(h^h>>>13,3266489909);return((h^=h>>>16)>>>0)/4294967296}}
+
+/* ---------- 菜单（按现网） ---------- */
+const TIP_HOME='首页看板：新增 8 张卡片（投注总额、投注笔数、GGR、提现成功人数、提现成功订单数、提现总额、提现率、注册付费率）；活动彩金、充值成功率、付费人数、新增活跃人数可点开详情。';
+const TIP_CH='推广渠道报表：「直推有效投注」后新增 4 列：直推派彩、直推 GGR、直推活动彩金、直推 GGR − 活动彩金。';
+const MENU=[['首页',[]],['会员管理',[]],['风控管理',[]],['游戏管理',[]],['支付配置管理',[]],['财务订单管理',[]],['运营配置',[]],['代理中心',[]],['业务报表',['平台运营报表','活动红利报表','推广渠道报表','留存报表_bet','新增付费留存','首充留存','注册 LTV','付费 LTV','首充 LTV','游戏厂商报表','提款风控报表']],['系统管理',[]],['操作手册',[]]];
+let PAGE='home';
+function drawSide(){let h='<div class="logo"><i>77</i><div><b>SlotCeo</b><small>运营管理后台</small></div></div>';
+ for(const [g,items] of MENU){if(g==='首页'){h+=`<div class="mi go${PAGE==='home'?' act':''}" data-go="home">首页<span class="tip" title="${TIP_HOME}">改</span></div>`;continue}
+  const open=g==='业务报表';h+=`<div class="mi${open?'':' dim'}">${g}${items.length?'<span class="ar">'+(open?'⌃':'⌄')+'</span>':''}</div>`;
+  if(open)for(const n of items){const c=n==='推广渠道报表';h+=`<div class="mi sub${c?' go':' dim'}${c&&PAGE==='ch'?' act':''}"${c?' data-go="ch"':''}>${n}${c?`<span class="tip" title="${TIP_CH}">改</span>`:''}</div>`}}
+ h+='<div class="fold">« 收起菜单</div>';$('side').innerHTML=h;
+ $('side').querySelectorAll('[data-go]').forEach(x=>x.onclick=()=>go(x.dataset.go))}
+function go(p){PAGE=p;drawSide();$('pgHome').classList.toggle('on',p==='home');$('pgCh').classList.toggle('on',p==='ch');$('crumb').textContent=p==='home'?'首页':'推广渠道报表';
+ $('ptabs').innerHTML='<span class="ptab'+(p==='home'?' on':'')+'">⌂ 首页</span>'+(p==='ch'?'<span class="ptab on">推广渠道报表<span class="x">×</span></span>':'');}
+
+/* ---------- 示例数据 ---------- */
+const CH=[{n:'无渠道',c:''},{n:'bigo-pwa01',c:'ch000001'},{n:'bigo-pwa02',c:'ch000002'},{n:'bigo-pwa03',c:'ch000003'},{n:'CS推广',c:'ch000004'},{n:'有心CS',c:'ch000005'},{n:'bigo-pwa04',c:'ch000006'},{n:'bigo-pwa05',c:'ch000007'}];
+// 每个渠道「今天」的基础值（示例）
+const BASE={
+ '无渠道':{reg:110,newActive:57,active:84,paid:5,retained:30,lfN:2,lfA:20,nfN:2,nfA:20,dep:85,depOrd:6,depTry:40,bonus:958,bet:27856,betCnt:61200,payout:25696,ggr:2160,wdU:2,wdO:2,wdA:140,login:125,visit:0,vreg:14,vfa:0},
+ 'bigo-pwa01':{reg:41,newActive:28,active:38,paid:1,retained:8,lfN:1,lfA:10,nfN:0,nfA:0,dep:10,depOrd:1,depTry:8,bonus:330,bet:2916,betCnt:7300,payout:2718,ggr:198,wdU:0,wdO:0,wdA:0,login:44,visit:1033,vreg:2,vfa:0},
+ 'bigo-pwa02':{reg:73,newActive:49,active:63,paid:2,retained:10,lfN:0,lfA:0,nfN:0,nfA:0,dep:20,depOrd:2,depTry:10,bonus:652,bet:5767,betCnt:14100,payout:5260,ggr:507,wdU:0,wdO:0,wdA:0,login:77,visit:1718,vreg:4,vfa:0},
+ 'bigo-pwa03':{reg:0,newActive:0,active:0,paid:0,retained:0,lfN:0,lfA:0,nfN:0,nfA:0,dep:0,depOrd:0,depTry:0,bonus:0,bet:0,betCnt:0,payout:0,ggr:0,wdU:0,wdO:0,wdA:0,login:0,visit:8,vreg:0,vfa:0},
+ 'CS推广':{reg:351,newActive:132,active:206,paid:6,retained:48,lfN:4,lfA:40,nfN:2,nfA:20,dep:85,depOrd:6,depTry:63,bonus:2171,bet:12595,betCnt:31800,payout:12060,ggr:535,wdU:0,wdO:0,wdA:0,login:392,visit:1261,vreg:27,vfa:0},
+ '有心CS':{reg:0,newActive:0,active:0,paid:0,retained:0,lfN:0,lfA:0,nfN:0,nfA:0,dep:0,depOrd:0,depTry:0,bonus:0,bet:0,betCnt:0,payout:0,ggr:0,wdU:0,wdO:0,wdA:0,login:0,visit:1,vreg:0,vfa:0},
+ 'bigo-pwa04':{reg:20,newActive:11,active:12,paid:0,retained:1,lfN:0,lfA:0,nfN:0,nfA:0,dep:0,depOrd:0,depTry:0,bonus:100,bet:408,betCnt:1100,payout:556,ggr:-148,wdU:0,wdO:0,wdA:0,login:22,visit:859,vreg:0,vfa:0},
+ 'bigo-pwa05':{reg:0,newActive:0,active:0,paid:0,retained:0,lfN:0,lfA:0,nfN:0,nfA:0,dep:0,depOrd:0,depTry:0,bonus:0,bet:0,betCnt:0,payout:0,ggr:0,wdU:0,wdO:0,wdA:0,login:0,visit:30,vreg:0,vfa:0}};
+const PMUL={today:1,y:3.6,7:21,30:88,m:70,lm:96,c:1,3:9};
+const PRANGE={today:['2026-12-18','2026-12-18',1],y:['2026-12-17','2026-12-17',1],7:['2026-12-12','2026-12-18',7],30:['2026-11-19','2026-12-18',30],m:['2026-12-01','2026-12-18',18],lm:['2026-11-01','2026-11-30',30],c:['2026-12-18','2026-12-18',1],3:['2026-12-16','2026-12-18',3]};
+const DMUL={'':1,H5:.72,PWA:.21,PC:.07};
+let ROLE='super';
+function agg(chName,period,dev,prev){const m=PMUL[period]*(DMUL[dev]||1)*(prev?(period==='today'?3.6/1:1.08):1);const o={};
+ const names=chName?[chName]:CH.map(c=>c.n).filter(n=>ROLE!=='ads'||n==='bigo-pwa01');
+ for(const n of names){const b=BASE[n];for(const k in b)o[k]=(o[k]||0)+b[k]*m}
+ for(const k of ['reg','newActive','active','paid','retained','lfN','nfN','depOrd','depTry','betCnt','wdU','wdO','login','visit','vreg'])o[k]=Math.round(o[k]);return o}
+
+/* ---------- 首页卡片 ---------- */
+const CARDS=[
+ ['reg','注册人数','区间内注册会员数（各天相加）；来源：会员列表（注册时间）',0],
+ ['newActive','新增活跃人数','区间内注册且有投注（产生打码量）的会员数（各天相加，同一天同一人只算一次）；来源：会员列表 + 投注记录',0,'na'],
+ ['active','活跃人数','区间内有投注（产生打码量）的会员数，按会员去重 = 平台运营报表「活跃玩家」；来源：投注记录',0],
+ ['paid','付费人数','区间内存款成功会员数，按会员去重；来源：三方存款订单（状态 = 成功）',0,'pu'],
+ ['retained','留存人数','区间内每天「前一日注册、当日有投注（产生打码量）」的人数相加（留存是跨天求和，不按会员去重）；来源：会员列表 + 投注记录',0],
+ ['lfN','生涯首充人数','区间内完成生涯首次成功存款的会员数（各天相加）；来源：三方存款订单（状态 = 成功）',0],
+ ['lfA','生涯首充金额','上述会员在各自首存当天的首笔成功存款金额合计；来源：三方存款订单（状态 = 成功）',2],
+ ['nfN','新用户首充人数','区间内注册且当日首次存款成功的会员数（各天相加）；来源：会员列表 + 三方存款订单',0],
+ ['nfA','新用户首充金额','上述会员当日首笔成功存款金额合计；来源：三方存款订单（状态 = 成功）',2],
+ ['dep','存款总额','区间内成功存款金额合计（各天相加）；来源：三方存款订单（状态 = 成功）',2],
+ ['depOrd','存款成功订单数','区间内成功存款订单数（各天相加）；来源：三方存款订单（状态 = 成功）',0],
+ ['rate','充值成功率','区间内三方存款订单成功率 = 成功订单数 ÷ 订单总数（区间内成功单数与订单总数先合计再相除）；已排除低于最小额订单，成功 = 确认到账；来源：三方存款订单','%','dr'],
+ ['bonus','活动彩金','区间内已到账红利金额合计（各天相加）= 平台运营报表「红利成本」；来源：活动红利报表',2,'bd'],
+ ['bet','投注总额','区间内投注金额合计（各天相加）= 平台运营报表「投注额（含未结算）」；来源：投注记录',2,null,1],
+ ['betCnt','投注笔数','区间内投注笔数（各天相加），和投注总额同一批注单；来源：投注记录',0,null,1],
+ ['ggr','GGR','= 平台运营报表「GGR」同口径（已结算投注 − 已结算派彩）；正数 = 平台赢；来源：投注记录',2,null,1],
+ ['wdU','提现成功人数','区间内提现成功的会员数，按会员去重 = 平台运营报表「取款人数」；来源：三方出款订单（状态 = 成功）',0,null,1],
+ ['wdO','提现成功订单数','区间内提现成功订单数（各天相加）= 平台运营报表「成功取款笔数」；来源：三方出款订单（状态 = 成功）',0,null,1],
+ ['wdA','提现总额','区间内提现成功金额合计（各天相加）= 平台运营报表「成功取款金额」；来源：三方出款订单（状态 = 成功）',2,null,1],
+ ['wdRate','提现率','提现总额 ÷ 存款总额，保留 2 位小数；存款总额为 0 时显示「—」','%',null,1],
+ ['regPay','注册付费率','新用户首充人数 ÷ 注册人数，保留 2 位小数；分子只算当天注册当天首充的新用户；注册人数为 0 时显示「—」','%',null,1]];
+function val(o,k){if(k==='rate')return o.depTry?o.depOrd/o.depTry:null;if(k==='wdRate')return o.dep?o.wdA/o.dep:null;if(k==='regPay')return o.reg?o.nfN/o.reg:null;return o[k]}
+let HP='today';
+function drawHome(){const ch=$('hCh').value,dev=$('hDev').value;const cur=agg(ch,HP,dev,false),prv=agg(ch,HP,dev,true);
+ $('kc').innerHTML=CARDS.map(([k,l,tip,fmt,dt,nw])=>{const v=val(cur,k),p=val(prv,k);let vs=v==null?'—':fmt==='%'?(v*100).toFixed(2)+'%':fmt===2?f2(v):f0(v);
+  let d='—';if(v!=null&&p){const r=(v-p)/Math.abs(p)*100;d=`<b class="${r>=0?'up':'dn'}">${r>=0?'+':''}${r.toFixed(2)}%</b>`}
+  const title=dt?`<a data-d="${dt}">${l}</a>`:l;
+  return `<div class="kc${nw?' new':''}"><div class="t">${title}<i class="i">i</i><div class="pop">${tip}</div>${nw?'<span class="tip" title="新增卡片：'+l+'。口径：'+tip+'">新增</span>':''}${dt?'<span class="tip" title="新增：点卡片标题打开详情弹窗">新增</span>':''}</div><div class="v"${k==='ggr'&&v<0?' style="color:#d64545"':''}>${vs}</div><div class="d">较前一日 ${d}</div></div>`}).join('');
+ $('kc').querySelectorAll('a[data-d]').forEach(a=>a.onclick=()=>openDetail(a.dataset.d));
+ const r=PRANGE[HP];$('hRange').textContent=r[0]+'　至　'+r[1];
+ const prevEnd=new Date(r[0]+'T12:00:00');prevEnd.setDate(prevEnd.getDate()-1);const prevStart=new Date(prevEnd);prevStart.setDate(prevStart.getDate()-(r[2]-1));const fd=x=>x.toISOString().slice(0,10);
+ $('hCmp').textContent=`对比区间 ${fd(prevStart)} ~ ${fd(prevEnd)}（${r[2]} 天）`}
+$('hPre').querySelectorAll('span').forEach(s=>s.onclick=()=>{$('hPre').querySelectorAll('span').forEach(x=>x.classList.toggle('on',x===s));HP=s.dataset.d;drawHome()});
+$('hQ').onclick=drawHome;$('hCh').onchange=drawHome;$('hDev').onchange=drawHome;
+
+/* ---------- 详情弹窗 ---------- */
+function meta(){const r=PRANGE[HP];const ch=$('hCh').value||'全部渠道',dev=$('hDev').value||'全部设备';return `<div class="meta"><span>统计日期 <b>${r[0]} ~ ${r[1]}</b></span><span>时区 <b>美东（UTC−5）</b></span><span>推广渠道 <b>${ch}</b></span><span>设备 <b>${dev}</b></span></div>`}
+function openDetail(t){const o=agg($('hCh').value,HP,$('hDev').value,false);let T='',B=meta();
+ if(t==='bd'){T='活动彩金 - 详情';const A=[['Register Bonuses','ACT10002','注册礼金',0,.62],['Daily Login Bonus','ACT10005','每日签到',0,.14],['850% Extra First 5 Deposits','ACT10001','连续存款',1,.08],['APP Download','ACT10012','下载 APP',0,.06],['VIP 奖励','—','VIP 晋级 / 日 / 周 / 月奖励',0,.04],['Loss Rescue 50%','ACT10006','亏损救援',0,.03],['Daily Rebate 2%','ACT10004','每日返水',0,.02],['Bind Email','ACT10008','绑定邮箱',0,.006],['Bind Phone','ACT10009','绑定手机',0,.004]];
+  let pr=0;const rows=A.map(a=>{const b=o.bonus*a[4],p=a[3]?b*1.25:0;pr+=p;const u=Math.max(a[4]?1:0,Math.round(b/(a[0].startsWith('Register')?7:a[3]?60:5)));return {a,b,p,u}}).sort((x,y)=>y.b-x.b);
+  B+=`<div class="sumrow" style="grid-template-columns:repeat(2,220px)"><div><small>充值本金合计</small><b>${f2(pr)}</b></div><div><small>彩金合计（= 卡片值）</small><b>${f2(o.bonus)}</b></div></div>`;
+  B+=`<div class="tw"><table class="g"><thead><tr><th>活动名称</th><th>活动编号</th><th>活动类型</th><th>充值本金</th><th>彩金金额</th><th>领取人数</th></tr></thead><tbody>${rows.map(r=>`<tr><td>${r.a[0]}</td><td>${r.a[1]}</td><td>${r.a[2]}</td><td class="num">${f2(r.p)}</td><td class="num">${f2(r.b)}</td><td>${f0(r.u)}</td></tr>`).join('')}<tr class="tot"><td>合计</td><td></td><td></td><td class="num">${f2(pr)}</td><td class="num">${f2(o.bonus)}</td><td></td></tr></tbody></table></div>`;
+  B+='<div class="lgd">按彩金金额降序。「充值本金」只有充值类活动有值。VIP 奖励、榜单赛奖励各算一行，口径同活动红利报表。</div>'}
+ if(t==='dr'){T='充值成功率 - 详情';const M=[['Google Pay','支付商 A','pa-googlepay',.28,.23],['Apple Pay','支付商 B','pb-applepay',.15,.31],['Cash App','支付商 C','pc-cashapp',.22,.14],['PayPal','支付商 C','pc-paypal',.25,.05],['Google Pay','支付商 D','pd-googlepay',.06,.2],['Apple Pay','支付商 E','pe-applepay',.04,0]];
+  let to=0,ts=0,ta=0,tsa=0;const rows=M.map(m=>({m,n:Math.round(o.depTry*m[3]),s:0}));rows[rows.length-1].n+=o.depTry-rows.reduce((x,r)=>x+r.n,0);
+  let left=o.depOrd;const wsum=rows.reduce((x,r)=>x+r.n*r.m[4],0)||1;rows.forEach(r=>{r.s=Math.min(r.n,Math.floor(o.depOrd*r.n*r.m[4]/wsum));left-=r.s});for(const r of rows){while(left>0&&r.s<r.n){r.s++;left--}}
+  rows.forEach(r=>{r.a=r.n*21.5;r.sa=o.depOrd?o.dep*r.s/o.depOrd:0;to+=r.n;ts+=r.s;ta+=r.a;tsa+=r.sa});
+  B+=`<div class="tw"><table class="g"><thead><tr><th>支付方式</th><th>支付商</th><th>通道代码</th><th>拉起笔数</th><th>成功笔数</th><th>成功率</th><th>拉起金额</th><th>成功金额</th></tr></thead><tbody>${rows.map(r=>`<tr><td>${r.m[0]}</td><td>${r.m[1]}</td><td>${r.m[2]}</td><td>${r.n}</td><td>${r.s}</td><td>${pc(r.s,r.n)}</td><td class="num">${f2(r.a)}</td><td class="num">${f2(r.sa)}</td></tr>`).join('')}<tr class="tot"><td>合计</td><td></td><td></td><td>${to}</td><td>${ts}</td><td>${pc(ts,to)}</td><td class="num">${f2(ta)}</td><td class="num">${f2(tsa)}</td></tr></tbody></table></div>`;
+  B+='<div class="lgd">拉起 = 三方存款订单下单（全部状态），已排除低于最小额订单，口径同卡片。合计成功率 = 卡片值，合计成功金额 = 存款总额。</div>'}
+ if(t==='pu'||t==='na'){const isP=t==='pu';T=(isP?'付费人数':'新增活跃人数')+' - 详情';const n=isP?o.paid:o.newActive;const r=rng(t+HP+$('hCh').value);
+  const payN=isP?n:Math.min(n,o.nfN);const payAmt=isP?o.dep:o.nfA;const W=Array.from({length:payN},()=>.3+r());const Ws=W.reduce((a,b)=>a+b,0)||1;
+  const CHN=CH.filter(c=>BASE[c.n].reg>0).map(c=>c.n);
+  const L=[];for(let i=0;i<n;i++){const depT=i<payN?Math.round(payAmt*W[i]/Ws*100)/100:0;const hist=depT?Math.round((depT+r()*r()*1500)*100)/100:0;const wd=hist&&r()<.3?Math.round(hist*r()*.8*100)/100:0;const chn=$('hCh').value||(ROLE==='ads'?'bigo-pwa01':CHN[Math.floor(r()*CHN.length)]);
+   const h=String(Math.floor(r()*9)).padStart(2,'0'),mi=String(Math.floor(r()*60)).padStart(2,'0');L.push({uid:String(10000000+Math.floor(r()*89999999)),ch:chn,dev:['H5','PWA','PC'][Math.floor(r()*r()*3)],dep:depT,hist,wd,reg:(isP&&r()<.6?'2026-12-1'+Math.floor(1+r()*7):'2026-12-18')+` ${h}:${mi}:${String(Math.floor(r()*60)).padStart(2,'0')}`,bet:Math.round(r()*r()*800*100)/100,fd:hist?`2026-12-18 ${h}:${String(Math.min(59,+mi+3)).padStart(2,'0')}:10`:'—'})}
+  isP?L.sort((a,b)=>b.dep-a.dep):L.sort((a,b)=>b.reg.localeCompare(a.reg));
+  const sd=L.reduce((s,x)=>s+x.dep,0),sh=L.reduce((s,x)=>s+x.hist,0),sw=L.reduce((s,x)=>s+x.wd,0);
+  B+=isP?`<div class="sumrow"><div><small>付费人数（= 卡片值）</small><b>${n}</b></div><div><small>区间存款总额</small><b>${f2(sd)}</b></div><div><small>历史充值合计</small><b>${f2(sh)}</b></div><div><small>历史提现合计</small><b>${f2(sw)}</b></div><div><small>历史提现率</small><b>${pc(sw,sh)}</b></div></div>`
+   :`<div class="sumrow" style="grid-template-columns:repeat(4,1fr)"><div><small>新增活跃人数（= 卡片值）</small><b>${n}</b></div><div><small>其中付费人数</small><b>${L.filter(x=>x.dep).length}</b></div><div><small>区间存款总额</small><b>${f2(sd)}</b></div><div><small>区间提现总额</small><b>${f2(Math.min(o.wdA,sd*.4))}</b></div></div>`;
+  const pg=L.slice(0,20);
+  B+=`<div class="tw"><table class="g"><thead><tr>${isP?'<th>会员 ID</th><th>推广渠道</th><th>注册设备</th><th>区间存款</th><th>历史充值</th><th>历史提现</th><th>注册时间</th><th>首充时间</th>':'<th>会员 ID</th><th>推广渠道</th><th>注册设备</th><th>注册时间</th><th>区间投注额</th><th>区间存款</th><th>历史充值</th><th>历史提现</th><th>首充时间</th>'}</tr></thead><tbody>${pg.length?pg.map(x=>isP?`<tr><td><a class="mid" data-u="${x.uid}" data-c="${x.ch}" data-dv="${x.dev}" data-r="${x.reg}" data-h="${x.hist}" data-w="${x.wd}">${x.uid}</a></td><td>${x.ch}</td><td>${x.dev}</td><td class="num">${f2(x.dep)}</td><td class="num">${f2(x.hist)}</td><td class="num">${f2(x.wd)}</td><td>${x.reg}</td><td>${x.fd}</td></tr>`:`<tr><td><a class="mid" data-u="${x.uid}" data-c="${x.ch}" data-dv="${x.dev}" data-r="${x.reg}" data-h="${x.hist}" data-w="${x.wd}">${x.uid}</a></td><td>${x.ch}</td><td>${x.dev}</td><td>${x.reg}</td><td class="num">${f2(x.bet)}</td><td class="num">${f2(x.dep)}</td><td class="num">${f2(x.hist)}</td><td class="num">${f2(x.wd)}</td><td>${x.fd}</td></tr>`).join(''):'<tr><td colspan="9" style="color:#909399">暂无数据</td></tr>'}</tbody></table>
+  <div class="pager">共 ${n} 条 <select><option>20条/页</option><option>50条/页</option><option>100条/页</option></select><span class="bx on">1</span>${n>20?'<span class="bx">2</span>':''}${n>40?'<span class="bx nb">…</span>':''}</div></div>`;
+  B+=`<div class="lgd">${isP?'默认按区间存款降序。':'默认按注册时间倒序。'}会员 ID 可点，打开现网会员详情弹窗（权限规则同三方存款订单的会员 ID）。</div>`}
+ $('dT').textContent=T;$('dB').innerHTML=B;$('mD').classList.add('on');
+ $('dB').querySelectorAll('a.mid').forEach(a=>a.onclick=()=>{const d=a.dataset;$('memKv').innerHTML=[['会员 ID',d.u],['推广渠道',d.c],['注册设备',d.dv],['注册时间',d.r],['历史充值',f2(+d.h)],['历史提现',f2(+d.w)]].map(([k,v])=>`<div>${k}</div><div>${v}</div>`).join('');$('mMem').classList.add('on')})}
+$('dX').onclick=()=>$('mD').classList.remove('on');$('mD').onclick=e=>{if(e.target.id==='mD')$('mD').classList.remove('on')};
+$('mx').onclick=()=>$('mMem').classList.remove('on');$('mMem').onclick=e=>{if(e.target.id==='mMem')$('mMem').classList.remove('on')};
+
+/* ---------- 推广渠道报表 ---------- */
+let CP='today';
+const COLS=[['直推<br>登录人数'],['访问<br>人数'],['直推<br>注册人数'],['直推<br>注册率'],['直推<br>首存人数'],['注册<br>充值比'],['次日<br>留存'],['直推<br>首存金额'],['裂变<br>注册人数'],['裂变<br>首存金额'],['直推<br>充值人数'],['直推<br>充值次数'],['直推<br>充值金额'],['直推<br>提现人数'],['提现<br>次数'],['直推<br>提现金额'],['直推<br>投注人数'],['直推<br>投注金额'],['直推<br>有效投注'],
+ ['直推<br>派彩',1,'该渠道直推用户在统计日期内的已结算派彩合计（口径同平台运营报表「已结算派彩」）'],['直推<br>GGR',1,'口径同平台运营报表「GGR」，只算该渠道直推用户'],['直推<br>活动彩金',1,'该渠道直推用户在统计日期内已到账的活动彩金合计（口径同首页「活动彩金」）'],['直推 GGR<br>− 活动彩金',1,'直推 GGR − 直推活动彩金；负数红色显示'],['直推<br>充提差额']];
+function drawCh(){const dev=$('cDev').value,sel=$('cCh').value;const dom=$('cScope').value==='域名';
+ $('cTh').innerHTML='<tr><th>'+(dom?'域名':'渠道')+'</th>'+COLS.map(c=>`<th class="${c[1]?'new':''}">${c[0]}${c[1]?`<br><span class="tip" title="新增列：${c[2]}">新增</span>`:''}</th>`).join('')+'</tr>';
+ let list=CH.filter(c=>(ROLE!=='ads'||c.n==='bigo-pwa01')&&(!sel||c.n===sel));
+ $('cCnt').textContent=(dom?'域名':'渠道')+'数据 '+list.length+' 条';
+ $('cTb').innerHTML=list.map(c=>{const o=agg(c.n,CP,dev,false);const gm=o.ggr-o.bonus;const name=dom?(c.c?c.c+'.example.com':'（直接访问）'):`<b style="color:var(--ink)">${c.n}</b>${c.c?'<small>'+c.c+'</small>':''}`;
+  const cells=[o.login,o.visit,o.reg,o.visit?pc(o.reg,o.visit):'—',o.lfN,o.reg?pc(o.lfN,o.reg):'—','—',f2(o.lfA),o.vreg,f2(o.vfa),o.paid,o.depOrd,f2(o.dep),o.wdU,o.wdO,f2(o.wdA),o.active,f2(o.bet),f2(o.bet)];
+  const nw=[f2(o.payout),f2(o.ggr),f2(o.bonus),f2(gm)];
+  return `<tr><td class="cell">${name}</td>${cells.map(v=>`<td>${v}</td>`).join('')}${nw.map((v,i)=>`<td class="new${(i===1&&o.ggr<0)||(i===3&&gm<0)?' neg':''}">${v}</td>`).join('')}<td>${f2(o.dep-o.wdA)}</td></tr>`}).join('')}
+$('cPre').querySelectorAll('span').forEach(s=>s.onclick=()=>{$('cPre').querySelectorAll('span').forEach(x=>x.classList.toggle('on',x===s));CP=s.dataset.d});
+$('cQ').onclick=drawCh;$('cR').onclick=()=>{$('cCh').value='';$('cDev').value='';$('cScope').value='渠道';CP='today';$('cPre').querySelectorAll('span').forEach((x,i)=>x.classList.toggle('on',i===0));drawCh()};$('cScope').onchange=drawCh;
+
+function fillCh(){const opts=ROLE==='ads'?'<option>bigo-pwa01</option>':'<option value="">全部渠道</option>'+CH.filter(c=>c.c).map(c=>`<option>${c.n}</option>`).join('');$('hCh').innerHTML=opts;$('cCh').innerHTML=opts}
+$('role').querySelectorAll('span').forEach(s=>s.onclick=()=>{$('role').querySelectorAll('span').forEach(x=>x.classList.toggle('on',x===s));ROLE=s.dataset.r;fillCh();drawHome();drawCh();toast(ROLE==='ads'?'投手视角：只统计绑定渠道 bigo-pwa01':'超管视角：全部渠道')});
+$('tipT').onchange=e=>document.body.classList.toggle('hide-tip',!e.target.checked);
+
+/* ---------- 文档 ---------- */
+$('docBox').innerHTML=`
+<h2>背景</h2><p>要判断某个推广渠道是赚是亏，后台现在看不到：推广渠道报表有分渠道的注册、充值和投注额，但没有派彩和 GGR；平台运营报表有 GGR，但只有全站合计；首页看板能按渠道筛选，但没有投注、输赢和提现。运营只能拉注单自己算。</p>
+<h2>改什么</h2><div class="struct"><div><b>首页看板</b><br>现有 13 张卡片后新增 8 张；活动彩金、充值成功率、付费人数、新增活跃人数可点开详情</div><div><b>推广渠道报表</b><br>「直推有效投注」后新增 4 列：直推派彩、直推 GGR、直推活动彩金、直推 GGR − 活动彩金</div><div><b>菜单</b><br>「首页」「推广渠道报表」标「改」</div></div>
+<h2>一、首页新增卡片</h2><p>都跟随看板现有的日期区间、推广渠道、设备筛选，小字显示「较上一周期」。投手账号只统计绑定渠道。现有 13 张卡片的口径和顺序不变，新卡片接在「活动彩金」后。</p>
+<table><tr><th style="width:130px">卡片</th><th>口径（写进卡片 ⓘ）</th></tr>${CARDS.filter(c=>c[5]).map(c=>`<tr><td>${c[1]}</td><td>${c[2]}</td></tr>`).join('')}</table>
+<p>「活跃人数」现网口径就是有投注的人数，不再单独加「投注人数」。</p>
+<h2>二、首页详情弹窗</h2><p>卡片标题显示为可点链接，点开弹窗。弹窗顶部显示统计日期、时区（美东）、渠道和设备，沿用看板当前筛选。</p>
+<table><tr><th style="width:130px">弹窗</th><th>内容</th></tr>
+<tr><td>活动彩金</td><td>汇总：充值本金合计、彩金合计（= 卡片值）。按活动列出：活动名称（后台名称）、活动编号、活动类型、充值本金、彩金金额、领取人数，按彩金降序。充值本金只有充值类活动有值；VIP 奖励、榜单赛奖励各算一行，口径同活动红利报表。</td></tr>
+<tr><td>充值成功率</td><td>按「支付方式 + 充值通道」列出：支付方式、支付商、通道代码、拉起笔数、成功笔数、成功率、拉起金额、成功金额；底部合计，合计成功率 = 卡片值。拉起 = 下单（全部状态），排除低于最小额订单。</td></tr>
+<tr><td>付费人数</td><td>汇总：付费人数、区间存款总额、历史充值合计、历史提现合计、历史提现率。列表：会员 ID（可点开会员详情，权限同三方存款订单的会员 ID）、推广渠道、注册设备、区间存款、历史充值、历史提现、注册时间、首充时间；按区间存款降序；分页 20 / 50 / 100。</td></tr>
+<tr><td>新增活跃人数</td><td>汇总：新增活跃人数、其中付费人数、区间存款总额、区间提现总额。列表：会员 ID（可点）、推广渠道、注册设备、注册时间、区间投注额、区间存款、历史充值、历史提现、首充时间；按注册时间倒序；分页 20 / 50 / 100。</td></tr></table>
+<h2>三、推广渠道报表新增列</h2><p>在「直推有效投注」后、「直推充提差额」前新增，统计口径选「渠道」「域名」时都显示。投手只看绑定渠道，规则不变。</p>
+<table><tr><th style="width:150px">列</th><th>口径</th></tr>${COLS.filter(c=>c[1]).map(c=>`<tr><td>${c[0].replace('<br>','')}</td><td>${c[2]}</td></tr>`).join('')}</table>
+<p>各渠道「直推 GGR」相加 = 平台运营报表同期 GGR（无渠道作为一行算在内）。</p>
+<h2>接口</h2><table><tr><th style="width:250px">接口</th><th>改动</th></tr>
+<tr><td><code>GET /v1/admin/home-board</code></td><td>cards 新增 key：betAmount、betCount、ggr、withdrawUsers、withdrawOrders、withdrawAmount、withdrawRate、registerPayRate，结构同现有卡片</td></tr>
+<tr><td><code>GET /v1/admin/home-board/bonus-detail</code></td><td>新增。入参 startDate、endDate、device、channelId；出参 principalTotal、bonusTotal、items[]{activityName, activityNo, activityType, principal, bonus, users}</td></tr>
+<tr><td><code>GET /v1/admin/home-board/deposit-rate-detail</code></td><td>新增。同上入参；出参 items[]{methodName, provider, channelCode, orders, successOrders, successRate, orderAmount, successAmount}、total</td></tr>
+<tr><td><code>GET /v1/admin/home-board/paid-users</code></td><td>新增。同上入参 + page、pageSize；出参 summary{users, depositAmount, depositTotal, withdrawTotal, withdrawRate}、total、items[]{uid, channelName, registerDevice, depositAmount, depositTotal, withdrawTotal, registerTime, firstDepositTime}</td></tr>
+<tr><td><code>GET /v1/admin/home-board/new-active-users</code></td><td>新增。同上入参 + page、pageSize；出参 summary{users, paidUsers, depositAmount, withdrawAmount}、total、items[]{uid, channelName, registerDevice, registerTime, betAmount, depositAmount, depositTotal, withdrawTotal, firstDepositTime}</td></tr>
+<tr><td><code>GET /v1/admin/reports/channels</code>（含 /domains）</td><td>items[] 新增 payoutAmount、ggr、bonusAmount、ggrMinusBonus</td></tr></table>
+<h2>不做</h2><p>不改现有 13 张卡片；不加「投注人数」卡片；不做「待审核提现」提醒（顶部铃铛已有）；不做导出；不做在线人数、VIP 在线人数；「较上一周期」对比规则不变。</p>
+`;
+$('accBox').innerHTML=`<h2>验收用例</h2><table><tr><th style="width:36px">#</th><th style="width:150px">场景</th><th>操作</th><th>预期</th></tr>
+<tr><td>1</td><td>新卡片显示</td><td>打开首页，选「今天」「全部渠道」</td><td>活动彩金后依次出现 8 张新卡片，每张有 ⓘ 口径说明和较上一周期</td></tr>
+<tr><td>2</td><td>投注 / GGR 对账</td><td>选昨天、全部渠道</td><td>投注总额、GGR 和平台运营报表同一天「投注额（含未结算）」「GGR」一致</td></tr>
+<tr><td>3</td><td>提现对账</td><td>选昨天</td><td>提现成功人数、订单数、总额分别和平台运营报表「取款人数」「成功取款笔数」「成功取款金额」一致</td></tr>
+<tr><td>4</td><td>比率</td><td>任选日期</td><td>提现率 = 提现总额 ÷ 存款总额；注册付费率 = 新用户首充人数 ÷ 注册人数；分母为 0 显示「—」</td></tr>
+<tr><td>5</td><td>筛选联动</td><td>切换日期区间、渠道、设备</td><td>新卡片数值随筛选变化</td></tr>
+<tr><td>6</td><td>活动彩金详情</td><td>点「活动彩金」</td><td>按活动列出，彩金合计 = 卡片值</td></tr>
+<tr><td>7</td><td>充值成功率详情</td><td>点「充值成功率」</td><td>按支付方式 + 通道列出，合计成功率 = 卡片值</td></tr>
+<tr><td>8</td><td>付费人数详情</td><td>点「付费人数」</td><td>人数 = 卡片值；点会员 ID 打开会员详情</td></tr>
+<tr><td>9</td><td>新增活跃详情</td><td>点「新增活跃人数」</td><td>人数 = 卡片值；列表都是区间内注册且有投注的会员</td></tr>
+<tr><td>10</td><td>渠道报表新列</td><td>打开推广渠道报表，选昨日</td><td>「直推有效投注」后有 4 个新列；各渠道直推 GGR 相加 = 平台运营报表同日 GGR</td></tr>
+<tr><td>11</td><td>域名口径</td><td>统计口径切「域名」</td><td>4 个新列同样显示</td></tr>
+<tr><td>12</td><td>投手</td><td>投手账号打开首页和推广渠道报表</td><td>新卡片、详情弹窗、新列都只统计绑定渠道</td></tr></table>
+<h2>开发自测</h2><ul style="line-height:1.9;margin:0;padding-left:18px"><li>近 30 天、全部渠道时首页和渠道报表的响应时间（投注、派彩建议按日预聚合）。</li><li>详情弹窗合计和卡片值一致（同一时刻查询）。</li></ul>`;
+
+fillCh();drawSide();go('home');drawHome();drawCh();
+</script>
+</body></html>
