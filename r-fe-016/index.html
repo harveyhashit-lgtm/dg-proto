@@ -1332,6 +1332,10 @@ img{-webkit-user-drag:none;}
 .chg-pan h5{margin:0;padding:10px 12px;font-size:14px;border-bottom:1px solid #F2F2F2;display:flex;justify-content:space-between;align-items:center;}
 .chg-pan h5 button{border:0;background:none;font-size:18px;line-height:1;color:#909399;cursor:pointer;}
 .chg-pan .tip{padding:8px 12px;color:#909399;font-size:12px;}
+.chg-ds{display:flex;flex-wrap:wrap;gap:6px;padding:0 12px 10px;position:sticky;top:0;background:#fff;}
+.chg-ds button{border:1px solid #FFD2A8;background:#fff;color:#FF7A00;border-radius:14px;padding:3px 10px;font:600 12px/18px -apple-system,"PingFang SC",sans-serif;cursor:pointer;}
+.chg-ds button b{margin-left:4px;font-weight:700;opacity:.75;}
+.chg-ds button.on{background:#FF7A00;border-color:#FF7A00;color:#fff;}
 .chg-it{display:block;padding:8px 12px;border-top:1px solid #F7F7F7;cursor:pointer;}
 .chg-it:hover{background:#FFF6EE;}
 .chg-it i{font-style:normal;display:inline-block;min-width:18px;height:18px;line-height:18px;text-align:center;border-radius:9px;background:#FF7A00;color:#fff;font-size:11px;margin-right:6px;}
@@ -2783,21 +2787,27 @@ function pvsrc(v){ return /^rfe016-pv\//.test(v[1])?v[1]:PIMG+v[1]; }
  {d:'12-21',pg:'account',del:1,sel:'.pg.on .sc-row[data-act="favs"]',t:'删除：个人中心底部 Statistics、Most Played Games、Favourites 三块',n:'统计（总赢 / 总投注 / 总流水）不再展示；收藏和最近玩过统一放到个人中心菜单「My Games」（框出位置，Favourites / Recent 两个页签），首页保留 Recently Played，游戏卡收藏按钮不变'}
   ];
   var B=document.body, tab=document.createElement('button'), pan=document.createElement('div');
+  var DATES=[]; CHG.forEach(function(c){ if(DATES.indexOf(c.d)<0) DATES.push(c.d); }); DATES.reverse(); DATES.push('all');
+  var curD=DATES[0]; try{ var sd=sessionStorage.getItem('chgd'); if(sd&&DATES.indexOf(sd)>=0) curD=sd; }catch(e){}
+  function inD(c){ return curD==='all'||c.d===curD; }
   tab.className='chg-tab'; tab.type='button'; tab.innerHTML='本轮改动<b>'+CHG.length+'</b>';
-  pan.className='chg-pan'; pan.innerHTML='<h5>本轮改动（12-02 第 9 批之后）<button type="button" aria-label="关闭">×</button></h5><div class="tip">橙色虚线框为改动位置，只是标记，不属于页面；点条目跳到对应页面。点右上 × 只收起本列表、保留虚线框，再点左侧「本轮改动」全部关闭。</div>'
+  pan.className='chg-pan'; pan.innerHTML='<h5>本轮改动（12-02 第 9 批之后）<button type="button" aria-label="关闭">×</button></h5><div class="tip">橙色虚线框为改动位置，只是标记，不属于页面；点条目跳到对应页面。点右上 × 只收起本列表、保留虚线框，再点左侧「本轮改动」全部关闭。上方按日期筛选，只看当天改了哪些。</div>'
+    +'<div class="chg-ds">'+DATES.map(function(d){ return '<button type="button" data-d="'+d+'">'+(d==='all'?'全部':d)+'<b>'+(d==='all'?CHG.length:CHG.filter(function(c){ return c.d===d; }).length)+'</b></button>'; }).join('')+'</div>'
     +CHG.map(function(c,k){ return '<a class="chg-it'+(c.del?' del':'')+'" data-k="'+k+'"><i>'+(k+1)+'</i>'+c.t+'<em>'+c.d+'</em><br><span style="color:#606266;font-size:12px">'+c.n+'</span></a>'; }).join('');
   B.appendChild(tab); B.appendChild(pan);
+  function applyD(){ pan.querySelectorAll('.chg-ds button').forEach(function(b){ b.classList.toggle('on',b.getAttribute('data-d')===curD); }); pan.querySelectorAll('.chg-it').forEach(function(a){ a.style.display=inD(CHG[+a.getAttribute('data-k')])?'':'none'; }); try{ sessionStorage.setItem('chgd',curD); }catch(e){} draw(); }
   var boxes=CHG.map(function(c,k){ if(!c.sel) return null; var b=document.createElement('div'); b.className='chg-box'; b.innerHTML='<i>'+(k+1)+' '+c.t.split('：')[0]+'</i>'; B.appendChild(b); return b; });
-  function draw(){ if(!B.classList.contains('chg-on')) return; CHG.forEach(function(c,k){ var b=boxes[k]; if(!b) return; var el=document.querySelector(c.sel), r=el&&el.getBoundingClientRect();
+  function draw(){ if(!B.classList.contains('chg-on')) return; CHG.forEach(function(c,k){ var b=boxes[k]; if(!b) return; if(!inD(c)){ b.style.visibility='hidden'; return; } var el=document.querySelector(c.sel), r=el&&el.getBoundingClientRect();
     if(!r||!r.width||!el.offsetParent){ b.style.visibility='hidden'; return; } b.style.visibility=''; b.classList.toggle('lb',r.top<26); b.style.left=(r.left-4)+'px'; b.style.top=(r.top-4)+'px'; b.style.width=(r.width+8)+'px'; b.style.height=(r.height+8)+'px'; }); }
   function set(on){ B.classList.toggle('chg-on',on); B.classList.remove('chg-nopan'); try{ sessionStorage.setItem('chg',on?'1':''); }catch(e){} draw(); }
   tab.onclick=function(){ set(!B.classList.contains('chg-on')); };
   pan.querySelector('h5 button').onclick=function(){ B.classList.add('chg-nopan'); };
-  pan.addEventListener('click',function(e){ var a=e.target.closest('.chg-it'); if(!a) return; var c=CHG[+a.getAttribute('data-k')];
+  pan.addEventListener('click',function(e){ var db=e.target.closest('.chg-ds button'); if(db){ curD=db.getAttribute('data-d'); applyD(); return; } var a=e.target.closest('.chg-it'); if(!a) return; var c=CHG[+a.getAttribute('data-k')];
     if(c.guest&&sessionStorage.getItem('logged')){ sessionStorage.removeItem('logged'); location.hash='#/'+c.pg; location.reload(); return; }
     location.hash='#/'+c.pg; setTimeout(draw,80); });
   ['hashchange','resize'].forEach(function(ev){ window.addEventListener(ev,function(){ setTimeout(draw,80); }); });
   document.addEventListener('scroll',draw,true); document.addEventListener('click',function(){ setTimeout(draw,80); },true);
+  applyD();
   if(sessionStorage.getItem('chg')) set(true);
 })();
 </script>
