@@ -82,7 +82,7 @@ a.lk{color:var(--pri);cursor:pointer;text-decoration:none;margin:0 4px}a.lk.r{co
 .kv{display:grid;grid-template-columns:112px 1fr 112px 1fr;border:1px solid #dfe5ec;border-bottom:0;border-right:0;font-size:13px}
 .kv div{padding:10px 14px;border-bottom:1px solid #dfe5ec;border-right:1px solid #dfe5ec;color:var(--ink);min-width:0;word-break:break-all}.kv div:nth-child(odd){background:#f5f7fa;color:var(--ink2);font-size:12px;font-weight:600;display:flex;align-items:center}.kv div.full{grid-column:2 / -1}
 .sech{font-size:14px;font-weight:600;margin:18px 0 8px}
-.cards{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}.cards>div{border:1px solid #dfe5ec;border-radius:8px;padding:12px 14px;background:#f7f9fb}.cards small{display:block;color:var(--ink2);font-size:12px;margin-bottom:6px}.cards b{font-size:20px}.cards>div.new{background:var(--new-soft)}
+.cards{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}.cards>div{border:1px solid #dfe5ec;border-radius:8px;padding:12px 14px;background:#f7f9fb}.cards small{display:block;color:var(--ink2);font-size:12px;margin-bottom:6px}.cards b{font-size:20px}.cards>div.new{background:var(--new-soft)}.cards>div.limcard{cursor:pointer;position:relative}.cards>div.limcard:hover{border-color:#0d9488;box-shadow:0 0 0 2px rgba(13,148,136,.15)}.limed{position:absolute;right:12px;top:10px;font-size:12px;color:#0d9488}
 .sum5{display:grid;grid-template-columns:repeat(5,1fr);gap:12px;margin-bottom:14px}.sum5 div{background:#fff;border:1px solid #e3e8ee;border-radius:10px;padding:12px 14px;display:flex;justify-content:space-between;align-items:center;font-size:12px;font-weight:600}.sum5 b{font-size:16px}
 .seg{display:inline-flex;border:1px solid #dcdfe6;border-radius:4px;overflow:hidden;font-size:13px}.seg span{padding:0 10px;line-height:30px;border-right:1px solid #dcdfe6;color:#606266;background:#fff}.seg span:last-child{border:0}.seg span.on{background:var(--pri);color:#fff}
 .sw{appearance:none;width:38px;height:20px;border-radius:10px;background:#c9ced6;position:relative;cursor:pointer;vertical-align:middle;margin:0 8px 0 0;transition:.2s}.sw:checked{background:var(--pri)}.sw:before{content:"";position:absolute;width:16px;height:16px;border-radius:50%;background:#fff;top:2px;left:2px;transition:.2s}.sw:checked:before{left:20px}
@@ -103,19 +103,20 @@ a.lk{color:var(--pri);cursor:pointer;text-decoration:none;margin:0 4px}a.lk.r{co
 </style></head><body>
 <div class="top">
   <h1>风控体系优化</h1>
-  <div class="sub">运营管理后台 › 风控管理 / 会员管理 / 财务订单管理 / 业务报表 ・ v1.4 ・ 更新日期 2026-12-19 ・ 列表数据、阈值数字均为示例值</div>
+  <div class="sub">运营管理后台 › 风控管理 / 会员管理 / 财务订单管理 / 业务报表 ・ v1.5 ・ 更新日期 2026-12-21 ・ 列表数据、阈值数字均为示例值</div>
   <div class="mtabs"><button class="mtab on" data-p="p1">后台原型</button><button class="mtab" data-p="p3">需求说明</button><button class="mtab" data-p="p4">验收与开发测试</button></div>
 </div>
 
 <section class="pane on" id="p1">
   <div class="devnote">新增一级菜单「风控管理」；「黑名单管理」从会员管理移入并改版；「标签管理」留在会员管理下改版。左侧菜单带「新」= 新增页面，带「改」= 现网页面改版，点菜单切换页面。<br>橙色底 = 本期新增的字段 / 列，悬停「新」「改」角标看原来和现在的区别；没标的字段、文案、顺序照现网。<br>金额只写数字，币种跟站点。阈值、时长的数字是示例：现有监控项的正式默认值填现网当前写死的值，新增监控项和审核检查项按本原型所填。</div>
-  <div class="vlog"><b>本版改动 v1.4（2026-12-19）</b>　蓝色「v1.4」角标 = 本版改到的地方，悬停看说明。
-    <ul><li>三方出款订单提款详情的「资金画像」新增「充值单情况」：充值成功、充值失败、充值超时的订单笔数<a data-go="wd">三方出款订单</a></li></ul></div>
+  <div class="vlog"><b>本版改动 v1.5（2026-12-21）</b>　蓝色「v1.5」角标 = 本版改到的地方，悬停看说明。
+    <ul><li>会员详情的「限制状态」卡片可点击，打开「设置限制」弹窗直接编辑（页面和会员 ID 弹窗两处都能点）<a data-go="member">会员详情</a></li></ul>
+    <details style="margin-top:6px"><summary style="cursor:pointer">v1.4（2026-12-19）</summary><ul><li>三方出款订单提款详情的「资金画像」新增「充值单情况」：充值成功、充值失败、充值超时的订单笔数<a data-go="wd">三方出款订单</a></li></ul></details></div>
   <div class="adm">
     <div class="side">
       <div class="logo"><i>77</i><div><b>77Slot</b><small>运营管理后台</small></div></div>
       <div class="mi" data-ic="user">会员管理<span class="ar">⌃</span></div>
-      <div class="mi sub go" data-pg="players" data-ic="user">会员列表<span class="tip" title="原：列表没有限制状态；会员详情只有风控标签。会员详情有两个入口：点「详情」进页面，点会员 ID 开弹窗（其他界面也能点），两个入口都保留。&#10;现：列表加「限制状态」列；会员详情页面和会员 ID 弹窗都加「限制状态」卡片和列表，可人工解除。点列表里的「详情」打开会员详情。">改</span><span class="vtag" title="v1.3：操作列新增「限制」，手动给会员加、改、解除限制。">v1.3</span></div>
+      <div class="mi sub go" data-pg="players" data-ic="user">会员列表<span class="tip" title="原：列表没有限制状态；会员详情只有风控标签。会员详情有两个入口：点「详情」进页面，点会员 ID 开弹窗（其他界面也能点），两个入口都保留。&#10;现：列表加「限制状态」列；会员详情页面和会员 ID 弹窗都加「限制状态」卡片和列表，可人工解除。点列表里的「详情」打开会员详情。">改</span><span class="vtag" title="v1.3：操作列新增「限制」，手动给会员加、改、解除限制。">v1.3</span><span class="vtag" title="v1.5：会员详情的「限制状态」卡片可点击，打开「设置限制」弹窗。">v1.5</span></div>
       <div class="mi sub dim" data-ic="vip">VIP 管理</div>
       <div class="mi sub go act" data-pg="tags" data-ic="user">标签管理<span class="tip" title="原：标签只有名称、展示色、描述、启停。&#10;现：菜单位置不变，仍在会员管理下（黑名单管理移走后顺位上移）；加标签分类；自动标签即监控项，可配判定条件、处理范围、处理方式、执行方式、解除方式；新增 3 个监控项。">改</span></div>
       <div class="mi sub dim" data-ic="doc">账变记录</div><div class="mi sub dim" data-ic="user">活跃用户日志</div><div class="mi sub dim" data-ic="bell">站内通知</div><div class="mi sub dim" data-ic="user">短信记录</div>
@@ -245,7 +246,7 @@ a.lk{color:var(--pri);cursor:pointer;text-decoration:none;margin:0 4px}a.lk.r{co
     <div><small>登录状态</small><span class="stag sq c-ok">正常</span></div><div><small>法币存款</small><span class="stag sq c-ok">正常</span></div>
     <div><small>VIP</small><b style="font-size:15px">VIP 0</b></div>
     <div><small>风控标签</small><span class="stag c-danger">同注册IP多账号</span><span class="stag c-warn">本机环境不匹配</span></div>
-    <div class="new"><small>限制状态<span class="tip g" title="原：无。&#10;现：显示会员当前生效中的限制（处理方式）；没有时显示「暂无限制」。">新</span></small><span id="limTags"></span></div>
+    <div class="new limcard" data-lim="18756191" title="点击编辑限制"><small>限制状态<span class="tip g" title="原：无。&#10;现：显示会员当前生效中的限制（处理方式）；没有时显示「暂无限制」。">新</span><span class="vtag" title="v1.5 新增。&#10;原：这张卡片只显示，改限制要回会员列表点「限制」。&#10;现：点卡片打开「设置限制」弹窗，和会员列表的「限制」是同一个弹窗；保存后卡片和下方列表立即更新。">v1.5</span></small><span class="limed">编辑</span><span id="limTags"></span></div>
   </div>
   <div class="sech">限制状态<span class="tip g" title="原：无。会员是否被限制只能看登录状态、法币存款两项。&#10;现：列出当前生效的全部限制：处理方式、来源、命中证据、生效时间、到期时间，可人工解除（必填原因）。没有限制时显示「暂无限制」。">新</span></div>
   <div class="tw" style="background:var(--new-soft)"><table class="g"><thead><tr><th>处理方式</th><th>来源</th><th>命中证据</th><th>生效时间</th><th>到期时间</th><th>操作</th></tr></thead><tbody id="tbLim"></tbody></table></div>
@@ -378,7 +379,7 @@ a.lk{color:var(--pri);cursor:pointer;text-decoration:none;margin:0 4px}a.lk.r{co
   </div>
   <div class="ft"><button class="btn" data-close>取消</button><button class="btn dp" id="rejOk">确认拒绝</button></div>
 </div></div>
-<div class="mask" id="mLim"><div class="dlg" style="width:640px">
+<div class="mask" id="mLim" style="z-index:58"><div class="dlg" style="width:640px">
   <h3><span><b id="limTitle">设置限制</b><span class="vtag" title="v1.3 新增弹窗。会员当前生效中的限制默认勾上（含监控项加的）；新勾选的保存后立即生效，取消勾选的保存后解除。">v1.3</span></span><span class="x" data-close>✕</span></h3>
   <div class="form">
     <div class="fi"><label>会员 ID</label><div style="line-height:32px" id="limUid"></div></div>
@@ -486,6 +487,7 @@ a.lk{color:var(--pri);cursor:pointer;text-decoration:none;margin:0 4px}a.lk.r{co
 <tr><td>会员列表</td><td>列表在「风控标签」后新增「限制状态」列，显示生效中的处理方式，没有显示「—」</td></tr>
 <tr><td>会员详情</td><td>两个入口都保留：点「详情」进会员详情页面，点会员 ID 开会员详情弹窗。现网会员列表、标签管理会员标签记录的会员 ID 已能点；本期新增：三方出款订单列表、提款详情的用户 ID、关联账号、处置记录里的会员 ID 也能点，打开同一个弹窗。页面和弹窗的聚合页都新增「限制状态」卡片（放在风控标签卡片后）和限制状态列表，列出生效中的限制，可解除</td></tr>
 <tr><td>手动设置限制<span class="vtag" title="v1.3 新增">v1.3</span></td><td>会员列表操作列新增「限制」，点开弹窗「设置限制」。可勾选：禁止游戏、禁止领取奖励、冻结资金、提款转人工审核，可多选；会员当前生效中的这四类限制默认勾上（含监控项加的）。新勾选的保存后立即生效，取消勾选的保存后解除。解除方式（人工解除 / 到期自动解除 1–8760 小时）只对本次新勾选的生效。原因必填。每一项变动各写一条处置记录：新加的来源「人工」、命中证据写所填原因、执行人为操作人；解除的记解除人、原因、时间。各处理方式的效果和前台提示同第 3 节</td></tr>
+<tr><td>会员详情快捷编辑<span class="vtag" title="v1.5 新增">v1.5</span></td><td>会员详情页面和会员 ID 弹窗聚合页的「限制状态」卡片可点击，点开同一个「设置限制」弹窗，规则同上。保存后卡片、下方限制状态列表、会员列表「限制状态」列同步更新。用会员列表「限制」的同一个权限点，没有权限时卡片不可点</td></tr>
 <tr><td>同一限制重复命中</td><td>会员已有相同处理方式生效中时，不重复生成限制，只追加一条处置记录，到期时间取较晚的</td></tr></table>
 
 <h2>7. 现网页面各区域处置</h2>
@@ -494,13 +496,14 @@ a.lk{color:var(--pri);cursor:pointer;text-decoration:none;margin:0 4px}a.lk.r{co
 <tr><td>会员标签记录</td><td>保留；搜索加会员 ID、来源、打标时间；加导出；证据改可读文案；解除加必填原因</td></tr>
 <tr><td>新增标签</td><td>保留；加标签分类</td></tr>
 <tr><td>会员列表</td><td>搜索、列表、批量打标、详情、封禁</td><td>保留；列表加「限制状态」列；操作列加「限制」<span class="vtag" title="v1.3 新增">v1.3</span></td></tr>
-<tr><td>会员详情</td><td>聚合页卡片、基本信息、代理关系、VIP 进度、出款账户信息记录</td><td>保留；页面和会员 ID 弹窗都加限制状态卡片和列表</td></tr>
+<tr><td>会员详情</td><td>聚合页卡片、基本信息、代理关系、VIP 进度、出款账户信息记录</td><td>保留；页面和会员 ID 弹窗都加限制状态卡片和列表；限制状态卡片可点击编辑<span class="vtag" title="v1.5 新增">v1.5</span></td></tr>
 <tr><td>黑名单管理</td><td>搜索、列表、新增、批量新增</td><td>保留；类型、限制行为加选项；列表加来源</td></tr>
 <tr><td>三方出款订单</td><td>搜索、列表、详情、审核出款、拒绝出款</td><td>保留；加审核提示；详情加三块；拒绝加原因</td></tr>
 <tr><td>提现风控审核（未挂菜单的旧页面）</td><td>整页</td><td>删除</td></tr></table>
 
 <h2>变更记录</h2>
 <table><tr><th>日期</th><th>版本</th><th>说明</th></tr>
+<tr><td>2026-12-21</td><td>v1.5</td><td>会员详情页面和会员 ID 弹窗的「限制状态」卡片可点击，打开「设置限制」弹窗直接编辑。验收加第 28 条</td></tr>
 <tr><td>2026-12-19</td><td>v1.4</td><td>三方出款订单提款详情的「资金画像」新增「充值单情况」：充值成功、充值失败、充值超时的订单笔数。验收加第 27 条</td></tr>
 <tr><td>2026-12-16</td><td>v1.3</td><td>会员列表操作列新增「限制」：手动给会员加、改、解除限制（禁止游戏 / 禁止领取奖励 / 冻结资金 / 提款转人工审核），原因必填，写处置记录。验收加第 24–26 条，权限加一个权限点</td></tr>
 <tr><td>2026-12-07</td><td>v1.2</td><td>补前台限制提示：接口返回错误码，前台按错误码显示语言包固定文案</td></tr>
@@ -537,7 +540,8 @@ a.lk{color:var(--pri);cursor:pointer;text-decoration:none;margin:0 4px}a.lk.r{co
 <tr><td>24<span class="vtag" title="v1.3 新增">v1.3</span></td><td>会员列表点「限制」，勾选「禁止游戏」，填原因保存</td><td>列表「限制状态」出现「禁止游戏」，会员详情页面和会员 ID 弹窗同步显示；处置记录多一条，来源「人工」；该会员前台点游戏被拦</td></tr>
 <tr><td>25<span class="vtag" title="v1.3 新增">v1.3</span></td><td>对已有限制的会员点「限制」，取消一项、勾选另一项，填原因保存</td><td>取消的那项在处置记录变「已解除」，新勾选的那项生效；「限制状态」三处同步</td></tr>
 <tr><td>26<span class="vtag" title="v1.3 新增">v1.3</span></td><td>「设置限制」不填原因点保存</td><td>不能提交，提示「请输入原因」</td></tr>
-<tr><td>27<span class="vtag" title="v1.4 新增">v1.4</span></td><td>会员有成功、失败、超时的充值订单各若干笔，打开该会员一笔提款的详情</td><td>资金画像的「充值单情况」显示充值成功、充值失败、充值超时三个笔数，和充值订单列表按该会员、按状态筛选出的笔数一致；没有的状态显示 0 笔</td></tr></table>
+<tr><td>27<span class="vtag" title="v1.4 新增">v1.4</span></td><td>会员有成功、失败、超时的充值订单各若干笔，打开该会员一笔提款的详情</td><td>资金画像的「充值单情况」显示充值成功、充值失败、充值超时三个笔数，和充值订单列表按该会员、按状态筛选出的笔数一致；没有的状态显示 0 笔</td></tr>
+<tr><td>28<span class="vtag" title="v1.5 新增">v1.5</span></td><td>在会员详情页面点「限制状态」卡片，勾选一项，填原因保存；再从会员 ID 弹窗点卡片，取消该项，填原因保存</td><td>两处都打开「设置限制」弹窗，已有限制默认勾上；保存后卡片、限制状态列表、会员列表「限制状态」列同步变化，处置记录各多一条变动</td></tr></table>
 <h2>2. 需求完整性</h2>
 <table><tr><th>项</th><th>结论</th></tr>
 <tr><td>权限</td><td>标签管理和风控管理下 3 个页面各有查看、编辑权限点；处置记录的「确认执行 / 忽略 / 解除」单独一个权限点；提款风控报表有查看权限点；会员列表的「限制」单独一个权限点<span class="vtag" title="v1.3 新增">v1.3</span>。超级管理员默认全有</td></tr>
@@ -672,7 +676,7 @@ function drawMem(id){const r=PL.find(x=>x[0]===id),l=disp.filter(d=>d[1]===id&&d
  <div class="cards"><div><small>现金余额</small><b>${v(8)}</b></div><div><small>彩金余额</small><b>${v(9)}</b></div><div><small>累计领取彩金</small><b>${PROF[id]?PROF[id][3]:'—'}</b></div>
  <div><small>登录状态</small><span class="stag sq c-ok">正常</span></div><div><small>法币存款</small><span class="stag sq c-ok">正常</span></div><div><small>VIP</small><b style="font-size:15px">${v(7)}</b></div>
  <div><small>风控标签</small>${r&&r[20].length?r[20].map(k=>stag(tags[k])).join(''):'—'}</div>
- <div class="new"><small>限制状态<span class="tip g" title="原：无。&#10;现：显示会员当前生效中的限制（处理方式）；没有时显示「暂无限制」。和会员详情页一致。">新</span></small>${l.map(d=>`<span class="stag c-danger">${d[4]}</span>`).join('')||'<span style="color:#909399;font-size:13px">暂无限制</span>'}</div></div>
+ <div class="new limcard" data-lim="${id}" title="点击编辑限制"><small>限制状态<span class="tip g" title="原：无。&#10;现：显示会员当前生效中的限制（处理方式）；没有时显示「暂无限制」。和会员详情页一致。">新</span><span class="vtag" title="v1.5 新增。&#10;原：这张卡片只显示，改限制要回会员列表点「限制」。&#10;现：点卡片打开「设置限制」弹窗，和会员列表的「限制」是同一个弹窗；保存后卡片和下方列表立即更新。">v1.5</span></small><span class="limed">编辑</span>${l.map(d=>`<span class="stag c-danger">${d[4]}</span>`).join('')||'<span style="color:#909399;font-size:13px">暂无限制</span>'}</div></div>
  <div class="sech">限制状态<span class="tip g" title="原：无。&#10;现：和会员详情页同一份列表：处理方式、来源、命中证据、生效时间、到期时间，可人工解除（必填原因）。出款审核时点会员 ID 就能看到，不用离开当前页面。">新</span></div>
  <div class="tw" style="background:var(--new-soft)"><table class="g"><thead><tr><th>处理方式</th><th>来源</th><th>命中证据</th><th>生效时间</th><th>到期时间</th><th>操作</th></tr></thead><tbody>${l.map(d=>`<tr><td><span class="stag c-danger">${d[4]}</span></td><td>${d[2]}</td><td class="l">${d[3]}</td><td>${d[8]}</td><td>${d[9]==='—'?'人工解除':d[9]}</td><td><a class="lk r" data-rel="disp" data-i="${disp.indexOf(d)}" data-t="会员 ${d[1]} 的「${d[4]}」">解除</a></td></tr>`).join('')||'<tr><td colspan="6">暂无限制</td></tr>'}</tbody></table></div>
  <div class="sech">基本信息</div><div class="kv"><div>用户 ID</div><div>${id}</div><div>用户昵称</div><div>${v(1)}</div><div>联系方式</div><div>${v(2)}</div><div>注册方式</div><div>${v(3)}</div><div>注册设备</div><div>${v(5)}</div><div>上次登录设备</div><div>${v(5)}</div><div>游客</div><div><span class="stag sq c-info">${v(3)==='游客'?'是':'否'}</span></div><div>创建时间</div><div>${v(19)}</div><div>登录状态</div><div><span class="stag sq c-ok">正常</span></div><div>法币存款</div><div><span class="stag sq c-ok">法币正常</span><div class="hint" style="color:var(--ink)">仅法币通道受「未付拉单 / 手动限制」影响；数字货币始终可充</div><a class="lk r" style="margin:0;font-size:12px">手动限制法币存款</a></div><div>第三方账号</div><div>—</div><div>会员密码</div><div>************** <a class="lk" style="font-size:12px">修改密码</a></div><div>备注</div><div class="full">— <a class="lk" style="font-size:12px">修改备注</a></div></div>${memRest()}
