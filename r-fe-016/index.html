@@ -2783,7 +2783,7 @@ function pvsrc(v){ return /^rfe016-pv\//.test(v[1])?v[1]:PIMG+v[1]; }
  {d:'12-21',pg:'bonus',sel:'.pg.on .bo-list',t:'删除：Bonus 页 Free Bonus 各项「New」角标',n:'活动配置没有该字段，先去掉'},
  {d:'12-21',pg:'home',sel:'.pg.on .cats',t:'修改：11 个白字厂商 Logo 换成浅底版素材',n:'PG、Spribe、InOut、3 Oaks、bg、evoplay、habanero、hacksaw、nolimitcity、pragmatic、yono 原图是给深色底做的白字，浅灰卡片上看不清；换成白色改深灰的版本（素材由运营在后台厂商 Logo 上传），前台不再对这些厂商写死滤镜'},
  {d:'12-21',pg:'home',sel:'#rgMask .rg-card',t:'新增：进站合规确认弹窗 Responsible Gaming Notice',n:'照竞品：每次打开站点先弹（不论哪个页面、是否登录），点遮罩不关；I Agree 后关闭，再按原规则弹首页营销弹窗；Exit 离开站点（跳空白页）。文案和 4 个合规 Logo 写死，不做后台配置'},
- {d:'12-21',pg:'download',sel:'.pg.on .dl-pts',t:'新增：下载落地页（替换现网仿 Google Play 页面）',n:'正式路径 /landing/download。照竞品结构：Logo → 主视觉 → 卖点列表 → 合规 Logo → 底部固定 GET APP NOW（沿用现有下载 / 安装引导）。删除仿商店的评分、下载量、Editors Choice、Rated for 18+、用户评论和 USA / sports 文案。主视觉与卖点写死在前端，原型为示意，正式由运营提供；正式页面无返回按钮，原型左上返回仅为演示'},
+ {d:'12-21',pg:'download',sel:'.pg.on .dl-pts',t:'新增：下载落地页（替换现网仿 Google Play 页面）',n:'正式路径 /landing/download。照竞品结构：Logo → 主视觉 → 卖点列表 → 合规 Logo → 底部固定 GET APP NOW（点击逻辑沿用现网「Rapid Install / Add to your home screen」按钮）。整页替换现网仿 Google Play 页面：删除 Google Play 标志、Top Developer、认证勾、Verified by Play Protect、评分、下载量、Editors Choice、Rated for 18+、Share / Add to wishlist、活动截图轮播、About this app、用户评论和 USA / sports 文案。主视觉与卖点写死在前端，原型为示意，正式由运营提供；正式页面无返回按钮，原型左上返回仅为演示'},
  {d:'12-21',pg:'account',del:1,sel:'.pg.on .sc-row[data-act="favs"]',t:'删除：个人中心底部 Statistics、Most Played Games、Favourites 三块',n:'统计（总赢 / 总投注 / 总流水）不再展示；收藏和最近玩过统一放到个人中心菜单「My Games」（框出位置，Favourites / Recent 两个页签），首页保留 Recently Played，游戏卡收藏按钮不变'}
   ];
   var B=document.body, tab=document.createElement('button'), pan=document.createElement('div');
