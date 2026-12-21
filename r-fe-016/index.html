@@ -576,6 +576,24 @@ img{-webkit-user-drag:none;}
 .bn-dots:has(i:only-child){display:none;}
 
 /* 首页营销弹窗（现网 home_popup：图 343 × 457 + Don't Show Today + 圆形关闭） */
+/* 进站合规确认弹窗（照竞品：Responsible Gaming Notice，文案写死） */
+.rg-mask{position:absolute;inset:0;z-index:95;background:rgba(0,0,0,.7);display:none;align-items:center;justify-content:center;padding:0 22px;}
+.rg-mask.open{display:flex;}
+.rg-card{width:100%;max-width:356px;background:#fff;border-radius:16px;padding:20px 20px 18px;font-family:var(--font);color:var(--text);}
+.rg-card h3{margin:0 0 12px;text-align:center;font:800 20px/1.25 var(--font);color:#000;}
+.rg-scroll{max-height:46vh;overflow:auto;}
+.rg-list{background:#F5F6FA;border-radius:12px;padding:10px 12px;margin:0;list-style:none;font:400 13px/1.45 var(--font);color:#303133;}
+.rg-list p{margin:0 0 6px;}
+.rg-list li{position:relative;padding-left:12px;margin:4px 0;}
+.rg-list li::before{content:'';position:absolute;left:2px;top:8px;width:4px;height:4px;border-radius:50%;background:#303133;}
+.rg-tip{display:flex;gap:6px;margin-top:10px;background:#FFF1C9;border-radius:12px;padding:9px 12px;font:400 12px/1.5 var(--font);color:#8A6D1F;}
+.rg-tip i{flex:none;width:16px;height:16px;border-radius:50%;background:#FF7A45;color:#fff;font:700 11px/16px var(--font);text-align:center;font-style:normal;margin-top:1px;}
+.rg-logos{display:flex;align-items:center;justify-content:space-between;gap:6px;margin:14px 0 16px;}
+.rg-logos img{height:28px;width:auto;object-fit:contain;}
+.rg-btns{display:flex;gap:12px;}
+.rg-btns button{flex:1;height:44px;border:0;border-radius:22px;font:700 16px var(--font);cursor:pointer;}
+.rg-btns .ex{background:#F2F3F5;color:#909399;}
+.rg-btns .ok{background:var(--primary);color:var(--on-primary);}
 .pop-mask{position:absolute;inset:0;z-index:80;background:rgba(0,0,0,.7);display:none;flex-direction:column;align-items:center;justify-content:center;}
 .pop-mask.open{display:flex;}
 .pop-mask .pimg{width:343px;border-radius:16px;overflow:hidden;cursor:pointer;box-shadow:0 10px 30px rgba(0,0,0,.35);}
@@ -2094,7 +2112,27 @@ img{-webkit-user-drag:none;}
           <div class="faq-body"><h4>About 77slot</h4><details><summary>Who we are</summary><p>77slot is an online gaming platform built for Filipino players, with slots, fishing, crash and table games in a safe and fair environment.</p></details><details><summary>Safety &amp; fair play</summary><p>Your account and transactions are protected with encryption. Games come from licensed providers, and responsible gaming tools are built in.</p></details><details><summary>Contact &amp; support</summary><p>Our support team is available 24/7 through in-app live chat.</p></details><h4>FAQ</h4><details><summary>Is 77slot safe and legit?</summary><p>Yes. 77slot is regulated by PAGCOR and committed to fair and responsible gaming.</p></details><details><summary>How do I deposit and withdraw?</summary><p>Go to Wallet, choose Deposit or Withdraw, pick a payment method, enter the amount and confirm.</p></details><details><summary>Why do I need to verify my account?</summary><p>Verification keeps your account secure and may be required before larger withdrawals. Limits depend on the payment method.</p></details><details><summary>Can I win real money?</summary><p>Yes. Winnings go to your balance and can be withdrawn.</p></details><h4>Slots Guide</h4><details><summary>What is RTP?</summary><p>RTP (Return to Player) is the share of all bets a game pays back over time. A higher RTP means better long-term returns.</p></details><details><summary>Bankroll management</summary><p>Set a budget before you play and never chase losses.</p></details><h4>Responsible Gaming</h4><details><summary>Play responsibly</summary><p>You must be 21 or older to play. If gaming stops being fun, take a break or contact the National Problem Gambling Helpline (NPGH).</p></details></div>
         </div>
 
-        <!-- 首页营销弹窗（现网 home_popup，按现有弹窗队列规则；图为现网后台配置） -->
+        <!-- 进站合规确认弹窗（照竞品 Responsible Gaming Notice；每次打开站点先弹，同意后才弹首页其他弹窗；点遮罩不关闭） -->
+    <div class="rg-mask" id="rgMask">
+      <div class="rg-card">
+        <h3>Responsible Gaming Notice</h3>
+        <div class="rg-scroll">
+          <ul class="rg-list">
+            <p>By clicking "I agree", you confirm that you are:</p>
+            <li>Over 21 years old.</li>
+            <li>Not a government official.</li>
+            <li>Not a Gaming Employment License (GEL) holder.</li>
+            <li>Not a member of the Philippine Armed Forces or National Police.</li>
+            <li>Not on PAGCOR's National Database of Restricted Persons (NDRP).</li>
+            <li>Not playing in public or open places.</li>
+          </ul>
+          <div class="rg-tip"><i>!</i><span>Funds or credits on the account of player who is found ineligible to play shall mean forfeiture of said funds/credits in favor of the Government.</span></div>
+        </div>
+        <div class="rg-logos"><img src="r-fe-016-img/pagcor-new-4-ka8ss0iC.png" alt="PAGCOR"><img src="r-fe-016-img/pagcor-new-1-CAHqL734.png" alt="21 and above"><img src="r-fe-016-img/pagcor-new-2-azSoEbv7.png" alt="NPGH"><img src="r-fe-016-img/pagcor-new-5-C8-LXeUs.png" alt="RGD@pagcor.ph"></div>
+        <div class="rg-btns"><button class="ex" type="button" id="rgExit">Exit</button><button class="ok" type="button" id="rgAgree">I Agree</button></div>
+      </div>
+    </div>
+    <!-- 首页营销弹窗（现网 home_popup，按现有弹窗队列规则；图为现网后台配置） -->
         <div class="pop-mask" id="popMask">
           <div class="pimg" data-act="popgo"><img src="https://api.ph.dg58.com/api/v1/common/banners/BN601d1b3852b5/image/h5" alt=""></div>
           <label><input type="checkbox" id="popToday">Don't Show Today</label>
@@ -2373,7 +2411,7 @@ function pvsrc(v){ return /^rfe016-pv\//.test(v[1])?v[1]:PIMG+v[1]; }
 
   /* 首页营销弹窗：进首页弹一次（本次会话），勾选 Don't Show Today 当天不再弹 */
   function today(){ var d=new Date(); return d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate(); }
-  function maybePop(){ if(curPage()!=='home') return; if(sessionStorage.getItem('popSeen')) return; if(localStorage.getItem('popHideDay')===today()) return; $('popMask').classList.add('open'); sessionStorage.setItem('popSeen','1'); }
+  function maybePop(){ if(!sessionStorage.getItem('rgAgreed')) return; if(curPage()!=='home') return; if(sessionStorage.getItem('popSeen')) return; if(localStorage.getItem('popHideDay')===today()) return; $('popMask').classList.add('open'); sessionStorage.setItem('popSeen','1'); }
   function closePop(){ if($('popToday').checked) localStorage.setItem('popHideDay',today()); $('popMask').classList.remove('open'); }
   $('popClose').addEventListener('click',function(e){ e.stopPropagation(); closePop(); });
   $('popMask').addEventListener('click',function(e){ if(e.target.closest('[data-act="popgo"]')){ e.stopPropagation(); closePop(); go('promos'); } });
@@ -2685,7 +2723,12 @@ function pvsrc(v){ return /^rfe016-pv\//.test(v[1])?v[1]:PIMG+v[1]; }
   qa(app,'.js-sslist').forEach(function(x){ x.addEventListener('click',function(e){ var b=e.target.closest('[data-ssrv]'); if(!b) return; SS[+b.getAttribute('data-ssrv')][4]='inactive'; ssDraw(); toast('Session revoked'); }); });
   ssDraw();
 
-  route(); render(); maybePop();
+  route(); render();
+  /* 进站合规确认：未同意先弹，同意后再走首页弹窗队列 */
+  if(!sessionStorage.getItem('rgAgreed')) $('rgMask').classList.add('open');
+  $('rgAgree').addEventListener('click',function(){ sessionStorage.setItem('rgAgreed','1'); $('rgMask').classList.remove('open'); maybePop(); });
+  $('rgExit').addEventListener('click',function(){ toast('原型示意：离开站点（正式跳转到空白页，不进入站点）'); });
+  maybePop();
 })();
 </script>
 <script>
@@ -2701,7 +2744,8 @@ function pvsrc(v){ return /^rfe016-pv\//.test(v[1])?v[1]:PIMG+v[1]; }
  {d:'12-21',pg:'home',sel:'.pg.on .gcard',t:'删除：游戏卡「1% Rebate」顶条和 NEW 角标',n:'后台没有对应配置项，先去掉；HOT 角标保留，取游戏数据的 hot 字段（后台游戏配置）'},
  {d:'12-21',pg:'home',sel:'.pg.on .bn-copy',t:'删除：Banner 左上角小标签、标题变色词',n:'广告图配置只有标题、副标题、按钮文案三项，标题整行同色显示'},
  {d:'12-21',pg:'bonus',sel:'.pg.on .bo-list',t:'删除：Bonus 页 Free Bonus 各项「New」角标',n:'活动配置没有该字段，先去掉'},
- {d:'12-21',pg:'home',sel:'.pg.on .cats',t:'修改：11 个白字厂商 Logo 换成浅底版素材',n:'PG、Spribe、InOut、3 Oaks、bg、evoplay、habanero、hacksaw、nolimitcity、pragmatic、yono 原图是给深色底做的白字，浅灰卡片上看不清；换成白色改深灰的版本（素材由运营在后台厂商 Logo 上传），前台不再对这些厂商写死滤镜'}
+ {d:'12-21',pg:'home',sel:'.pg.on .cats',t:'修改：11 个白字厂商 Logo 换成浅底版素材',n:'PG、Spribe、InOut、3 Oaks、bg、evoplay、habanero、hacksaw、nolimitcity、pragmatic、yono 原图是给深色底做的白字，浅灰卡片上看不清；换成白色改深灰的版本（素材由运营在后台厂商 Logo 上传），前台不再对这些厂商写死滤镜'},
+ {d:'12-21',pg:'home',sel:'#rgMask .rg-card',t:'新增：进站合规确认弹窗 Responsible Gaming Notice',n:'照竞品：每次打开站点先弹（不论哪个页面、是否登录），点遮罩不关；I Agree 后关闭，再按原规则弹首页营销弹窗；Exit 离开站点（跳空白页）。文案和 4 个合规 Logo 写死，不做后台配置'}
   ];
   var B=document.body, tab=document.createElement('button'), pan=document.createElement('div');
   tab.className='chg-tab'; tab.type='button'; tab.innerHTML='本轮改动<b>'+CHG.length+'</b>';
