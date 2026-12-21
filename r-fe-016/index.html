@@ -2888,7 +2888,10 @@ function pvsrc(v){ return /^rfe016-pv\//.test(v[1])?v[1]:PIMG+v[1]; }
  {d:'12-21',pg:'home',sel:'.pg.on .cats',t:'修改：11 个白字厂商 Logo 换成浅底版素材',n:'PG、Spribe、InOut、3 Oaks、bg、evoplay、habanero、hacksaw、nolimitcity、pragmatic、yono 原图是给深色底做的白字，浅灰卡片上看不清；换成白色改深灰的版本（素材由运营在后台厂商 Logo 上传），前台不再对这些厂商写死滤镜'},
  {d:'12-21',pg:'home',sel:'#rgMask .rg-card',t:'新增：进站合规确认弹窗 Responsible Gaming Notice',n:'照竞品：每次打开站点先弹（不论哪个页面、是否登录），点遮罩不关；I Agree 后关闭，再按原规则弹首页营销弹窗；Exit 离开站点（跳空白页）。文案和 4 个合规 Logo 写死，不做后台配置'},
  {d:'12-21',pg:'download',sel:'.pg.on .st-shots',t:'修改：下载落地页改为 77slot 自有商店式页面（替换现网仿 Google Play / App Store 页）',n:'正式路径 /landing/download，渠道「落地页」选「仿谷歌/苹果落地页」时进入；苹果手机点首页下载条也进这里。版式保留商店页结构（图标 + 名称 + 安装按钮 → 信息行 → 截图 → 介绍 → 合规 Logo → 底部固定按钮），安卓、苹果共用一页，只有按钮文字不同（安卓 Install / Install App，苹果 GET / Add to Home Screen）。后台可配（落地页配置 → 商店落地页，沿用现有配置项，不新增）：App 图标（512×512，不传用站点 PWA 图标）、App 名称（≤30 字，不传用本站名称）、商店截图（最多 5 张，576×1024，按顺序展示，不传用默认 5 张）。写死：域名、信息行（21+ / PAGCOR / Free）、About 文案、卖点列表、合规 Logo。删除：Google Play / App Store 标志、Top Developer、认证勾、Verified by Play Protect、评分与评论、下载量、Editors Choice、Rated for 18+、Share / Add to wishlist、Data safety、底部商店导航（Today / Games / App / Search 等）、好评有奖弹窗（含 Google Play 礼品卡文案）、USA / sports 文案。安装按钮逻辑沿用现网：安卓走 PWA 安装，装完跳回首页；苹果弹添加到主屏幕教程。正式页面无返回按钮和顶部「原型演示」条，仅原型用'},
- {d:'12-21',pg:'account',del:1,sel:'.pg.on .sc-row[data-act="favs"]',t:'删除：个人中心底部 Statistics、Most Played Games、Favourites 三块',n:'统计（总赢 / 总投注 / 总流水）不再展示；收藏和最近玩过统一放到个人中心菜单「My Games」（框出位置，Favourites / Recent 两个页签），首页保留 Recently Played，游戏卡收藏按钮不变'}
+ {d:'12-21',pg:'account',del:1,sel:'.pg.on .sc-row[data-act="favs"]',t:'删除：个人中心底部 Statistics、Most Played Games、Favourites 三块',n:'统计（总赢 / 总投注 / 总流水）不再展示；收藏和最近玩过统一放到个人中心菜单「My Games」（框出位置，Favourites / Recent 两个页签），首页保留 Recently Played，游戏卡收藏按钮不变'},
+ {d:'12-21',pg:'home',sel:'.pg.on .dl-card',t:'修改：首页下载条点击后按设备走安装流程（原型补齐，现网逻辑不变）',n:'沿用现网 PWA 安装，不下载 APK、不跳应用商店：① 安卓 Chrome：直接弹浏览器自带的安装提示（系统弹窗，不用开发）；② 安卓其他浏览器（小米 / vivo / OPPO / 华为浏览器、App 内置浏览器）：先自动唤起 Chrome 打开本站，用户在 Chrome 再点一次安装，唤起失败弹「Copy the link and open it in Chrome.」；③ 苹果：进入下载落地页 /landing/download；④ 电脑：弹手动安装引导。原型点下载条先弹「原型演示：选择用户设备」，正式没有这一步，按设备自动判断'},
+ {d:'12-21',pg:'download',sel:'.pg.on .st-hero',t:'新增：苹果「添加到主屏幕」教程弹层（照现网）',n:'下载落地页切到「苹果」点 GET 或底部按钮弹出：Install App 标题 + 4 步（点底部 ··· → Share → View More → Add to Home Screen），文案沿用现网语言包，样式换成新皮肤主色'},
+ {d:'12-21',pg:'home',sel:'.pg.on .dl-card',t:'新增：安卓非 Chrome 提示、电脑手动安装引导（照现网）',n:'两个弹窗现网都有，原型补上：唤起 Chrome 失败弹「Copy the link and open it in Chrome.」+ Cancel / Copy link；电脑弹「How to Add to Home Screen」+ 3 步说明 + Continue Browsing。文案沿用现网语言包'},
   ];
   var B=document.body, tab=document.createElement('button'), pan=document.createElement('div');
   var DATES=[]; CHG.forEach(function(c){ if(DATES.indexOf(c.d)<0) DATES.push(c.d); }); DATES.reverse(); DATES.push('all');
@@ -2910,10 +2913,7 @@ function pvsrc(v){ return /^rfe016-pv\//.test(v[1])?v[1]:PIMG+v[1]; }
     if(c.guest&&sessionStorage.getItem('logged')){ sessionStorage.removeItem('logged'); location.hash='#/'+c.pg; location.reload(); return; }
     location.hash='#/'+c.pg; setTimeout(draw,80); });
   ['hashchange','resize'].forEach(function(ev){ window.addEventListener(ev,function(){ setTimeout(draw,80); }); });
-  document.addEventListener('scroll',draw,true); document.addEventListener('click',function(){ setTimeout(draw,80); },
- {d:'12-21',pg:'home',sel:'.pg.on .dl-card',t:'修改：首页下载条点击后按设备走安装流程（原型补齐，现网逻辑不变）',n:'沿用现网 PWA 安装，不下载 APK、不跳应用商店：① 安卓 Chrome：直接弹浏览器自带的安装提示（系统弹窗，不用开发）；② 安卓其他浏览器（小米 / vivo / OPPO / 华为浏览器、App 内置浏览器）：先自动唤起 Chrome 打开本站，用户在 Chrome 再点一次安装，唤起失败弹「Copy the link and open it in Chrome.」；③ 苹果：进入下载落地页 /landing/download；④ 电脑：弹手动安装引导。原型点下载条先弹「原型演示：选择用户设备」，正式没有这一步，按设备自动判断'},
- {d:'12-21',pg:'download',sel:'.pg.on .st-hero',t:'新增：苹果「添加到主屏幕」教程弹层（照现网）',n:'下载落地页切到「苹果」点 GET 或底部按钮弹出：Install App 标题 + 4 步（点底部 ··· → Share → View More → Add to Home Screen），文案沿用现网语言包，样式换成新皮肤主色'},
- {d:'12-21',pg:'home',sel:'.pg.on .dl-card',t:'新增：安卓非 Chrome 提示、电脑手动安装引导（照现网）',n:'两个弹窗现网都有，原型补上：唤起 Chrome 失败弹「Copy the link and open it in Chrome.」+ Cancel / Copy link；电脑弹「How to Add to Home Screen」+ 3 步说明 + Continue Browsing。文案沿用现网语言包'},true);
+  document.addEventListener('scroll',draw,true); document.addEventListener('click',function(){ setTimeout(draw,80); },true);
   applyD();
   if(sessionStorage.getItem('chg')) set(true);
 })();
