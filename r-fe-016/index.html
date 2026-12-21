@@ -597,6 +597,73 @@ img{-webkit-user-drag:none;}
 .dl-bar{position:absolute;left:0;right:0;bottom:0;z-index:7;padding:12px 16px calc(12px + env(safe-area-inset-bottom,0px));background:linear-gradient(180deg,rgba(172,17,64,0),#8E0C34 40%);}
 .dl-bar button{width:100%;height:52px;border:0;border-radius:26px;background:linear-gradient(90deg,#FF8A3D,#E0275F);color:#fff;font:800 20px var(--font-title);display:flex;align-items:center;justify-content:center;gap:8px;cursor:pointer;box-shadow:0 6px 16px rgba(224,39,95,.45);}
 .dl-bar button svg{width:22px;height:22px;}
+/* 商店式下载落地页 #/download（对应后台「落地页配置 → 商店落地页」：App 图标、App 名称、商店截图；其余写死） */
+.pg-st .app-scroll{top:0;bottom:0;background:#fff;padding-bottom:92px;}
+.st-demo{position:sticky;top:0;z-index:6;display:flex;align-items:center;gap:6px;padding:7px 12px 7px 52px;background:#FFF7E6;border-bottom:1px dashed #FA8C16;font:500 12px var(--font);color:#AD4E00;}
+.st-demo b{font-weight:700;margin-right:2px;}
+.st-demo button{height:24px;padding:0 10px;border:1px solid #FA8C16;border-radius:12px;background:#fff;color:#AD4E00;font:600 12px var(--font);cursor:pointer;}
+.st-demo button.on{background:#FA8C16;color:#fff;}
+.st-hero{display:flex;gap:14px;align-items:center;padding:18px 16px 14px;}
+.st-hero .ic{flex:none;width:88px;height:88px;border-radius:20px;box-shadow:0 2px 10px rgba(0,0,0,.12);object-fit:cover;}
+.st-hero .tx{flex:1;min-width:0;}
+.st-hero h1{margin:0;font:800 24px/1.2 var(--font);color:#1D1D1F;}
+.st-hero p{margin:3px 0 10px;font:400 13px var(--font);color:#86868B;}
+.st-get{height:32px;min-width:84px;padding:0 18px;border:0;border-radius:16px;background:var(--primary);color:#fff;font:800 14px var(--font);cursor:pointer;}
+.pg-st.ios .st-get{background:#F0F0F5;color:var(--primary);}
+.st-facts{display:flex;margin:0 16px;padding:10px 0;border-top:1px solid #E5E5EA;border-bottom:1px solid #E5E5EA;}
+.st-facts div{flex:1;text-align:center;}
+.st-facts div+div{border-left:1px solid #E5E5EA;}
+.st-facts b{display:block;font:800 16px/1.3 var(--font);color:#3C3C43;}
+.st-facts span{font:400 11px var(--font);color:#86868B;}
+.st-shots{display:flex;gap:10px;overflow-x:auto;padding:14px 16px 4px;scrollbar-width:none;}
+.st-shots::-webkit-scrollbar{display:none;}
+.st-shots img{flex:none;width:150px;aspect-ratio:576/1024;border-radius:14px;object-fit:cover;border:1px solid #E5E5EA;}
+.st-sec{margin:14px 16px 0;}
+.st-sec h2{margin:0 0 8px;font:800 18px var(--font);color:#1D1D1F;}
+.st-sec p{margin:0;font:400 13px/1.6 var(--font);color:#3C3C43;}
+.st-pts{margin-top:10px;border-radius:14px;background:#F5F5F7;padding:4px 12px;}
+.st-pt{display:flex;align-items:center;gap:10px;min-height:42px;font:500 13px/1.35 var(--font);color:#1D1D1F;}
+.st-pt+.st-pt{border-top:1px solid #E5E5EA;}
+.st-pt i{flex:none;width:26px;height:26px;border-radius:50%;background:var(--primary);color:#fff;display:flex;align-items:center;justify-content:center;font:800 12px var(--font);font-style:normal;}
+.st-lic{display:flex;align-items:center;justify-content:center;gap:10px;margin:16px 16px 0;padding:8px 10px;background:#F5F5F7;border-radius:12px;}
+.st-lic img{flex:0 1 auto;min-width:0;max-width:24%;max-height:26px;object-fit:contain;}
+.st-bar{position:absolute;left:0;right:0;bottom:0;z-index:7;padding:10px 16px calc(12px + env(safe-area-inset-bottom,0px));background:linear-gradient(180deg,rgba(255,255,255,0),#fff 35%);}
+.st-bar button{width:100%;height:50px;border:0;border-radius:25px;background:var(--primary);color:#fff;font:800 17px var(--font);display:flex;align-items:center;justify-content:center;gap:8px;cursor:pointer;}
+.st-bar button svg{width:20px;height:20px;}
+/* 安装引导弹层（文案沿用现网语言包） */
+.ig-mask{position:absolute;inset:0;z-index:92;background:rgba(0,0,0,.55);display:none;align-items:center;justify-content:center;padding:0 12px;}
+.ig-mask.open{display:flex;}
+.ig-mask.bt{align-items:flex-end;padding:0;}
+.ig-card{position:relative;width:100%;max-width:372px;background:#fff;border-radius:16px;padding:18px 12px 12px;font-family:var(--font);color:var(--text);}
+.ig-mask.bt .ig-card{max-width:none;border-radius:16px 16px 0 0;padding-bottom:calc(14px + env(safe-area-inset-bottom,0px));}
+.ig-card h3{margin:0 0 12px;text-align:center;font:600 20px var(--font);color:#1D1D1F;}
+.ig-card .x{position:absolute;right:12px;top:12px;width:30px;height:30px;border:0;background:none;color:#555;cursor:pointer;padding:4px;}
+.ig-step{position:relative;background:#FBEAF0;border-radius:14px;padding:12px 12px 14px 40px;margin-top:8px;}
+.ig-step .n{position:absolute;left:10px;top:10px;width:24px;height:24px;border-radius:50%;background:var(--primary);color:#fff;font:800 13px/24px var(--font);text-align:center;}
+.ig-step .t{font:400 14px/1.4 var(--font);color:#1D1D1F;margin:3px 0 8px;}
+.ig-demo{display:flex;align-items:center;gap:8px;height:40px;padding:0 12px;border-radius:10px;background:#fff;border:1.5px solid #1677FF;font:700 15px var(--font);color:#1D1D1F;}
+.ig-demo.url{border-color:transparent;font-weight:400;color:#3C3C43;justify-content:space-between;box-shadow:0 2px 8px rgba(0,0,0,.06);}
+.ig-demo.url i{width:26px;height:26px;border-radius:50%;border:1.5px solid #1677FF;color:#1677FF;font:900 12px/22px var(--font);text-align:center;font-style:normal;}
+.ig-row{display:flex;justify-content:space-around;padding:8px 4px;border-radius:10px;background:#F2F3F5;font:400 11px var(--font);color:#A8ABB2;text-align:center;}
+.ig-row span:last-child{color:#1D1D1F;font-weight:600;}
+.ig-tip{margin:0 4px 10px;font:400 13px/1.55 var(--font);color:#606266;text-align:center;}
+.ig-ol{margin:0 4px;padding:10px 12px 10px 30px;background:#F5F6FA;border-radius:12px;font:400 13px/1.55 var(--font);color:#303133;}
+.ig-ol li+li{margin-top:6px;}
+.ig-btns{display:flex;gap:10px;margin-top:14px;}
+.ig-btns button{flex:1;height:44px;border:0;border-radius:22px;font:700 15px var(--font);cursor:pointer;background:var(--primary);color:var(--on-primary);}
+.ig-btns .gh{background:#F2F3F5;color:#606266;}
+.ig-link{margin:0 4px;padding:10px 12px;background:#F5F6FA;border-radius:10px;font:400 13px var(--font);color:#303133;word-break:break-all;}
+.ig-sys{max-width:320px;border-radius:24px;padding:22px 20px 14px;}
+.ig-sys .hd{display:flex;align-items:center;gap:12px;margin-bottom:10px;}
+.ig-sys .hd img{width:44px;height:44px;border-radius:10px;}
+.ig-sys .hd b{display:block;font:600 16px var(--font);color:#1F1F1F;}
+.ig-sys .hd span{font:400 12px var(--font);color:#5F6368;}
+.ig-sys .q{font:400 18px var(--font);color:#1F1F1F;margin:0 0 4px;}
+.ig-sys .acts{display:flex;justify-content:flex-end;gap:6px;margin-top:14px;}
+.ig-sys .acts button{border:0;background:none;padding:8px 12px;font:600 14px var(--font);color:#0B57D0;cursor:pointer;}
+.ig-note{margin:10px 4px 0;padding:6px 8px;border:1px dashed #FA8C16;border-radius:8px;background:#FFF7E6;font:400 11px/1.5 var(--font);color:#AD4E00;}
+.dv-list button{display:block;width:100%;text-align:left;margin-top:8px;padding:10px 12px;border:1px solid #E4E7ED;border-radius:10px;background:#fff;font:600 14px var(--font);color:#303133;cursor:pointer;}
+.dv-list button small{display:block;margin-top:2px;font:400 12px var(--font);color:#909399;}
 /* 进站合规确认弹窗（照竞品：Responsible Gaming Notice，文案写死） */
 .rg-mask{position:absolute;inset:0;z-index:95;background:rgba(0,0,0,.7);display:none;align-items:center;justify-content:center;padding:0 22px;}
 .rg-mask.open{display:flex;}
@@ -1942,16 +2009,19 @@ img{-webkit-user-drag:none;}
       </section>
 
       <!-- ===== 下载落地页 #/download（正式页面 /landing/download，独立落地页；照竞品结构重做，不再仿应用商店。文案与图写死，由运营提供后替换） ===== -->
-  <section class="pg pg-sub pg-dl" data-pg="download">
-    <button class="dl-back" type="button" data-act="back" aria-label="Back"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button>
+  <section class="pg pg-sub pg-st" data-pg="download">
+    <button class="dl-back" type="button" data-act="back" aria-label="Back" style="background:rgba(0,0,0,.08);color:#333"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button>
     <div class="app-scroll">
-      <img class="dl-logo" src="https://77slot.com/77slot.1.png" alt="77slot">
-      <div class="dl-hd"><div><span class="n">1%</span><small>DAILY REBATE</small></div><span class="plus">+</span><div><span class="n">119%</span><small>FIRST 5 DEPOSITS</small></div></div>
-      <div class="dl-hero"><img src="https://api.ph.dg58.com/api/v1/common/banners/BN2c92290020bb/image/h5" alt=""></div>
-      <div class="dl-pts"><div class="dl-pt"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8"/><path d="M12 8v8M9.5 10.5c0-1 1-1.5 2.5-1.5s2.5.6 2.5 1.6c0 2.4-5 1-5 3.4 0 1 1 1.5 2.5 1.5s2.5-.5 2.5-1.5"/></svg></i><span><b>1%</b> Daily Rebate on Every Bet</span></div><div class="dl-pt"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="9" width="16" height="11" rx="2"/><path d="M12 9v11M4 13h16M12 9c-2-4-6-3-5 0M12 9c2-4 6-3 5 0"/></svg></i><span><b>119%</b> Extra on First 5 Deposits</span></div><div class="dl-pt"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8"/><path d="M12 4v8l5 3"/></svg></i><span>Free Spin &amp; Daily Login Bonus</span></div><div class="dl-pt"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="9" r="3"/><path d="M3 19c0-3 3-5 6-5s6 2 6 5M16 7h5M18.5 4.5v5"/></svg></i><span>Refer &amp; Earn: Invite Friends, Earn Money</span></div><div class="dl-pt"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="6" width="18" height="13" rx="2"/><path d="M3 10h18M16 15h2"/></svg></i><span>Fast Withdrawal: GCash | Maya | GrabPay | GoTyme</span></div><div class="dl-pt"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v6c0 4-3 7-7 9-4-2-7-5-7-9V6l7-3z"/><path d="M9 12l2 2 4-4"/></svg></i><span>Secure &amp; PAGCOR Licensed</span></div></div>
-      <div class="dl-lic"><img src="r-fe-016-img/pagcor-new-4-ka8ss0iC.png" alt="PAGCOR"><img src="r-fe-016-img/pagcor-new-1-CAHqL734.png" alt="21 and above"><img src="r-fe-016-img/pagcor-new-2-azSoEbv7.png" alt="NPGH"><img src="r-fe-016-img/pagcor-new-5-C8-LXeUs.png" alt="RGD@pagcor.ph"></div>
+      <div class="st-demo"><b>原型演示 · 用户设备</b><button type="button" data-dlos="android" class="on">安卓</button><button type="button" data-dlos="ios">苹果</button></div>
+      <div class="st-hero"><img class="ic" src="https://api.ph.dg58.com/api/v1/public/landing-materials/1/images/1?v=1796909843" alt=""><div class="tx"><h1>77slot</h1><p>77slot.com</p><button class="st-get" type="button" data-act="dlinstall"><span class="st-gt">Install</span></button></div></div>
+      <div class="st-facts"><div><b>21+</b><span>Age Rating</span></div><div><b>PAGCOR</b><span>Licensed</span></div><div><b>Free</b><span>No APK Needed</span></div></div>
+      <div class="st-shots"><img src="https://api.ph.dg58.com/api/v1/public/landing-materials/1/images/2?v=1796909843" alt=""><img src="https://api.ph.dg58.com/api/v1/public/landing-materials/1/images/3?v=1796909843" alt=""><img src="https://api.ph.dg58.com/api/v1/public/landing-materials/1/images/4?v=1796909843" alt=""><img src="https://api.ph.dg58.com/api/v1/public/landing-materials/1/images/5?v=1796909843" alt=""><img src="https://api.ph.dg58.com/api/v1/public/landing-materials/1/images/6?v=1796909843" alt=""></div>
+      <div class="st-sec"><h2>About 77slot</h2><p>Install 77slot on your home screen for faster access, full-screen play and instant updates. No APK download needed.</p>
+        <div class="st-pts"><div class="st-pt"><i>1%</i><span>Daily Rebate on Every Bet</span></div><div class="st-pt"><i>%</i><span>119% Extra on First 5 Deposits</span></div><div class="st-pt"><i>★</i><span>Free Spin &amp; Daily Login Bonus</span></div><div class="st-pt"><i>₊</i><span>Refer &amp; Earn: Invite Friends, Earn Money</span></div><div class="st-pt"><i>⇄</i><span>Fast Withdrawal: GCash | Maya | GrabPay | GoTyme</span></div><div class="st-pt"><i>✓</i><span>Secure &amp; PAGCOR Licensed</span></div></div>
+      </div>
+      <div class="st-lic"><img src="r-fe-016-img/pagcor-new-4-ka8ss0iC.png" alt="PAGCOR"><img src="r-fe-016-img/pagcor-new-1-CAHqL734.png" alt="21 and above"><img src="r-fe-016-img/pagcor-new-2-azSoEbv7.png" alt="NPGH"><img src="r-fe-016-img/pagcor-new-5-C8-LXeUs.png" alt="RGD@pagcor.ph"></div>
     </div>
-    <div class="dl-bar"><button type="button" data-act="app"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>GET APP NOW</button></div>
+    <div class="st-bar"><button type="button" data-act="dlinstall"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg><span class="st-bt">Install App</span></button></div>
   </section>
   <!-- ===== Jackpot #/jackpot：首页 Betting leaderboard Banner 进入（现网 /jackpot）；右上 Bonus 进奖励页；现网当前无进行中的奖池，只有空状态 ===== -->
       <section class="pg pg-sub" data-pg="jackpot">
@@ -2169,6 +2239,23 @@ img{-webkit-user-drag:none;}
         <div class="rg-btns"><button class="ex" type="button" id="rgExit">Exit</button><button class="ok" type="button" id="rgAgree">I Agree</button></div>
       </div>
     </div>
+    <!-- 原型演示：选择用户设备（正式没有这个弹窗，正式按设备和浏览器自动判断） -->
+    <div class="ig-mask" id="dvMask"><div class="ig-card"><button class="x" type="button" data-igx="dvMask"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button><h3 style="font-size:17px">原型演示：选择用户设备</h3><div class="ig-note" style="margin-top:0">正式没有这一步，前台按手机系统和浏览器自动走对应流程（沿用现网 PWA 安装逻辑，不下载 APK，不跳应用商店）。</div>
+      <div class="dv-list"><button type="button" data-dv="android">安卓 · Chrome<small>直接弹浏览器自带的安装提示，装完桌面出现 77slot 图标</small></button><button type="button" data-dv="other">安卓 · 其他浏览器<small>小米 / vivo / OPPO / 华为浏览器、Facebook 等 App 内置浏览器：先自动唤起 Chrome 打开本站</small></button><button type="button" data-dv="ios">苹果手机<small>进入下载落地页 /landing/download，点按钮弹「添加到主屏幕」教程</small></button><button type="button" data-dv="pc">电脑浏览器<small>弹手动安装引导</small></button></div></div></div>
+    <!-- 安卓 Chrome：浏览器自带安装弹窗（示意，前端不用画） -->
+    <div class="ig-mask" id="sysMask"><div class="ig-card ig-sys"><p class="q">Install app?</p><div class="hd"><img src="https://77slot.com/pwa-icon-v2-192x192.png" alt=""><div><b>77slot</b><span>77slot.com</span></div></div><div class="acts"><button type="button" data-igx="sysMask">Cancel</button><button type="button" data-act="sysok">Install</button></div><div class="ig-note">系统弹窗示意：Chrome 自带，前端只负责调起，不用开发。</div></div></div>
+    <!-- 安卓其他浏览器：唤起 Chrome 失败时的提示（现网 browserInstallGuide） -->
+    <div class="ig-mask" id="crMask"><div class="ig-card"><h3 style="font-size:17px">Copy the link and open it in Chrome.</h3><div class="ig-link">https://77slot.com/home</div><div class="ig-btns"><button class="gh" type="button" data-igx="crMask">Cancel</button><button type="button" data-act="copylink">Copy link</button></div><div class="ig-note">现网逻辑：先自动唤起 Chrome 打开本站并继续安装；唤起不了才出现这个弹窗。</div></div></div>
+    <!-- 苹果：添加到主屏幕教程（照现网 ios-guide，文案沿用现网语言包） -->
+    <div class="ig-mask" id="iosMask"><div class="ig-card"><button class="x" type="button" data-igx="iosMask"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button><h3>Install App</h3>
+      <div class="ig-step"><span class="n">1</span><div class="t">Tap the ··· button at the bottom</div><div class="ig-demo url"><span>77slot.com</span><i>···</i></div></div>
+      <div class="ig-step"><span class="n">2</span><div class="t">Tap "Share"</div><div class="ig-demo">⇪ Share</div></div>
+      <div class="ig-step"><span class="n">3</span><div class="t">Tap "View More"</div><div class="ig-row"><span>Copy</span><span>Add to Bookmarks</span><span>Add to Reading List</span><span>View More</span></div></div>
+      <div class="ig-step"><span class="n">4</span><div class="t">Tap "Add to Home Screen"</div><div class="ig-demo">⊞ Add to Home Screen</div></div></div></div>
+    <!-- 电脑：手动安装引导（现网 pwaManual，文案沿用现网语言包） -->
+    <div class="ig-mask" id="pcMask"><div class="ig-card"><button class="x" type="button" data-igx="pcMask"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button><h3>How to Add to Home Screen</h3><p class="ig-tip">Follow the steps below to add this site from your browser menu, if supported.</p>
+      <ol class="ig-ol"><li>Open your browser menu (≡, ⋮ or ⋯).</li><li>Look for “Add to Home screen”, “Add to desktop” or “Install app”. The name and location vary by browser.</li><li>If the option is available, follow the browser prompts to confirm. Then check your home screen for the icon.</li></ol>
+      <div class="ig-btns"><button type="button" data-igx="pcMask">Continue Browsing</button></div></div></div>
     <!-- 首页营销弹窗（现网 home_popup，按现有弹窗队列规则；图为现网后台配置） -->
         <div class="pop-mask" id="popMask">
           <div class="pimg" data-act="popgo"><img src="https://api.ph.dg58.com/api/v1/common/banners/BN601d1b3852b5/image/h5" alt=""></div>
@@ -2492,7 +2579,10 @@ function pvsrc(v){ return /^rfe016-pv\//.test(v[1])?v[1]:PIMG+v[1]; }
     if(act==='viewall'){ var sh=a.closest('.sec-hd'), t=sh.querySelector('h3').textContent, c=sh.querySelector('.cnt'), k=t.toLowerCase().replace(/[^a-z]+/g,'-'); LST[k]={t:t,n:c?c.textContent:'',g:/popular/i.test(t)?'pop':'all'}; go('list/'+k); return; }
     if(act==='terms'||act==='privacy'||act==='gamble'||act==='aml'||act==='responsible'){ go('doc/'+act); return; }
     if(act==='support'){ toast('原型示意：打开在线客服（沿用现有第三方客服）'); return; }
-    if(act==='app'){ toast('原型示意：打开 APP 下载 / 安装引导（沿用现有）'); return; }
+    if(act==='app'){ $('dvMask').classList.add('open'); return; }
+    if(act==='dlinstall'){ $(dlOS==='ios'?'iosMask':'sysMask').classList.add('open'); return; }
+    if(act==='sysok'){ $('sysMask').classList.remove('open'); toast(curPage()==='download'?'原型示意：安装完成，桌面出现 77slot 图标；在下载页安装的，装完跳回首页':'原型示意：安装完成，桌面出现 77slot 图标'); if(curPage()==='download') setTimeout(function(){ go('home'); },1600); return; }
+    if(act==='copylink'){ $('crMask').classList.remove('open'); toast('Link copied'); return; }
     if(act==='social'){ toast('原型示意：打开 '+(a.getAttribute('aria-label')||'')+' 社群链接（正式取后台配置的外链）'); return; }
     if(act==='notice'){ if(needLogin('notice')) return; go('notice'); return; }
     if(act==='bonus'){ go('bonus'); return; }
@@ -2763,6 +2853,20 @@ function pvsrc(v){ return /^rfe016-pv\//.test(v[1])?v[1]:PIMG+v[1]; }
   route(); render();
   /* 进站合规确认：未同意先弹，同意后再走首页弹窗队列 */
   if(!sessionStorage.getItem('rgAgreed')) $('rgMask').classList.add('open');
+  var dlOS=sessionStorage.getItem('dlos')||'android';
+  function setOS(o){ dlOS=o; sessionStorage.setItem('dlos',o); var sec=app.querySelector('.pg-st'); sec.classList.toggle('ios',o==='ios'); qa(sec,'[data-dlos]').forEach(function(b){ b.classList.toggle('on',b.getAttribute('data-dlos')===o); }); sec.querySelector('.st-gt').textContent=o==='ios'?'GET':'Install'; sec.querySelector('.st-bt').textContent=o==='ios'?'Add to Home Screen':'Install App'; }
+  setOS(dlOS);
+  document.addEventListener('click',function(e){
+    var b=e.target.closest('[data-dlos]'); if(b){ setOS(b.getAttribute('data-dlos')); return; }
+    var x=e.target.closest('[data-igx]'); if(x){ $(x.getAttribute('data-igx')).classList.remove('open'); return; }
+    var d=e.target.closest('[data-dv]'); if(d){ var v=d.getAttribute('data-dv'); $('dvMask').classList.remove('open');
+      if(v==='android') $('sysMask').classList.add('open');
+      else if(v==='other'){ toast('原型示意：正在唤起 Chrome 打开本站…'); setTimeout(function(){ $('crMask').classList.add('open'); },1300); }
+      else if(v==='ios'){ setOS('ios'); go('download'); }
+      else $('pcMask').classList.add('open');
+      return; }
+  });
+  window.addEventListener('hashchange',function(){ ['dvMask','sysMask','crMask','iosMask','pcMask'].forEach(function(id){ $(id).classList.remove('open'); }); });
   $('rgAgree').addEventListener('click',function(){ sessionStorage.setItem('rgAgreed','1'); $('rgMask').classList.remove('open'); maybePop(); });
   $('rgExit').addEventListener('click',function(){ toast('原型示意：离开站点（正式跳转到空白页，不进入站点）'); });
   maybePop();
@@ -2783,7 +2887,7 @@ function pvsrc(v){ return /^rfe016-pv\//.test(v[1])?v[1]:PIMG+v[1]; }
  {d:'12-21',pg:'bonus',sel:'.pg.on .bo-list',t:'删除：Bonus 页 Free Bonus 各项「New」角标',n:'活动配置没有该字段，先去掉'},
  {d:'12-21',pg:'home',sel:'.pg.on .cats',t:'修改：11 个白字厂商 Logo 换成浅底版素材',n:'PG、Spribe、InOut、3 Oaks、bg、evoplay、habanero、hacksaw、nolimitcity、pragmatic、yono 原图是给深色底做的白字，浅灰卡片上看不清；换成白色改深灰的版本（素材由运营在后台厂商 Logo 上传），前台不再对这些厂商写死滤镜'},
  {d:'12-21',pg:'home',sel:'#rgMask .rg-card',t:'新增：进站合规确认弹窗 Responsible Gaming Notice',n:'照竞品：每次打开站点先弹（不论哪个页面、是否登录），点遮罩不关；I Agree 后关闭，再按原规则弹首页营销弹窗；Exit 离开站点（跳空白页）。文案和 4 个合规 Logo 写死，不做后台配置'},
- {d:'12-21',pg:'download',sel:'.pg.on .dl-pts',t:'新增：下载落地页（替换现网仿 Google Play 页面）',n:'正式路径 /landing/download。照竞品结构：Logo → 主视觉 → 卖点列表 → 合规 Logo → 底部固定 GET APP NOW（点击逻辑沿用现网「Rapid Install / Add to your home screen」按钮）。整页替换现网仿 Google Play 页面：删除 Google Play 标志、Top Developer、认证勾、Verified by Play Protect、评分、下载量、Editors Choice、Rated for 18+、Share / Add to wishlist、活动截图轮播、About this app、用户评论和 USA / sports 文案。主视觉与卖点写死在前端，原型为示意，正式由运营提供；正式页面无返回按钮，原型左上返回仅为演示'},
+ {d:'12-21',pg:'download',sel:'.pg.on .st-shots',t:'修改：下载落地页改为 77slot 自有商店式页面（替换现网仿 Google Play / App Store 页）',n:'正式路径 /landing/download，渠道「落地页」选「仿谷歌/苹果落地页」时进入；苹果手机点首页下载条也进这里。版式保留商店页结构（图标 + 名称 + 安装按钮 → 信息行 → 截图 → 介绍 → 合规 Logo → 底部固定按钮），安卓、苹果共用一页，只有按钮文字不同（安卓 Install / Install App，苹果 GET / Add to Home Screen）。后台可配（落地页配置 → 商店落地页，沿用现有配置项，不新增）：App 图标（512×512，不传用站点 PWA 图标）、App 名称（≤30 字，不传用本站名称）、商店截图（最多 5 张，576×1024，按顺序展示，不传用默认 5 张）。写死：域名、信息行（21+ / PAGCOR / Free）、About 文案、卖点列表、合规 Logo。删除：Google Play / App Store 标志、Top Developer、认证勾、Verified by Play Protect、评分与评论、下载量、Editors Choice、Rated for 18+、Share / Add to wishlist、Data safety、底部商店导航（Today / Games / App / Search 等）、好评有奖弹窗（含 Google Play 礼品卡文案）、USA / sports 文案。安装按钮逻辑沿用现网：安卓走 PWA 安装，装完跳回首页；苹果弹添加到主屏幕教程。正式页面无返回按钮和顶部「原型演示」条，仅原型用'},
  {d:'12-21',pg:'account',del:1,sel:'.pg.on .sc-row[data-act="favs"]',t:'删除：个人中心底部 Statistics、Most Played Games、Favourites 三块',n:'统计（总赢 / 总投注 / 总流水）不再展示；收藏和最近玩过统一放到个人中心菜单「My Games」（框出位置，Favourites / Recent 两个页签），首页保留 Recently Played，游戏卡收藏按钮不变'}
   ];
   var B=document.body, tab=document.createElement('button'), pan=document.createElement('div');
@@ -2806,7 +2910,10 @@ function pvsrc(v){ return /^rfe016-pv\//.test(v[1])?v[1]:PIMG+v[1]; }
     if(c.guest&&sessionStorage.getItem('logged')){ sessionStorage.removeItem('logged'); location.hash='#/'+c.pg; location.reload(); return; }
     location.hash='#/'+c.pg; setTimeout(draw,80); });
   ['hashchange','resize'].forEach(function(ev){ window.addEventListener(ev,function(){ setTimeout(draw,80); }); });
-  document.addEventListener('scroll',draw,true); document.addEventListener('click',function(){ setTimeout(draw,80); },true);
+  document.addEventListener('scroll',draw,true); document.addEventListener('click',function(){ setTimeout(draw,80); },
+ {d:'12-21',pg:'home',sel:'.pg.on .dl-card',t:'修改：首页下载条点击后按设备走安装流程（原型补齐，现网逻辑不变）',n:'沿用现网 PWA 安装，不下载 APK、不跳应用商店：① 安卓 Chrome：直接弹浏览器自带的安装提示（系统弹窗，不用开发）；② 安卓其他浏览器（小米 / vivo / OPPO / 华为浏览器、App 内置浏览器）：先自动唤起 Chrome 打开本站，用户在 Chrome 再点一次安装，唤起失败弹「Copy the link and open it in Chrome.」；③ 苹果：进入下载落地页 /landing/download；④ 电脑：弹手动安装引导。原型点下载条先弹「原型演示：选择用户设备」，正式没有这一步，按设备自动判断'},
+ {d:'12-21',pg:'download',sel:'.pg.on .st-hero',t:'新增：苹果「添加到主屏幕」教程弹层（照现网）',n:'下载落地页切到「苹果」点 GET 或底部按钮弹出：Install App 标题 + 4 步（点底部 ··· → Share → View More → Add to Home Screen），文案沿用现网语言包，样式换成新皮肤主色'},
+ {d:'12-21',pg:'home',sel:'.pg.on .dl-card',t:'新增：安卓非 Chrome 提示、电脑手动安装引导（照现网）',n:'两个弹窗现网都有，原型补上：唤起 Chrome 失败弹「Copy the link and open it in Chrome.」+ Cancel / Copy link；电脑弹「How to Add to Home Screen」+ 3 步说明 + Continue Browsing。文案沿用现网语言包'},true);
   applyD();
   if(sessionStorage.getItem('chg')) set(true);
 })();
