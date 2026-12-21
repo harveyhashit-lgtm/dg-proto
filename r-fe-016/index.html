@@ -2891,7 +2891,7 @@ function pvsrc(v){ return /^rfe016-pv\//.test(v[1])?v[1]:PIMG+v[1]; }
  {d:'12-21',pg:'account',del:1,sel:'.pg.on .sc-row[data-act="favs"]',t:'删除：个人中心底部 Statistics、Most Played Games、Favourites 三块',n:'统计（总赢 / 总投注 / 总流水）不再展示；收藏和最近玩过统一放到个人中心菜单「My Games」（框出位置，Favourites / Recent 两个页签），首页保留 Recently Played，游戏卡收藏按钮不变'},
  {d:'12-21',pg:'home',sel:'.pg.on .dl-card',t:'修改：首页下载条点击后按设备走安装流程（原型补齐，现网逻辑不变）',n:'沿用现网 PWA 安装，不下载 APK、不跳应用商店：① 安卓 Chrome：直接弹浏览器自带的安装提示（系统弹窗，不用开发）；② 安卓其他浏览器（小米 / vivo / OPPO / 华为浏览器、App 内置浏览器）：先自动唤起 Chrome 打开本站，用户在 Chrome 再点一次安装，唤起失败弹「Copy the link and open it in Chrome.」；③ 苹果：进入下载落地页 /landing/download；④ 电脑：弹手动安装引导。原型点下载条先弹「原型演示：选择用户设备」，正式没有这一步，按设备自动判断'},
  {d:'12-21',pg:'download',sel:'.pg.on .st-hero',t:'新增：苹果「添加到主屏幕」教程弹层（照现网）',n:'下载落地页切到「苹果」点 GET 或底部按钮弹出：Install App 标题 + 4 步（点底部 ··· → Share → View More → Add to Home Screen），文案沿用现网语言包，样式换成新皮肤主色'},
- {d:'12-21',pg:'home',sel:'.pg.on .dl-card',t:'新增：安卓非 Chrome 提示、电脑手动安装引导（照现网）',n:'两个弹窗现网都有，原型补上：唤起 Chrome 失败弹「Copy the link and open it in Chrome.」+ Cancel / Copy link；电脑弹「How to Add to Home Screen」+ 3 步说明 + Continue Browsing。文案沿用现网语言包'},,
+ {d:'12-21',pg:'home',sel:'.pg.on .dl-card',t:'新增：安卓非 Chrome 提示、电脑手动安装引导（照现网）',n:'两个弹窗现网都有，原型补上：唤起 Chrome 失败弹「Copy the link and open it in Chrome.」+ Cancel / Copy link；电脑弹「How to Add to Home Screen」+ 3 步说明 + Continue Browsing。文案沿用现网语言包'},
  {d:'12-21',pg:'games',sel:'.pg.on .gname',t:'修改：前台字体统一为 Montserrat，不再混用 Inter',n:'区块标题（Popular 等）、游戏名、厂商角标、个人中心用户名和充值页小标题（Deposit Bonus / Deposit Method / Channel / Deposit Amount）原来用 Inter，切换 Games / Account 时字形明显不同；现统一改为 Montserrat，字号、字重不变。只换字体，不需要再加载 Inter'}
   ];
   var B=document.body, tab=document.createElement('button'), pan=document.createElement('div');
