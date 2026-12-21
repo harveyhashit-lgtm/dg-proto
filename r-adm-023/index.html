@@ -123,6 +123,9 @@ table.g td.hot{background:rgba(13,148,136,.08)}
 /* 侧栏独立滚动 */
 .adm{height:calc(100vh - 40px);min-height:600px}.side{overflow-y:auto;scrollbar-width:thin}.side>*{flex-shrink:0}.side .fold{position:sticky;bottom:0;background:#05202c}.main{overflow-y:auto}.hd{position:sticky;top:0;z-index:5}
 @media(max-width:900px){.adm{height:auto}.side{max-height:320px}.main{overflow:visible}}
+.vtag{display:inline-block;background:#2f6fed;color:#fff;font-size:11px;border-radius:3px;padding:0 5px;margin-left:4px;line-height:17px;vertical-align:middle;cursor:help;font-weight:400}
+.hide-tip .vtag{display:none}
+.vlog{background:#eef4ff;border:1px solid #c9dafc;border-radius:8px;padding:10px 14px;margin-bottom:12px;font-size:13px;line-height:1.8}.vlog ul{margin:4px 0 0;padding-left:18px}.vlog a{color:#2f6fed;cursor:pointer;margin-left:8px}
 </style>
 </head><body>
 <style>
@@ -174,12 +177,13 @@ table.g td.blank{background:#fafbfc}
 </style>
 <div class="top">
   <h1>按操作系统筛选</h1>
-  <div class="sub">运营管理后台 › 首页、会员管理 › 会员列表、业务报表 › 平台运营报表 / 推广渠道报表 / 留存与 LTV 报表（改）<span class="ver-b">v1.0</span> ・ 产品经理 Harvey ・ 更新日期 2026-12-21 ・ 数据为示例值</div>
+  <div class="sub">运营管理后台 › 首页、会员管理 › 会员列表、业务报表 › 平台运营报表 / 推广渠道报表 / 留存与 LTV 报表（改）<span class="ver-b">v1.1</span> ・ 产品经理 Harvey ・ 更新日期 2026-12-21 ・ 数据为示例值</div>
   <div class="mtabs"><button class="mtab on" data-p="p1">后台原型</button><button class="mtab" data-p="p2">需求说明</button><button class="mtab" data-p="p3">验收与开发测试</button></div>
 </div>
 
 <section class="pane on" id="p1">
   <div class="devnote">左侧菜单带「改」的页面都可点开。带「设备」筛选的页面，在「设备」后面新增「操作系统」筛选（橙底、标「新增」），两个筛选可以一起用，数值随之变化（示例数据）。会员列表、会员详情新增「注册系统」「上次登录系统」。悬停角标看原来和现在的区别。</div>
+  <div class="vlog"><b>本版改动 v1.1（2026-12-21）</b>　蓝色「v1.1」角标 = 本版改到的地方，悬停看说明。<ul><li>操作系统选项改为 iOS / Android / Windows / 其他：去掉 macOS、未知，没有记录的老会员归「其他」<a onclick="go('首页')">首页</a><a onclick="go('会员列表')">会员列表</a><a onclick="go('平台运营报表')">平台运营报表</a><a onclick="go('推广渠道报表')">推广渠道报表</a></li></ul><details><summary>之前版本</summary>v1.0（2026-12-21）：首次发布。</details></div>
   <div class="demo"><b>演示</b><span class="seg" id="role"><span data-r="super" class="on">超管视角</span><span data-r="ads">投手视角（只绑定 bigo-pwa01）</span></span><span style="color:#4a5d6e">试试：设备选「H5」+ 操作系统选「iOS」= 用苹果手机浏览器直接玩、没装 PWA 的会员</span><label style="margin-left:auto;display:flex;gap:6px;align-items:center"><input type="checkbox" id="tipT" checked>显示改动标注</label></div>
   <div class="adm" id="adm">
     <div class="side" id="side"></div>
@@ -198,7 +202,7 @@ table.g td.blank{background:#fafbfc}
           <div class="qbar" style="margin-top:12px">
             <div><label>推广渠道</label><select class="sel chsel" id="hCh"></select></div>
             <div><label>设备</label><select class="sel dev" id="hDev" style="width:140px"><option value="">全部设备</option><option>H5</option><option>PWA</option><option>PC</option></select></div>
-            <div class="newbox"><label>操作系统 <span class="tip g" data-ostip>新增</span></label><select class="sel os" id="hOs" style="width:140px"></select></div>
+            <div class="newbox"><label>操作系统 <span class="tip g" data-ostip>新增</span><span class="vtag" title="v1.1（2026-12-21）：操作系统选项由「iOS / Android / Windows / macOS / 其他 / 未知」改为「iOS / Android / Windows / 其他」：去掉 macOS、未知，没有记录的老会员归「其他」。">v1.1</span></label><select class="sel os" id="hOs" style="width:140px"></select></div>
             <div style="font-size:12.5px;color:#4a5d6e;line-height:32px" id="hCmp">对比区间 2026-12-20 ~ 2026-12-20（1 天）</div>
             <div style="margin-left:auto"><button class="btn p" id="hQ">查询</button></div>
           </div>
@@ -238,7 +242,7 @@ table.g td.blank{background:#fafbfc}
             <div><label>日期</label><span class="seg"><span>今天</span><span>近 3 天</span><span class="on">近 7 天</span><span>近 30 天</span><span>自定义</span></span></div>
             <div><label>推广渠道</label><select class="sel chsel" id="pCh"></select></div>
             <div><label>设备 <span class="tip" data-devtip>修改</span></label><select class="sel dev" id="pDev"><option value="">全部设备</option><option>PC</option><option>H5</option><option>PWA</option></select></div>
-            <div class="newbox"><label>操作系统 <span class="tip g" data-ostip>新增</span></label><select class="sel os" id="pOs"></select></div>
+            <div class="newbox"><label>操作系统 <span class="tip g" data-ostip>新增</span><span class="vtag" title="v1.1（2026-12-21）：操作系统选项由「iOS / Android / Windows / macOS / 其他 / 未知」改为「iOS / Android / Windows / 其他」：去掉 macOS、未知，没有记录的老会员归「其他」。">v1.1</span></label><select class="sel os" id="pOs"></select></div>
             <div style="display:flex;gap:8px"><button class="btn p" id="pQ">查询</button><button class="btn" onclick="toast('已导出（示例）')">导出</button></div>
           </div>
           <div class="hint">当天为实时值，派彩落库有延迟，次日 00:05 封账后定稿</div>
@@ -255,7 +259,7 @@ table.g td.blank{background:#fafbfc}
             <div><label>日期</label><span class="seg"><span class="on">近 7 天</span><span>近 30 天</span><span>本月</span><span>上月</span><span>自定义</span></span></div>
             <div><label>推广渠道</label><select class="sel chsel" id="oCh"></select></div>
             <div><label>设备 <span class="tip" data-devtip>修改</span></label><select class="sel dev" id="oDev"><option value="">全部设备</option><option>PC</option><option>H5</option><option>PWA</option></select></div>
-            <div class="newbox"><label>操作系统 <span class="tip g" data-ostip>新增</span></label><select class="sel os" id="oOs"></select></div>
+            <div class="newbox"><label>操作系统 <span class="tip g" data-ostip>新增</span><span class="vtag" title="v1.1（2026-12-21）：操作系统选项由「iOS / Android / Windows / macOS / 其他 / 未知」改为「iOS / Android / Windows / 其他」：去掉 macOS、未知，没有记录的老会员归「其他」。">v1.1</span></label><select class="sel os" id="oOs"></select></div>
             <div style="display:flex;gap:8px"><button class="btn p" id="oQ">查询</button><button class="btn">重置</button><button class="btn" onclick="toast('已导出（示例）')">导出</button></div>
           </div>
         </div>
@@ -271,7 +275,7 @@ table.g td.blank{background:#fafbfc}
             <div><label>推广渠道</label><select class="sel chsel" id="cCh"></select></div>
             <div><label>埋点类型</label><select class="sel"><option>全部埋点类型</option><option>Facebook</option><option>TikTok</option><option>Bigo Ads</option><option>常规推广</option></select></div>
             <div><label>设备</label><select class="sel dev" id="cDev"><option value="">全部设备</option><option>H5</option><option>PWA</option><option>PC</option></select></div>
-            <div class="newbox"><label>操作系统 <span class="tip g" data-ostip>新增</span></label><select class="sel os" id="cOs"></select></div>
+            <div class="newbox"><label>操作系统 <span class="tip g" data-ostip>新增</span><span class="vtag" title="v1.1（2026-12-21）：操作系统选项由「iOS / Android / Windows / macOS / 其他 / 未知」改为「iOS / Android / Windows / 其他」：去掉 macOS、未知，没有记录的老会员归「其他」。">v1.1</span></label><select class="sel os" id="cOs"></select></div>
           </div>
           <div style="margin-top:12px"><label style="display:block;font-size:12px;font-weight:600;margin-bottom:6px">统计日期</label><span class="presets" id="cPre"><span data-d="today" class="on">今日</span><span data-d="y">昨日</span><span data-d="3">近 3 天</span><span data-d="7">近 7 天</span><span data-d="30">近 30 天</span><span data-d="c">自定义</span></span></div>
           <div class="fbtns"><button class="btn p" id="cQ">查询</button><button class="btn" id="cR">重置</button></div>
@@ -299,15 +303,15 @@ const pc=(a,b)=>b?(a/b*100).toFixed(2)+'%':'—';
 function rng(s){let h=2166136261;for(const c of s)h=Math.imul(h^c.charCodeAt(0),16777619);return()=>{h=Math.imul(h^h>>>15,2246822507);h=Math.imul(h^h>>>13,3266489909);return((h^=h>>>16)>>>0)/4294967296}}
 
 /* ---------- 操作系统 ---------- */
-const OS=['iOS','Android','Windows','macOS','其他','未知'];
-const OS_TIP='原：无。&#10;现：新增「操作系统」筛选，按会员注册时识别的操作系统统计：全部系统 / iOS / Android / Windows / macOS / 其他 / 未知，默认全部系统。&#10;和「设备」筛选同时生效（取交集），例：设备 H5 + 操作系统 iOS = 用苹果手机浏览器注册、没装 PWA 的会员。&#10;上线前注册的会员没有记录，归「未知」。';
+const OS=['iOS','Android','Windows','其他'];
+const OS_TIP='原：无。&#10;现：新增「操作系统」筛选，按会员注册时识别的操作系统统计：全部系统 / iOS / Android / Windows / 其他，默认全部系统。&#10;和「设备」筛选同时生效（取交集），例：设备 H5 + 操作系统 iOS = 用苹果手机浏览器注册、没装 PWA 的会员。&#10;上线前注册的会员没有记录，归「其他」。';
 const DEV_TIP='原：全部设备 / Android / iOS / PC / H5 / PWA（Android、iOS 指原生 App，站点没有 App，一直是 0）。&#10;现：去掉 Android、iOS，剩全部设备 / PC / H5 / PWA；手机系统改用「操作系统」筛选。';
 document.querySelectorAll('select.os').forEach(s=>s.innerHTML='<option value="">全部系统</option>'+OS.map(o=>`<option>${o}</option>`).join(''));
 document.querySelectorAll('[data-ostip]').forEach(t=>t.title=OS_TIP.replace(/&#10;/g,'\n'));
 document.querySelectorAll('[data-devtip]').forEach(t=>t.title=DEV_TIP.replace(/&#10;/g,'\n'));
 // 各设备里操作系统占比（示例）
 const DMUL={H5:.72,PWA:.21,PC:.07};
-const OSS={H5:{iOS:.36,Android:.45,Windows:.02,macOS:.03,其他:.01,未知:.13},PWA:{iOS:.39,Android:.47,Windows:.01,macOS:.02,其他:.01,未知:.10},PC:{iOS:0,Android:0,Windows:.63,macOS:.19,其他:.03,未知:.15}};
+const OSS={H5:{iOS:.39,Android:.45,Windows:.02,其他:.14},PWA:{iOS:.41,Android:.47,Windows:.01,其他:.11},PC:{iOS:.19,Android:0,Windows:.63,其他:.18}};
 function share(dev,os){let s=0;for(const d of (dev?[dev]:Object.keys(DMUL)))s+=DMUL[d]*(os?OSS[d][os]:1);return s}
 
 /* ---------- 菜单（按现网） ---------- */
@@ -374,14 +378,14 @@ $('mx').onclick=()=>$('mMem').classList.remove('on');$('mMem').onclick=e=>{if(e.
 
 /* ---------- 会员列表 ---------- */
 const MCOLS=['会员 ID','用户昵称','联系方式','注册方式','注册ip','注册域名','注册设备','注册系统','设备号','邀请码','渠道','渠道投放','VIP','现金余额','彩金余额','历史充值','累计流水','首充金额','今日有效投注','今日盈亏','今日优惠','历史提现','总充提差','历史有效投注','历史盈亏','最后登录时间','最后充值时间','最后一次登录ip','上次登录设备','上次登录系统','注册日期','会员状态','风控标签'];
-const MNEW={'注册系统':'原：无。\n现：新增列，会员注册时按浏览器 UA 识别的操作系统：iOS / Android / Windows / macOS / 其他；上线前注册的会员显示「未知」。','上次登录系统':'原：无。\n现：新增列，会员最近一次登录时识别的操作系统，取值同「注册系统」；上线后没再登录过的老会员显示「未知」。'};
+const MNEW={'注册系统':'原：无。\n现：新增列，会员注册时按浏览器 UA 识别的操作系统：iOS / Android / Windows / 其他；上线前注册的会员显示「其他」。','上次登录系统':'原：无。\n现：新增列，会员最近一次登录时识别的操作系统，取值同「注册系统」；上线后没再登录过的老会员显示「其他」。'};
 let MEMS=[];
-function genMem(){const r=rng('mem');MEMS=Array.from({length:20},(_,i)=>{const dv=r()<.7?'H5':r()<.75?'PWA':'PC';const pick=d=>{const L=OS.filter(o=>o!=='未知'),tot=L.reduce((s,o)=>s+OSS[d][o],0);let x=r()*tot,s=0;for(const o of L){s+=OSS[d][o];if(x<s)return o}return L[0]};const old=i>=14;
- const ros=old?'未知':pick(dv);const lo=old&&i%2?'未知':(old||r()>=.85?pick(dv):ros);const ld=r()<.85?dv:(dv==='H5'?'PWA':dv);
+function genMem(){const r=rng('mem');MEMS=Array.from({length:20},(_,i)=>{const dv=r()<.7?'H5':r()<.75?'PWA':'PC';const pick=d=>{const L=OS.filter(o=>o!=='其他'),tot=L.reduce((s,o)=>s+OSS[d][o],0);let x=r()*tot,s=0;for(const o of L){s+=OSS[d][o];if(x<s)return o}return L[0]};const old=i>=14;
+ const ros=old?'其他':pick(dv);const lo=old&&i%2?'其他':(old||r()>=.85?pick(dv):ros);const ld=r()<.85?dv:(dv==='H5'?'PWA':dv);
  const uid=String(18756100+Math.floor(r()*9000));const day=old?'2026-12-1'+(i%9):'2026-12-2'+(i%2);
  return {uid,nick:'user'+Math.random().toString(36).slice(2,10),ct:['邮箱','手机号','游客'][i%3],dv,ros,ld,lo,reg:`${day} ${String(8+i%12).padStart(2,'0')}:${String(i*7%60).padStart(2,'0')}:${String(i*13%60).padStart(2,'0')}`,ch:CH[1+i%4].n,bal:(r()*400).toFixed(2),hist:(r()*r()*2000).toFixed(2)}})}
 function drawMem(){if(!MEMS.length)genMem();
- $('mTh').innerHTML='<tr>'+MCOLS.map(c=>MNEW[c]?`<th class="new">${c}<br><span class="tip g" title="${MNEW[c]}">新增</span></th>`:`<th>${c}</th>`).join('')+'<th>操作</th></tr>';
+ $('mTh').innerHTML='<tr>'+MCOLS.map(c=>MNEW[c]?`<th class="new">${c}<br><span class="tip g" title="${MNEW[c]}">新增</span><span class="vtag" title="v1.1（2026-12-21）：操作系统选项由「iOS / Android / Windows / macOS / 其他 / 未知」改为「iOS / Android / Windows / 其他」：去掉 macOS、未知，没有记录的老会员归「其他」。">v1.1</span></th>`:`<th>${c}</th>`).join('')+'<th>操作</th></tr>';
  $('mTb').innerHTML=MEMS.map(m=>{const cells={'会员 ID':`<a class="mid" data-u="${m.uid}">${m.uid}</a>`,'用户昵称':m.nick,'联系方式':m.ct==='游客'?'—':(m.ct==='邮箱'?'a***@gmail.com':'+1 ***'),'注册方式':m.ct,'注册ip':'203.0.113.'+(+m.uid%200),'注册域名':'example.com','注册设备':m.dv,'注册系统':m.ros,'设备号':m.uid.slice(-4)+'9f2c1d7a','邀请码':'—','渠道':m.ch,'渠道投放':'—','VIP':'VIP 0','现金余额':m.bal,'彩金余额':'0.00','历史充值':m.hist,'累计流水':(m.hist*3).toFixed(2),'首充金额':+m.hist?'20.00':'0.00','今日有效投注':'0.00','今日盈亏':'0.00','今日优惠':'0.00','历史提现':'0.00','总充提差':m.hist,'历史有效投注':(m.hist*3).toFixed(2),'历史盈亏':'0.00','最后登录时间':m.reg,'最后充值时间':+m.hist?m.reg:'—','最后一次登录ip':'203.0.113.'+(+m.uid%200),'上次登录设备':m.ld,'上次登录系统':m.lo,'注册日期':m.reg,'会员状态':'<span class="stag sq o-ok">正常</span>','风控标签':'—'};
   return '<tr>'+MCOLS.map(c=>`<td${MNEW[c]?' class="new"':''}>${cells[c]}</td>`).join('')+'<td><a class="mid">详情</a></td></tr>'}).join('');
  $('mTb').querySelectorAll('a.mid[data-u]').forEach(a=>a.onclick=()=>openMem(a.dataset.u))}
@@ -443,23 +447,24 @@ $('docBox').innerHTML=`<h2>背景</h2>
 <p>涉及的菜单都标「改」：首页、会员列表、平台运营报表、推广渠道报表、留存报表_bet、新增活跃留存、新增付费留存、首充留存、注册 LTV、付费 LTV、首充 LTV。如果开发发现还有其他带「设备」筛选的页面，按同样规则加。</p>
 <h2>一、识别规则</h2>
 <p>注册时识别一次，存为「注册系统」；每次登录成功时识别一次，覆盖「上次登录系统」。</p>
-<table><tr><th>取值</th><th>识别条件（按顺序匹配，先中先得）</th></tr><tr><td>Android</td><td>UA 含 <code>Android</code></td></tr><tr><td>iOS</td><td>UA 含 <code>iPhone</code>、<code>iPad</code> 或 <code>iPod</code></td></tr><tr><td>Windows</td><td>UA 含 <code>Windows</code></td></tr><tr><td>macOS</td><td>UA 含 <code>Macintosh</code> 或 <code>Mac OS X</code></td></tr><tr><td>其他</td><td>有 UA，但不符合上面任何一项（如 Linux、ChromeOS）</td></tr><tr><td>未知</td><td>没有识别记录：上线前注册或上线后没登录过的会员，或请求不带 UA</td></tr></table>
-<ul style="line-height:1.9;padding-left:18px"><li>PC、H5、PWA 都按同一套规则识别。</li><li>新版 iPad 的 Safari 默认发送 Mac 的 UA，会识别为 macOS。这是已知限制，本期不处理。</li><li>历史会员不回补。</li></ul>
+<table><tr><th>取值</th><th>识别条件（按顺序匹配，先中先得）</th></tr><tr><td>Android</td><td>UA 含 <code>Android</code></td></tr><tr><td>iOS</td><td>UA 含 <code>iPhone</code>、<code>iPad</code>、<code>iPod</code>、<code>Macintosh</code> 或 <code>Mac OS X</code></td></tr><tr><td>Windows</td><td>UA 含 <code>Windows</code></td></tr><tr><td>其他</td><td>不符合上面三项（如 Linux、ChromeOS），或没有识别记录（上线前注册、上线后没登录过的会员，请求不带 UA）</td></tr></table>
+<ul style="line-height:1.9;padding-left:18px"><li>PC、H5、PWA 都按同一套规则识别。</li><li>历史会员不回补。</li></ul>
 <h2>二、操作系统筛选</h2>
-<ul style="line-height:1.9;padding-left:18px"><li>选项：全部系统、iOS、Android、Windows、macOS、其他、未知，默认「全部系统」，单选。</li><li>口径：按会员「注册系统」统计，和现有「设备」筛选按「注册设备」统计一致。</li><li>和「设备」「推广渠道」等筛选同时生效，取交集。例：设备 H5 + 操作系统 iOS = 用苹果手机浏览器注册、没装 PWA 的会员。</li><li>首页 4 个详情弹窗（活动彩金、充值成功率、付费人数、新增活跃人数）跟随看板的操作系统筛选，弹窗顶部在「设备」后显示「操作系统」。</li><li>推广渠道报表选「渠道」「域名」口径都生效。</li><li>投手账号仍只统计绑定渠道，规则不变。</li><li>各页面的表格、列、口径都不变。不是按会员统计的列（如推广渠道报表「访问人数」），选了「设备」时现网怎么算，选「操作系统」时同样处理。</li></ul>
+<ul style="line-height:1.9;padding-left:18px"><li>选项：全部系统、iOS、Android、Windows、其他，默认「全部系统」，单选。</li><li>口径：按会员「注册系统」统计，和现有「设备」筛选按「注册设备」统计一致。</li><li>和「设备」「推广渠道」等筛选同时生效，取交集。例：设备 H5 + 操作系统 iOS = 用苹果手机浏览器注册、没装 PWA 的会员。</li><li>首页 4 个详情弹窗（活动彩金、充值成功率、付费人数、新增活跃人数）跟随看板的操作系统筛选，弹窗顶部在「设备」后显示「操作系统」。</li><li>推广渠道报表选「渠道」「域名」口径都生效。</li><li>投手账号仍只统计绑定渠道，规则不变。</li><li>各页面的表格、列、口径都不变。不是按会员统计的列（如推广渠道报表「访问人数」），选了「设备」时现网怎么算，选「操作系统」时同样处理。</li></ul>
 <h2>三、「设备」筛选去掉 Android、iOS</h2>
 <p>有这两个选项的页面（平台运营报表、留存与 LTV 报表等）去掉它们，剩全部设备、PC、H5、PWA。本来就没有这两项的页面（如首页、推广渠道报表）不动。</p>
 <h2>四、会员列表与会员详情</h2>
 <table><tr><th>字段</th><th>位置</th><th>内容</th></tr><tr><td>注册系统</td><td>会员列表「注册设备」后；会员详情「基本信息」</td><td>注册时识别的操作系统，取值见第一节</td></tr><tr><td>上次登录系统</td><td>会员列表「上次登录设备」后；会员详情「基本信息」</td><td>最近一次登录时识别的操作系统</td></tr></table>
 <p>会员列表导出同样带这两列，位置同列表。</p>
 <h2>接口</h2>
-<table><tr><th>接口</th><th>改动</th></tr><tr><td>注册、登录</td><td>服务端读请求头 <code>User-Agent</code> 识别，写入会员 <code>registerOs</code>（只在注册时写）和 <code>lastLoginOs</code>（每次登录成功时覆盖）。取值 <code>ios</code> / <code>android</code> / <code>windows</code> / <code>macos</code> / <code>other</code>，没有记录为 <code>null</code>，前端显示「未知」</td></tr><tr><td><code>GET /v1/admin/home-board</code> 及 4 个详情接口</td><td>新增入参 <code>os</code>：<code>ios</code> / <code>android</code> / <code>windows</code> / <code>macos</code> / <code>other</code> / <code>unknown</code>，不传 = 全部</td></tr><tr><td><code>GET /v1/admin/reports/platform</code></td><td>新增入参 <code>os</code>，同上</td></tr><tr><td><code>GET /v1/admin/reports/channels</code>（含域名口径）</td><td>新增入参 <code>os</code>，同上</td></tr><tr><td>留存报表_bet、新增活跃留存、新增付费留存、首充留存、注册 / 付费 / 首充 LTV 报表接口</td><td>新增入参 <code>os</code>，同上</td></tr><tr><td>会员列表、会员详情</td><td>出参新增 <code>registerOs</code>、<code>lastLoginOs</code></td></tr></table>
-<p><code>os=unknown</code> 筛选的是 <code>registerOs</code> 为 <code>null</code> 的会员。</p>
+<table><tr><th>接口</th><th>改动</th></tr><tr><td>注册、登录</td><td>服务端读请求头 <code>User-Agent</code> 识别，写入会员 <code>registerOs</code>（只在注册时写）和 <code>lastLoginOs</code>（每次登录成功时覆盖）。取值 <code>ios</code> / <code>android</code> / <code>windows</code> / <code>other</code>，没有记录为 <code>null</code>，前端显示「其他」</td></tr><tr><td><code>GET /v1/admin/home-board</code> 及 4 个详情接口</td><td>新增入参 <code>os</code>：<code>ios</code> / <code>android</code> / <code>windows</code> / <code>other</code>，不传 = 全部</td></tr><tr><td><code>GET /v1/admin/reports/platform</code></td><td>新增入参 <code>os</code>，同上</td></tr><tr><td><code>GET /v1/admin/reports/channels</code>（含域名口径）</td><td>新增入参 <code>os</code>，同上</td></tr><tr><td>留存报表_bet、新增活跃留存、新增付费留存、首充留存、注册 / 付费 / 首充 LTV 报表接口</td><td>新增入参 <code>os</code>，同上</td></tr><tr><td>会员列表、会员详情</td><td>出参新增 <code>registerOs</code>、<code>lastLoginOs</code></td></tr></table>
+<p><code>os=other</code> 包含 <code>registerOs</code> 为 <code>other</code> 和 <code>null</code> 的会员。</p>
 <h2>不做</h2>
-<ul style="line-height:1.9;padding-left:18px"><li>不回补历史会员的操作系统。</li><li>不识别系统版本、浏览器、机型。</li><li>不处理 iPad 被识别成 macOS 的问题。</li><li>不改「设备」的叫法和 PC / H5 / PWA 的判定。</li><li>会员列表本期不加操作系统筛选（现网没有「设备」筛选）。</li><li>不改任何报表的列和口径。</li></ul>
-`;
+<ul style="line-height:1.9;padding-left:18px"><li>不回补历史会员的操作系统。</li><li>不识别系统版本、浏览器、机型。</li><li>不改「设备」的叫法和 PC / H5 / PWA 的判定。</li><li>会员列表本期不加操作系统筛选（现网没有「设备」筛选）。</li><li>不改任何报表的列和口径。</li></ul>
+<h2>变更记录</h2>
+<table><tr><th>版本</th><th>日期</th><th>改了什么</th></tr><tr><td>v1.1</td><td>2026-12-21</td><td>操作系统改为 iOS、Android、Windows、其他：去掉 macOS、未知两个选项，Mac 识别为 iOS，没有记录的老会员归「其他」</td></tr><tr><td>v1.0</td><td>2026-12-21</td><td>首次发布</td></tr></table>`;
 $('accBox').innerHTML=`<h2>验收用例</h2>
-<table><tr><th>#</th><th>场景</th><th>操作</th><th>预期</th></tr><tr><td>1</td><td>注册识别</td><td>分别用 iPhone Safari、安卓 Chrome、Windows Chrome、Mac Safari 注册</td><td>会员列表「注册系统」依次为 iOS、Android、Windows、macOS</td></tr><tr><td>2</td><td>PWA</td><td>iPhone 安装 PWA 后注册</td><td>注册设备 PWA，注册系统 iOS</td></tr><tr><td>3</td><td>登录覆盖</td><td>用 iPhone 注册的账号在 Windows 电脑登录</td><td>注册系统仍为 iOS，上次登录系统变为 Windows</td></tr><tr><td>4</td><td>历史会员</td><td>查看上线前注册、上线后没登录过的会员</td><td>两列都显示「未知」</td></tr><tr><td>5</td><td>会员详情</td><td>打开第 1 条会员的详情</td><td>基本信息里有注册系统、上次登录系统，和列表一致</td></tr><tr><td>6</td><td>首页筛选</td><td>首页选操作系统 iOS</td><td>卡片数值只统计注册系统为 iOS 的会员；4 个详情弹窗顶部显示「操作系统 iOS」，合计仍 = 卡片值</td></tr><tr><td>7</td><td>组合筛选</td><td>首页选设备 H5 + 操作系统 iOS</td><td>只统计注册设备 H5 且注册系统 iOS 的会员</td></tr><tr><td>8</td><td>各系统相加</td><td>任一页面依次选 iOS、Android、Windows、macOS、其他、未知</td><td>人数、金额类数值相加 = 「全部系统」</td></tr><tr><td>9</td><td>报表</td><td>平台运营报表、推广渠道报表（渠道和域名口径）、留存与 LTV 报表各选一个操作系统</td><td>数值随之变化，表格列不变</td></tr><tr><td>10</td><td>设备选项</td><td>打开平台运营报表、留存与 LTV 报表的「设备」下拉</td><td>只有全部设备、PC、H5、PWA</td></tr><tr><td>11</td><td>投手</td><td>投手账号在首页和报表选操作系统</td><td>只统计绑定渠道里该操作系统的会员</td></tr><tr><td>12</td><td>导出</td><td>导出会员列表</td><td>带注册系统、上次登录系统两列</td></tr></table><h2>开发自测</h2><ul style="line-height:1.9;padding-left:18px"><li>用 iPhone、安卓手机、Windows、Mac 各注册一个账号，核对注册系统。</li><li>任选一天，各操作系统的数值相加和「全部系统」一致。</li></ul>`;
+<table><tr><th>#</th><th>场景</th><th>操作</th><th>预期</th></tr><tr><td>1</td><td>注册识别</td><td>分别用 iPhone Safari、安卓 Chrome、Windows Chrome、Mac Safari 注册</td><td>会员列表「注册系统」依次为 iOS、Android、Windows、iOS</td></tr><tr><td>2</td><td>PWA</td><td>iPhone 安装 PWA 后注册</td><td>注册设备 PWA，注册系统 iOS</td></tr><tr><td>3</td><td>登录覆盖</td><td>用 iPhone 注册的账号在 Windows 电脑登录</td><td>注册系统仍为 iOS，上次登录系统变为 Windows</td></tr><tr><td>4</td><td>历史会员</td><td>查看上线前注册、上线后没登录过的会员</td><td>两列都显示「其他」</td></tr><tr><td>5</td><td>会员详情</td><td>打开第 1 条会员的详情</td><td>基本信息里有注册系统、上次登录系统，和列表一致</td></tr><tr><td>6</td><td>首页筛选</td><td>首页选操作系统 iOS</td><td>卡片数值只统计注册系统为 iOS 的会员；4 个详情弹窗顶部显示「操作系统 iOS」，合计仍 = 卡片值</td></tr><tr><td>7</td><td>组合筛选</td><td>首页选设备 H5 + 操作系统 iOS</td><td>只统计注册设备 H5 且注册系统 iOS 的会员</td></tr><tr><td>8</td><td>各系统相加</td><td>任一页面依次选 iOS、Android、Windows、其他</td><td>人数、金额类数值相加 = 「全部系统」</td></tr><tr><td>9</td><td>报表</td><td>平台运营报表、推广渠道报表（渠道和域名口径）、留存与 LTV 报表各选一个操作系统</td><td>数值随之变化，表格列不变</td></tr><tr><td>10</td><td>设备选项</td><td>打开平台运营报表、留存与 LTV 报表的「设备」下拉</td><td>只有全部设备、PC、H5、PWA</td></tr><tr><td>11</td><td>投手</td><td>投手账号在首页和报表选操作系统</td><td>只统计绑定渠道里该操作系统的会员</td></tr><tr><td>12</td><td>导出</td><td>导出会员列表</td><td>带注册系统、上次登录系统两列</td></tr></table><h2>开发自测</h2><ul style="line-height:1.9;padding-left:18px"><li>用 iPhone、安卓手机、Windows、Mac 各注册一个账号，核对注册系统。</li><li>任选一天，各操作系统的数值相加和「全部系统」一致。</li></ul>`;
 
 fillCh();go('首页');drawHome();drawCh();
 </script>
