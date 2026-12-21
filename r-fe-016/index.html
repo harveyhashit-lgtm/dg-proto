@@ -2448,7 +2448,7 @@ function pvsrc(v){ return /^rfe016-pv\//.test(v[1])?v[1]:PIMG+v[1]; }
 
   /* 首页营销弹窗：进首页弹一次（本次会话），勾选 Don't Show Today 当天不再弹 */
   function today(){ var d=new Date(); return d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate(); }
-  function maybePop(){ if(!sessionStorage.getItem('rgAgreed')) return; if(curPage()!=='home') return; if(sessionStorage.getItem('popSeen')) return; if(localStorage.getItem('popHideDay')===today()) return; $('popMask').classList.add('open'); sessionStorage.setItem('popSeen','1'); }
+  function maybePop(){ if(curPage()!=='home'){ $('popMask').classList.remove('open'); return; } if(!sessionStorage.getItem('rgAgreed')) return; if(sessionStorage.getItem('popSeen')) return; if(localStorage.getItem('popHideDay')===today()) return; $('popMask').classList.add('open'); sessionStorage.setItem('popSeen','1'); }
   function closePop(){ if($('popToday').checked) localStorage.setItem('popHideDay',today()); $('popMask').classList.remove('open'); }
   $('popClose').addEventListener('click',function(e){ e.stopPropagation(); closePop(); });
   $('popMask').addEventListener('click',function(e){ if(e.target.closest('[data-act="popgo"]')){ e.stopPropagation(); closePop(); go('promos'); } });
