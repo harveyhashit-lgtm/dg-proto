@@ -576,6 +576,27 @@ img{-webkit-user-drag:none;}
 .bn-dots:has(i:only-child){display:none;}
 
 /* 首页营销弹窗（现网 home_popup：图 343 × 457 + Don't Show Today + 圆形关闭） */
+/* 下载落地页 #/download（照竞品下载页结构：Logo + 主视觉 + 卖点列表 + 合规 Logo + 底部固定按钮） */
+.pg-dl .app-scroll{top:0;bottom:0;background:linear-gradient(180deg,#5A0A2A 0%,#8E0C34 46%,#AC1140 100%);padding-bottom:96px;}
+.dl-back{position:absolute;left:8px;top:8px;z-index:7;width:36px;height:36px;border:0;border-radius:50%;background:rgba(255,255,255,.16);padding:7px;color:#fff;cursor:pointer;}
+.dl-logo{display:block;height:44px;margin:22px auto 8px;}
+.dl-hd{display:flex;align-items:center;justify-content:center;gap:10px;padding:0 14px;color:#fff;text-align:center;}
+.dl-hd .n{font:900 44px/1 var(--font-title);background:linear-gradient(180deg,#FFE27A,#FF8A3D);-webkit-background-clip:text;background-clip:text;color:transparent;}
+.dl-hd small{display:block;margin-top:4px;font:800 13px var(--font-title);color:#FFD37A;letter-spacing:.5px;}
+.dl-hd .plus{font:800 30px var(--font-title);color:#fff;}
+.dl-hero{margin:14px 16px 0;border-radius:16px;overflow:hidden;box-shadow:0 10px 30px rgba(0,0,0,.3);}
+.dl-hero img{display:block;width:100%;}
+.dl-pts{margin:16px 16px 0;background:linear-gradient(180deg,#FFFFFF,#FFF1F4);border-radius:16px;padding:6px 14px;box-shadow:0 6px 20px rgba(0,0,0,.18);}
+.dl-pt{display:flex;align-items:center;gap:12px;min-height:50px;padding:6px 0;font:600 14px/1.35 var(--font);color:var(--primary);}
+.dl-pt+.dl-pt{border-top:1px solid rgba(172,17,64,.08);}
+.dl-pt i{flex:none;width:32px;height:32px;border-radius:50%;background:linear-gradient(135deg,#FF8A3D,#E0275F);display:flex;align-items:center;justify-content:center;color:#fff;}
+.dl-pt i svg{width:17px;height:17px;}
+.dl-pt b{font-weight:800;}
+.dl-lic{display:flex;align-items:center;justify-content:center;gap:10px;margin:16px 16px 0;padding:8px 10px;background:rgba(255,255,255,.92);border-radius:12px;}
+.dl-lic img{flex:0 1 auto;min-width:0;max-width:24%;max-height:26px;object-fit:contain;}
+.dl-bar{position:absolute;left:0;right:0;bottom:0;z-index:7;padding:12px 16px calc(12px + env(safe-area-inset-bottom,0px));background:linear-gradient(180deg,rgba(172,17,64,0),#8E0C34 40%);}
+.dl-bar button{width:100%;height:52px;border:0;border-radius:26px;background:linear-gradient(90deg,#FF8A3D,#E0275F);color:#fff;font:800 20px var(--font-title);display:flex;align-items:center;justify-content:center;gap:8px;cursor:pointer;box-shadow:0 6px 16px rgba(224,39,95,.45);}
+.dl-bar button svg{width:22px;height:22px;}
 /* 进站合规确认弹窗（照竞品：Responsible Gaming Notice，文案写死） */
 .rg-mask{position:absolute;inset:0;z-index:95;background:rgba(0,0,0,.7);display:none;align-items:center;justify-content:center;padding:0 22px;}
 .rg-mask.open{display:flex;}
@@ -1916,7 +1937,19 @@ img{-webkit-user-drag:none;}
         <div class="app-scroll"><div class="sm-list"><div class="sm-c"><h4>Core Pages</h4><a data-go="home">Homepage</a><a data-act="acct">User</a></div><div class="sm-c"><h4>Casino</h4><a data-go="games">Slots</a></div><div class="sm-c"><h4>Promotions &amp; Bonuses</h4><a data-act="bonus">All bonuses</a></div><div class="sm-c"><h4>Refer &amp; Earn</h4><a data-act="refer">Refer &amp; Earn Center</a></div><div class="sm-c"><h4>My VIP</h4><a data-act="vip">Vip Center</a></div><div class="sm-c"><h4>Legal &amp; Policy</h4><a data-act="terms">Terms and Conditions</a></div><div class="sm-c"><h4>About Us &amp; Resources</h4><a data-act="about">About Us</a></div><div class="sm-c"><h4>Other Site Links</h4><a data-act="app">Download App</a></div></div></div>
       </section>
 
-      <!-- ===== Jackpot #/jackpot：首页 Betting leaderboard Banner 进入（现网 /jackpot）；右上 Bonus 进奖励页；现网当前无进行中的奖池，只有空状态 ===== -->
+      <!-- ===== 下载落地页 #/download（正式页面 /landing/download，独立落地页；照竞品结构重做，不再仿应用商店。文案与图写死，由运营提供后替换） ===== -->
+  <section class="pg pg-sub pg-dl" data-pg="download">
+    <button class="dl-back" type="button" data-act="back" aria-label="Back"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button>
+    <div class="app-scroll">
+      <img class="dl-logo" src="https://77slot.com/77slot.1.png" alt="77slot">
+      <div class="dl-hd"><div><span class="n">1%</span><small>DAILY REBATE</small></div><span class="plus">+</span><div><span class="n">119%</span><small>FIRST 5 DEPOSITS</small></div></div>
+      <div class="dl-hero"><img src="https://api.ph.dg58.com/api/v1/common/banners/BN2c92290020bb/image/h5" alt=""></div>
+      <div class="dl-pts"><div class="dl-pt"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8"/><path d="M12 8v8M9.5 10.5c0-1 1-1.5 2.5-1.5s2.5.6 2.5 1.6c0 2.4-5 1-5 3.4 0 1 1 1.5 2.5 1.5s2.5-.5 2.5-1.5"/></svg></i><span><b>1%</b> Daily Rebate on Every Bet</span></div><div class="dl-pt"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="9" width="16" height="11" rx="2"/><path d="M12 9v11M4 13h16M12 9c-2-4-6-3-5 0M12 9c2-4 6-3 5 0"/></svg></i><span><b>119%</b> Extra on First 5 Deposits</span></div><div class="dl-pt"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8"/><path d="M12 4v8l5 3"/></svg></i><span>Free Spin &amp; Daily Login Bonus</span></div><div class="dl-pt"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="9" r="3"/><path d="M3 19c0-3 3-5 6-5s6 2 6 5M16 7h5M18.5 4.5v5"/></svg></i><span>Refer &amp; Earn: Invite Friends, Earn Money</span></div><div class="dl-pt"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="6" width="18" height="13" rx="2"/><path d="M3 10h18M16 15h2"/></svg></i><span>Fast Withdrawal: GCash | Maya | GrabPay | GoTyme</span></div><div class="dl-pt"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v6c0 4-3 7-7 9-4-2-7-5-7-9V6l7-3z"/><path d="M9 12l2 2 4-4"/></svg></i><span>Secure &amp; PAGCOR Licensed</span></div></div>
+      <div class="dl-lic"><img src="r-fe-016-img/pagcor-new-4-ka8ss0iC.png" alt="PAGCOR"><img src="r-fe-016-img/pagcor-new-1-CAHqL734.png" alt="21 and above"><img src="r-fe-016-img/pagcor-new-2-azSoEbv7.png" alt="NPGH"><img src="r-fe-016-img/pagcor-new-5-C8-LXeUs.png" alt="RGD@pagcor.ph"></div>
+    </div>
+    <div class="dl-bar"><button type="button" data-act="app"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>GET APP NOW</button></div>
+  </section>
+  <!-- ===== Jackpot #/jackpot：首页 Betting leaderboard Banner 进入（现网 /jackpot）；右上 Bonus 进奖励页；现网当前无进行中的奖池，只有空状态 ===== -->
       <section class="pg pg-sub" data-pg="jackpot">
         <div class="sub-hd"><button type="button" data-act="back" aria-label="Back"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button><h3>Jackpot</h3><button class="hist" type="button" data-act="bonus"><img src="https://77slot.com/assets/bonus_bag-BO2ygThQ.svg" alt="" style="width:14px;height:14px;filter:brightness(0) opacity(.75)">Bonus</button></div>
         <div class="app-scroll"><div class="fv-empty"><img src="https://77slot.com/assets/no_data-dXrKXgDl.webp" alt=""><p>No active jackpots</p></div></div>
@@ -2301,9 +2334,9 @@ function pvsrc(v){ return /^rfe016-pv\//.test(v[1])?v[1]:PIMG+v[1]; }
   }
 
   /* 路由：#/home #/promos #/games #/account #/account-info #/login #/register */
-  var PAGES=['home','promos','games','account','account-info','login','register','deposit','withdraw','bonus','bonus-detail','vip','refer','spin','search','notice','list','doc','history','bets','sessions','security','forgot','favs','compliance','sitemap','jackpot','center','avatar','promo','vip-info','txd','betd','msg'];
+  var PAGES=['home','promos','games','account','account-info','login','register','deposit','withdraw','bonus','bonus-detail','vip','refer','spin','search','notice','list','doc','history','bets','sessions','security','forgot','favs','compliance','sitemap','jackpot','download','center','avatar','promo','vip-info','txd','betd','msg'];
   var NEED=['account','account-info','deposit','withdraw','bonus-detail','vip','refer','spin','notice','history','bets','sessions','security','favs','center','avatar','vip-info','txd','betd','msg'], AUTH=['login','register'];
-  var TITLE={'vip-info':'VIP Details',txd:'Transactions Detail',betd:'Bet Details',msg:'Inbox',promo:'Promotion',center:'Security Center',avatar:'Choose Avatar',jackpot:'Jackpot',security:'Security',forgot:'Forgot Password',favs:'My Games',compliance:'Compliance Policy',sitemap:'Sitemap',home:'Home',promos:'Promos',games:'Games',account:'Account','account-info':'Account',login:'Sign In',register:'Register',deposit:'Deposit',withdraw:'Withdrawal',bonus:'Bonus','bonus-detail':'Bonus Detail',vip:'VIP',refer:'Refer & Earn',spin:'Spin',search:'Search',notice:'Inbox',list:'Games',doc:'Terms',history:'Transactions',bets:'Bet Order',sessions:'Sessions'};
+  var TITLE={'vip-info':'VIP Details',txd:'Transactions Detail',betd:'Bet Details',msg:'Inbox',promo:'Promotion',center:'Security Center',avatar:'Choose Avatar',jackpot:'Jackpot',security:'Security',forgot:'Forgot Password',favs:'My Games',compliance:'Compliance Policy',sitemap:'Sitemap',download:'Download',home:'Home',promos:'Promos',games:'Games',account:'Account','account-info':'Account',login:'Sign In',register:'Register',deposit:'Deposit',withdraw:'Withdrawal',bonus:'Bonus','bonus-detail':'Bonus Detail',vip:'VIP',refer:'Refer & Earn',spin:'Spin',search:'Search',notice:'Inbox',list:'Games',doc:'Terms',history:'Transactions',bets:'Bet Order',sessions:'Sessions'};
   var afterLogin='home';
   function curPage(){ var m=location.hash.match(/^#\/([\w-]+)/); return m&&PAGES.indexOf(m[1])>=0?m[1]:'home'; }
   function route(){
@@ -2745,7 +2778,9 @@ function pvsrc(v){ return /^rfe016-pv\//.test(v[1])?v[1]:PIMG+v[1]; }
  {d:'12-21',pg:'home',sel:'.pg.on .bn-copy',t:'删除：Banner 左上角小标签、标题变色词',n:'广告图配置只有标题、副标题、按钮文案三项，标题整行同色显示'},
  {d:'12-21',pg:'bonus',sel:'.pg.on .bo-list',t:'删除：Bonus 页 Free Bonus 各项「New」角标',n:'活动配置没有该字段，先去掉'},
  {d:'12-21',pg:'home',sel:'.pg.on .cats',t:'修改：11 个白字厂商 Logo 换成浅底版素材',n:'PG、Spribe、InOut、3 Oaks、bg、evoplay、habanero、hacksaw、nolimitcity、pragmatic、yono 原图是给深色底做的白字，浅灰卡片上看不清；换成白色改深灰的版本（素材由运营在后台厂商 Logo 上传），前台不再对这些厂商写死滤镜'},
- {d:'12-21',pg:'home',sel:'#rgMask .rg-card',t:'新增：进站合规确认弹窗 Responsible Gaming Notice',n:'照竞品：每次打开站点先弹（不论哪个页面、是否登录），点遮罩不关；I Agree 后关闭，再按原规则弹首页营销弹窗；Exit 离开站点（跳空白页）。文案和 4 个合规 Logo 写死，不做后台配置'}
+ {d:'12-21',pg:'home',sel:'#rgMask .rg-card',t:'新增：进站合规确认弹窗 Responsible Gaming Notice',n:'照竞品：每次打开站点先弹（不论哪个页面、是否登录），点遮罩不关；I Agree 后关闭，再按原规则弹首页营销弹窗；Exit 离开站点（跳空白页）。文案和 4 个合规 Logo 写死，不做后台配置'},
+ {d:'12-21',pg:'download',sel:'.pg.on .dl-pts',t:'新增：下载落地页（替换现网仿 Google Play 页面）',n:'正式路径 /landing/download。照竞品结构：Logo → 主视觉 → 卖点列表 → 合规 Logo → 底部固定 GET APP NOW（沿用现有下载 / 安装引导）。删除仿商店的评分、下载量、Editors Choice、Rated for 18+、用户评论和 USA / sports 文案。主视觉与卖点写死在前端，原型为示意，正式由运营提供；正式页面无返回按钮，原型左上返回仅为演示'},
+ {d:'12-21',pg:'account',del:1,sel:'.pg.on .sc-row[data-act="favs"]',t:'删除：个人中心底部 Statistics、Most Played Games、Favourites 三块',n:'统计（总赢 / 总投注 / 总流水）不再展示；收藏和最近玩过统一放到个人中心菜单「My Games」（框出位置，Favourites / Recent 两个页签），首页保留 Recently Played，游戏卡收藏按钮不变'}
   ];
   var B=document.body, tab=document.createElement('button'), pan=document.createElement('div');
   tab.className='chg-tab'; tab.type='button'; tab.innerHTML='本轮改动<b>'+CHG.length+'</b>';
