@@ -2135,11 +2135,12 @@ img{-webkit-user-drag:none;}
     ['pp-6/PP-6_20005.jpg','Sweet Bonanza 1000','PP',''],['pg-6/PG-6_89.jpg','Lucky Neko','PG',''],['tada-6/TADA-6_40051.jpg','Money Coming','JILI',''],['hacksaw-6/HACKSAW-6_31309.jpg','Le Bandit','HACKSAW','NEW'],['tada-6/TADA-6_40077.jpg','Boxing King','JILI',''],['pp-6/PP-6_20009.jpg','Sugar Rush 1000','PP',''],
     ['jdb-6/JDB-6_70013.jpg','KONG','JDB',''],['fc-6/FC-6_122018.jpg','Night Market','FC',''],['pg-6/PG-6_87.jpg','Treasures of Aztec','PG',''],['3oaks-6/3OAKS-6_160004.jpg','Sun of Egypt 4','3OAKS',''],['tada-6/TADA-6_40258.jpg','Devil Fire 2','JILI',''],['pp-6/PP-6_20121.jpg','Wolf Gold','PP','']];
   var PIMG='https://img.77slot.com/providers/';
-  var TABV=[['PG','pgsoft/logo-58d5521bf892cccd.png'],['tada','tada/logo-02d11f842e146092.png'],['JILI','jili/logo-55a26374f15fc5fe.png'],['Spribe','spribe/logo-d7439c0f550dd889.png'],['InOut','inout/logo-2625efc6f41d0662.png'],['3 Oaks','3oaks/logo-57481898ab01e142.png']];
-  var ALLV=TABV.concat([['bg','bg/logo-7ac54abbbd46a243.png'],['cq9','cq9/logo-a94aa1160717565d.png'],['evoplay','evoplay/logo-99bb83884b6bc7fc.png'],['fachai','fachai/logo-e2e73a2472511646.png'],['habanero','habanero/logo-4997f0a866d9db33.png'],['hacksaw','hacksaw/logo-b16489690c0873c0.png'],['jdb','jdb/logo-c8268cfefe816a0b.png'],['ka','ka/logo-68eaadb17c5b71bf.png'],['nolimitcity','nolimitcity/logo-f0d6adc598783525.png'],['playson','playson/logo-39d3c3586d415599.webp'],['popiplay','popiplay/logo-a7bf1855dc3bc3c7.png'],['popok','popok/logo-071d1585ed7959c2.png'],['pragmatic','pragmatic/logo-a8b6987fee11f6e7.png'],['rubyplay','rubyplay/logo-71d5084101a75621.webp'],['wg','wg/logo-16e22096820764d1.png'],['yono','yono/logo-2912ebe5764e2f3a.png']]);
+  var TABV=[['PG','rfe016-pv/pgsoft.png'],['tada','tada/logo-02d11f842e146092.png'],['JILI','jili/logo-55a26374f15fc5fe.png'],['Spribe','rfe016-pv/spribe.png'],['InOut','rfe016-pv/inout.png'],['3 Oaks','rfe016-pv/3oaks.png']];
+  var ALLV=TABV.concat([['bg','rfe016-pv/bg.png'],['cq9','cq9/logo-a94aa1160717565d.png'],['evoplay','rfe016-pv/evoplay.png'],['fachai','fachai/logo-e2e73a2472511646.png'],['habanero','rfe016-pv/habanero.png'],['hacksaw','rfe016-pv/hacksaw.png'],['jdb','jdb/logo-c8268cfefe816a0b.png'],['ka','ka/logo-68eaadb17c5b71bf.png'],['nolimitcity','rfe016-pv/nolimitcity.png'],['playson','playson/logo-39d3c3586d415599.webp'],['popiplay','popiplay/logo-a7bf1855dc3bc3c7.png'],['popok','popok/logo-071d1585ed7959c2.png'],['pragmatic','rfe016-pv/pragmatic.png'],['rubyplay','rubyplay/logo-71d5084101a75621.webp'],['wg','wg/logo-16e22096820764d1.png'],['yono','rfe016-pv/yono.png']]);
   /* Logo 色调：现网 Logo 是深色主题版，白字部分在浅底上看不见。mono = 纯白字压深；inv = 白字转深、彩色保留；dk / dk2 = 浅色 Logo 加深；其余原图 */
   var CHIPS=['All','Slot','Fishing','Crash','Mini Game','Table Game','Scratch-Offs'];
-  var TONE={'PG':'mono','Spribe':'mono','bg':'mono','hacksaw':'mono','InOut':'inv','3 Oaks':'inv','fachai':'inv','habanero':'inv','evoplay':'inv','pragmatic':'inv','yono':'inv','JILI':'dk','cq9':'dk','nolimitcity':'dk','rubyplay':'dk2'};
+  var TONE={'fachai':'inv','JILI':'dk','cq9':'dk','nolimitcity':'dk','rubyplay':'dk2'};
+function pvsrc(v){ return /^rfe016-pv\//.test(v[1])?v[1]:PIMG+v[1]; }
   function tone(n){ return TONE[n]?' '+TONE[n]:''; }
   var S3='https://s3uscmpl.eaglepop.us/', NW='https://www.newportepicworld.com/library/Game%20icons/JILI/JL_';
   function g(v,arr){ return arr.map(function(a){ return [a[0],a[1],v,'']; }); }
@@ -2185,8 +2186,8 @@ img{-webkit-user-drag:none;}
   var FOOTV=['86f35a683e46dc6ba2e3b87a10bc381e.png','e9d73b05d90564f8ee50703634329cf6.png','5632fcf8664bb81663ab12c1c1dc32b0.png','2cd8a3f1ea2b47270d6cae1c153ee85a.png','e89d9539bafdad38d59e54444d4efdd2.png','65d3530f64fbb5a05a678978efcab9d3.png','e703b8d4d4ddeccb3126b9a61c45ed48.png','b2273dd4099c1351577e3dc5d20692e7.png','5191c0279eb1cd3d5f7ac505fa3a3876.png','d0d8c84a1eb69aa98e34f76295336e80.png','1837159b20ea93a7bda971b0602fa0d9.png','ef7f3cef419511cffa036d93ae872b95.png','52d0c448116e1c192ff889974b6b6ba8.png','f40737f1e6f83a354fa67b6db1890357.png','5e734517311a992d00b379547a8e26c9.png','e20cdb58637a1ab8ec64728506685f26.png','16ab8d3d1e4098bcb755080eca742984.png','d46d558b55790e3c6214c894f2302e0e.png','f0630a0b1092d6cce62927326d65c859.png','685b598683773a69dfba73db8c5f09d8.png','f1707a972d8ebd9a41cb98041c68de4f.png','12747243021bfe121b9248077082542f.png','4c1275b0b680855ebedb3a375d8772ec.PNG','e83af7fcbc04e2585e9f200faddcb591.png','faadb26eb08bd97837e85f7be14c1e3e.png'];
   qa(app,'.prov').forEach(function(el){ el.innerHTML=FOOTV.map(function(h){ return '<button type="button" class="ptile"><img src="r-fe-016-img/'+h+'" alt=""></button>'; }).join(''); });
   var CATS_HTML='<button class="cat on" data-cat="lobby" type="button"><img class="ico" src="https://77slot.com/assets/icon_lobby-D9ZIpyib.webp" alt="">Lobby</button>'+
-    TABV.map(function(v){ return '<button class="cat" data-cat="'+esc(v[0])+'" type="button"><img class="vlogo'+tone(v[0])+'" src="'+PIMG+v[1]+'" alt="">'+esc(v[0])+'</button>'; }).join('');
-  $('pgrid').innerHTML=ALLV.map(function(v){ return '<button type="button" data-pv="'+esc(v[0])+'"><img class="'+tone(v[0]).trim()+'" src="'+PIMG+v[1]+'" alt="'+esc(v[0])+'"></button>'; }).join('');
+    TABV.map(function(v){ return '<button class="cat" data-cat="'+esc(v[0])+'" type="button"><img class="vlogo'+tone(v[0])+'" src="'+pvsrc(v)+'" alt="">'+esc(v[0])+'</button>'; }).join('');
+  $('pgrid').innerHTML=ALLV.map(function(v){ return '<button type="button" data-pv="'+esc(v[0])+'"><img class="'+tone(v[0]).trim()+'" src="'+pvsrc(v)+'" alt="'+esc(v[0])+'"></button>'; }).join('');
 
   /* 每个带厂商 Tab 的页面（首页、游戏页）各一套状态 */
   var LOB={};
@@ -2522,7 +2523,7 @@ img{-webkit-user-drag:none;}
   var CHIPIC=['icon_lobby-D9ZIpyib.webp','icon_slot-lX9UcxXg.png','icon_fishing-CC_xFA_A.png','icon_crash-DBHaTKSV.png','icon_mini-XNYppe8t.png','icon_table-DcHfvrye.png','icon_poker-lUv57weQ.png'];
   var SR={pv:'All',q:''}, SRG=(function(){ var seen={},out=[]; GAMES.concat.apply(GAMES,Object.keys(VG).map(function(k){ return VG[k]; })).forEach(function(g){ if(!seen[g[1]]){ seen[g[1]]=1; out.push(g); } }); return out; })();
   qa(app,'.js-srchips').forEach(function(x){ x.innerHTML=CHIPS.map(function(c,k){ return '<button type="button"'+(k===0?' class="on"':'')+'><img src="https://77slot.com/assets/'+CHIPIC[k]+'" alt="">'+c+'</button>'; }).join(''); x.addEventListener('click',function(e){ var b=e.target.closest('button'); if(!b) return; qa(x,'button').forEach(function(y){ y.classList.toggle('on',y===b); }); }); });
-  qa(app,'.js-srpv').forEach(function(x){ x.innerHTML='<button type="button" class="on" data-srpv="All">All</button>'+ALLV.map(function(v){ return '<button type="button" data-srpv="'+esc(v[0])+'"><img class="'+tone(v[0]).trim()+'" src="'+PIMG+v[1]+'" alt="'+esc(v[0])+'"></button>'; }).join('');
+  qa(app,'.js-srpv').forEach(function(x){ x.innerHTML='<button type="button" class="on" data-srpv="All">All</button>'+ALLV.map(function(v){ return '<button type="button" data-srpv="'+esc(v[0])+'"><img class="'+tone(v[0]).trim()+'" src="'+pvsrc(v)+'" alt="'+esc(v[0])+'"></button>'; }).join('');
     x.addEventListener('click',function(e){ var b=e.target.closest('[data-srpv]'); if(!b) return; SR.pv=b.getAttribute('data-srpv'); qa(x,'[data-srpv]').forEach(function(y){ y.classList.toggle('on',y===b); }); srDraw(); }); });
   function srDraw(){ var q=SR.q.toLowerCase(), pv=SR.pv.toLowerCase().replace(/\s/g,'');
     var arr=SRG.filter(function(g){ return (SR.pv==='All'||g[2].toLowerCase().replace(/\s/g,'')===pv)&&(!q||g[1].toLowerCase().indexOf(q)>=0||g[2].toLowerCase().indexOf(q)>=0); });
@@ -2699,7 +2700,8 @@ img{-webkit-user-drag:none;}
  {d:'12-21',pg:'withdraw',sel:'#wallet .js-wd .wfld',t:'修改：提现手机号去掉 +63 前缀',n:'按竞品改为本地号码格式，占位 09xxxxxxxxx（11 位），不再显示 +63'},
  {d:'12-21',pg:'home',sel:'.pg.on .gcard',t:'删除：游戏卡「1% Rebate」顶条和 NEW 角标',n:'后台没有对应配置项，先去掉；HOT 角标保留，取游戏数据的 hot 字段（后台游戏配置）'},
  {d:'12-21',pg:'home',sel:'.pg.on .bn-copy',t:'删除：Banner 左上角小标签、标题变色词',n:'广告图配置只有标题、副标题、按钮文案三项，标题整行同色显示'},
- {d:'12-21',pg:'bonus',sel:'.pg.on .bo-list',t:'删除：Bonus 页 Free Bonus 各项「New」角标',n:'活动配置没有该字段，先去掉'}
+ {d:'12-21',pg:'bonus',sel:'.pg.on .bo-list',t:'删除：Bonus 页 Free Bonus 各项「New」角标',n:'活动配置没有该字段，先去掉'},
+ {d:'12-21',pg:'home',sel:'.pg.on .cats',t:'修改：11 个白字厂商 Logo 换成浅底版素材',n:'PG、Spribe、InOut、3 Oaks、bg、evoplay、habanero、hacksaw、nolimitcity、pragmatic、yono 原图是给深色底做的白字，浅灰卡片上看不清；换成白色改深灰的版本（素材由运营在后台厂商 Logo 上传），前台不再对这些厂商写死滤镜'}
   ];
   var B=document.body, tab=document.createElement('button'), pan=document.createElement('div');
   tab.className='chg-tab'; tab.type='button'; tab.innerHTML='本轮改动<b>'+CHG.length+'</b>';
