@@ -1574,7 +1574,7 @@ img{-webkit-user-drag:none;}
               <div class="amts js-wamts"></div>
               <div class="amt-in"><input type="text" inputmode="numeric" class="js-wamt" placeholder="Enter Amount 100 - 50000"><span class="unit">PHP</span><button class="max" type="button" data-act="wmax">Max</button></div>
               <div class="wl-h">Withdrawal info</div>
-              <div class="wfld"><span>+63</span><input type="tel" class="js-wphone" placeholder="09xxxxxxxxx"></div>
+              <div class="wfld"><input type="tel" class="js-wphone" placeholder="09xxxxxxxxx" maxlength="11"></div>
               <div class="wfld"><input type="text" class="js-wname" placeholder="Juan Dela Cruz"></div>
               <div class="hint">Expected to be completed in 1 to 30 minutes.</div>
               <button class="wl-go js-wgo" type="button" disabled>Submit Withdrawal</button>
@@ -2695,7 +2695,8 @@ img{-webkit-user-drag:none;}
     {d:'12-02',pg:'home',del:1,t:'删除：首页、游戏页顶部的 APP 下载细条',n:'由上面的悬浮卡片替代；两页内容区随之上移'},
     {d:'12-03',pg:'home',guest:1,sel:'.pg.on .btn-reglogin .bn',t:'新增：顶栏 Register / Login 注册奖励标记',n:'「+145.00 Bonus」，样式同注册按钮上的标记；首页、游戏页游客状态可见'},
  {d:'12-05',pg:'home',del:1,t:'删除：首页右侧 RANK 悬浮按钮、排行榜整页 #/rank',n:'现网没有这两个；排行只保留游戏页底部区块'},
- {d:'12-05',pg:'games',sel:'.pg.on .rank',t:'修改：游戏页底部排行区块按现网重做',n:'三个大分类 Jackpot（默认）/ All Bets / High Rollers；Jackpot 下分日榜 / 周赛，列为 Rank / Player / Bets / Prize Pool Share / Bonus，右侧 More 进 Jackpot 页，现网当前无数据显示空状态；All Bets / High Rollers 为最新注单，列为 Player / Game / Multiplier / Payout，赢绿输红；原底部「Go to Weekly Points Tournament」去掉'}
+ {d:'12-05',pg:'games',sel:'.pg.on .rank',t:'修改：游戏页底部排行区块按现网重做',n:'三个大分类 Jackpot（默认）/ All Bets / High Rollers；Jackpot 下分日榜 / 周赛，列为 Rank / Player / Bets / Prize Pool Share / Bonus，右侧 More 进 Jackpot 页，现网当前无数据显示空状态；All Bets / High Rollers 为最新注单，列为 Player / Game / Multiplier / Payout，赢绿输红；原底部「Go to Weekly Points Tournament」去掉'},
+ {d:'12-21',pg:'withdraw',sel:'#wallet .js-wd .wfld',t:'修改：提现手机号去掉 +63 前缀',n:'按竞品改为本地号码格式，占位 09xxxxxxxxx（11 位），不再显示 +63'}
   ];
   var B=document.body, tab=document.createElement('button'), pan=document.createElement('div');
   tab.className='chg-tab'; tab.type='button'; tab.innerHTML='本轮改动<b>'+CHG.length+'</b>';
