@@ -497,6 +497,7 @@ img{-webkit-user-drag:none;}
 .ftd span{display:block;margin-top:2px;font:400 11px/1.4 var(--font);color:#606266;}
 .ftd button{height:26px;padding:0 10px;border-radius:999px;border:0;background:#fff;font:600 11px var(--font);color:#AC1140;cursor:pointer;white-space:nowrap;}
 .ftd-t{width:100%;margin-top:8px;border-collapse:separate;border-spacing:0;font:500 12px var(--font);border:1px solid #F0E2E7;border-radius:10px;overflow:hidden;}
+.pg-account .ftd-t{display:none;}
 .ftd-t th{background:#FBF2F5;color:#909399;font-weight:500;padding:7px 0;}
 .ftd-t td{text-align:center;padding:7px 0;color:#303133;border-top:1px solid #F5EBEF;}
 .ftd-t td:last-child{color:#1F9D55;font-weight:700;}
@@ -1656,7 +1657,7 @@ img{-webkit-user-drag:none;}
               <div class="wl-sub"><button type="button" class="on" data-wcur="PHP"><img src="https://77slot.com/assets/ph-BDe2Rlx5.svg" alt="">PHP</button><button type="button" data-wcur="USDC"><img src="https://77slot.com/assets/usdc-WuGJZv5T.svg" alt="">USDC<i>+100%</i></button></div>
               <div class="wl-h">Deposit Bonus</div>
               <div class="ftd"><div><b>FTD 1st Get <em>100%</em></b><span>A single deposit of ≥ 300.00 activates loss compensation.</span></div><button type="button" data-act="ftdmore">1 More</button></div>
-              <table class="ftd-t js-ftdt" style="display:none"><thead><tr><th>Deposit Amount</th><th>Rebate Ratio</th></tr></thead><tbody><tr><td>100-199</td><td>100%</td></tr><tr><td>300-999</td><td>50%</td></tr><tr><td>1,000-4,999</td><td>30%</td></tr><tr><td>5,000-9,999</td><td>20%</td></tr><tr><td>10,000-29,999</td><td>10%</td></tr></tbody></table>
+              <table class="ftd-t"><thead><tr><th>Deposit Amount</th><th>Rebate Ratio</th></tr></thead><tbody><tr><td>100-199</td><td>100%</td></tr><tr><td>300-999</td><td>50%</td></tr><tr><td>1,000-4,999</td><td>30%</td></tr><tr><td>5,000-9,999</td><td>20%</td></tr><tr><td>10,000-29,999</td><td>10%</td></tr></tbody></table>
               <div class="js-php">
                 <div class="wl-h">Deposit Method</div>
                 <div class="pms js-dpm"></div>
@@ -2522,7 +2523,7 @@ function pvsrc(v){ return /^rfe016-pv\//.test(v[1])?v[1]:PIMG+v[1]; }
     var ua=e.target.closest('[data-ua]'); if(ua){ W.ua=+ua.getAttribute('data-ua'); wDraw(); return; }
     var wa=e.target.closest('[data-wamt]'); if(wa){ wal.querySelector('.js-wamt').value=wa.getAttribute('data-wamt'); wDraw(); return; }
     var a=e.target.closest('[data-act]'); if(!a) return; var act=a.getAttribute('data-act');
-    if(act==='ftdmore'){ var tb=wal.querySelector('.js-ftdt'); tb.style.display=tb.style.display==='none'?'table':'none'; a.textContent=tb.style.display==='none'?'1 More':'Less'; e.stopPropagation(); return; }
+    if(act==='ftdmore'){ e.stopPropagation(); go('bonus'); return; }
     if(act==='wmax'){ wal.querySelector('.js-wamt').value=AVAIL; wDraw(); e.stopPropagation(); return; }
     if(act==='copyaddr'){ toast('Copied'); e.stopPropagation(); return; }
     if(act==='wrefresh'){ a.classList.remove('spin'); void a.offsetWidth; a.classList.add('spin'); e.stopPropagation(); return; }
@@ -2893,7 +2894,8 @@ function pvsrc(v){ return /^rfe016-pv\//.test(v[1])?v[1]:PIMG+v[1]; }
  {d:'12-21',pg:'download',sel:'.pg.on .st-hero',t:'新增：苹果「添加到主屏幕」教程弹层（照现网）',n:'下载落地页切到「苹果」点 GET 或底部按钮弹出：Install App 标题 + 4 步（点底部 ··· → Share → View More → Add to Home Screen），文案沿用现网语言包，样式换成新皮肤主色'},
  {d:'12-21',pg:'home',sel:'.pg.on .dl-card',t:'新增：安卓非 Chrome 提示、电脑手动安装引导（照现网）',n:'两个弹窗现网都有，原型补上：唤起 Chrome 失败弹「Copy the link and open it in Chrome.」+ Cancel / Copy link；电脑弹「How to Add to Home Screen」+ 3 步说明 + Continue Browsing。文案沿用现网语言包'},
  {d:'12-21',pg:'games',sel:'.pg.on .gname',t:'修改：前台字体统一为 Montserrat，不再混用 Inter',n:'区块标题（Popular 等）、游戏名、厂商角标、个人中心用户名和充值页小标题（Deposit Bonus / Deposit Method / Channel / Deposit Amount）原来用 Inter，切换 Games / Account 时字形明显不同；现统一改为 Montserrat，字号、字重不变。只换字体，不需要再加载 Inter'},
- {d:'12-22',pg:'download',sel:'.pg.on .st-pts',t:'修改：下载页「Refer & Earn」图标改为 +',n:'原来的字符太小，显示成一个小点；改成普通加号，大小和其他图标一致'}
+ {d:'12-22',pg:'download',sel:'.pg.on .st-pts',t:'修改：下载页「Refer & Earn」图标改为 +',n:'原来的字符太小，显示成一个小点；改成普通加号，大小和其他图标一致'},
+ {d:'12-22',pg:'deposit',sel:'.pg.on .ftd',t:'修改：充值页「1 More」点击跳 Bonus 页（照现网）',n:'原来是原地展开返利档位表；现改为跳转 Bonus 页。档位表在充值页直接显示，「我的」页内嵌充值不显示，都和现网一致'}
   ];
   var B=document.body, tab=document.createElement('button'), pan=document.createElement('div');
   var DATES=[]; CHG.forEach(function(c){ if(DATES.indexOf(c.d)<0) DATES.push(c.d); }); DATES.reverse(); DATES.push('all');
