@@ -193,7 +193,7 @@ img{-webkit-user-drag:none;}
 .bn-view{touch-action:pan-y;}
 
 /* 顶部 APP 下载条（38，可关闭） */
-/* APP 下载卡片：样式照参考站首页底部下载引导（悬浮在底部导航上方），图标与文案照现网；只在首页显示，点 × 本次访问不再出现 */
+/* APP 下载卡片：样式照参考站首页底部下载引导（悬浮在底部导航上方），图标与文案照现网；只在首页显示；点 × 只收起当前这次，刷新页面或登录后重新出现 */
 .dl-card{position:absolute;left:12px;right:12px;bottom:76px;z-index:9;height:53px;box-sizing:border-box;padding:8px 10px;border-radius:12px;background:var(--primary);box-shadow:0 -2px 10px rgba(0,0,0,.1);display:flex;align-items:center;gap:8px;}
 .dl-card img{width:36px;height:36px;border-radius:10px;flex:none;}
 .dl-card span{flex:1;font:500 12px/18px var(--font);color:#fff;}
@@ -2459,7 +2459,7 @@ function pvsrc(v){ return /^rfe016-pv\//.test(v[1])?v[1]:PIMG+v[1]; }
 
   /* 需要登录：记住要去的地方，进登录页；登录成功回到原页面 */
   function needLogin(target){ if(logged()) return false; afterLogin=target||curPage(); if(AUTH.indexOf(afterLogin)>=0) afterLogin='home'; go('login'); return true; }
-  function doLogin(){ sessionStorage.setItem('logged','1'); render(); var t=afterLogin||'home'; afterLogin='home'; location.replace('#/'+t); }
+  function doLogin(){ sessionStorage.setItem('logged','1'); app.classList.remove('no-dl'); render(); var t=afterLogin||'home'; afterLogin='home'; location.replace('#/'+t); }
   qa(app,'.js-auth').forEach(function(f){
     f.addEventListener('submit',function(e){ e.preventDefault(); var ag=f.querySelector('.agree input'); if(ag&&!ag.checked){ toast('Please agree to the Terms & Conditions'); return; } doLogin(); });
     f.addEventListener('click',function(e){
@@ -2883,7 +2883,7 @@ function pvsrc(v){ return /^rfe016-pv\//.test(v[1])?v[1]:PIMG+v[1]; }
 /* ===== 本轮改动标记：开发开工（12-02 第 9 批）之后的改动；只在原型里给开发看 ===== */
 (function(){
   var CHG=[
-    {d:'12-02',pg:'home',sel:'.dl-card',t:'新增：首页底部悬浮 APP 下载卡片',n:'在底部导航上方，只在首页显示；点 × 本次访问不再出现，点 Download 沿用现有下载 / 安装引导'},
+    {d:'12-02',pg:'home',sel:'.dl-card',t:'新增：首页底部悬浮 APP 下载卡片',n:'在底部导航上方，只在首页显示；点 × 的规则见 12-22 的修改，点 Download 沿用现有下载 / 安装引导'},
     {d:'12-02',pg:'home',del:1,t:'删除：首页、游戏页顶部的 APP 下载细条',n:'由上面的悬浮卡片替代；两页内容区随之上移'},
     {d:'12-03',pg:'home',guest:1,sel:'.pg.on .btn-reglogin .bn',t:'新增：顶栏 Register / Login 注册奖励标记',n:'「+145.00 Bonus」，样式同注册按钮上的标记；首页、游戏页游客状态可见'},
  {d:'12-05',pg:'home',del:1,t:'删除：首页右侧 RANK 悬浮按钮、排行榜整页 #/rank',n:'现网没有这两个；排行只保留游戏页底部区块'},
@@ -2903,7 +2903,8 @@ function pvsrc(v){ return /^rfe016-pv\//.test(v[1])?v[1]:PIMG+v[1]; }
  {d:'12-22',pg:'download',sel:'.pg.on .st-pts',t:'修改：下载页「Refer & Earn」图标改为 +',n:'原来的字符太小，显示成一个小点；改成普通加号，大小和其他图标一致'},
  {d:'12-22',pg:'deposit',sel:'.pg.on .ftd',t:'修改：充值页「1 More」点击跳 Bonus 页（照现网）',n:'原来是原地展开返利档位表；现改为跳转 Bonus 页。档位表在充值页直接显示，「我的」页内嵌充值不显示，都和现网一致'},
  {d:'12-22',pg:'login',guest:1,sel:'.pg.on .lg-sw',t:'修改：登录、注册页活动轮播显示活动标题，内容读活动配置',n:'图片和标题都读本站活动列表：按活动页顺序取已开启的前 3 个活动，图用后台「活动宽图」，左侧叠「活动标题」（跟随当前语言）。图片域名跟随当前环境，不写死活动编号和图片地址；原型里的图和标题只是示例'},
- {d:'12-22',pg:'account',sel:'.pg.on .na-ed',t:'修改：用户名输入规则和现网一致',n:'最多 16 个字符；去掉首尾空格后不能为空，为空时 Confirm 置灰；只能修改一次；不限制字符类型。原型原来写的 20 位有误'}
+ {d:'12-22',pg:'account',sel:'.pg.on .na-ed',t:'修改：用户名输入规则和现网一致',n:'最多 16 个字符；去掉首尾空格后不能为空，为空时 Confirm 置灰；只能修改一次；不限制字符类型。原型原来写的 20 位有误'},
+ {d:'12-22',pg:'home',sel:'.pg.on .dl-card',t:'修改：首页下载条点 × 后，刷新或登录后重新出现',n:'点 × 只收起当前这次，不记到浏览器里：刷新页面、重新打开、登录成功后都重新显示。去掉现在的关闭记录（sessionStorage 的 h5-home-download-dismissed）。登录和未登录都显示；已安装、从桌面图标打开时不显示，和现网一致'}
   ];
   var B=document.body, tab=document.createElement('button'), pan=document.createElement('div');
   var DATES=[]; CHG.forEach(function(c){ if(DATES.indexOf(c.d)<0) DATES.push(c.d); }); DATES.reverse(); DATES.push('all');
