@@ -1414,8 +1414,7 @@ img{-webkit-user-drag:none;}
 .chg-box{position:fixed;z-index:99980;pointer-events:none;border:2px dashed #FF7A00;border-radius:6px;display:none;}
 .chg-on .chg-box{display:block;}
 .chg-box.lb i{top:auto;bottom:-20px;}
-.chg-box i{position:absolute;left:-2px;top:-20px;font:700 11px/18px -apple-system,"PingFang SC",sans-serif;font-style:normal;color:#fff;background:#FF7A00;padding:0 6px;border-radius:4px;white-space:nowrap;}
-</style></head><body>
+.chg-box i{position:absolute;left:-2px;top:-20px;font:700 11px/18px -apple-system,"PingFang SC",sans-serif;font-style:normal;color:#fff;background:#FF7A00;padding:0 6px;border-radius:4px;white-space:nowrap;}</style></head><body>
 <div class="app-col" id="app">
       <!-- ================= 首页 #/home ================= -->
       <section class="pg pg-home" data-pg="home">
@@ -2189,9 +2188,9 @@ img{-webkit-user-drag:none;}
           <div class="sheet nk-sheet">
             <div class="sheet-hd nk-hd"><h3>Edit Username</h3><button type="button" data-close aria-label="Close" class="nk-x"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
             <div class="nk-lb">Enter a username</div>
-            <input class="nk-in js-unin" type="text" maxlength="20" placeholder="Username">
+            <input class="nk-in js-unin" type="text" maxlength="16" placeholder="Username">
             <p class="nk-tip">Username can only be changed once, please proceed with caution.</p>
-            <button class="pw-btn" type="button" data-act="unsubmit">Confirm</button>
+            <button class="pw-btn js-unok" type="button" data-act="unsubmit" disabled>Confirm</button>
           </div>
         </div>
 
@@ -2402,6 +2401,9 @@ function pvsrc(v){ return /^rfe016-pv\//.test(v[1])?v[1]:PIMG+v[1]; }
     view.addEventListener('pointerdown',function(e){ sx=e.clientX; });
     view.addEventListener('pointerup',function(e){ if(sx===null) return; var dx=e.clientX-sx; sx=null; if(Math.abs(dx)>30){ view.dataset.drag='1'; setTimeout(function(){ view.dataset.drag=''; },50); go(bi+(dx<0?1:-1)); auto(); } });
   });
+
+  /* 改用户名：去掉首尾空格后为空时 Confirm 置灰（照现网） */
+  $('unMask').querySelector('.js-unin').addEventListener('input',function(){ $('unMask').querySelector('.js-unok').disabled=!this.value.trim(); });
 
   /* 登录页活动轮播（照参考站 351 × 94，下一张露边） */
   var LGA=qa(app,'.pcard').slice(0,3).map(function(c){ return {img:c.querySelector('.cov').getAttribute('src'),t:c.querySelector('.t').textContent}; }); /* 取活动页已开启的前 3 个活动 */
@@ -2632,7 +2634,7 @@ function pvsrc(v){ return /^rfe016-pv\//.test(v[1])?v[1]:PIMG+v[1]; }
     if(act==='fgsend'){ toast('原型示意：发送短信验证码（沿用现有验证码接口与倒计时）'); return; }
     if(act==='fgsubmit'){ var fs=qa(a.closest('.js-pwform'),'input').map(function(i){ return i.value; }); if(fs.some(function(v){ return !v; })){ toast('Please complete all fields'); return; } if(fs[2]!==fs[3]){ toast('The two passwords do not match'); return; } toast('Password reset successfully'); go('login'); return; }
     if(act==='avsubmit'){ var sel=app.querySelector('.pg-avatar [data-av].on'); if(sel){ var src='https://77slot.com/avator/'+sel.getAttribute('data-av')+'.webp'; qa(app,'.js-uav').forEach(function(i){ i.src=src; }); } toast('Success'); if(history.length>1) history.back(); else go('account'); return; }
-    if(act==='unsubmit'){ var un=$('unMask').querySelector('.js-unin'); if(!un.value.trim()){ toast('Please enter username'); return; } qa(app,'.js-uname').forEach(function(x){ x.textContent=un.value.trim(); }); un.value=''; $('unMask').classList.remove('open'); toast('Success'); return; }
+    if(act==='unsubmit'){ var un=$('unMask').querySelector('.js-unin'); if(!un.value.trim()){ toast('Please enter username'); return; } qa(app,'.js-uname').forEach(function(x){ x.textContent=un.value.trim(); }); un.value=''; $('unMask').querySelector('.js-unok').disabled=true; $('unMask').classList.remove('open'); toast('Success'); return; }
     if(act==='phsubmit'){ $('phMask').classList.remove('open'); toast('原型示意：发送短信验证码并完成绑定（沿用现有绑定手机流程）'); return; }
     if(act==='recent'){ go('games'); setTimeout(function(){ LOB.games.pick('recent'); },0); return; }
   });
@@ -2900,7 +2902,8 @@ function pvsrc(v){ return /^rfe016-pv\//.test(v[1])?v[1]:PIMG+v[1]; }
  {d:'12-21',pg:'games',sel:'.pg.on .gname',t:'修改：前台字体统一为 Montserrat，不再混用 Inter',n:'区块标题（Popular 等）、游戏名、厂商角标、个人中心用户名和充值页小标题（Deposit Bonus / Deposit Method / Channel / Deposit Amount）原来用 Inter，切换 Games / Account 时字形明显不同；现统一改为 Montserrat，字号、字重不变。只换字体，不需要再加载 Inter'},
  {d:'12-22',pg:'download',sel:'.pg.on .st-pts',t:'修改：下载页「Refer & Earn」图标改为 +',n:'原来的字符太小，显示成一个小点；改成普通加号，大小和其他图标一致'},
  {d:'12-22',pg:'deposit',sel:'.pg.on .ftd',t:'修改：充值页「1 More」点击跳 Bonus 页（照现网）',n:'原来是原地展开返利档位表；现改为跳转 Bonus 页。档位表在充值页直接显示，「我的」页内嵌充值不显示，都和现网一致'},
- {d:'12-22',pg:'login',guest:1,sel:'.pg.on .lg-sw',t:'修改：登录、注册页活动轮播显示活动标题，内容读活动配置',n:'图片和标题都读本站活动列表：按活动页顺序取已开启的前 3 个活动，图用后台「活动宽图」，左侧叠「活动标题」（跟随当前语言）。图片域名跟随当前环境，不写死活动编号和图片地址；原型里的图和标题只是示例'}
+ {d:'12-22',pg:'login',guest:1,sel:'.pg.on .lg-sw',t:'修改：登录、注册页活动轮播显示活动标题，内容读活动配置',n:'图片和标题都读本站活动列表：按活动页顺序取已开启的前 3 个活动，图用后台「活动宽图」，左侧叠「活动标题」（跟随当前语言）。图片域名跟随当前环境，不写死活动编号和图片地址；原型里的图和标题只是示例'},
+ {d:'12-22',pg:'account',sel:'.pg.on .na-ed',t:'修改：用户名输入规则和现网一致',n:'最多 16 个字符；去掉首尾空格后不能为空，为空时 Confirm 置灰；只能修改一次；不限制字符类型。原型原来写的 20 位有误'}
   ];
   var B=document.body, tab=document.createElement('button'), pan=document.createElement('div');
   var DATES=[]; CHG.forEach(function(c){ if(DATES.indexOf(c.d)<0) DATES.push(c.d); }); DATES.reverse(); DATES.push('all');
