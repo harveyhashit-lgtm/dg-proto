@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>R-FE-025 充值页活动介绍下移 · 原型 v1</title>
+<style>
+*{box-sizing:border-box}:root{color-scheme:dark}
+body{margin:0;background:#0b0c0e;color:#c3c4ca;font:14px/1.5 proxima-nova,"SF Pro","PingFang SC",Arial,sans-serif;display:flex;gap:32px;justify-content:center;align-items:flex-start;padding:28px 16px;flex-wrap:wrap}
+button{font:inherit;color:inherit;cursor:pointer}
+.doc{width:360px;max-width:100%;line-height:1.7}
+.doc h1{font-size:18px;color:#fff;margin:0 0 6px}.doc h2{font-size:14px;color:#fff;margin:18px 0 6px}
+.doc ol{padding-left:18px;margin:4px 0}
+.row{display:flex;align-items:center;gap:8px;margin:8px 0}
+.seg{display:inline-flex;background:#24262b;border-radius:8px;padding:3px}
+.seg button{border:0;background:none;padding:4px 12px;border-radius:6px;color:#aaa}.seg button.on{background:#3d4048;color:#fff}
+.dev{position:relative;width:738px;max-width:100%;height:630px;display:flex;flex-direction:column;overflow:hidden;border-radius:20px;border:1px solid #33363e;background:linear-gradient(#17211f,#1c1d23 90px)}
+.dev.h5{width:375px;height:760px}
+.hd{display:flex;align-items:center;gap:10px;padding:14px 16px;color:#fff}.hd b{font-size:20px;flex:1}
+.pill{background:#34363e;border-radius:20px;padding:5px 12px}.x{font-size:20px}
+.tabs{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:0 16px 14px}
+.tabs div{height:54px;display:flex;align-items:center;justify-content:center;gap:8px;border-radius:8px;background:#282a33;color:#777a84}
+.tabs .on{background:linear-gradient(120deg,#5a5d66,#3a3c43);border:1px solid #72757e;color:#fff}
+.scroll{flex:1;min-height:0;overflow-y:auto;padding:16px 16px 20px;border-top:1px solid #4b4e57;border-radius:20px 20px 0 0;background:linear-gradient(#303136,#202228 160px)}
+.cur{display:flex;gap:8px;align-items:center;padding-bottom:16px;border-bottom:1px solid #41444c}
+.cur button{position:relative;height:38px;padding:0 14px;border:1px solid #41444c;border-radius:8px;background:#26282e;color:#fff}
+.cur button.on{border-color:#23e77a;background:#26382f}
+.cur em{position:absolute;right:-1px;top:-13px;font-style:normal;font-size:12px;background:#4b3422;color:#ff9f4d;border-radius:6px 6px 0 6px;padding:0 6px}
+.cur strong{margin-left:auto;font-size:19px;color:#d6d7db}
+h3{font-size:14px;color:#aeb0b7;margin:16px 0 12px}
+.g{display:grid;gap:8px}.g3{grid-template-columns:repeat(3,1fr)}.g4{grid-template-columns:repeat(4,1fr)}
+.h5 .g3.ch{grid-template-columns:repeat(2,1fr)}.h5 .g4{grid-template-columns:repeat(3,1fr)}
+.g button{position:relative;border:1px solid transparent;border-radius:7px;background:#3a3c46;color:#fff;min-height:48px;padding:4px}
+.g button small{display:block;color:#a5a7af;font-size:11px}
+.g button.on{border-color:#23e77a}
+.g4 button{background:#25272d}
+.g4 i{position:absolute;top:0;right:0;font-style:normal;font-size:11px;background:#6b4526;color:#ffb067;border-radius:0 6px 0 6px;padding:0 5px}
+.m b{display:block;font-size:17px;padding:8px 0 6px}
+.inp{display:flex;align-items:center;margin-top:12px;height:44px;border:1px solid #41444c;border-radius:8px;background:#2a2c35;padding:0 10px;color:#fff}
+.inp input{flex:1;min-width:0;border:0;outline:0;background:none;color:#fff;font:inherit}
+.net{display:flex;gap:8px;flex-wrap:wrap}.net button{border:1px solid #41444c;border-radius:8px;background:#26282e;color:#fff;padding:7px 13px}.net button.on{border-color:#23e77a;background:#26382f}
+.o{color:#ff9f4d;font-size:12px}.w{color:#fff;font-size:12px;margin-top:12px}
+.addr{display:flex;gap:24px;border:1px solid #41444c;border-radius:10px;padding:14px;margin-top:8px}
+.h5 .addr{flex-direction:column;align-items:center;gap:12px}
+.qr{width:150px;height:150px;flex:none;background:#fff;color:#333;border-radius:8px;display:grid;place-items:center;font-size:12px}
+.addr>div:last-child{flex:1;min-width:0;width:100%}
+.addr code{display:block;background:#1a1b20;color:#fff;padding:9px;border-radius:6px;margin:6px 0 10px;overflow-wrap:anywhere}
+.addr button{border:0;border-radius:6px;background:#34363e;color:#fff;padding:7px 14px}
+.addr p{font-size:12px;margin:8px 0 0}
+.ftd{display:flex;align-items:center;justify-content:space-between;gap:8px;border-radius:7px;padding:11px;background:linear-gradient(100deg,#3b4664,#414a72 60%,#2457a6)}
+.ftd b{color:#fff;font-weight:500;font-size:15px}.ftd em{font-style:normal;color:#ff9f4d}.ftd p{margin:0;font-size:12px}
+.ftd button{border:0;border-radius:20px;background:#ffffff26;color:#fff;padding:6px 12px;white-space:nowrap}
+table{width:100%;border-collapse:separate;border-spacing:0;border:1px solid #4b4e57;border-radius:7px;overflow:hidden;margin-top:16px;font-size:12px;text-align:center}
+th{background:#747780;color:#e1e1e2;font-weight:500;padding:6px}td{background:#34383d;color:#fff;font-weight:600;padding:6px;border-top:1px solid #3d4147}td+td{color:#23e77a}
+.new{position:relative;outline:1px dashed #ff8a3d;outline-offset:6px;border-radius:4px;margin-top:22px}
+.tag{background:#ff8a3d;color:#111;font-size:11px;border-radius:4px;padding:0 5px;margin-left:6px}
+.pay{display:none;gap:12px;align-items:center;justify-content:space-between;padding:12px 16px;background:#1d1f25;border-top:1px solid #41444c;font-size:12px;color:#fff}
+.pay.on{display:flex}.h5 .pay{flex-direction:column;align-items:stretch}
+.pay button{border:0;border-radius:8px;background:linear-gradient(#54fb92,#05ef65);color:#08130d;font-weight:700;font-size:14px;height:40px;padding:0 40px;white-space:nowrap}
+#tip{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);max-width:90vw;background:#fff;color:#111;border-radius:8px;padding:9px 14px;display:none}
+</style>
+</head>
+<body>
+<div class="doc">
+<h1>R-FE-025 充值页活动介绍下移</h1>
+产品经理：Harvey · v1.0
+<div class="row">顺序 <span class="seg" data-k="ver"><button data-v="new" class="on">改后</button><button data-v="old">现网</button></span></div>
+<div class="row">设备 <span class="seg" data-k="dev"><button data-v="pc" class="on">PC</button><button data-v="h5">H5 / PWA</button></span></div>
+<h2>改什么</h2>
+「Deposit Bonus」整块（标题、横幅、档位表）移到充值页最下面，用户打开先看到充值方式和金额。现有皮肤和菲站新皮肤一起改；右侧为现有皮肤，<a style="color:#54fb92" href="https://harveyhashit-lgtm.github.io/dg-proto/r-fe-016/?user#/deposit">点此看新皮肤原型</a>。
+<h2>规则</h2>
+<ol>
+<li>法币：放在 Deposit Amount 金额输入框下面。</li>
+<li>虚拟币：没有金额输入框，放在收款地址卡片下面。</li>
+<li>内容、样式、显示条件和「1 More」点击效果沿用现网。</li>
+<li>选好金额后，底部支付栏仍固定在弹窗底部，不遮挡活动介绍，能滚到档位表最后一行。</li>
+<li>币种和快捷金额上的比例角标不变。</li>
+<li>PC、H5、PWA 顺序一致。接口无改动。</li>
+</ol>
+<h2>验收</h2>
+<ol>
+<li>法币：币种下面直接是 Deposit Method，活动介绍在输入框下面。</li>
+<li>虚拟币：币种下面直接是 Select network，活动介绍在地址卡片下面；切换币种、网络后顺序不变。</li>
+<li>出现底部支付栏后，仍能滚动看到完整档位表。</li>
+<li>「1 More」点击效果与改前一致。</li>
+<li>没有可用充值活动时不显示该块，底部不留空白。</li>
+<li>PC、H5、PWA 各验一遍。</li>
+</ol>
+</div>
+<div class="dev" id="dev">
+<div class="hd"><b>Wallet</b><span class="pill">History</span><span class="pill">🎧</span><span class="x">✕</span></div>
+<div class="tabs"><div class="on">Deposit</div><div>Withdrawal</div></div>
+<div class="scroll" id="sc"></div>
+<div class="pay" id="pay"><div id="recv"></div><button data-tip="原型示意：跳转第三方支付页（正式沿用现有流程）" id="go"></button></div>
+</div>
+<div id="tip"></div>
+<script>
+var S={ver:'new',dev:'pc',cur:'usd',m:0,c:0,n:0,amt:''};
+var M=[['Apple Pay','9.99-500.00'],['Google Pay','9.99-500.00'],['Cash App','9.99-5000.00'],['PayPal','9.99-999.00']];
+var T=[[9,'≥ $9 < $19',25],[19,'≥ $19 < $49',50],[49,'≥ $49 < $99',100],[99,'≥ $99 < $199',120],[199,'≥ $199 ≤ $99,999',150]];
+var Q=['9.99','15.99','19.99','29.99','39.99','59.99','79.99','99.99','199.99','299.99','399.99','499.99'],N=['Ethereum','Polygon','Solana'];
+var $=function(i){return document.getElementById(i)};
+function rate(a){var r=0;T.forEach(function(t){if(a>=t[0])r=t[2]});return r}
+function bonus(){var n=S.ver==='new';return '<div class="'+(n?'new':'')+'"><h3>Deposit Bonus'+(n?'<span class="tag">修改：位置下移</span>':'')+'</h3><div class="ftd"><div><b>FTD <em>1</em>st Get <em>150%</em></b><p>A single deposit of ≥ $30.00 activates loss compensation.</p></div><button data-tip="原型示意：点击效果沿用现网">1 More ›</button></div><table><tr><th>Deposit Amount ($)</th><th>Rebate Ratio</th></tr>'+T.map(function(t){return '<tr><td>'+t[1].replace('<','&lt;')+'</td><td>'+t[2]+'%</td></tr>'}).join('')+'</table></div>'}
+function pay(){var a=parseFloat(S.amt)||0,on=S.cur==='usd'&&a>0,b=a*rate(a)/100;$('pay').className='pay'+(on?' on':'');if(on){$('recv').textContent="✓ You'll receive $"+(a+b).toFixed(2)+' · Includes $'+b.toFixed(2)+' bonus';$('go').textContent='Continue to Payment · $'+a.toFixed(2)}
+document.querySelectorAll('[data-a]').forEach(function(e){e.classList.toggle('on',e.dataset.a===S.amt)})}
+function draw(){
+ $('dev').className='dev '+S.dev;
+ var u=S.cur==='usd',h='<div class="cur"><button data-s="cur" data-v="usd" class="'+(u?'on':'')+'">🇺🇸 USD</button><button data-s="cur" data-v="usdc" class="'+(u?'':'on')+'">USDC ▾<em>+150%</em></button><strong>$0.00 ⟳</strong></div>';
+ if(S.ver==='old')h+=bonus();
+ if(u){
+  h+='<h3>Deposit Method</h3><div class="g g3 m">'+M.map(function(m,i){return '<button data-s="m" data-v="'+i+'" class="'+(S.m==i?'on':'')+'"><b>'+m[0]+'</b><small>'+m[1]+'</small></button>'}).join('')+'</div>';
+  var p=M[S.m][0].replace(' ','');
+  h+='<h3>Payment Channel</h3><div class="g g3 ch">'+[0,1,2,3,4,5,6].map(function(i){return '<button data-s="c" data-v="'+i+'" class="'+(S.c==i?'on':'')+'">'+p+(i?'-'+i:'')+'<small>'+M[S.m][1]+'</small></button>'}).join('')+'</div>';
+  h+='<h3>Deposit Amount</h3><div class="g g4">'+Q.map(function(q){return '<button data-a="'+q+'">'+q+'<i>+'+rate(+q)+'%</i></button>'}).join('')+'</div><label class="inp">$<input id="amt" inputmode="decimal" placeholder="Enter amount" value="'+S.amt+'"></label>';
+ }else{
+  h+='<h3>Select network</h3><div class="net">'+N.map(function(n,i){return '<button data-s="n" data-v="'+i+'" class="'+(S.n==i?'on':'')+'">'+n+' (USDC)</button>'}).join('')+'</div><div class="w">Minimum Deposit: <b>9.90 USDC</b></div><div class="o">Minimum deposit: 9.90 USDC. Transfers below this amount are not credited or refunded.</div><div class="addr"><div class="qr">二维码示意</div><div><b>Deposit address</b><code>示例地址（正式由接口返回）</code><button data-tip="原型示意：复制地址（正式沿用现有）">Copy address</button><p class="o">Only send USDC on '+N[S.n]+' (USDC). Other assets may be lost.</p></div></div>';
+ }
+ if(S.ver==='new')h+=bonus();
+ $('sc').innerHTML=h;pay();
+}
+var tm;
+document.addEventListener('click',function(e){
+ var b=e.target.closest('button');if(!b)return;var d=b.dataset;
+ if(d.tip){$('tip').textContent=d.tip;$('tip').style.display='block';clearTimeout(tm);tm=setTimeout(function(){$('tip').style.display='none'},3000)}
+ else if(d.a){S.amt=d.a;$('amt').value=d.a;pay()}
+ else if(d.s){S[d.s]=d.v;if(d.s==='m')S.c=0;var y=$('sc').scrollTop;draw();$('sc').scrollTop=d.s==='cur'?0:y}
+ else{var k=b.parentNode.dataset.k;if(!k)return;S[k]=d.v;b.parentNode.querySelectorAll('button').forEach(function(x){x.classList.toggle('on',x===b)});draw();$('sc').scrollTop=0}
+});
+document.addEventListener('input',function(e){if(e.target.id==='amt'){S.amt=e.target.value.replace(/[^\d.]/g,'');e.target.value=S.amt;pay()}});
+draw();
+</script>
+</body>
+</html>
