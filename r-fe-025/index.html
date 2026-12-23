@@ -72,21 +72,25 @@ th{background:#747780;color:#e1e1e2;font-weight:500;padding:6px}td{background:#3
 <h2>规则</h2>
 <ol>
 <li>法币：放在 Deposit Amount 金额输入框下面。</li>
-<li>虚拟币：没有金额输入框，放在收款地址卡片下面。</li>
+<li>虚拟币：没有金额输入框，放在收款地址卡片下面（新皮肤卡片下还有一行网络提示，放在提示下面）。</li>
 <li>内容、样式、显示条件和「1 More」点击效果沿用现网。</li>
-<li>选好金额后，底部支付栏仍固定在弹窗底部，不遮挡活动介绍，能滚到档位表最后一行。</li>
+<li>法币底部支付栏（现有皮肤选好金额后出现，新皮肤一直显示）仍固定在底部，不遮挡活动介绍，能滚到活动介绍最后一行。</li>
 <li>币种和快捷金额上的比例角标不变。</li>
 <li>PC、H5、PWA 顺序一致。接口无改动。</li>
+<li>新皮肤「我的」页内嵌的充值区顺序和充值页一致；该处只显示活动横幅，不显示档位表，与改前相同。</li>
 </ol>
 <h2>验收</h2>
 <ol>
 <li>法币：币种下面直接是 Deposit Method，活动介绍在输入框下面。</li>
 <li>虚拟币：币种下面直接是 Select network，活动介绍在地址卡片下面；切换币种、网络后顺序不变。</li>
-<li>出现底部支付栏后，仍能滚动看到完整档位表。</li>
+<li>法币底部支付栏显示时，仍能滚动看到完整档位表。</li>
 <li>「1 More」点击效果与改前一致。</li>
 <li>没有可用充值活动时不显示该块，底部不留空白。</li>
-<li>PC、H5、PWA 各验一遍。</li>
+<li>新皮肤「我的」页内嵌充值：活动横幅在输入框（虚拟币为收款地址和网络提示）下面，不被底部支付栏遮住。</li>
+<li>现有皮肤、新皮肤分别验，PC、H5、PWA 各一遍。</li>
 </ol>
+<h2>不做</h2>
+活动内容、比例、后台配置、提现页。原型里的金额、通道为示例，没提到的地方以现网为准。
 </div>
 <div class="dev" id="dev">
 <div class="hd"><b>Wallet</b><span class="pill">History</span><span class="pill">🎧</span><span class="x">✕</span></div>
@@ -102,7 +106,7 @@ var T=[[9,'≥ $9 < $19',25],[19,'≥ $19 < $49',50],[49,'≥ $49 < $99',100],[9
 var Q=['9.99','15.99','19.99','29.99','39.99','59.99','79.99','99.99','199.99','299.99','399.99','499.99'],N=['Ethereum','Polygon','Solana'];
 var $=function(i){return document.getElementById(i)};
 function rate(a){var r=0;T.forEach(function(t){if(a>=t[0])r=t[2]});return r}
-function bonus(){var n=S.ver==='new';return '<div class="'+(n?'new':'')+'"><h3>Deposit Bonus'+(n?'<span class="tag">修改：位置下移</span>':'')+'</h3><div class="ftd"><div><b>FTD <em>1</em>st Get <em>150%</em></b><p>A single deposit of ≥ $30.00 activates loss compensation.</p></div><button data-tip="原型示意：点击效果沿用现网">1 More ›</button></div><table><tr><th>Deposit Amount ($)</th><th>Rebate Ratio</th></tr>'+T.map(function(t){return '<tr><td>'+t[1].replace('<','&lt;')+'</td><td>'+t[2]+'%</td></tr>'}).join('')+'</table></div>'}
+function bonus(){var n=S.ver==='new';return '<div class="'+(n?'new':'')+'"><h3>Deposit Bonus'+(n?'<button class="tag" style="border:0" data-tip="原：在币种切换下面、充值方式上面。现：在充值页最下面。">修改：位置下移</button>':'')+'</h3><div class="ftd"><div><b>FTD <em>1</em>st Get <em>150%</em></b><p>A single deposit of ≥ $30.00 activates loss compensation.</p></div><button data-tip="原型示意：点击效果沿用现网">1 More ›</button></div><table><tr><th>Deposit Amount ($)</th><th>Rebate Ratio</th></tr>'+T.map(function(t){return '<tr><td>'+t[1].replace('<','&lt;')+'</td><td>'+t[2]+'%</td></tr>'}).join('')+'</table></div>'}
 function pay(){var a=parseFloat(S.amt)||0,on=S.cur==='usd'&&a>0,b=a*rate(a)/100;$('pay').className='pay'+(on?' on':'');if(on){$('recv').textContent="✓ You'll receive $"+(a+b).toFixed(2)+' · Includes $'+b.toFixed(2)+' bonus';$('go').textContent='Continue to Payment · $'+a.toFixed(2)}
 document.querySelectorAll('[data-a]').forEach(function(e){e.classList.toggle('on',e.dataset.a===S.amt)})}
 function draw(){
