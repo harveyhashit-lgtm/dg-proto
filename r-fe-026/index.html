@@ -71,11 +71,11 @@
 @media(max-width:640px){.pane{padding:18px 12px 60px}.dev.pc{height:auto;padding:16px 0}.pc .md{width:100%}.pc .lf{display:none}}
 </style></head><body>
 <div class="toast" id="toast"></div>
-<div class="top"><h1>注册邮箱强校验</h1><div class="sub">R-FE-026 ・ v1.1 ・ 2026-12-25 ・ 产品经理 Harvey</div>
+<div class="top"><h1>注册邮箱强校验</h1><div class="sub">R-FE-026 ・ v1.2 ・ 2026-12-25 ・ 产品经理 Harvey</div>
 <button class="mtab on" data-p="p1">前台原型</button><button class="mtab" data-p="p2">后台原型</button><button class="mtab" data-p="p3">需求说明</button><button class="mtab" data-p="p4">验收</button></div>
 
 <section class="pane on" id="p1">
-<div class="vcard"><b>v1.1 本版改动</b><span class="tip v">v1.1</span>（不属于页面）<br>前台有两套皮肤，现有皮肤和菲站新皮肤都要做。规则、提示文案一样，后端校验两套共用。<br>本页画的是现有皮肤（登录注册弹窗）。菲站新皮肤在注册页「Register With Email」，原型：<a href="https://harveyhashit-lgtm.github.io/dg-proto/r-fe-016/#/register" target="_blank" rel="noopener">https://harveyhashit-lgtm.github.io/dg-proto/r-fe-016/#/register</a>（打开后点左侧「本轮改动」→ 12-25）。<br>文档里带蓝色 v1.1 角标的是本版改的地方。</div>
+<div class="vcard"><b>v1.2 本版改动</b><span class="tip v">v1.2</span>（不属于页面）<br>前台两套模版都要做，后端校验、错误码、提示文案共用，区别只在页面位置和提示方式。下面是两套的对照；本页画的是现有皮肤，新皮肤的拦截效果已画在新皮肤原型的注册页里。<div style="overflow-x:auto"><table><tr><th>项</th><th>现有皮肤</th><th>菲站新皮肤</th></tr><tr><td>原型</td><td>本页「前台原型」</td><td><a href="https://harveyhashit-lgtm.github.io/dg-proto/r-fe-016/#/register" target="_blank" rel="noopener">新皮肤注册页</a>（左侧「本轮改动」→ 12-25）</td></tr><tr><td>页面</td><td>登录注册弹窗</td><td>注册页（整页）</td></tr><tr><td>入口</td><td>「Register」页签 → 「Email」</td><td>注册页 → 点「Register With Email」</td></tr><tr><td>触发</td><td>点 Register，注册接口返回域名校验不通过</td><td>同左</td></tr><tr><td>提示方式</td><td>Email 输入框下面显示红字，输入框变红框，同该皮肤现有输入框报错；用户修改 Email 后提示消失</td><td>轻提示（toast），同该皮肤现有报错方式，例如未勾协议时的提示；几秒后自动消失</td></tr><tr><td>提示文案</td><td>Invalid email address. Please check the spelling and try again.</td><td>同左</td></tr><tr><td>表单</td><td>不加输入项</td><td>不加输入项</td></tr><tr><td>拦截后</td><td>停留在弹窗，已填内容保留</td><td>停留在注册页，已填内容保留</td></tr><tr><td>端</td><td>PC、H5、PWA</td><td>PC、H5、PWA</td></tr></table></div></div>
 <div class="note">注册弹窗按现网复刻，表单不加输入项。橙色框和橙色角标是本次改动，悬停角标可看原来和现在的区别。橙色小字是给开发的说明，不属于页面。打开时已填好一个域名写错的邮箱并显示拦截效果；用演示条换邮箱、切开关再点 Register 看结果。</div>
 <div class="chg"><b class="h1">本次改动一览（不属于页面）</b><div style="overflow-x:auto"><table><tr><th>端</th><th>页面</th><th>位置</th><th>改动</th><th></th></tr>
 <tr><td>前台</td><td>登录注册弹窗</td><td>「Register」页签 → 「Email」→ 点 Register 后，Email 输入框下面</td><td>开关开启时校验邮箱域名能否收信，不通过拦截注册，新增一条红字提示</td><td><button class="btn" data-j="fe">去看</button></td></tr>
@@ -119,30 +119,31 @@
 
 <section class="pane" id="p3"><div class="doc">
 <h2>1. 改什么</h2>
-<ul><li>现在邮箱注册不校验域名，<code>xxx@gmail.comm</code> 这类收不了信的邮箱也能注册成功。</li><li>改为：邮箱注册时校验邮箱域名能否收信，不通过就拦截并提示用户检查邮箱。</li><li>后台「数据字典」新增开关「注册邮箱强校验」，可开启 / 关闭。关闭时和现网一样。</li><li>全站通用，PC、H5、PWA 都要。前台现有皮肤和菲站新皮肤两套都要做。<span class="tip v">v1.1</span></li></ul>
+<ul><li>现在邮箱注册不校验域名，<code>xxx@gmail.comm</code> 这类收不了信的邮箱也能注册成功。</li><li>改为：邮箱注册时校验邮箱域名能否收信，不通过就拦截并提示用户检查邮箱。</li><li>后台「数据字典」新增开关「注册邮箱强校验」，可开启 / 关闭。关闭时和现网一样。</li><li>全站通用，PC、H5、PWA 都要。前台现有皮肤和菲站新皮肤两套都要做。<span class="tip v" style="opacity:.55">v1.1</span></li></ul>
 <h2>2. 规则</h2>
-<div style="overflow-x:auto"><table><tr><th>项</th><th>规则</th></tr><tr><td>开关</td><td>数据字典新增「注册邮箱强校验」，类型：开关，默认关闭。各站点分别配置。保存后立即生效</td></tr><tr><td>适用范围</td><td>只管邮箱注册（Register › Email）。手机号注册、Guest、Telegram、Google、Facebook 注册和登录都不改</td></tr><tr><td>开关开启</td><td>用户点 Register 时，后端先校验邮箱的域名能不能收信。通过才创建账号；不通过就拦截，不创建账号，在 Email 输入框下提示用户检查邮箱</td></tr><tr><td>开关关闭</td><td>不做域名校验，邮箱注册和现网一样</td></tr><tr><td>校验方式</td><td>域名校验，通过 Resend 校验。例：<code>player@gmail.comm</code> 域名收不了信，拦截；<code>player@gmail.com</code> 通过。不限定 .com 等后缀，以域名实际能否收信为准</td></tr><tr><td>校验位置</td><td>后端在注册接口校验，不能只靠前端拦。现有的邮箱格式校验照旧</td></tr><tr><td>校验服务异常</td><td>Resend 校验超时或出错时放行，按现有流程注册，不拦用户</td></tr><tr><td>不发验证码</td><td>只校验域名，不给用户发验证码邮件，注册表单不加输入项</td></tr><tr><td>皮肤<span class="tip v">v1.1</span></td><td>前台有两套皮肤，现有皮肤和菲站新皮肤都要做。后端校验两套共用；现有皮肤改登录注册弹窗 Register › Email，新皮肤改注册页（Register With Email）</td></tr><tr><td>其他</td><td>注册成功后的自动登录、注册奖励、单 IP / 设备号注册上限，现有「手机号/邮箱开启验证」开关，都沿用现有逻辑</td></tr></table></div>
+<div style="overflow-x:auto"><table><tr><th>项</th><th>规则</th></tr><tr><td>开关</td><td>数据字典新增「注册邮箱强校验」，类型：开关，默认关闭。各站点分别配置。保存后立即生效</td></tr><tr><td>适用范围</td><td>只管邮箱注册（Register › Email）。手机号注册、Guest、Telegram、Google、Facebook 注册和登录都不改</td></tr><tr><td>开关开启</td><td>用户点 Register 时，后端先校验邮箱的域名能不能收信。通过才创建账号；不通过就拦截，不创建账号，在 Email 输入框下提示用户检查邮箱</td></tr><tr><td>开关关闭</td><td>不做域名校验，邮箱注册和现网一样</td></tr><tr><td>校验方式</td><td>域名校验，通过 Resend 校验。例：<code>player@gmail.comm</code> 域名收不了信，拦截；<code>player@gmail.com</code> 通过。不限定 .com 等后缀，以域名实际能否收信为准</td></tr><tr><td>校验位置</td><td>后端在注册接口校验，不能只靠前端拦。现有的邮箱格式校验照旧</td></tr><tr><td>校验服务异常</td><td>Resend 校验超时或出错时放行，按现有流程注册，不拦用户</td></tr><tr><td>不发验证码</td><td>只校验域名，不给用户发验证码邮件，注册表单不加输入项</td></tr><tr><td>皮肤<span class="tip v" style="opacity:.55">v1.1</span></td><td>前台有两套皮肤，现有皮肤和菲站新皮肤都要做。后端校验两套共用；现有皮肤改登录注册弹窗 Register › Email，新皮肤改注册页（Register With Email）</td></tr><tr><td>其他</td><td>注册成功后的自动登录、注册奖励、单 IP / 设备号注册上限，现有「手机号/邮箱开启验证」开关，都沿用现有逻辑</td></tr></table></div>
 <h2>3. 页面改动</h2>
-<h3>3.1 前台 › 登录注册弹窗 › Register › Email</h3>
-<p>表单不加输入项。校验不通过时，在 Email 输入框下面显示红字提示，输入框变红框，样式同现有输入框报错。</p>
-<p>提示文案（英文站示例，进语言包，各站按站点语言显示）：</p>
-<div style="overflow-x:auto"><table><tr><th>场景</th><th>提示</th></tr><tr><td>点 Register，邮箱域名校验不通过</td><td>Invalid email address. Please check the spelling and try again.</td></tr></table></div>
-<h3>3.2 前台 › 菲站新皮肤 › 注册页（Register With Email）<span class="tip v">v1.1</span></h3>
-<p>规则、提示文案和现有皮肤一样。校验不通过时拦截注册，提示的显示方式和新皮肤注册页现有的报错一致。新皮肤原型：<a href="https://harveyhashit-lgtm.github.io/dg-proto/r-fe-016/#/register" target="_blank" rel="noopener">https://harveyhashit-lgtm.github.io/dg-proto/r-fe-016/#/register</a></p>
+<p>前台有两套模版，都要做。后端校验、错误码、提示文案两套共用，区别只在页面位置和提示的显示方式<span class="tip v">v1.2</span>：</p>
+<div style="overflow-x:auto"><table><tr><th>项</th><th>现有皮肤</th><th>菲站新皮肤</th></tr><tr><td>原型</td><td>本页「前台原型」</td><td><a href="https://harveyhashit-lgtm.github.io/dg-proto/r-fe-016/#/register" target="_blank" rel="noopener">新皮肤注册页</a>（左侧「本轮改动」→ 12-25）</td></tr><tr><td>页面</td><td>登录注册弹窗</td><td>注册页（整页）</td></tr><tr><td>入口</td><td>「Register」页签 → 「Email」</td><td>注册页 → 点「Register With Email」</td></tr><tr><td>触发</td><td>点 Register，注册接口返回域名校验不通过</td><td>同左</td></tr><tr><td>提示方式</td><td>Email 输入框下面显示红字，输入框变红框，同该皮肤现有输入框报错；用户修改 Email 后提示消失</td><td>轻提示（toast），同该皮肤现有报错方式，例如未勾协议时的提示；几秒后自动消失</td></tr><tr><td>提示文案</td><td>Invalid email address. Please check the spelling and try again.</td><td>同左</td></tr><tr><td>表单</td><td>不加输入项</td><td>不加输入项</td></tr><tr><td>拦截后</td><td>停留在弹窗，已填内容保留</td><td>停留在注册页，已填内容保留</td></tr><tr><td>端</td><td>PC、H5、PWA</td><td>PC、H5、PWA</td></tr></table></div>
+<p>提示文案进语言包，各站按站点语言显示。</p>
+<h3>3.1 前台 › 现有皮肤 › 登录注册弹窗 › Register › Email</h3>
+<p>见上表「现有皮肤」一列和「前台原型」页。</p>
+<h3>3.2 前台 › 菲站新皮肤 › 注册页 › Register With Email</h3>
+<p>见上表「菲站新皮肤」一列和新皮肤原型的注册页。</p>
 <h3>3.3 管理后台 › 运营配置 › 数据字典</h3>
 <p>参数配置列表新增 1 条，排在「手机号/邮箱开启验证」下面。编辑弹窗沿用现有开关类配置，不改。</p>
 <div style="overflow-x:auto"><table><tr><th>配置名称</th><th>Key</th><th>配置类型</th><th>默认</th><th>配置说明</th></tr><tr><td>注册邮箱强校验</td><td>后端定（建议 <code>registration_email_strict_check_enabled</code>）</td><td>开关</td><td>关闭</td><td>开启后邮箱注册时校验邮箱域名能否收信，校验不通过拦截注册并提示；关闭后不校验。只影响邮箱注册</td></tr></table></div>
 <p>权限和操作日志沿用数据字典现有的，不新增权限点。</p>
 <h2>4. 接口</h2>
-<div style="overflow-x:auto"><table><tr><th>接口</th><th>改动</th></tr><tr><td>数据字典 查询 / 保存（现有）</td><td>增加「注册邮箱强校验」1 项</td></tr><tr><td>邮箱注册（现有）</td><td>开关开启时增加邮箱域名校验。不通过返回新的错误码（后端定），不创建账号。入参不变</td></tr><tr><td>前台</td><td>两套皮肤都按新错误码显示提示，文案进语言包<span class="tip v">v1.1</span></td></tr></table></div>
+<div style="overflow-x:auto"><table><tr><th>接口</th><th>改动</th></tr><tr><td>数据字典 查询 / 保存（现有）</td><td>增加「注册邮箱强校验」1 项</td></tr><tr><td>邮箱注册（现有）</td><td>开关开启时增加邮箱域名校验。不通过返回新的错误码（后端定），不创建账号。入参不变</td></tr><tr><td>前台</td><td>两套模版都按新错误码显示提示：现有皮肤显示在 Email 输入框下，新皮肤用轻提示；文案进语言包<span class="tip v">v1.2</span></td></tr></table></div>
 <h2>5. 不做</h2>
 <ul><li>手机号注册、三方注册、游客注册不改。</li><li>绑定邮箱不改。</li><li>已注册的老用户里域名错误的邮箱不处理。</li><li>不发验证码，不要求用户到邮箱里点确认。</li></ul>
 <h2>变更记录</h2>
-<div style="overflow-x:auto"><table><tr><th>版本</th><th>日期</th><th>内容</th></tr><tr><td>v0.1</td><td>2026-12-25</td><td>初版（按邮箱验证码写）</td></tr><tr><td>v0.2</td><td>2026-12-25</td><td>改为邮箱域名校验：不发验证码，注册时校验域名能否收信，不通过拦截提示</td></tr><tr><td>v1.0</td><td>2026-12-25</td><td>定稿，规则不变</td></tr><tr><td>v1.1</td><td>2026-12-25</td><td>补充：前台现有皮肤和菲站新皮肤两套都要做；规则不变</td></tr></table></div>
+<div style="overflow-x:auto"><table><tr><th>版本</th><th>日期</th><th>内容</th></tr><tr><td>v0.1</td><td>2026-12-25</td><td>初版（按邮箱验证码写）</td></tr><tr><td>v0.2</td><td>2026-12-25</td><td>改为邮箱域名校验：不发验证码，注册时校验域名能否收信，不通过拦截提示</td></tr><tr><td>v1.0</td><td>2026-12-25</td><td>定稿，规则不变</td></tr><tr><td>v1.1</td><td>2026-12-25</td><td>补充：前台现有皮肤和菲站新皮肤两套都要做；规则不变</td></tr><tr><td>v1.2</td><td>2026-12-25</td><td>两套前台模版分别写明页面、入口、提示方式；新皮肤原型补画拦截效果；规则不变</td></tr></table></div>
 </div></section>
 
 <section class="pane" id="p4"><div class="doc"><h2>验收</h2>
-<div style="overflow-x:auto"><table><tr><th>#</th><th>步骤</th><th>预期</th></tr><tr><td>1</td><td>上线后打开数据字典</td><td>有「注册邮箱强校验」，类型开关，默认关闭；其余配置不变</td></tr><tr><td>2</td><td>开关关闭，用 <code>xxx@gmail.comm</code> 注册</td><td>和现网一样能注册</td></tr><tr><td>3</td><td>后台把开关改为开启，用 <code>xxx@gmail.comm</code> 注册</td><td>不能注册，Email 输入框下提示检查邮箱；后台查不到这个邮箱的会员</td></tr><tr><td>4</td><td>开关开启，用域名正确的新邮箱（如 gmail.com、outlook.com、非 .com 后缀的邮箱各一个）注册</td><td>注册成功并自动登录，后台会员列表有这个会员</td></tr><tr><td>5</td><td>开关开启，被拦后把邮箱改正确再点 Register</td><td>提示消失，注册成功</td></tr><tr><td>6</td><td>开关开启，绕过页面直接调注册接口，提交域名错误的邮箱</td><td>接口拒绝，不创建账号</td></tr><tr><td>7</td><td>开关开启，邮箱格式不对（如没有 @）</td><td>沿用现有格式提示</td></tr><tr><td>8</td><td>开关开启，用手机号、Guest、Telegram、Google 注册</td><td>和现网一样，不受影响</td></tr><tr><td>9</td><td>开关开启，Resend 校验超时或出错</td><td>放行，能注册</td></tr><tr><td>10</td><td>A 站点开启开关</td><td>B 站点不变</td></tr><tr><td>11</td><td>现有皮肤、菲站新皮肤分别验，PC、H5、PWA 各一遍；切换语言<span class="tip v">v1.1</span></td><td>两套皮肤都拦截，提示显示正确</td></tr></table></div>
+<div style="overflow-x:auto"><table><tr><th>#</th><th>步骤</th><th>预期</th></tr><tr><td>1</td><td>上线后打开数据字典</td><td>有「注册邮箱强校验」，类型开关，默认关闭；其余配置不变</td></tr><tr><td>2</td><td>开关关闭，用 <code>xxx@gmail.comm</code> 注册</td><td>和现网一样能注册</td></tr><tr><td>3</td><td>后台把开关改为开启，用 <code>xxx@gmail.comm</code> 注册</td><td>不能注册，Email 输入框下提示检查邮箱；后台查不到这个邮箱的会员</td></tr><tr><td>4</td><td>开关开启，用域名正确的新邮箱（如 gmail.com、outlook.com、非 .com 后缀的邮箱各一个）注册</td><td>注册成功并自动登录，后台会员列表有这个会员</td></tr><tr><td>5</td><td>开关开启，被拦后把邮箱改正确再点 Register</td><td>提示消失，注册成功</td></tr><tr><td>6</td><td>开关开启，绕过页面直接调注册接口，提交域名错误的邮箱</td><td>接口拒绝，不创建账号</td></tr><tr><td>7</td><td>开关开启，邮箱格式不对（如没有 @）</td><td>沿用现有格式提示</td></tr><tr><td>8</td><td>开关开启，用手机号、Guest、Telegram、Google 注册</td><td>和现网一样，不受影响</td></tr><tr><td>9</td><td>开关开启，Resend 校验超时或出错</td><td>放行，能注册</td></tr><tr><td>10</td><td>A 站点开启开关</td><td>B 站点不变</td></tr><tr><td>11</td><td>现有皮肤、菲站新皮肤分别验，PC、H5、PWA 各一遍；切换语言<span class="tip v" style="opacity:.55">v1.1</span></td><td>两套都拦截、不创建账号；现有皮肤在 Email 输入框下显示红字，新皮肤弹出轻提示；已填内容保留<span class="tip v">v1.2</span></td></tr></table></div>
 </div></section>
 
 <script>
