@@ -2905,7 +2905,8 @@ function pvsrc(v){ return /^rfe016-pv\//.test(v[1])?v[1]:PIMG+v[1]; }
  {d:'12-22',pg:'login',guest:1,sel:'.pg.on .lg-sw',t:'修改：登录、注册页活动轮播显示活动标题，内容读活动配置',n:'图片和标题都读本站活动列表：按活动页顺序取已开启的前 3 个活动，图用后台「活动宽图」，左侧叠「活动标题」（跟随当前语言）。图片域名跟随当前环境，不写死活动编号和图片地址；原型里的图和标题只是示例'},
  {d:'12-22',pg:'account',sel:'.pg.on .na-ed',t:'修改：用户名输入规则和现网一致',n:'最多 16 个字符；去掉首尾空格后不能为空，为空时 Confirm 置灰；只能修改一次；不限制字符类型。原型原来写的 20 位有误'},
  {d:'12-22',pg:'home',sel:'.pg.on .dl-card',t:'修改：首页下载条点 × 后，刷新或登录后重新出现',n:'点 × 只收起当前这次，不记到浏览器里：刷新页面、重新打开、登录成功后都重新显示。去掉现在的关闭记录（sessionStorage 的 h5-home-download-dismissed）。登录和未登录都显示；已安装、从桌面图标打开时不显示，和现网一致'},
- {d:'12-23',pg:'deposit',sel:'.pg.on .js-dep .ftd',t:'修改：充值页 Deposit Bonus 整块移到最下面',n:'标题、横幅、档位表整块下移：PHP 在金额输入框下面，USDC 等虚拟币在收款地址和网络提示下面。内容、显示条件、「1 More」跳转不变；「我的」页内嵌充值顺序一致。底部支付栏不能遮住活动块。需求 R-FE-025'}
+ {d:'12-23',pg:'deposit',sel:'.pg.on .js-dep .ftd',t:'修改：充值页 Deposit Bonus 整块移到最下面',n:'标题、横幅、档位表整块下移：PHP 在金额输入框下面，USDC 等虚拟币在收款地址和网络提示下面。内容、显示条件、「1 More」跳转不变；「我的」页内嵌充值顺序一致。底部支付栏不能遮住活动块。需求 R-FE-025'},
+ {d:'12-25',pg:'register',guest:1,sel:'.pg.on .js-lk-email',t:'新增：邮箱注册校验邮箱域名（R-FE-026）',n:'点「Register With Email」用邮箱注册时，后台数据字典「注册邮箱强校验」开启的话，后端校验邮箱域名能否收信；player@gmail.comm 这类域名写错的邮箱拦截，不创建账号，提示「Invalid email address. Please check the spelling and try again.」，显示方式同本页现有报错。页面不加输入项。规则见 R-FE-026'}
   ];
   var B=document.body, tab=document.createElement('button'), pan=document.createElement('div');
   var DATES=[]; CHG.forEach(function(c){ if(DATES.indexOf(c.d)<0) DATES.push(c.d); }); DATES.reverse(); DATES.push('all');

@@ -1,0 +1,185 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="robots" content="noindex,nofollow"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>注册邮箱强校验</title>
+<style>
+:root{--pri:#0d9488;--ink:#15202b;--red:#f56c6c;--new:#a8481f;--f:"Plus Jakarta Sans","Segoe UI","PingFang SC","Microsoft YaHei",sans-serif}
+*{box-sizing:border-box}body{margin:0;font-family:var(--f);background:#f7f5f0;color:var(--ink);font-size:14px}button,input{font:inherit}
+.top{background:#fff;border-bottom:1px solid #e4ded1;padding:16px 24px 0}.top h1{font-size:20px;margin:0 0 4px}.top .sub{color:#5c584e;font-size:13px;margin-bottom:10px}
+.mtab{padding:9px 16px;border:0;background:none;cursor:pointer;color:#5c584e;border-bottom:2px solid transparent}.mtab.on{color:#211f1a;font-weight:600;border-color:var(--new)}
+.pane{display:none;padding:18px 24px 60px}.pane.on{display:block}
+.tip{display:inline-block;background:var(--new);color:#fff;font-size:11px;border-radius:3px;padding:0 5px;margin-left:6px;line-height:17px;font-weight:400;cursor:help;font-family:var(--f)}
+.note{background:#fffbea;border:1px dashed #d9b84a;color:#6b5a1d;border-radius:6px;padding:8px 12px;font-size:13px;margin-bottom:12px;line-height:1.7}
+.chg{background:#fff;border:1px solid #e4ded1;border-radius:8px;padding:12px 16px;margin-bottom:12px}.chg b.h1{display:block;margin-bottom:6px}.chg table{border-collapse:collapse;width:100%;font-size:13px}.chg th,.chg td{text-align:left;padding:7px 10px;border:1px solid #e4ded1}.chg th{background:#f7f3ea}.chg .btn{height:26px;padding:0 10px;font-size:12px}
+.demo{background:#fff;border:1px dashed #d9b84a;border-radius:8px;padding:12px 14px;margin-bottom:12px;display:flex;gap:10px 14px;align-items:center;flex-wrap:wrap;font-size:13px}
+.seg{display:inline-flex;background:#efeadf;border-radius:8px;padding:3px}.seg span{padding:4px 12px;border-radius:6px;cursor:pointer;color:#5c584e}.seg span.on{background:#fff;color:#211f1a;font-weight:600;box-shadow:0 1px 3px rgba(0,0,0,.12)}
+.btn{white-space:nowrap;height:32px;padding:0 15px;border-radius:4px;border:1px solid #dcdfe6;background:#fff;color:#606266;cursor:pointer}.btn.p{background:var(--pri);border-color:var(--pri);color:#fff;font-weight:600}
+.toast{position:fixed;top:24px;left:50%;transform:translateX(-50%);background:#f0f9eb;color:#529b2e;border:1px solid #e1f3d8;border-radius:4px;padding:10px 16px;display:none;z-index:99;max-width:90vw;line-height:1.6}.toast.e{background:#fef0f0;color:var(--red);border-color:#fde2e2}
+.flash{animation:fl 1s ease-in-out 3}@keyframes fl{50%{box-shadow:0 0 0 4px #e0713c}}
+/* 后台 */
+.adm{display:flex;border-radius:10px;overflow:hidden;box-shadow:0 2px 12px rgba(0,0,0,.1);min-height:760px;min-width:1100px;background:#edf2f7}#p2{overflow-x:auto}
+.side{width:228px;flex:none;background:linear-gradient(#0f333f,#041d29);color:#cfe0e6;padding:16px 10px 10px;display:flex;flex-direction:column}
+.brand{display:flex;gap:10px;align-items:center;padding:0 5px 14px}.brand i{width:36px;height:36px;border-radius:9px;background:var(--pri);color:#fff;display:grid;place-items:center;font-style:normal;font-weight:700;font-size:12px}.brand b{display:block;color:#fff;font-size:15px}.brand small{color:#8fb1bc}
+.mi{height:44px;padding:0 28px 0 12px;display:flex;align-items:center;gap:12px;border-radius:8px}.mi svg{width:16px;height:16px;flex:none}.mi .ar{margin-left:auto;width:8px;height:8px;border:solid #cfe0e6;border-width:0 1.5px 1.5px 0;transform:rotate(45deg)}.mi .ar.u{transform:rotate(225deg)}
+.mi.sub{padding:0 6px 0 42px;height:46px;white-space:nowrap}.mi.act{background:#0f3f47;color:#fff;font-weight:600;border-left:3px solid #5bb5ab;padding-left:39px}
+.fold{margin-top:auto;border:1px solid #24464f;border-radius:8px;padding:9px 12px;font-size:12px}
+.rcol{flex:1;min-width:0}.hd{height:54px;background:#fff;display:flex;align-items:center;gap:12px;padding:0 18px;border-bottom:1px solid #e3e8ee;color:#4a5d6e;font-size:13.5px}.hd b{color:var(--ink)}.hd .r{margin-left:auto}
+.chip{border:1px solid #b9e0db;background:#e6f4f2;color:var(--pri);border-radius:10px;padding:1px 8px;font-size:12px}.chip.y{border-color:#f0d9a8;background:#fff;color:#d99a2b}.av{width:26px;height:26px;border-radius:50%;background:#0b6b62;color:#fff;display:grid;place-items:center;font-size:12px;font-weight:700}
+.ptabs{height:38px;background:#fff;border-bottom:1px solid #dfe5ec;display:flex;align-items:center;gap:6px;padding:0 11px;font-size:12.5px}.ptabs span{border:1px solid #dfe5ec;border-radius:6px;padding:4px 10px;color:#4a5d6e}.ptabs .on{border-color:#8accc5;background:#e6f4f2;color:var(--pri);font-weight:600;box-shadow:inset 0 -2px var(--pri)}.ptabs em{margin-left:auto;font-style:normal;color:#7b8a97}
+.body{padding:16px 20px}
+.inp{width:320px;height:32px;border:1px solid #dcdfe6;border-radius:4px;padding:0 11px;color:#606266;background:#fff}.inp::placeholder{color:#a8abb2}select.inp{appearance:auto}
+.card{background:#fff;border:1px solid #dfe5ec;border-radius:12px;padding:14px 18px;margin-bottom:16px}.fl{display:grid;grid-template-columns:repeat(4,1fr);gap:14px 16px;border-bottom:1px solid #e3e8ee;padding-bottom:14px;margin-bottom:12px}.fl label{display:block;font-size:12.5px;color:#4a5d6e;margin-bottom:6px;font-weight:600}.fl .inp{width:100%}
+.sect{display:flex;align-items:center;gap:10px;padding:10px 14px}.sect .btn{margin-left:auto}
+.tw{overflow-x:auto;background:#fff;border:1px solid #dfe5ec;border-radius:12px}.tw table{border-collapse:collapse;white-space:nowrap;width:100%;font-size:13px}.tw th{background:#f4f7fa;height:52px;padding:0 14px;color:#33475b}.tw td{height:50px;padding:0 14px;text-align:center;border-top:1px solid #ebeef5;color:#4a5d6e}.tw tr:nth-child(odd) td{background:#fafafa}.tw .op{position:sticky;right:0;background:#fff;box-shadow:-3px 0 6px rgba(0,0,0,.06)}.tw th.op{background:#f4f7fa}
+.tw td.ell{max-width:340px;overflow:hidden;text-overflow:ellipsis}.tw tr.nwr td{background:#fbe9dc!important}.tw tr.nwr td.ell{white-space:normal;max-width:420px;text-align:left;padding:8px 14px;line-height:1.6}
+.lk{color:var(--pri);font-weight:600;cursor:pointer;border:0;background:none;padding:0 5px}
+.tag{display:inline-block;border-radius:4px;padding:1px 8px;font-size:12px;border:1px solid}.ok{color:#67c23a;background:#f0f9eb;border-color:#e1f3d8}.info{color:#909399;background:#f4f4f5;border-color:#e9e9eb}
+.mi.go,.ptabs span{cursor:pointer}
+/* 文档 */
+.doc{max-width:980px;background:#fff;border:1px solid #e4ded1;border-radius:10px;padding:22px 28px;line-height:1.75}.doc h2{font-size:17px;margin:24px 0 8px;border-left:3px solid var(--new);padding-left:8px}.doc h2:first-child{margin-top:0}.doc h3{font-size:14.5px;margin:16px 0 6px}.doc table{border-collapse:collapse;width:100%;margin:6px 0 12px}.doc th,.doc td{text-align:left;padding:8px 10px;border:1px solid #e4ded1;vertical-align:top}.doc th{background:#f7f3ea}.doc code{background:#f3efe6;border-radius:3px;font-size:12.5px;padding:0 4px}
+/* 前台 */
+.fe{display:flex;gap:24px;flex-wrap:wrap;align-items:flex-start}
+.dev{position:relative;background:#101114;overflow:hidden;border:1px solid #2a2c33;box-shadow:0 12px 40px rgba(0,0,0,.35);color:#f3f3f5;font-family:proxima-nova,"SF Pro","PingFang SC",Arial,sans-serif}
+.dev.pc{width:920px;max-width:100%;height:640px;border-radius:12px;display:flex;align-items:center;justify-content:center}
+.dev.h5{width:375px;max-width:100%;height:780px;border-radius:28px}
+.bgp{position:absolute;inset:0;opacity:.25;background:linear-gradient(#1a1a1b 54px,transparent 0),repeating-linear-gradient(90deg,#24262b 0 120px,#17181b 0 132px)}
+.md{position:relative;display:flex;background:#1d1f24;border-radius:16px;overflow:hidden;box-shadow:0 30px 80px rgba(0,0,0,.6)}
+.pc .md{width:560px}.h5 .md{position:absolute;inset:0;border-radius:0;display:block;overflow:auto}
+.lf{width:230px;flex:none;background:radial-gradient(120% 70% at 0 30%,rgba(5,242,106,.28),transparent 60%),#0d1410;padding:70px 22px 20px}.h5 .lf{display:none}
+.lf .lg{font-weight:800;font-size:20px;font-style:italic;color:#d6c35a;margin-bottom:36px}.lf small{color:#ffd277;font-size:11px;letter-spacing:.5px}.lf .big{font-size:38px;font-weight:800;color:#05f26a;margin:2px 0 18px}.lf p{margin:10px 0;font-size:14px;color:#e6e7ea}
+.rt{flex:1;min-width:0;padding:0 0 18px}.h5 .rt{padding-top:6px}
+.h5t{display:none;justify-content:space-between;align-items:center;padding:14px 16px 4px;font-weight:800;font-size:19px;font-style:italic;color:#d6c35a}.h5 .h5t{display:flex}.h5t span{color:#fff;font-style:normal}
+.x{position:absolute;right:14px;top:10px;color:#fff;font-size:18px;cursor:pointer;z-index:2}.h5 .x{display:none}
+.tabs{display:flex;margin-top:40px;background:#16171b}.h5 .tabs{margin-top:8px}.tabs div{flex:1;text-align:center;padding:13px 0;color:#b9bbc3;font-size:15px;cursor:pointer}.tabs .on{background:#1d1f24;color:#fff;font-weight:700;border-radius:14px 14px 0 0}
+.fm{padding:14px 16px 0}
+.sg{display:flex;background:#141518;border-radius:8px;padding:3px;margin-bottom:12px}.sg div{flex:1;text-align:center;padding:7px 0;font-size:13px;color:#a7a8b2;border-radius:6px;cursor:pointer}.sg .on{background:#3b3d45;color:#fff;font-weight:700}
+.f{position:relative;height:46px;border:1px solid #2c2e35;background:#141518;border-radius:8px;margin-bottom:12px;display:flex;align-items:center}
+.f input{flex:1;min-width:0;height:100%;background:none;border:0;outline:0;color:#fff;padding:0 14px;font-size:14px}.f input::placeholder{color:#7d808a}.f.e{border-color:#ff5c5c}
+.f .eye{padding:0 14px;color:#7d808a}.f .lb{position:absolute;left:12px;top:-8px;font-size:11px;color:#9297a3;background:#1d1f24;padding:0 4px}.f .sl{flex:1;padding:0 14px;font-size:14px;display:flex;justify-content:space-between}
+.f.nw{border-color:#e0713c;box-shadow:0 0 0 2px rgba(224,113,60,.25)}
+.snd{flex:none;height:32px;margin-right:7px;padding:0 12px;border-radius:6px;border:0;background:rgba(5,242,106,.14);color:#05f26a;font-weight:700;font-size:13px;cursor:pointer;white-space:nowrap}.snd:disabled{background:#2a2c33;color:#7d808a;cursor:not-allowed}
+.er{color:#ff5c5c;font-size:12px;margin:-7px 2px 10px;display:none}.er.on{display:block}
+.devtip{font-size:12px;color:#e9a57f;margin:-6px 2px 10px;line-height:1.5}
+.ref{font-size:13px;color:#a7a8b2;margin:2px 4px 12px}
+.rg{position:relative;width:100%;height:46px;border:0;border-radius:23px;background:linear-gradient(#54fb92,#25f272 55%,#05ef65);color:#08130d;font-weight:800;font-size:15px;cursor:pointer}.rg i{position:absolute;right:10px;top:-9px;background:#ffc94d;color:#3a2500;font-style:normal;font-size:11px;border-radius:5px;padding:1px 7px}
+.ag{display:flex;gap:8px;font-size:11.5px;color:#c9cbd0;margin:12px 2px;line-height:1.5}.ag b{width:15px;height:15px;flex:none;border-radius:4px;background:#22c7b8;color:#08130d;display:grid;place-items:center;font-size:11px}.ag u{color:#5fd8cc}
+.gs{height:46px;border-radius:23px;border:1px solid #3a3c43;background:#26282e;display:flex;align-items:center;justify-content:center;font-weight:700;position:relative}.gs em{position:absolute;right:14px;font-style:normal;font-size:10px;background:#1f3b2a;color:#7be3a4;border-radius:4px;padding:1px 6px}
+.or{display:flex;align-items:center;gap:10px;color:#7d808a;font-size:11px;margin:14px 0}.or:before,.or:after{content:"";flex:1;height:1px;background:#2c2e35}
+.so{display:flex;gap:10px}.so div{flex:1;height:44px;border-radius:8px;background:#2a2c33;display:grid;place-items:center;font-weight:800}.so .tg{color:#37aee2}.so .gg{color:#ea4335}
+.ft2{position:absolute;left:50%;bottom:18px;transform:translateX(-50%);background:rgba(0,0,0,.88);border:1px solid #3a3c43;color:#eee;font-size:12.5px;padding:8px 14px;border-radius:8px;display:none;z-index:9;max-width:86%;text-align:center;line-height:1.5}
+.sign{padding:30px 16px;color:#9297a3;font-size:13px;text-align:center;line-height:1.8}
+@media(max-width:640px){.pane{padding:18px 12px 60px}.dev.pc{height:auto;padding:16px 0}.pc .md{width:100%}.pc .lf{display:none}}
+</style></head><body>
+<div class="toast" id="toast"></div>
+<div class="top"><h1>注册邮箱强校验</h1><div class="sub">R-FE-026 ・ v1.0 ・ 2026-12-25 ・ 产品经理 Harvey</div>
+<button class="mtab on" data-p="p1">前台原型</button><button class="mtab" data-p="p2">后台原型</button><button class="mtab" data-p="p3">需求说明</button><button class="mtab" data-p="p4">验收</button></div>
+
+<section class="pane on" id="p1">
+<div class="note">注册弹窗按现网复刻，表单不加输入项。橙色框和橙色角标是本次改动，悬停角标可看原来和现在的区别。橙色小字是给开发的说明，不属于页面。打开时已填好一个域名写错的邮箱并显示拦截效果；用演示条换邮箱、切开关再点 Register 看结果。</div>
+<div class="chg"><b class="h1">本次改动一览（不属于页面）</b><div style="overflow-x:auto"><table><tr><th>端</th><th>页面</th><th>位置</th><th>改动</th><th></th></tr>
+<tr><td>前台</td><td>登录注册弹窗</td><td>「Register」页签 → 「Email」→ 点 Register 后，Email 输入框下面</td><td>开关开启时校验邮箱域名能否收信，不通过拦截注册，新增一条红字提示</td><td><button class="btn" data-j="fe">去看</button></td></tr>
+<tr><td>后台</td><td>运营配置 › 数据字典</td><td>参数配置列表，「手机号/邮箱开启验证」下面</td><td>新增开关「注册邮箱强校验」，可开启 / 关闭</td><td><button class="btn" data-j="di">去看</button></td></tr></table></div></div>
+<div class="demo"><b>演示（不属于页面）</b><span>数据字典「注册邮箱强校验」：</span><span class="seg" data-sw><span data-v="1" class="on">开启</span><span data-v="0">关闭</span></span><span>端：</span><span class="seg" id="sgDev"><span data-v="pc" class="on">PC</span><span data-v="h5">H5 / PWA</span></span><button class="btn" data-fill="player@gmail.comm">填域名写错的邮箱</button><button class="btn" data-fill="player@gmail.com">填正确的邮箱</button></div>
+<div class="fe"><div class="dev pc" id="dev"><div class="bgp"></div>
+<div class="md"><div class="x">✕</div>
+<div class="lf"><div class="lg">LOGO</div><small>WELCOME BONUS</small><div class="big">+500%</div><p>◎ +100 Free Spins</p><p>◇ VIP benefits</p><p>▣ Massive rewards</p></div>
+<div class="rt"><div class="h5t">LOGO<span>✕</span></div>
+<div class="tabs"><div data-t="in">Sign In</div><div data-t="up" class="on">Register</div></div>
+<div class="fm" id="fUp">
+<div class="sg"><div data-m="ph">Phone</div><div data-m="em" class="on">Email</div></div>
+<div id="mEm">
+<div class="f" id="bxE"><input id="iE" placeholder="Email" value="player@gmail.comm"></div><div class="er" id="eE"></div>
+<div class="devtip" id="dvt"><span class="tip" style="margin-left:0" title="原：邮箱注册只校验格式，player@gmail.comm 这类域名写错、收不了信的邮箱也能注册成功。&#10;现：数据字典「注册邮箱强校验」开启时，点 Register 后端校验邮箱域名能否收信，不通过不创建账号，在这里显示红字提示。关闭时和现网一样。">新增</span> 上面这条红字提示是新增的，只在开关开启、域名校验不通过时显示。原型里用一份示例域名名单模拟校验结果，正式由后端通过 Resend 校验。</div>
+</div>
+<div id="mPh" style="display:none"><div class="f"><input placeholder="Phone Number"></div><div class="devtip">手机号注册不改，沿用现网。</div></div>
+<div class="f"><input type="password" id="iP" placeholder="Password" value="Abc12345"><span class="eye">◉</span></div>
+<div class="f"><span class="lb">Country</span><span class="sl"><span>United States</span><span>⌄</span></span></div>
+<div class="ref">Referral Code (Optional) ⌄</div>
+<button class="rg" id="bReg">Register<i>+100 Bonus</i></button>
+<div class="ag"><b>✓</b><span>I have read and agree to the <u>Terms &amp; Conditions</u> and <u>Privacy Policy</u> confirm I am at least 18 years old.</span></div>
+<div class="gs">Guest<em>Last Used</em></div><div class="or">OR</div><div class="so"><div class="tg">Telegram</div><div class="gg">G</div></div>
+</div>
+<div class="sign" id="fIn" style="display:none">Sign In 页签不改，沿用现网。<br>（原型示意）</div>
+</div></div><div class="ft2" id="ft2"></div></div></div>
+</section>
+
+<section class="pane" id="p2">
+<div class="note">左侧带「改」的菜单点开就停在改动处。橙色整行是新增的配置，悬停角标可看原来和现在的区别。其余 33 条按现网逐条列出，实际配置为示例值。</div>
+<div class="demo"><b>演示（不属于页面）</b><span>「注册邮箱强校验」实际配置：</span><span class="seg" data-sw><span data-v="1" class="on">开启</span><span data-v="0">关闭</span></span><span>切换后到「前台原型」看注册弹窗的变化。</span></div>
+<div class="adm"><div class="side"><div class="brand"><i>77</i><div><b>77Slot</b><small>运营管理后台</small></div></div><div id="menu"></div><div class="fold">«&nbsp; 收起菜单</div></div>
+<div class="rcol"><div class="hd">☰&nbsp; 运营管理后台 / <b>数据字典</b><span class="r">2026-12-25 18:30:25</span><span class="chip">DEV</span><span class="chip y">super</span><span class="av">S</span></div>
+<div class="ptabs"><span>⌂ 首页</span><span class="on">数据字典 ×</span><em>＋ &nbsp;⌄</em></div>
+<div class="body">
+<div class="card"><div class="fl"><div><label>配置名称 / Key</label><input class="inp" id="kN" placeholder="名称或 Key"></div><div><label>配置类型</label><select class="inp" id="kT"><option value="">全部类型</option><option>开关</option><option>数值</option><option>文本</option></select></div></div><button class="btn p" id="kQ">查询</button> <button class="btn" id="kR">重置</button></div>
+<div class="card sect"><b>参数配置</b><span class="tag info" id="kC"></span><span class="tip" title="原：33 条。&#10;现：34 条，新增「注册邮箱强校验」1 条，其余配置不变。">修改</span><button class="btn">刷新</button></div>
+<div class="tw"><table><thead><tr><th>配置名称</th><th>Key</th><th>配置类型</th><th>实际配置</th><th>配置说明</th><th>最近操作人</th><th class="op">操作</th></tr></thead><tbody id="kb"></tbody></table></div>
+</div></div></div>
+</section>
+
+<section class="pane" id="p3"><div class="doc">
+<h2>1. 改什么</h2>
+<ul><li>现在邮箱注册不校验域名，<code>xxx@gmail.comm</code> 这类收不了信的邮箱也能注册成功。</li><li>改为：邮箱注册时校验邮箱域名能否收信，不通过就拦截并提示用户检查邮箱。</li><li>后台「数据字典」新增开关「注册邮箱强校验」，可开启 / 关闭。关闭时和现网一样。</li><li>全站通用，PC、H5、PWA 都要。</li></ul>
+<h2>2. 规则</h2>
+<div style="overflow-x:auto"><table><tr><th>项</th><th>规则</th></tr><tr><td>开关</td><td>数据字典新增「注册邮箱强校验」，类型：开关，默认关闭。各站点分别配置。保存后立即生效</td></tr><tr><td>适用范围</td><td>只管邮箱注册（Register › Email）。手机号注册、Guest、Telegram、Google、Facebook 注册和登录都不改</td></tr><tr><td>开关开启</td><td>用户点 Register 时，后端先校验邮箱的域名能不能收信。通过才创建账号；不通过就拦截，不创建账号，在 Email 输入框下提示用户检查邮箱</td></tr><tr><td>开关关闭</td><td>不做域名校验，邮箱注册和现网一样</td></tr><tr><td>校验方式</td><td>域名校验，通过 Resend 校验。例：<code>player@gmail.comm</code> 域名收不了信，拦截；<code>player@gmail.com</code> 通过。不限定 .com 等后缀，以域名实际能否收信为准</td></tr><tr><td>校验位置</td><td>后端在注册接口校验，不能只靠前端拦。现有的邮箱格式校验照旧</td></tr><tr><td>校验服务异常</td><td>Resend 校验超时或出错时放行，按现有流程注册，不拦用户</td></tr><tr><td>不发验证码</td><td>只校验域名，不给用户发验证码邮件，注册表单不加输入项</td></tr><tr><td>其他</td><td>注册成功后的自动登录、注册奖励、单 IP / 设备号注册上限，现有「手机号/邮箱开启验证」开关，都沿用现有逻辑</td></tr></table></div>
+<h2>3. 页面改动</h2>
+<h3>3.1 前台 › 登录注册弹窗 › Register › Email</h3>
+<p>表单不加输入项。校验不通过时，在 Email 输入框下面显示红字提示，输入框变红框，样式同现有输入框报错。</p>
+<p>提示文案（英文站示例，进语言包，各站按站点语言显示）：</p>
+<div style="overflow-x:auto"><table><tr><th>场景</th><th>提示</th></tr><tr><td>点 Register，邮箱域名校验不通过</td><td>Invalid email address. Please check the spelling and try again.</td></tr></table></div>
+<h3>3.2 管理后台 › 运营配置 › 数据字典</h3>
+<p>参数配置列表新增 1 条，排在「手机号/邮箱开启验证」下面。编辑弹窗沿用现有开关类配置，不改。</p>
+<div style="overflow-x:auto"><table><tr><th>配置名称</th><th>Key</th><th>配置类型</th><th>默认</th><th>配置说明</th></tr><tr><td>注册邮箱强校验</td><td>后端定（建议 <code>registration_email_strict_check_enabled</code>）</td><td>开关</td><td>关闭</td><td>开启后邮箱注册时校验邮箱域名能否收信，校验不通过拦截注册并提示；关闭后不校验。只影响邮箱注册</td></tr></table></div>
+<p>权限和操作日志沿用数据字典现有的，不新增权限点。</p>
+<h2>4. 接口</h2>
+<div style="overflow-x:auto"><table><tr><th>接口</th><th>改动</th></tr><tr><td>数据字典 查询 / 保存（现有）</td><td>增加「注册邮箱强校验」1 项</td></tr><tr><td>邮箱注册（现有）</td><td>开关开启时增加邮箱域名校验。不通过返回新的错误码（后端定），不创建账号。入参不变</td></tr><tr><td>前台</td><td>按新错误码在 Email 输入框下显示提示，文案进语言包</td></tr></table></div>
+<h2>5. 不做</h2>
+<ul><li>手机号注册、三方注册、游客注册不改。</li><li>绑定邮箱不改。</li><li>已注册的老用户里域名错误的邮箱不处理。</li><li>不发验证码，不要求用户到邮箱里点确认。</li></ul>
+<h2>变更记录</h2>
+<div style="overflow-x:auto"><table><tr><th>版本</th><th>日期</th><th>内容</th></tr><tr><td>v0.1</td><td>2026-12-25</td><td>初版（按邮箱验证码写）</td></tr><tr><td>v0.2</td><td>2026-12-25</td><td>改为邮箱域名校验：不发验证码，注册时校验域名能否收信，不通过拦截提示</td></tr><tr><td>v1.0</td><td>2026-12-25</td><td>定稿，规则不变</td></tr></table></div>
+</div></section>
+
+<section class="pane" id="p4"><div class="doc"><h2>验收</h2>
+<div style="overflow-x:auto"><table><tr><th>#</th><th>步骤</th><th>预期</th></tr><tr><td>1</td><td>上线后打开数据字典</td><td>有「注册邮箱强校验」，类型开关，默认关闭；其余配置不变</td></tr><tr><td>2</td><td>开关关闭，用 <code>xxx@gmail.comm</code> 注册</td><td>和现网一样能注册</td></tr><tr><td>3</td><td>后台把开关改为开启，用 <code>xxx@gmail.comm</code> 注册</td><td>不能注册，Email 输入框下提示检查邮箱；后台查不到这个邮箱的会员</td></tr><tr><td>4</td><td>开关开启，用域名正确的新邮箱（如 gmail.com、outlook.com、非 .com 后缀的邮箱各一个）注册</td><td>注册成功并自动登录，后台会员列表有这个会员</td></tr><tr><td>5</td><td>开关开启，被拦后把邮箱改正确再点 Register</td><td>提示消失，注册成功</td></tr><tr><td>6</td><td>开关开启，绕过页面直接调注册接口，提交域名错误的邮箱</td><td>接口拒绝，不创建账号</td></tr><tr><td>7</td><td>开关开启，邮箱格式不对（如没有 @）</td><td>沿用现有格式提示</td></tr><tr><td>8</td><td>开关开启，用手机号、Guest、Telegram、Google 注册</td><td>和现网一样，不受影响</td></tr><tr><td>9</td><td>开关开启，Resend 校验超时或出错</td><td>放行，能注册</td></tr><tr><td>10</td><td>A 站点开启开关</td><td>B 站点不变</td></tr><tr><td>11</td><td>PC、H5、PWA 各验一遍；切换语言</td><td>提示显示正确</td></tr></table></div>
+</div></section>
+
+<script>
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)],esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+function toast(t,e){const x=$('#toast');x.textContent=t;x.className='toast'+(e?' e':'');x.style.display='block';clearTimeout(x.t);x.t=setTimeout(()=>x.style.display='none',3600)}
+function show(e){if(!e)return;e.scrollIntoView({block:'center',inline:'center'});e.classList.remove('flash');void e.offsetWidth;e.classList.add('flash')}
+const tip=(k,t)=>`<span class="tip" title="${t}">${k}</span>`;
+function tab(p){$$('.mtab,.pane').forEach(x=>x.classList.remove('on'));$(`.mtab[data-p=${p}]`).classList.add('on');$('#'+p).classList.add('on')}
+$$('.mtab').forEach(t=>t.onclick=()=>tab(t.dataset.p));
+/* 开关：前台后台联动 */
+let ON=1;
+function setSw(v){ON=+v;$$('[data-sw] span').forEach(s=>s.classList.toggle('on',+s.dataset.v==ON));$('#dvt').style.display=ON?'':'none';clr();dict()}
+$$('[data-sw] span').forEach(s=>s.onclick=()=>{setSw(s.dataset.v);toast(ON?'已开启：邮箱注册校验域名':'已关闭：邮箱注册和现网一样')});
+/* 前台 */
+const GOOD=['gmail.com','yahoo.com','outlook.com','hotmail.com','icloud.com','proton.me','yahoo.co.uk','example.com'],MSG='Invalid email address. Please check the spelling and try again.';
+function ft(m,ms){const t=$('#ft2');t.textContent=m;t.style.display='block';clearTimeout(t.h);t.h=setTimeout(()=>t.style.display='none',ms||3200)}
+function er(m){const e=$('#eE');e.textContent=m||'';e.classList.toggle('on',!!m);$('#bxE').classList.toggle('e',!!m);$('#bxE').classList.toggle('nw',m==MSG)}
+function clr(){er('')}
+function reg(quiet){clr();$('#ft2').style.display='none';const v=$('#iE').value.trim().toLowerCase();
+if($('#mEm').style.display=='none')return ft('原型示意：手机号注册不改，沿用现网');
+if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v))return er('Please enter a valid email address');
+const ok=GOOD.includes(v.split('@')[1]);
+if(ON&&!ok)return er(MSG);
+if(!quiet)ft(ON?'原型示意：域名校验通过，注册成功并自动登录（沿用现有）':(ok?'原型示意：开关关闭，不校验域名，注册成功（和现网一样）':'原型示意：开关关闭，不校验域名，这个收不了信的邮箱也注册成功（现网现状）'),4600)}
+$('#bReg').onclick=()=>reg();$('#iE').oninput=clr;
+$$('[data-fill]').forEach(b=>b.onclick=()=>{$('#iE').value=b.dataset.fill;reg()});
+$$('.tabs div').forEach(d=>d.onclick=()=>{$$('.tabs div').forEach(x=>x.classList.toggle('on',x===d));$('#fUp').style.display=d.dataset.t=='up'?'':'none';$('#fIn').style.display=d.dataset.t=='in'?'':'none'});
+$$('.sg div').forEach(d=>d.onclick=()=>{$$('.sg div').forEach(x=>x.classList.toggle('on',x===d));$('#mEm').style.display=d.dataset.m=='em'?'':'none';$('#mPh').style.display=d.dataset.m=='ph'?'':'none'});
+$$('#sgDev span').forEach(s=>s.onclick=()=>{$$('#sgDev span').forEach(x=>x.classList.toggle('on',x===s));$('#dev').className='dev '+s.dataset.v});
+/* 后台 */
+const I={bar:'<path d="M3 10h4v10H3zM10 4h4v16h-4zM17 8h4v12h-4z" fill="currentColor"/>',user:'<circle cx="12" cy="8" r="4"/><path d="M4 21c0-9 16-9 16 0"/>',grid:'<path d="M3 3h5v5H3zM10 3h5v5h-5zM17 3h4v5h-4zM3 10h5v5H3zM10 10h5v5h-5zM17 10h4v5h-4zM3 17h5v4H3zM10 17h5v4h-5zM17 17h4v4h-4z" fill="currentColor" stroke="none"/>',card:'<rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20"/>',gear:'<circle cx="12" cy="12" r="3.5"/><path d="M12 2v4M12 18v4M2 12h4M18 12h4M5 5l3 3M16 16l3 3M19 5l-3 3M8 16l-3 3"/>',share:'<circle cx="6" cy="12" r="3"/><circle cx="18" cy="5" r="3"/><circle cx="18" cy="19" r="3"/><path d="M9 10l6-4M9 14l6 4"/>',doc:'<path d="M5 3h14v18H5zM9 8h6M9 12h6"/>'};
+const ic=k=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">${I[k]}</svg>`;
+const MENU=[['首页','bar'],['会员管理','user'],['风控管理','bar'],['游戏管理','grid'],['支付配置管理','card'],['财务订单管理','card'],['运营配置','gear',['活动列表','活动订单','转盘轮次台账','全站动态管理','广告图管理','榜单赛列表','榜单赛记录','渠道管理','渠道回传记录','落地页配置','数据字典','在线客服','站点语言']],['代理中心','share'],['业务报表','bar'],['系统管理','gear']];
+$('#menu').innerHTML=MENU.map(([n,i,s])=>`<div class="mi">${ic(i)}${n}${n=='首页'?'':`<i class="ar${s?' u':''}"></i>`}</div>`+(s||[]).map(m=>`<div class="mi sub${m=='数据字典'?' act go':''}">${ic('doc')}<span>${m}${m=='数据字典'?tip('改','原：33 条配置，没有邮箱域名校验的开关。&#10;现：参数配置列表新增 1 条开关「注册邮箱强校验」，排在「手机号/邮箱开启验证」下面。'):''}</span></div>`).join('')).join('');
+const NK='registration_email_strict_check_enabled';
+const D=[["手机号/邮箱开启验证","contact_verification_enabled","开关","关闭","开启后注册、绑定手机／邮箱需验证码，注册用户需登录"],["注册邮箱强校验",NK,"开关","","开启后邮箱注册时校验邮箱域名能否收信，校验不通过拦截注册并提示；关闭后不校验。只影响邮箱注册"],["游客注册","guest_registration_enabled","开关","开启","开启后首页显示「游客注册」入口；关闭后隐藏入口，且后端拒绝游客注册"],["Facebook 快捷登录","facebook_login_enabled","开关","关闭","开启后 C 端注册/登录弹窗显示 Facebook 按钮，且后端放行 Facebook 授权与登录；关闭后隐藏按钮并拒绝授权（403）。不影响 Telegram / Google 登录"],["单IP/设备号注册上限","registration_ip_device_limit","数值","10","单个 IP 或设备号在近 24 小时内成功创建的账号数上限；任一维度达到即拒绝新建；0 表示不限制"],["充值打码倍数","deposit_turnover_multiplier","数值","2","充值成功后增加提现所需打码：Required += 充值金额 × 倍数（须 ≥1）；赠金永不转本金"],["VIP赠送打码倍数","vip_reward_wager_multiplier","数值","3","VIP 晋级/日周月/充值加赠入账后增加提现所需打码：Required += 奖励金额 × 倍数（须 ≥1）；不是放大奖金"],["代理赠送打码倍数","affiliate_reward_wager_multiplier","数值","3","代理佣金领取成功后增加提现所需打码：Required += 领取金额 × 倍数（须 ≥1）"],["榜单赛奖励打码倍数","jackpot_reward_wager_multiplier","数值","3","榜单赛（日赛/周赛）奖励领取成功后增加提现所需打码：Required += 奖励金额 × 倍数（须 ≥1）；两场共用，不是放大奖金"],["最低取款金额","minimum_withdrawal_amount","数值","50","单笔最低取款金额；0为不设全局限制（完全走通道下限）；与通道下限取较高者；玩家输入币种与字典数值直接比较"],["同时取款订单数","max_concurrent_withdrawals","数值","2","进行中取款单上限；达到上限拒绝新单"],["单日提款次数上限","withdraw_daily_count_limit","数值","5","同一会员单日提款次数上限（链上+法币合计，按站点业务日）；0 表示不限制"],["取款需要身份验证","withdraw_contact_verification_required","开关","开启","取款前身份验证开关"],["单日提款金额上限","withdraw_daily_amount_limit","数值","10000","同一会员单日提款金额上限（站点账本币种整数，链上+法币合计，与单资产日上限并存）；0 表示不限制"],["出款信息绑定上限","withdraw_account_bind_limit","数值","2","同一个出款信息最多绑定几个账号"],["首次取款隐藏虚拟币","first_withdraw_hide_crypto","开关","开启","首次取款虚拟币通道显示开关"],["首次提现短信验证","first_withdraw_sms_verification_required","开关","开启","首次提现短信验证开关"],["首充阶梯走活动引擎","deposit_ladder_source","开关","开启","开启后首充阶梯奖励由活动框架引擎发放，走后台建的活动；关闭走老阶梯（默认关闭）；切换与回滚只改此处不用发版"],["法币充值订单超时时间（秒）","fiat_deposit_order_ttl","数值","900","法币充值待支付订单存活秒数；须 ≥1"],["法币充值 UID 日未付拉单上限","fiat_deposit_uid_unpaid_daily_limit","数值","8","同一 UID 在站点业务日内未付成功拉单累计上限；须 ≥1"],["法币充值 IP 日未付拉单上限","fiat_deposit_ip_unpaid_daily_limit","数值","20","同一 IP 在站点业务日内未付成功拉单累计上限；须 ≥1"],["低余额清零打码阈值","wagering_clear_balance_threshold","数值","5","余额低于该值时的打码处理设置"],["法币充值 UID 未付率阈值（%）","fiat_deposit_unpaid_rate_percent","数值","60","未付率 = 未付成功拉单 / 全部成功拉单；达到该百分比且未付笔数达标转人工；须 1-100"],["单笔免审出款上限","withdraw_auto_approve_limit","数值","0","单笔出款审核相关设置"],["法币充值 UID 未付率最小笔数","fiat_deposit_unpaid_min_orders","数值","6","未付率阈值生效的最小未付笔数；须 ≥1"],["虚拟币可提款倍数","crypto_withdraw_multiplier","数值","2","虚拟币可提款金额相关设置"],["风控标签自动摘标天数","risk_tag_clear_days","数值","7","风控标签自动摘除的天数设置"],["法币拉单地理门禁","fiat_deposit_geo_gate_enabled","开关","开启","法币拉单地区限制开关"],["法币拉单允许国家","fiat_deposit_geo_allow_countries","文本","XX","法币拉单允许的国家代码，逗号分隔"],["纯法币禁提虚拟币","fiat_crypto_withdraw_closed_loop","开关","开启","法币会员提现通道限制开关"],["法币钱包支付VPN门禁（已退役）","fiat_wallet_pay_vpn_gate_enabled","开关","关闭","已退役，开关无业务效果"],["钱包支付拦截住宅代理（已退役）","fiat_wallet_pay_block_residential_proxy","开关","开启","已退役，开关无业务效果"],["充值失败弹窗冷却秒数","deposit_fail_notice_cooldown_seconds","数值","600","充值失败弹窗引导两次展示的最小间隔（秒），默认 1800 = 30 分钟；冷却期内新的充值失败不再累计触发。改完立即生效"],["退出游戏余额引导阈值","game_exit_balance_guide_threshold","数值","5","玩家退出游戏返回站内时，若最新现金余额（不含赠金）低于该阈值则弹出引导充值/奖励弹窗；0 表示关闭引导；单位与站点账本币种一致。改完立即生效"]];
+function dict(){const q=$('#kN').value.trim().toLowerCase(),t=$('#kT').value,L=D.filter(x=>(x[0]+x[1]).toLowerCase().includes(q)&&(!t||x[2]==t));$('#kC').textContent=L.length+' 条';
+$('#kb').innerHTML=L.map(x=>{const n=x[1]==NK,v=n?(ON?'开启':'关闭'):x[3];return`<tr class="${n?'nwr':''}"><td>${esc(x[0])}${n?tip('新增','原：无，邮箱注册不校验域名。&#10;现：新增这一条，控制邮箱注册时是否校验邮箱域名能否收信。默认关闭。'):''}</td><td>${n?'后端定<div style="font-size:12px;color:#7a4a2f">建议 '+x[1]+'</div>':x[1]}</td><td>${x[2]}</td><td>${x[2]=='开关'?`<span class="tag ${v=='开启'?'ok':'info'}">${v}</span>`:v}</td><td class="ell" title="${esc(x[4])}">${esc(x[4])}</td><td></td><td class="op"><button class="lk" data-k="${n?1:0}">编辑</button></td></tr>`}).join('')||'<tr><td colspan="7">暂无数据</td></tr>'}
+$('#kQ').onclick=dict;$('#kR').onclick=()=>{$('#kN').value=$('#kT').value='';dict()};
+$('#kb').onclick=e=>{const b=e.target.closest('[data-k]');if(!b)return;toast(b.dataset.k=='1'?'编辑弹窗沿用现网开关类配置，本需求不改。用上方演示条切换开启 / 关闭':'编辑弹窗沿用现网，本需求不改')};
+$$('[data-j]').forEach(b=>b.onclick=()=>{if(b.dataset.j=='fe'){setSw(1);$('#iE').value='player@gmail.comm';reg(1);show($('#bxE'))}else{tab('p2');$('#kN').value=$('#kT').value='';dict();show($('#kb tr.nwr'))}});
+$('.mi.go').onclick=()=>show($('#kb tr.nwr'));
+setSw(1);reg(1);
+</script></body></html>
