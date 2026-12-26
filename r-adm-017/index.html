@@ -221,6 +221,12 @@ textarea.bk-input{height:90px;padding:6px 10px;resize:vertical;}
 .sw.on{background:var(--primary);}.sw.on::after{left:22px;}
 .mk{display:inline-block;font-size:10px;line-height:14px;background:var(--note,#a8481f);color:#fff;border-radius:3px;padding:0 4px;margin-left:4px;vertical-align:1px;font-weight:500;white-space:nowrap;}
 .hide-marks .mk{display:none;}
+.vtag{display:inline-block;font-size:10.5px;line-height:15px;background:#2f6fed;color:#fff;border-radius:3px;padding:0 4px;margin-left:4px;vertical-align:1px;font-weight:500;white-space:nowrap;}
+.d-tabs span.vtag{padding:0 4px;color:#fff;border-bottom:0;font-weight:500;}
+.ver-b{display:inline-block;padding:0 8px;border-radius:10px;background:#2f6fed;color:#fff;font-size:12px;line-height:20px;}
+.vlog{border:1px solid #2f6fed;border-left-width:4px;border-radius:8px;padding:10px 14px;margin:0 0 12px;font-size:13px;background:var(--doc-paper-raised);}
+.vlog ul{margin:6px 0;padding-left:20px;}.vlog summary{cursor:pointer;color:var(--doc-ink-faint);}
+.vlog button{border:0;background:none;color:#2f6fed;cursor:pointer;padding:0;font:inherit;text-decoration:underline;}
 .hide-marks .bk-table th.nw,.hide-marks .bk-table td.nw{background:inherit;}
 .modal-mask{position:fixed;inset:0;background:rgba(0,0,0,.45);display:none;align-items:center;justify-content:center;z-index:150;padding:16px;}
 .modal-mask.top{z-index:170;}
@@ -248,11 +254,11 @@ textarea.bk-input{height:90px;padding:6px 10px;resize:vertical;}
 .bk-toast.warn .ok{background:#e6a23c;}
 @media (max-width:900px){.bk-side{display:none;}.bk-grid{grid-template-columns:repeat(2,minmax(0,1fr));}.kv{grid-template-columns:repeat(2,minmax(0,1fr));}}
 @media (max-width:560px){.dh-header h1{font-size:22px;}.m-row{flex-direction:column;gap:4px;}.m-row>label{text-align:left;line-height:1.5;}.bk-grid{grid-template-columns:1fr;}.bk-top .clk{display:none;}}
-</style></head><body>
+</style></head><body class="hide-marks">
 
 <header class="dh-header"><div class="dh-header-inner">
   <h1>游戏 RTP、新手保护与养客</h1>
-  <div class="dh-meta"><span>模块：<b>运营管理后台 · 会员管理 / 游戏管理</b></span><span>产品经理：<b>Harvey</b></span><span>更新日期：<b>2026-12-15</b></span></div>
+  <div class="dh-meta"><span>模块：<b>运营管理后台 · 会员管理 / 游戏管理</b></span><span>产品经理：<b>Harvey</b></span><span>更新日期：<b>2026-12-26</b></span><span class="ver-b">v1.1</span></div>
 </div></header>
 
 <nav class="dh-navbar" id="dhNavbar"><div class="dh-navbar-inner dh-primary">
@@ -266,9 +272,13 @@ textarea.bk-input{height:90px;padding:6px 10px;resize:vertical;}
 <section class="dh-primary-panel active" data-primary-panel="proto">
   <div class="proto-intro">
     <div class="grow">演示会员调档（单人 / 批量）、养客、新手保护、风控标签调整 RTP 档位，以及它们写同一个个人档位时的覆盖关系。会员、注单、金额均为示例。</div>
-    <label class="doc-check" for="markToggle"><input type="checkbox" id="markToggle" checked> 显示本期改动标注</label>
+    <label class="doc-check" for="markToggle"><input type="checkbox" id="markToggle"> 显示 v1.0 改动标注（已上线）</label>
     <button class="doc-btn" id="resetDemo" type="button">重置演示数据</button>
   </div>
+  <div class="vlog"><b>本版改动 v1.1（2026-12-26）</b>　蓝色「v1.1」角标 = 本版改到的地方，悬停看说明。
+    <ul><li>养客列表新增「已盈利」列，数据来自场馆养客进度接口</li><li>场馆侧已结束的养客，加载列表时自动从「已开启」改为「已结束」</li><li>列表上方提示文案修改</li></ul>
+    <button class="proto-jump" data-goto="nurture" type="button">查看养客页签 →</button>
+    <details><summary>之前版本</summary>v1.0（2026-12-15）：首次发布，2026-12-16 已上线。</details></div>
   <div class="demo-bar" id="demoBar"></div>
 
   <div class="proto-window" id="protoWin">
@@ -322,7 +332,7 @@ textarea.bk-input{height:90px;padding:6px 10px;resize:vertical;}
 
         <!-- ===== 新手保护与养客 · 养客页签（新增） ===== -->
         <div class="bk-page" data-page-panel="nurture">
-          <div class="d-tabs gn-tabs"><span data-go2="guard">新手保护</span><span class="on">养客<span class="mk" data-tip="menuNur" tabindex="0">新增</span></span></div>
+          <div class="d-tabs gn-tabs"><span data-go2="guard">新手保护</span><span class="on">养客<span class="mk" data-tip="menuNur" tabindex="0">新增</span><span class="vtag" data-tip="v11Tab" tabindex="0">v1.1</span></span></div>
           <div class="bk-card"><div class="bk-grid">
             <div><label for="nfUid">会员 ID</label><input class="bk-input" id="nfUid" placeholder="请输入会员 ID"></div>
             <div><label for="nfSt">状态</label><select class="bk-select" id="nfSt"><option value="">全部</option><option>已开启</option><option>已取消</option><option>已结束</option><option>开启失败</option></select></div>
@@ -330,15 +340,15 @@ textarea.bk-input{height:90px;padding:6px 10px;resize:vertical;}
             <div><label>发起时间</label><div class="ph">开始日期 – 结束日期</div></div>
           </div><div class="bk-fbtns"><button class="bk-btn primary" id="nQuery" type="button">查询</button><button class="bk-btn" id="nReset" type="button">重置</button></div></div>
           <div class="bk-card">
-            <div class="bk-bar"><h4>养客记录</h4><span class="bk-cnt" id="nCnt"></span><span class="bk-notice">注：养客送出的金额单独计算，不与整体输赢对冲；进度（已保护局数、盈利）暂到场馆后台查看</span><div class="r"><button class="bk-btn" id="nRefresh" type="button">刷新</button><button class="bk-btn primary" id="nAdd" type="button">新增养客</button></div></div>
-            <div class="bk-table-wrap"><table class="bk-table"><thead><tr><th>会员 ID</th><th>养客类型</th><th>养客金额</th><th>有效天数</th><th>状态</th><th>发起时间</th><th>发起人</th><th>取消 / 结束时间</th><th>操作人</th><th>失败原因</th><th class="op">操作</th></tr></thead><tbody id="nBody"></tbody></table></div>
+            <div class="bk-bar"><h4>养客记录</h4><span class="bk-cnt" id="nCnt"></span><span class="bk-notice">注：养客送出的金额单独计算，不与整体输赢对冲；已盈利以场馆返回为准，已保护局数到场馆后台查看<span class="vtag" data-tip="v11Note" tabindex="0">v1.1</span></span><div class="r"><button class="bk-btn" id="nRefresh" type="button">刷新</button><button class="bk-btn primary" id="nAdd" type="button">新增养客</button></div></div>
+            <div class="bk-table-wrap"><table class="bk-table"><thead><tr><th>会员 ID</th><th>养客类型</th><th>养客金额</th><th>已盈利<span class="vtag" data-tip="v11Pf" tabindex="0">v1.1</span></th><th>有效天数</th><th>状态<span class="vtag" data-tip="v11St" tabindex="0">v1.1</span></th><th>发起时间</th><th>发起人</th><th>取消 / 结束时间</th><th>操作人</th><th>失败原因</th><th class="op">操作</th></tr></thead><tbody id="nBody"></tbody></table></div>
             <div class="bk-foot"><div class="bk-pager" id="nPager"></div></div>
           </div>
         </div>
 
         <!-- ===== 新手保护与养客 · 新手保护页签 ===== -->
         <div class="bk-page" data-page-panel="guard">
-          <div class="d-tabs gn-tabs"><span class="on">新手保护</span><span data-go2="nurture">养客<span class="mk" data-tip="menuNur" tabindex="0">新增</span></span></div>
+          <div class="d-tabs gn-tabs"><span class="on">新手保护</span><span data-go2="nurture">养客<span class="mk" data-tip="menuNur" tabindex="0">新增</span><span class="vtag" data-tip="v11Tab" tabindex="0">v1.1</span></span></div>
           <div class="bk-card">
             <div class="bk-bar"><h4>保护配置<span class="mk" data-tip="gPage" tabindex="0">修改</span></h4><span id="gState"></span><div class="r"><button class="bk-btn primary" id="gCfg" type="button">配置</button></div></div>
             <div class="kv" id="gKv"></div>
@@ -392,7 +402,8 @@ textarea.bk-input{height:90px;padding:6px 10px;resize:vertical;}
         <p><strong>现状：</strong>游戏场馆的单人 RTP、养客、新手保护要到场馆商户后台操作；运营后台只有会员详情里能设单人档位（15 档、未进过游戏的会员不能设），「新手保护配置」是一套按首存时间分层的轮次策略，目前全部关闭。</p>
         <p><strong>目标：</strong>场馆开放接口能做到的部分全部在运营后台完成：会员单人 / 批量调档、养客、新手保护、风控标签命中自动调整 RTP 档位，并完整留痕。</p>
       </div>
-      <div class="dh-callout">场馆没有接口的配置——商户默认 RTP、单游戏 RTP、赢钱倍数 / 赢钱上限、场馆自带的新手保护、按游戏的 RTP 统计——继续在场馆后台操作，不在本期范围。养客进度等场馆提供查询接口后再接入。</div>
+      <div class="dh-callout">场馆没有接口的配置——商户默认 RTP、单游戏 RTP、赢钱倍数 / 赢钱上限、场馆自带的新手保护、按游戏的 RTP 统计——继续在场馆后台操作，不在本期范围。</div>
+      <div class="dh-callout"><b>v1.1 只改养客页签</b>：场馆已开放养客进度查询接口，列表接入「已盈利」和「已结束」状态，见「养客」页。其余内容 v1.0 已上线，本版不动。</div>
       <div class="dh-callout warn">上线前须关闭场馆后台自带的新手保护，否则两边会同时让利。</div>
     </div>
 
@@ -436,6 +447,7 @@ textarea.bk-input{height:90px;padding:6px 10px;resize:vertical;}
         <tr><td><b>首次进游戏下发档位</b></td><td>玩家验证回调 <code>/verify</code> 的响应</td><td>—</td><td>data.rtp（选填，有值即设置该玩家档位）</td></tr>
         <tr><td><b>开启养客</b></td><td><code>POST /v1/api/nurture/start</code></td><td>playerIds[]（单次 ≤200）、amount（站点币种，&gt;0，折合 ≤1000 美元）、patronType（0 慢速 / 1 快速 / 2 极速）、validDays（0 或不传 = 不按日历过期）</td><td>okPlayerIds[]、failed[].playerId</td></tr>
         <tr><td><b>取消养客</b></td><td><code>POST /v1/api/nurture/cancel</code></td><td>playerIds[]（单次 ≤200）</td><td>okPlayerIds[]、failed[].playerId（无进行中养客）</td></tr>
+        <tr><td><b>查询养客进度</b><span class="vtag" data-tip="v11Api" tabindex="0">v1.1</span></td><td><code>POST /v1/api/nurture/progress</code></td><td>playerIds[]（单次 ≤200）</td><td>items[]：playerId、status（active 进行中 / ended 已结束）、profit（已盈利，当地货币）。每个玩家只返回最近一次养客；从未开过养客的玩家不返回</td></tr>
       </tbody></table></div>
       <div class="dh-prose"><p>超过单次上限时由后台分批调用。</p></div>
     </div>
@@ -540,7 +552,7 @@ textarea.bk-input{height:90px;padding:6px 10px;resize:vertical;}
         <div class="mm-branches">
           <div class="mm-b"><div class="mm-node">搜索区</div><div class="mm-leaves"><span class="mm-leaf">会员 ID</span><span class="mm-leaf">状态</span><span class="mm-leaf">养客类型</span><span class="mm-leaf">发起时间</span></div></div>
           <div class="mm-b"><div class="mm-node">工具栏</div><div class="mm-leaves"><span class="mm-leaf">刷新</span><span class="mm-leaf">新增养客</span></div></div>
-          <div class="mm-b"><div class="mm-node">列表</div><div class="mm-leaves"><span class="mm-leaf">会员 ID、类型、金额、有效天数、状态</span><span class="mm-leaf">发起时间、发起人、取消 / 结束时间、操作人、失败原因</span><span class="mm-leaf">操作：取消</span></div></div>
+          <div class="mm-b"><div class="mm-node">列表</div><div class="mm-leaves"><span class="mm-leaf">会员 ID、类型、金额、有效天数</span><span class="mm-leaf">已盈利<span class="vtag" data-tip="v11Pf" tabindex="0">v1.1</span></span><span class="mm-leaf">状态<span class="vtag" data-tip="v11St" tabindex="0">v1.1</span></span><span class="mm-leaf">发起时间、发起人、取消 / 结束时间、操作人、失败原因</span><span class="mm-leaf">操作：取消</span></div></div>
           <div class="mm-b"><div class="mm-node">规则</div><div class="mm-leaves"><span class="mm-leaf">单次最多 200 个会员</span><span class="mm-leaf">金额折合 ≤1000 美元</span><span class="mm-leaf">分页 20 / 50 / 100</span></div></div>
         </div>
       </div></div>
@@ -560,9 +572,13 @@ textarea.bk-input{height:90px;padding:6px 10px;resize:vertical;}
       <div class="dh-prose"><ol>
         <li><strong>一行代表什么</strong>：一个会员的一次开启操作（含开启失败）。</li>
         <li><strong>排序</strong>：按发起时间从新到旧。</li>
-        <li><strong>状态</strong>：已开启 = 场馆开启成功（不代表仍在进行，场馆完成后我方暂无法得知）；已取消；已结束 = 取消时场馆返回无进行中养客；开启失败。</li>
+        <li><strong>状态</strong>：已开启 = 场馆开启成功且最近一次查询仍在进行；已取消；已结束 = 查询进度时场馆返回已结束，或取消时场馆返回无进行中养客；开启失败。<span class="vtag" data-tip="v11St" tabindex="0">v1.1</span></li>
         <li><strong>操作</strong>：仅「已开启」显示「取消」。</li>
         <li><strong>分页</strong>：每页 20 / 50 / 100 条，默认 20 条。</li>
+        <li><strong>进度查询</strong><span class="vtag" data-tip="v11Pf" tabindex="0">v1.1</span>：每次加载列表（打开页签、查询、翻页、点「刷新」）时，按当前页会员查一次场馆进度；不做定时自动刷新。</li>
+        <li><strong>已盈利</strong>：显示场馆返回的 profit，2 位小数，站点币种。</li>
+        <li><strong>同一会员多次养客</strong>：场馆只返回最近一次，只更新该会员最近一条开启成功的记录；更早的记录状态不变，已盈利显示「—」。开启失败的记录已盈利显示「—」。</li>
+        <li><strong>场馆返回已结束</strong>：「已开启」改为「已结束」，不再显示「取消」；场馆不返回结束时间，「取消 / 结束时间」「操作人」显示「—」。「已取消」的记录状态不变，只更新已盈利。</li>
         <li><strong>与个人档位</strong>：养客不写个人档位，两者互不影响。</li>
       </ol></div>
     </div>
@@ -595,6 +611,7 @@ textarea.bk-input{height:90px;padding:6px 10px;resize:vertical;}
         <tr><td><b>金额折合超过 1000 美元</b></td><td>「养客金额折合不能超过 1000 美元」</td></tr>
         <tr><td><b>有效天数不是正整数</b></td><td>「有效天数请输入正整数」</td></tr>
         <tr><td><b>提交完成</b></td><td>「开启成功 X 个，失败 Y 个」，同批互不影响；列表刷新，新记录闪烁</td></tr>
+        <tr><td><b>进度查询失败</b><span class="vtag" data-tip="v11Pf" tabindex="0">v1.1</span></td><td>列表照常显示，状态不变，已盈利显示「—」</td></tr>
         <tr><td><b>取消成功 / 已结束</b></td><td>「已取消养客」/「该会员养客已结束」</td></tr>
       </tbody></table></div>
     </div>
@@ -722,7 +739,7 @@ textarea.bk-input{height:90px;padding:6px 10px;resize:vertical;}
     <div class="req-block"><h2>范围</h2>
       <div class="tbl-wrap"><table class="dh-table-simple"><thead><tr><th>项目</th><th>说明</th></tr></thead><tbody>
         <tr><td><b>本期做</b></td><td>会员列表 RTP 筛选 / 三列 / 底部批量调整与清除；会员详情 RTP 改版；「新手保护配置」改为「新手保护与养客」（新手保护页签改版 + 新增养客页签）；标签处理方式「调整 RTP 档位」；操作留痕</td></tr>
-        <tr><td><b>本期不做</b></td><td>商户默认 RTP、单游戏 RTP、赢钱倍数 / 赢钱上限、场馆自带新手保护、按游戏 RTP 统计（继续在场馆后台）；养客进度（等场馆查询接口）</td></tr>
+        <tr><td><b>本期不做</b></td><td>商户默认 RTP、单游戏 RTP、赢钱倍数 / 赢钱上限、场馆自带新手保护、按游戏 RTP 统计（继续在场馆后台）；养客的已保护局数、结束时间（场馆接口不返回）</td></tr>
         <tr><td><b>适用范围</b></td><td>接入该场馆的站点，菜单一致；金额按站点币种，时间按站点业务时区</td></tr>
       </tbody></table></div></div>
     <div class="req-block"><h2>用户与场景</h2>
@@ -737,6 +754,7 @@ textarea.bk-input{height:90px;padding:6px 10px;resize:vertical;}
         <li><strong>F3【P0】会员列表批量调整 / 清除</strong>：勾选列、选择全部、批量操作下拉、确认框条数、结果提示；按筛选条件后台分批处理。</li>
         <li><strong>F4【P1】会员列表 RTP 筛选与三列</strong>。</li>
         <li><strong>F5【P0】养客</strong>：「新手保护与养客」新增养客页签；新增（≤200、金额校验）、取消（已取消 / 已结束）、记录列表。</li>
+        <li><strong>F5.1【P0】养客进度</strong><span class="vtag" data-tip="v11Pf" tabindex="0">v1.1</span>：列表加「已盈利」；场馆已结束的自动改为「已结束」。</li>
         <li><strong>F6【P0】新手保护</strong>：全局配置；启用后注册且首次进游戏无个人档位的会员进入保护；止盈 / 局数 / 天数 / 被覆盖结束；保护记录。</li>
         <li><strong>F7【P1】风控标签调整 RTP 档位</strong>：打标写档位，解除按来源清除。</li>
         <li><strong>F8【P1】留痕</strong>：后台人员操作日志新增动作。</li>
@@ -749,10 +767,10 @@ textarea.bk-input{height:90px;padding:6px 10px;resize:vertical;}
       </tbody></table></div></div>
     <div class="req-block"><h2>依赖、影响与风险</h2>
       <div class="tbl-wrap"><table class="dh-table-simple"><thead><tr><th>项目</th><th>说明</th></tr></thead><tbody>
-        <tr><td><b>依赖</b></td><td>场馆接口（见总览）；养客进度查询接口待场馆提供</td></tr>
+        <tr><td><b>依赖</b></td><td>场馆接口（见总览）；养客进度查询接口场馆已开放</td></tr>
         <tr><td><b>上线前</b></td><td>关闭场馆后台自带的新手保护</td></tr>
         <tr><td><b>影响</b></td><td>菜单「新手保护配置」改名「新手保护与养客」，原策略列表下线；前台无变化</td></tr>
-        <tr><td><b>风险</b></td><td>档位 100 及以上为让利，全部放出不限角色，靠变更记录与操作日志追溯</td></tr>
+        <tr><td><b>风险</b></td><td>档位 100 及以上为让利，全部放出不限角色，靠变更记录与操作日志追溯。直接在场馆后台开的养客，也会被进度接口当作该会员最近一次返回，养客统一在运营后台开启</td></tr>
       </tbody></table></div></div>
     <div class="req-block"><h2>验收标准</h2>
       <div class="tbl-wrap"><table class="dh-table-simple"><thead><tr><th>编号</th><th>前置条件与操作</th><th>期望结果</th></tr></thead><tbody id="accBody"></tbody></table></div></div>
@@ -773,10 +791,16 @@ textarea.bk-input{height:90px;padding:6px 10px;resize:vertical;}
         <li><strong>「已有个人档位不进保护」在首次进游戏那一刻判断</strong>：注册时被风控自动调档的会员不能进入保护。</li>
         <li><strong>局数、盈利只算该场馆真金注单</strong>：止盈在结算后判断，触发的那一局照常派彩。</li>
         <li><strong>未进过游戏不能直接报失败</strong>：调场馆设置会失败，必须走「待生效 + 首次进游戏下发」。</li>
-        <li><strong>养客「已开启」不代表仍在进行</strong>：取消返回无进行中养客时记「已结束」，不是报错。</li>
+        <li><strong>养客进度按最近一次匹配</strong><span class="vtag" data-tip="v11Pf" tabindex="0">v1.1</span>：不要把返回的进度写到同一会员更早的记录上。</li>
+        <li><strong>养客「已开启」以最近一次查询为准</strong>：查询后场馆才完成的，取消返回无进行中养客时记「已结束」，不是报错。</li>
         <li><strong>批量选「全部」按筛选条件处理</strong>：不传 ID 清单，后台按 1000 一批调场馆；确认框条数只计实际会处理的会员。</li>
         <li><strong>测试技巧</strong>：止盈设很小（如 1）、局数选 10，可快速看到完成与恢复。</li>
       </ol></div></div>
+    <div class="req-block"><h2>变更记录</h2>
+      <div class="tbl-wrap"><table class="dh-table-simple"><thead><tr><th>版本</th><th>日期</th><th>改了什么</th></tr></thead><tbody>
+        <tr><td><b>v1.1</b></td><td>2026-12-26</td><td>接入场馆养客进度接口：养客列表加「已盈利」；场馆已结束的自动改为「已结束」；提示文案修改；新增验收 A28–A31，A13 前置条件调整</td></tr>
+        <tr><td><b>v1.0</b></td><td>2026-12-15</td><td>首次发布，2026-12-16 已上线</td></tr>
+      </tbody></table></div></div>
   </div>
 </section>
 
@@ -861,7 +885,7 @@ textarea.bk-input{height:90px;padding:6px 10px;resize:vertical;}
     var act=PAGE[curPage][1],h='<div class="bk-logo"><i>S</i><div><b>SlotCeo</b><small>运营管理后台</small></div></div>';
     MENU.forEach(function(g){ var subs=g[1],open=subs&&(subs.indexOf(act)>-1||MENU_OPEN.indexOf(g[0])>-1);
       h+='<div class="bk-mi">'+g[0]+(subs?'<span>'+(open?'⌃':'⌄')+'</span>':'')+'</div>';
-      if(open) subs.forEach(function(x){ var m=MENU_MK[x]; h+='<div class="bk-mi sub'+(x===act?' act':'')+'"'+(MENU2PAGE[x]?' data-go="'+MENU2PAGE[x]+'"':'')+'><span>'+x+(m?'<span class="mk" data-tip="'+m[1]+'" tabindex="0">'+m[0]+'</span>':'')+'</span></div>'; });
+      if(open) subs.forEach(function(x){ var m=MENU_MK[x]; h+='<div class="bk-mi sub'+(x===act?' act':'')+'"'+(MENU2PAGE[x]?' data-go="'+MENU2PAGE[x]+'"':'')+'><span>'+x+(m?'<span class="mk" data-tip="'+m[1]+'" tabindex="0">'+m[0]+'</span>':'')+(x==='新手保护与养客'?'<span class="vtag" data-tip="v11Tab" tabindex="0">改 v1.1</span>':'')+'</span></div>'; });
     });
     $('bkSide').innerHTML=h;
   }
@@ -885,9 +909,10 @@ textarea.bk-input{height:90px;padding:6px 10px;resize:vertical;}
     members=NICK.map(function(n,i){ var id='100000'+pad(i+1); return {id:id,nick:n,vip:'VIP '+(i%4),bal:((i*37.5)%900).toFixed(2),reg:'2026-12-'+pad(1+i%14),entered:(i!==5&&i!==19),tags:i===1?['同设备多账号']:(i===3?['使用VPN访问']:[])}; });
     rtp={'10000003':{tier:90,src:'手动',time:'2026-12-12 09:30',pending:false},'10000004':{tier:80,src:'风控标签：使用VPN访问',time:'2026-12-11 21:05',pending:false},'10000009':{tier:95,src:'手动',time:'2026-12-13 15:02',pending:false},'10000012':{tier:90,src:'手动',time:'2026-12-14 10:20',pending:false}};
     rlog={'10000003':[['2026-12-12 09:30','平台默认','90','手动','运营A','成功']],'10000004':[['2026-12-11 21:05','平台默认','80','风控标签：使用VPN访问','系统','成功']],'10000009':[['2026-12-13 15:02','平台默认','95','手动','运营A','成功']],'10000012':[['2026-12-14 10:20','平台默认','90','手动','运营B','成功']]};
-    nur=[{id:'10000003',type:'快速',amt:'50.00',days:'3',st:'已开启',at:'2026-12-14 20:15',by:'运营A',end:'',ender:'',why:'',done:false},
-         {id:'10000001',type:'慢速',amt:'20.00',days:'',st:'已开启',at:'2026-12-14 18:02',by:'运营A',end:'',ender:'',why:'',done:false},
-         {id:'10000005',type:'极速',amt:'10.00',days:'7',st:'已取消',at:'2026-12-13 11:40',by:'运营B',end:'2026-12-13 12:05',ender:'运营B',why:'',done:false}];
+    nur=[{id:'10000003',type:'快速',amt:'50.00',days:'3',st:'已开启',at:'2026-12-14 20:15',by:'运营A',end:'',ender:'',why:'',done:false,vp:32.5},
+         {id:'10000001',type:'慢速',amt:'20.00',days:'',st:'已开启',at:'2026-12-14 18:02',by:'运营A',end:'',ender:'',why:'',done:false,vp:12.4},
+         {id:'10000005',type:'极速',amt:'10.00',days:'7',st:'已取消',at:'2026-12-13 11:40',by:'运营B',end:'2026-12-13 12:05',ender:'运营B',why:'',done:false,vp:3.2},
+         {id:'10000003',type:'慢速',amt:'30.00',days:'3',st:'已取消',at:'2026-12-10 16:30',by:'运营B',end:'2026-12-11 09:10',ender:'运营B',why:'',done:false,vp:0}];
     cfg={on:false,tier:100,tp:'5.00',rounds:100,days:3,by:'—',at:'—'};
     guard=[{id:'10000031',st:'已完成',tier:100,tp:'5.00',rounds:100,done:41,pnl:5.36,days:3,start:'2026-12-14 10:02',exp:'2026-12-17 10:02',end:'2026-12-14 10:31',why:'达到止盈'},
            {id:'10000032',st:'已完成',tier:100,tp:'5.00',rounds:100,done:100,pnl:2.10,days:3,start:'2026-12-13 15:20',exp:'2026-12-16 15:20',end:'2026-12-13 16:48',why:'局数用完'}];
@@ -1017,13 +1042,17 @@ textarea.bk-input{height:90px;padding:6px 10px;resize:vertical;}
   /* ---------- 养客 ---------- */
   var nf={uid:'',st:'',type:''},nst={page:1,size:20};
   var NST={'已开启':'t-ok','已取消':'t-off','已结束':'t-blue','开启失败':'t-red'};
+  /* 按当前页会员查场馆进度：只更新每个会员最近一条开启成功的记录 */
+  function syncNur(rows){ rows.forEach(function(n){ var last=nur.filter(function(x){ return x.id===n.id&&x.st!=='开启失败'; })[0];
+    if(last!==n){ n.pf=''; return; } n.pf=n.vp.toFixed(2); if(n.done&&n.st==='已开启') n.st='已结束'; }); }
   function renderNur(fromPager,flash){
     var list=nur.filter(function(n){ return (!nf.uid||n.id.indexOf(nf.uid)>-1)&&(!nf.st||n.st===nf.st)&&(!nf.type||n.type===nf.type); });
     var pages=Math.max(1,Math.ceil(list.length/nst.size)); if(nst.page>pages) nst.page=pages;
     var slice=list.slice((nst.page-1)*nst.size,nst.page*nst.size);
     $('nCnt').textContent=fmt(list.length)+' 条';
-    $('nBody').innerHTML=!slice.length?'<tr><td colspan="11" class="bk-empty">暂无数据</td></tr>':slice.map(function(n){ var i=nur.indexOf(n);
-      return '<tr'+(flash&&flash.indexOf(n)>-1?' class="row-flash"':'')+'><td>'+n.id+'</td><td>'+n.type+'</td><td>'+n.amt+'</td><td>'+(n.days||'不限')+'</td><td><span class="bk-tag '+NST[n.st]+'">'+n.st+'</span></td><td>'+n.at+'</td><td>'+n.by+'</td><td>'+(n.end||'—')+'</td><td>'+(n.ender||'—')+'</td><td>'+(n.why||'—')+'</td><td class="op">'+(n.st==='已开启'?'<span class="bk-link danger" data-c="'+i+'">取消</span>':'—')+'</td></tr>'; }).join('');
+    syncNur(slice);
+    $('nBody').innerHTML=!slice.length?'<tr><td colspan="12" class="bk-empty">暂无数据</td></tr>':slice.map(function(n){ var i=nur.indexOf(n);
+      return '<tr'+(flash&&flash.indexOf(n)>-1?' class="row-flash"':'')+'><td>'+n.id+'</td><td>'+n.type+'</td><td>'+n.amt+'</td><td>'+(n.pf||'—')+'</td><td>'+(n.days||'不限')+'</td><td><span class="bk-tag '+NST[n.st]+'">'+n.st+'</span></td><td>'+n.at+'</td><td>'+n.by+'</td><td>'+(n.end||'—')+'</td><td>'+(n.ender||'—')+'</td><td>'+(n.why||'—')+'</td><td class="op">'+(n.st==='已开启'?'<span class="bk-link danger" data-c="'+i+'">取消</span>':'—')+'</td></tr>'; }).join('');
     renderPager($('nPager'),list.length,nst,renderNur);
   }
   $('nQuery').addEventListener('click',function(){ nf={uid:$('nfUid').value.trim(),st:$('nfSt').value,type:$('nfType').value}; nst.page=1; renderNur(); });
@@ -1044,7 +1073,7 @@ textarea.bk-input{height:90px;padding:6px 10px;resize:vertical;}
       if(+a>1000) return bad('养客金额折合不能超过 1000 美元');
       if(d&&!/^[1-9]\d*$/.test(d)) return bad('有效天数请输入正整数');
       var ok=0,fail=0,t=$('nType').value,added=[];
-      ids.forEach(function(id){ var busy=nur.some(function(n){ return n.id===id&&n.st==='已开启'&&!n.done; }); var rec=busy?{id:id,type:t,amt:(+a).toFixed(2),days:d,st:'开启失败',at:tick(),by:'运营A',end:'',ender:'',why:'该会员已有进行中的养客或无法开启'}:{id:id,type:t,amt:(+a).toFixed(2),days:d,st:'已开启',at:tick(),by:'运营A',end:'',ender:'',why:'',done:false}; nur.unshift(rec); added.push(rec); if(busy) fail++; else ok++; });
+      ids.forEach(function(id){ var busy=nur.some(function(n){ return n.id===id&&n.st==='已开启'&&!n.done; }); var rec=busy?{id:id,type:t,amt:(+a).toFixed(2),days:d,st:'开启失败',at:tick(),by:'运营A',end:'',ender:'',why:'该会员已有进行中的养客或无法开启'}:{id:id,type:t,amt:(+a).toFixed(2),days:d,st:'已开启',at:tick(),by:'运营A',end:'',ender:'',why:'',done:false,vp:0}; nur.unshift(rec); added.push(rec); if(busy) fail++; else ok++; });
       nst.page=1; renderNur(false,added); toast('开启成功 '+ok+' 个，失败 '+fail+' 个',fail>0);
     });
     $('nIds').value='10000002\n10000003\n10000005'; $('nAmt').value='20';
@@ -1122,7 +1151,7 @@ textarea.bk-input{height:90px;padding:6px 10px;resize:vertical;}
     var bar=$('demoBar'),h='<b>演示</b>';
     if(curPage==='members') h+='<span>勾选会员后用底部「批量操作」；在「会员 ID / 关键词」粘贴多个 ID（如 10000001,10000002,10000020）查询后可「选择全部」。10000006、10000020 没进过游戏，设置后为待生效。</span>';
     else if(curPage==='detail'){ var m=findM(curD); h+='<span>查看会员</span><select id="dWho">'+members.map(function(x){ return '<option'+(x.id===curD?' selected':'')+'>'+x.id+'</option>'; }).join('')+'</select>'+(m&&!m.entered?'<button class="doc-btn" id="dEnter" type="button">模拟该会员首次进游戏</button>':'<span>（该会员已进过游戏；10000006、10000020 未进过）</span>'); }
-    else if(curPage==='nurture') h+='<button class="doc-btn" id="nDone" type="button">模拟场馆侧 10000001 的养客已完成</button><span>完成后我方列表不变，再点「取消」会记为「已结束」。</span>';
+    else if(curPage==='nurture') h+='<button class="doc-btn" id="nDone" type="button">模拟场馆侧 10000001 的养客已完成</button><span>完成后点「刷新」，状态变为「已结束」；不刷新直接点「取消」，提示「该会员养客已结束」。</span>';
     else if(curPage==='guard'){ var act=guard.filter(function(g){ return g.st==='进行中'; });
       h+='<button class="doc-btn" id="gReg" type="button">注册新会员并首次进游戏</button><button class="doc-btn" id="gRegTag" type="button">注册新会员（已被风控标签设 80）并首次进游戏</button><select id="gWho">'+(act.length?act.map(function(g){ return '<option>'+g.id+'</option>'; }).join(''):'<option value="">（无进行中会员）</option>')+'</select><button class="doc-btn" id="gWin" type="button">下注一局 · 赢 2</button><button class="doc-btn" id="gLose" type="button">下注一局 · 输 1</button><button class="doc-btn" id="g10" type="button">连下 10 局 · 不输不赢</button><button class="doc-btn" id="gDay" type="button">时间快进 1 天</button><button class="doc-btn" id="gOver" type="button">手动把该会员设为 95</button>'; }
     else if(curPage==='tags'){ var m2=findM('10000002'),r=rtp['10000002'],brush=tags[8];
@@ -1130,7 +1159,7 @@ textarea.bk-input{height:90px;padding:6px 10px;resize:vertical;}
     bar.innerHTML=h;
     if($('dWho')) $('dWho').addEventListener('change',function(e){ curD=e.target.value; renderDetail(); renderDemo(); });
     if($('dEnter')) $('dEnter').addEventListener('click',function(){ var m=findM(curD); m.entered=true; var r=rtp[curD]; if(r&&r.pending){ r.pending=false; tick(); addLog(curD,String(r.tier),String(r.tier),r.src,'系统','首次进游戏生效'); } renderAll(); toast(r?'会员首次进游戏，待生效档位已下发':'会员首次进游戏'); });
-    if($('nDone')) $('nDone').addEventListener('click',function(){ var n=nur.filter(function(x){ return x.id==='10000001'&&x.st==='已开启'; })[0]; if(n){ n.done=true; toast('场馆侧 10000001 养客已完成（我方列表不会自动变化）'); } else toast('10000001 没有已开启的养客',true); });
+    if($('nDone')) $('nDone').addEventListener('click',function(){ var n=nur.filter(function(x){ return x.id==='10000001'&&x.st==='已开启'; })[0]; if(n){ n.done=true; n.vp=+n.amt; toast('场馆侧 10000001 养客已完成，点「刷新」更新'); } else toast('10000001 没有已开启的养客',true); });
     if($('gReg')){ $('gReg').addEventListener('click',function(){ regNew(0); }); $('gRegTag').addEventListener('click',function(){ regNew(80); });
       $('gWin').addEventListener('click',function(){ bet(1,2); }); $('gLose').addEventListener('click',function(){ bet(1,-1); }); $('g10').addEventListener('click',function(){ bet(10,0); });
       $('gDay').addEventListener('click',function(){ clock=new Date(clock.getTime()+864e5); guard.filter(function(g){ return g.st==='进行中'; }).forEach(checkGuard); renderAll(); });
@@ -1158,7 +1187,7 @@ textarea.bk-input{height:90px;padding:6px 10px;resize:vertical;}
     ['A10','新增养客 3 个会员，其中 1 个已有进行中养客','提示「开启成功 2 个，失败 1 个」；失败记录带失败原因'],
     ['A11','养客金额填 0、负数、3 位小数、超过 1000 美元等值；有效天数填 0','不能提交，提示对应错误'],
     ['A12','取消已开启的养客','状态「已取消」，记录取消时间与操作人'],
-    ['A13','取消一个场馆侧已完成的养客','状态「已结束」，提示「该会员养客已结束」'],
+    ['A13','列表加载后场馆才完成的养客，不刷新直接取消','状态「已结束」，提示「该会员养客已结束」'],
     ['A14','新手保护启用（档位 100、止盈 5、100 局、3 天）后注册新会员并进游戏','新增保护记录「进行中」，场馆返回 100，来源「新手保护」'],
     ['A15','A14 会员保护期盈利达到 5','该局结算后记录「已完成 · 达到止盈」，档位恢复平台默认'],
     ['A16','保护期内下注满 100 局，盈利未到止盈','「已完成 · 局数用完」，恢复平台默认'],
@@ -1172,7 +1201,11 @@ textarea.bk-input{height:90px;padding:6px 10px;resize:vertical;}
     ['A24','A23 会员解除「刷子」','恢复平台默认'],
     ['A25','先打标 80，再手动设 95，再解除标签','档位保持 95'],
     ['A26','A23 会员仍带「刷子」时，把「刷子」的 RTP 档位改为 85，再给另一会员打标','已打标会员保持 80；新打标会员为 85'],
-    ['A27','以上每次写入、清除、养客、配置保存','后台人员操作日志有对应记录（模块、动作、对象、更新内容）']
+    ['A27','以上每次写入、清除、养客、配置保存','后台人员操作日志有对应记录（模块、动作、对象、更新内容）'],
+    ['A28（v1.1）','给会员开养客并下注后打开养客页签','「已盈利」与场馆返回的 profit 一致；仍在进行的状态为「已开启」，可取消'],
+    ['A29（v1.1）','养客在场馆侧完成后点「刷新」','状态变为「已结束」，不再显示「取消」；已盈利为场馆返回值；取消 / 结束时间、操作人为「—」'],
+    ['A30（v1.1）','同一会员先后开过两次养客，打开列表','只有最近一条显示已盈利，更早一条状态不变、已盈利为「—」'],
+    ['A31（v1.1）','查看开启失败的记录；场馆进度接口报错时打开列表','开启失败的已盈利为「—」；接口报错时列表照常显示，状态不变，已盈利为「—」']
   ];
   $('accBody').innerHTML=ACC.map(function(a){ return '<tr><td>'+a[0]+'</td><td>'+esc(a[1])+'</td><td>'+esc(a[2])+'</td></tr>'; }).join('');
 
@@ -1205,6 +1238,11 @@ textarea.bk-input{height:90px;padding:6px 10px;resize:vertical;}
  'menuMem': ['会员管理 · 会员列表', '原：会员列表无 RTP 相关筛选、列和批量操作。\n现：搜索区加「RTP 档位」，列表加勾选列和「RTP 档位」「RTP 来源」「RTP 设置时间」三列，底部加批量调整 / 清除 RTP 档位；会员详情 RTP 改版。'],
  'menuTag': ['会员管理 · 标签管理', '原：编辑标签的处理方式无 RTP 相关选项。\n现：处理方式新增「调整 RTP 档位」及其「RTP 档位」，列表处理方式列显示档位。'],
  'menuNur': ['新手保护与养客 · 养客页签', '原：无，养客只能在场馆后台操作。\n现：「新手保护与养客」新增「养客」页签；可批量开启、取消，查看养客记录。'],
+  'v11Tab': ['养客页签 · v1.1', '原：列表看不到进度，要到场馆后台查。\n现：接入场馆养客进度接口，显示已盈利，自动识别已结束。'],
+  'v11Pf': ['养客列表 · 已盈利', '原：无。\n现：「养客金额」后新增一列，每次加载列表时查场馆；同一会员只有最近一次养客有值，其余显示「—」。'],
+  'v11St': ['养客列表 · 状态', '原：场馆侧完成后仍显示「已开启」，点取消才变为「已结束」。\n现：加载列表时场馆返回已结束，自动改为「已结束」，不再显示「取消」。'],
+  'v11Note': ['养客列表 · 提示文案', '原：进度（已保护局数、盈利）暂到场馆后台查看。\n现：已盈利以场馆返回为准，已保护局数到场馆后台查看。'],
+  'v11Api': ['场馆接口 · 查询养客进度', '原：场馆没有提供。\n现：场馆已开放，本版接入。'],
   'menuGN': ['游戏管理 · 新手保护与养客', '原：菜单名「新手保护配置」，页面为策略列表。\n现：菜单改名「新手保护与养客」，页面分「新手保护」「养客」两个页签；沿用原菜单权限。'],
  'gPage': ['新手保护与养客 · 新手保护页签', '原：策略列表（首存时间层级、目标体验回报率、触发周期、单轮持续局数、冷却局数、每天最大轮数），按首存后时间分层轮次保护。\n现：一套全局配置（启用、保护档位、止盈、局数、天数）+ 保护记录；启用后注册的会员首次进游戏开始保护，止盈 / 局数 / 天数任一到即结束。'],
  'tWay': ['标签管理 · 处理方式', '原：只打标签 / 加标签 / 冻结账号 / 冻结资金 / 加入黑名单 / 禁止游戏 / 禁止领取奖励 / 提款转人工审核。\n现：新增「调整 RTP 档位」，列表显示「调整 RTP 档位：80」。'],
