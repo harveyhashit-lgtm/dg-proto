@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>R-FE-027 富文本格式前台完整显示 · 原型 v1</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#eef1f5;color:#303540;font:14px/1.65 -apple-system,"SF Pro","PingFang SC","Microsoft YaHei",Arial,sans-serif}
+button,input,select{font:inherit;color:inherit}button{cursor:pointer}
+.page{max-width:1360px;margin:0 auto;padding:24px 20px 60px}
+.top h1{font-size:22px;margin:0}.top p{margin:4px 0 0;color:#6b7280}
+.nav{display:flex;gap:6px;margin:18px 0;border-bottom:1px solid #d6dbe3}
+.nav button{border:0;background:none;padding:9px 16px;border-bottom:2px solid transparent;color:#5b6472}.nav button.on{color:#0c8f7b;border-color:#0c8f7b;font-weight:600}
+.bar{display:flex;flex-wrap:wrap;gap:10px 22px;margin-bottom:16px;align-items:center}
+.seg{display:inline-flex;background:#dfe4eb;border-radius:8px;padding:3px;margin-left:8px}
+.seg button{border:0;background:none;padding:4px 13px;border-radius:6px;color:#56606e}.seg button.on{background:#fff;color:#0c8f7b;font-weight:600;box-shadow:0 1px 3px #0002}
+.cols{display:grid;grid-template-columns:minmax(0,1.12fr) minmax(0,1fr);gap:22px;align-items:start}
+.box{background:#fff;border-radius:12px;box-shadow:0 1px 6px #0f234010;overflow:hidden}
+.box>h2{font-size:15px;margin:0;padding:12px 18px;border-bottom:1px solid #e8ebf0}.box>h2 small{font-weight:400;color:#8a93a1;margin-left:8px}
+.adm{padding:16px 18px}.lab{font-size:13px;color:#4b5563;margin-bottom:6px}
+.ed{border:1px solid #dcdfe6;border-radius:4px}
+.tb{display:flex;flex-wrap:wrap;gap:2px;padding:6px;border-bottom:1px solid #e4e7ed;background:#fff}
+.tb button,.tb select{border:0;background:none;height:30px;min-width:30px;border-radius:4px;padding:0 7px;color:#595959}.tb button:hover,.tb select:hover{background:#f1f3f5}
+.tb i.s{width:1px;background:#e4e7ed;margin:4px 3px}
+.area{min-height:420px;max-height:560px;overflow:auto;padding:10px 12px;outline:0;color:#333;font-size:14px}
+.hint{font-size:12px;color:#909399;margin:6px 0 0}
+.rt h1,.rt h2,.rt h3,.rt h4,.rt h5,.area h1,.area h2,.area h3,.area h4,.area h5{margin:12px 0 6px;font-weight:700;line-height:1.35}
+.area h1{font-size:24px}.area h2{font-size:22px}.area h3{font-size:20px}.area h4{font-size:16px}.area h5{font-size:14px}
+.area p{margin:6px 0}.area blockquote{margin:8px 0;padding:6px 10px;border-left:4px solid #b9d3f8;background:#f5f7fa}.area img{max-width:100%}.area code{background:#eef0f3;border-radius:3px;padding:1px 5px}.area hr{border:0;border-top:1px solid #ccc;margin:12px 0}
+.stage{padding:18px;display:flex;justify-content:center;min-height:560px}
+.old{background:#1a1b1e}.new{background:#fff}
+.dlg{width:100%;max-width:420px;background:#22232c;border:1px solid #42444f;border-radius:16px;padding:14px;color:#929aaa;height:620px;overflow:auto}
+.dlg .t{display:flex;color:#fff;font-size:17px;justify-content:center;position:relative;margin-bottom:12px}.dlg .t span{position:absolute;right:4px;top:0}
+.tabs{display:grid;grid-template-columns:repeat(3,1fr);background:#30313a;border-radius:10px;padding:3px;margin-bottom:14px;text-align:center;font-size:12px;font-weight:700;color:#c5c8d0}.tabs b{background:#4d4e59;border:1px solid #6a6c76;border-radius:8px;color:#fff}.tabs>*{padding:5px}
+.rh{color:#4eff79;font-size:14px;margin:0 0 8px}
+.jp{width:100%;background:linear-gradient(-15deg,#2c2c2d 41%,#28302c);border-radius:16px;padding:16px;color:#a0a8b0;height:620px;overflow:auto}
+.ph{width:100%;max-width:440px;background:linear-gradient(#fde2ea,#f4f4f9 45%);color:#606266;height:620px;overflow:auto;border-radius:14px;padding:14px;border:1px solid #eee}
+.ph .t{text-align:center;color:#191919;font-weight:700;font-size:17px;position:relative;margin-bottom:14px}.ph .t span{position:absolute;left:0;top:-2px;width:30px;height:30px;border-radius:50%;background:#f3c9d5;color:#ac1140}
+.ph .rh{color:#191919;font-weight:600;font-size:17px}.ph .card{background:#fff;border-radius:14px;padding:12px;box-shadow:0 2px 10px #ac11400f}
+.ph.j{background:#f4f4f9;color:#646a75}.ph.j .rh{color:#ac1140;font-size:15px}
+/* 前台正文 */
+.rt{font-size:13px;line-height:1.65;overflow-wrap:anywhere}.jp .rt,.ph.j .rt{font-size:14px}
+.rt p,.rt ul,.rt ol{margin:0 0 8px}.rt ul,.rt ol{padding-left:1.4em}
+.rt.n{--h:#fff;--a:#24ee89}.ph .rt.n{--h:#303133;--a:#ac1140}
+.rt.n h1,.rt.n h2,.rt.n h3,.rt.n h4,.rt.n h5{color:var(--h)}.rt.n h1{font-size:24px}.rt.n h2{font-size:22px}.rt.n h3{font-size:20px}.rt.n h4{font-size:16px}.rt.n h5{font-size:14px}
+.rt.n strong,.rt.n b{font-weight:700}.rt.n a{color:var(--a);text-decoration:underline}
+.rt.n blockquote{margin:8px 0;padding:6px 10px;border-left:4px solid currentColor;background:#8883}.rt.n code{background:#8884;border-radius:3px;padding:1px 5px}.rt.n hr{border:0;border-top:1px solid currentColor;opacity:.45;margin:12px 0}.rt.n img{max-width:100%;height:auto}.rt.n input{pointer-events:none}
+.rt.o h1,.rt.o h2,.rt.o h3,.rt.o h5{font-size:inherit;font-weight:400;margin:0;line-height:inherit}.rt.o h4{font-size:13px;color:#c5c8d0;margin:10px 0 6px}
+.rt.o.act span,.rt.o.act font{color:inherit!important}.rt.o a{color:inherit;text-decoration:none}
+.ph .rt.o.act h3{font-size:16px;font-weight:600;color:#191919;margin:12px 12px 6px}
+.rt.o.jk h3{font-size:20px;font-weight:700;color:#e8eaed;margin:16px 0 10px}.rt.o.jk h4{font-size:16px;font-weight:700;color:#d2d6dc}.ph .rt.o.jk h3,.ph .rt.o.jk h4{color:#303133}.rt.o.jk ul,.rt.o.jk ol{list-style:none}.rt.o.jk a{color:#24ee89}.ph .rt.o.jk a{color:#ac1140}
+.rt.o strong,.rt.o b{color:#c5c8d0;font-weight:600}.ph .rt.o strong,.ph .rt.o b{color:inherit}
+/* 卡片 */
+.cards{width:100%;max-width:440px}.cards h4{margin:0 0 10px;color:#f3f3f5;font-size:16px}.lt .cards h4{color:#303133}
+.fc{border:1px solid #ffffff14;border-radius:16px;background:linear-gradient(#1f2b27,#1b1c1d 55%);padding:12px;text-align:center;width:314px;height:198px;display:flex;flex-direction:column;align-items:center;margin-bottom:18px;color:#f6f6f7}
+.fc .ic{font-size:40px;line-height:56px}.fc>strong{font-size:15px;line-height:19px;margin-top:4px}.fc .d{font-size:12px;font-weight:600;color:#9c9da1;margin-top:4px;width:100%;padding:0 6px;max-height:34px;overflow:hidden;line-height:1.35}
+.fc .btn{margin-top:auto;width:100%;border:1px solid #3d8a52;border-radius:99px;color:#4eff79;font-weight:800;padding:6px}
+.pc{position:relative;height:190px;border-radius:14px;background:linear-gradient(110deg,#161c38,#3a2450 60%,#6b4a5c);padding:16px;display:flex;flex-direction:column;justify-content:flex-end;color:#fff}.pc>strong{font-size:17px}.pc .d{font-size:12px;color:#c9cbd6;max-width:70%;max-height:34px;overflow:hidden;line-height:1.35}.pc .btn{position:absolute;right:14px;bottom:14px;background:#30323a;border-radius:99px;padding:5px 16px;font-size:12px;font-weight:700}
+.nc{display:flex;align-items:center;gap:10px;background:#fff;border-radius:8px;height:72px;padding:0 14px;margin-bottom:8px;box-shadow:0 2px 8px #ac11400d}.nc .ic{font-size:34px}.nc .m{flex:1;min-width:0}.nc .m>strong{display:block;font-size:15px;color:#303133;line-height:1.3}.nc .d{font-size:11px;font-weight:600;color:#646a75;white-space:nowrap;overflow:hidden;max-height:26px;line-height:1.3}.nc .btn{border:1px solid #ac1140;color:#ac1140;border-radius:99px;font-weight:800;padding:3px 20px}
+.d.rt{line-height:1.35}.d.rt *{margin:0!important}.fc .d.rt,.pc .d.rt{font-size:12px}.nc .d.rt{font-size:11px}.fc .d.rt,.pc .d.rt{--h:#f3f3f5}.nc .d.rt{--h:#303133;--a:#ac1140}
+.lt{background:#f4f4f9}
+.badge{background:#ff8a3d;color:#fff;font-size:11px;font-weight:600;border-radius:4px;padding:1px 6px;margin-left:8px;cursor:help;position:relative;vertical-align:middle}
+.badge:hover:after,.badge:focus:after{content:attr(data-tip);position:absolute;left:0;top:22px;width:260px;background:#20242c;color:#fff;font-weight:400;padding:8px 10px;border-radius:6px;z-index:9;line-height:1.5;text-align:left;white-space:normal}
+.doc{padding:20px 26px}.doc h3{font-size:16px;margin:22px 0 8px}.doc h3:first-child{margin-top:0}.doc table{border-collapse:collapse;width:100%;font-size:13px}.doc th,.doc td{border:1px solid #e1e5eb;padding:7px 10px;text-align:left;vertical-align:top}.doc th{background:#f5f7fa}.doc ol,.doc ul{padding-left:20px;margin:6px 0}.doc li{margin:4px 0}.doc code{background:#eef0f3;padding:1px 5px;border-radius:3px;overflow-wrap:anywhere}.sc{overflow-x:auto}
+[hidden]{display:none!important}
+@media(max-width:900px){.cols{grid-template-columns:minmax(0,1fr)}.stage{padding:10px}}
+</style>
+</head>
+<body>
+<div class="page">
+<div class="top"><h1>R-FE-027 富文本格式前台完整显示</h1><p>产品经理：Harvey · 需求文档 v1.0 · 2026-12-27</p></div>
+<div class="nav"><button data-tab="p" class="on">原型</button><button data-tab="d">需求说明</button><button data-tab="a">验收</button></div>
+
+<section id="p">
+<div class="bar">
+<span>皮肤<span class="seg" data-k="skin"><button data-v="old" class="on">现有皮肤</button><button data-v="ph">菲站新皮肤</button></span></span>
+<span>位置<span class="seg" data-k="pos"><button data-v="act" class="on">活动规则</button><button data-v="jk">榜单赛规则</button><button data-v="card">活动文案</button></span></span>
+<span>显示<span class="seg" data-k="ver"><button data-v="n" class="on">改后</button><button data-v="o">现网</button></span></span>
+</div>
+<div class="cols">
+<div class="box"><h2>后台编辑器<small>本期不改，在这里改内容，右侧同步显示</small></h2>
+<div class="adm"><div class="lab" id="lab"></div>
+<div class="ed"><div class="tb" id="tb"></div><div class="area" id="area" contenteditable="true" spellcheck="false"></div></div>
+<p class="hint">原型示意：选中文字再点按钮设格式；内容只在本页生效。<button id="reset" style="border:0;background:none;color:#0c8f7b;padding:0 4px">恢复示例</button></p></div></div>
+<div class="box"><h2>前台显示<span class="badge" tabindex="0" id="bd">修改</span></h2><div id="stage"></div></div>
+</div>
+</section>
+
+<section id="d" hidden><div class="box doc">
+<h3>改什么</h3>
+<p>后台编辑器里能设的格式，前台照样显示。现有皮肤和菲站新皮肤一起改，PC、H5、PWA 同步。</p>
+<div class="sc"><table><tr><th>后台位置</th><th>前台位置</th><th>现网</th><th>改后</th></tr>
+<tr><td>活动列表 › 编辑 › 规则文案</td><td>各活动详情的 Rules 区（含转盘、红包雨、每月彩金）</td><td>只显示一部分格式</td><td>按后台设置显示</td></tr>
+<tr><td>榜单赛列表 › 编辑 › 规则文案</td><td>榜单赛详情的 Rules 区</td><td>只显示一部分格式</td><td>按后台设置显示</td></tr>
+<tr><td>活动列表 › 编辑 › 活动文案</td><td>Bonus 页活动卡片、Promotion 页活动宽卡等现在显示活动文案的位置</td><td>格式全部去掉，只剩纯文字</td><td>按后台设置显示</td></tr></table></div>
+<h3>格式清单</h3>
+<div class="sc"><table><tr><th>格式</th><th>现网活动规则</th><th>现网榜单赛规则</th><th>改后（三处一致）</th></tr>
+<tr><td>粗体、斜体、字号、字体、行高、对齐、缩进</td><td>显示</td><td>显示</td><td>不变</td></tr>
+<tr><td>文字颜色</td><td>变成默认灰</td><td>显示，但黑、白、深灰会被去掉</td><td>显示所设颜色</td></tr>
+<tr><td>底色</td><td>不显示</td><td>不显示</td><td>显示所设底色</td></tr>
+<tr><td>下划线、删除线、上标、下标、行内代码</td><td>不显示</td><td>不显示</td><td>显示</td></tr>
+<tr><td>标题 1、2、5</td><td>和正文一样</td><td>和正文一样</td><td>加粗，字号见规则 3</td></tr>
+<tr><td>标题 3</td><td>现有皮肤和正文一样</td><td>显示</td><td>加粗，字号见规则 3</td></tr>
+<tr><td>标题 4</td><td>新皮肤字色太浅，白底上看不清</td><td>显示</td><td>加粗，用该皮肤的标题色</td></tr>
+<tr><td>有序、无序列表</td><td>显示</td><td>圆点和序号不显示</td><td>显示圆点和序号</td></tr>
+<tr><td>引用、分割线、待办框</td><td>不显示</td><td>不显示</td><td>显示，待办框只展示、不能点</td></tr>
+<tr><td>图片</td><td>不显示</td><td>不显示</td><td>显示，超出内容宽度时等比缩小</td></tr>
+<tr><td>链接</td><td>能点，但和正文一样</td><td>有颜色</td><td>用该皮肤的链接色，能点，按后台设置的打开方式打开</td></tr></table></div>
+<h3>规则</h3>
+<ol><li>后台设了颜色、底色、字号的，用所设的值；没设的用该皮肤现有默认样式。</li>
+<li>黑、白、深灰等颜色也照样显示，不再自动去掉。</li>
+<li>标题字号：标题 1 至 5 依次为 24、22、20、16、14 px，都加粗。后台对标题里的文字另设了字号的，用所设的值。</li>
+<li>活动文案在卡片里的显示位置、显示条件、最多行数和卡片大小沿用现网，超出部分照旧截断。菲站新皮肤的 Promotion 宽卡现在不显示活动文案，保持不变。</li>
+<li>榜单赛规则：去掉前台对固定英文内容的改写，后台存什么就显示什么。现在前台会把「Daily Ranking Rewards」「Weekly Ranking Rewards」从标题 3 改成标题 4，把「Calculation Method for Betting Points:」一段改成红色标题加粗体，并在缺少 NOTE 时自动补一行。</li>
+<li>脚本、事件属性、<code>javascript:</code> 链接仍然过滤，沿用现网。</li>
+<li>后台没填规则文案时，仍显示现有的默认内容。</li></ol>
+<h3>接口</h3>
+<p>无改动。活动文案：<code>/api/v1/bonus/activities/lobby</code> 的 <code>introduction.text</code> 已带完整格式，前台现在转成了纯文字。规则文案：沿用各活动详情和榜单赛接口现有的规则字段。</p>
+<h3>不做</h3>
+<ul><li>后台编辑器不改，不加源码模式。</li><li>已配置的活动内容不批量修改。</li></ul>
+</div></section>
+
+<section id="a" hidden><div class="box doc"><h3>验收</h3><ol>
+<li>后台「活动列表」编辑一个活动，在规则文案里把「格式清单」的格式各设一遍并保存；重新打开编辑弹窗，格式都还在。</li>
+<li>前台打开该活动详情，Rules 区的显示和编辑器里一致：颜色、底色、下划线、删除线、标题、列表、引用、分割线、图片都能看到。</li>
+<li>榜单赛规则文案同样设一遍，前台一致；列表有圆点和序号；「Daily Ranking Rewards」设成标题 3 时按标题 3 显示。</li>
+<li>活动文案设颜色、粗体、字号，Bonus 页卡片和现有皮肤的 Promotion 页宽卡按所设显示；内容过长时照旧截断，卡片不变形。</li>
+<li>没设任何格式的旧内容，显示和改前一致。</li>
+<li>菲站新皮肤：标题 4 在白底上清楚可读。</li>
+<li>图片宽度超过内容区时等比缩小，页面不出现横向滚动。</li>
+<li>内容里带 <code>&lt;script&gt;</code>、<code>onclick</code>、<code>javascript:</code> 链接时不执行。</li>
+<li>多语言站点切换语言后，显示对应语言的内容和格式。</li>
+<li>现有皮肤、菲站新皮肤分别验，PC、H5、PWA 各一遍。</li></ol></div></section>
+</div>
+<script>
+var IMG='data:image/svg+xml,'+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="640" height="120"><rect width="640" height="120" rx="12" fill="#ac1140"/><text x="320" y="72" font-size="34" fill="#ffd84d" text-anchor="middle" font-family="Arial">示例图片 640 × 120</text></svg>');
+var RULE='<h1>标题 1</h1><h2>标题 2</h2><h3>标题 3</h3><h4>标题 4</h4><h5>标题 5</h5><p>普通正文，没有设格式。</p><p><strong>粗体</strong>　<em>Italic 斜体</em>　<u>下划线</u>　<s>删除线</s>　<code>行内代码</code>　x<sup>上标</sup>　x<sub>下标</sub></p><p><span style="color:rgb(225,60,57)">红色文字</span>　<span style="background-color:rgb(255,236,61);color:rgb(51,51,51)">黄色底、深灰字</span>　<span style="font-size:24px">24 号字</span></p><p style="text-align:center">居中</p><p style="text-align:right">右对齐</p><p style="text-indent:2em">首行缩进</p><blockquote>引用</blockquote><ul><li>无序列表一</li><li>无序列表二</li></ul><ol><li>有序列表一</li><li>有序列表二</li></ol><div><input type="checkbox" disabled=""> 待办</div><hr><p><a href="https://example.com/" target="_blank">链接文字</a></p><p><img src="'+IMG+'" alt=""></p>';
+var CARD='<p><span style="color:rgb(225,60,57)"><strong>Up to 30%</strong></span> cashback <u>every day</u></p>';
+var S={skin:'old',pos:'act',ver:'n'},T={rule:RULE,card:CARD};
+var $=function(i){return document.getElementById(i)};
+var NEW='H1 H2 H3 H4 H5 P UL OL LI BR STRONG B EM I SPAN DIV A U S STRIKE CODE SUP SUB BLOCKQUOTE HR IMG INPUT FONT'.split(' '),OLD='H1 H2 H3 H4 P UL OL LI BR STRONG B EM I SPAN DIV A'.split(' ');
+function drop(c){c=c.replace(/\s/g,'').toLowerCase();if(/^(black|white|transparent|#(000|fff|111|222|333|000000|ffffff|1f1f1f|333333))$/.test(c))return true;var m=c.match(/^rgba?\((\d+),(\d+),(\d+)/);if(!m)return false;var a=m.slice(1).map(Number);return a.every(function(x){return x>=250})||(a.every(function(x){return x<=51})&&Math.max.apply(0,a)-Math.min.apply(0,a)<8)}
+function clean(h,isNew){var t=document.createElement('template');t.innerHTML=h;var ok=isNew?NEW:OLD;
+ (function w(p){[].slice.call(p.childNodes).forEach(function(e){if(e.nodeType===8){e.remove();return}if(e.nodeType!==1)return;
+  if(/^(SCRIPT|STYLE|IFRAME)$/.test(e.tagName)){e.remove();return}
+  w(e);
+  if(ok.indexOf(e.tagName)<0){e.replaceWith.apply(e,[].slice.call(e.childNodes));return}
+  [].slice.call(e.attributes).forEach(function(a){var n=a.name.toLowerCase(),v=a.value.trim();
+   if(n==='style'){if(!isNew){var c=e.style.color;e.style.background='';e.style.backgroundColor='';if(c&&drop(c))e.style.color='';if(!e.getAttribute('style'))e.removeAttribute('style')}return}
+   if(n==='href'&&/^(https?:|mailto:|\/)/i.test(v))return;
+   if(isNew&&n==='src'&&/^(https?:|data:image\/)/i.test(v))return;
+   if(isNew&&/^(target|alt|type|disabled|color|size)$/.test(n))return;
+   e.removeAttribute(a.name)});
+  if(e.tagName==='A')e.setAttribute('rel','noopener noreferrer')})})(t.content);return t.innerHTML}
+function plain(h){var d=document.createElement('div');d.innerHTML=clean(h.replace(/<br\s*\/?>/gi,' '),false);return d.textContent.replace(/\s+/g,' ').trim().replace(/&/g,'&amp;').replace(/</g,'&lt;')}
+function key(){return S.pos==='card'?'card':'rule'}
+function draw(){var n=S.ver==='n',ph=S.skin==='ph',h;
+ if(S.pos==='card'){var d='<div class="d '+(n?'rt n':'')+'">'+(n?clean(T.card,true):plain(T.card))+'</div>';
+  h=ph?'<div class="stage lt"><div class="cards"><h4>Free Bonus</h4><div class="nc"><span class="ic">🛡️</span><div class="m"><strong>Loss Rescue</strong>'+d+'</div><span class="btn">Deposit</span></div><h4 style="margin-top:22px">Promotion</h4><div class="pc" style="background:linear-gradient(110deg,#1b0d1c,#7a1238)"><strong>Loss Rescue</strong></div><p class="hint">新皮肤的 Promotion 宽卡现在不显示活动文案，沿用现网。</p></div></div>'
+  :'<div class="stage old"><div class="cards"><h4>Bonus 页</h4><div class="fc"><span class="ic">🍀</span><strong>Loss Rescue</strong>'+d+'<span class="btn">Deposit</span></div><h4>Promotion 页</h4><div class="pc"><strong>Loss Rescue</strong>'+d+'<span class="btn">More</span></div></div></div>'}
+ else{var j=S.pos==='jk',r='<div class="rt '+(n?'n':'o')+' '+(j?'jk':'act')+'">'+clean(T.rule,n)+'</div>';
+  if(ph)h='<div class="stage lt"><div class="ph'+(j?' j':'')+'"><div class="t"><span>‹</span>'+(j?'Jackpot':'Loss Rescue')+'</div><div class="rh">Rules</div>'+(j?r:'<div class="card">'+r+'</div>')+'</div></div>';
+  else h='<div class="stage old">'+(j?'<div class="jp"><div class="rh">▤ Rules</div>'+r+'</div>':'<div class="dlg"><div class="t">Daily Login Bonus<span>✕</span></div><div class="tabs"><span>Level</span><span>Bonus</span><b>Rules</b></div><div class="rh">▤ Rules</div>'+r+'</div>')+'</div>'}
+ $('stage').innerHTML=h;
+ $('lab').textContent=S.pos==='act'?'活动列表 › 编辑 › 规则文案':S.pos==='jk'?'榜单赛列表 › 编辑 › 规则文案':'活动列表 › 编辑 › 活动文案';
+ $('bd').dataset.tip=S.pos==='card'?'原：格式全部去掉，只显示纯文字。现：按后台设置显示，行数和卡片大小不变。':S.pos==='jk'?'原：底色、下划线、标题 1/2/5、图片等不显示，列表没有圆点和序号。现：按后台设置显示。':'原：文字颜色变成默认灰，底色、下划线、标题、图片等不显示。现：按后台设置显示。'}
+function load(){$('area').innerHTML=T[key()];draw()}
+var B=[['sel','标题','block',[['p','正文'],['h1','标题1'],['h2','标题2'],['h3','标题3'],['h4','标题4'],['h5','标题5']]],['❝','引用','quote'],0,['<b>B</b>','粗体','bold'],['<u>U</u>','下划线','underline'],['<i>I</i>','斜体','italic'],['<s>S</s>','删除线','strikeThrough'],['&lt;/&gt;','行内代码','code'],['x²','上标','superscript'],['x₂','下标','subscript'],0,['sel','文字颜色','fore',[['','文字颜色'],['#e13c39','红'],['#faad14','橙'],['#52c41a','绿'],['#1677ff','蓝'],['#000000','黑'],['#ffffff','白']]],['sel','底色','back',[['','底色'],['#ffec3d','黄'],['#ffd6e7','粉'],['#bae0ff','浅蓝'],['#ffffff','白'],['#000000','黑']]],['sel','字号','size',[['','字号'],['12px','12px'],['14px','14px'],['16px','16px'],['19px','19px'],['24px','24px'],['32px','32px']]],0,['•','无序列表','insertUnorderedList'],['1.','有序列表','insertOrderedList'],['☑','待办','todo'],['⇤','左对齐','justifyLeft'],['↔','居中','justifyCenter'],['⇥','右对齐','justifyRight'],0,['🔗','插入链接','link'],['🖼','网络图片','img'],['—','分割线','insertHorizontalRule'],0,['↶','撤销','undo'],['↷','重做','redo']];
+$('tb').innerHTML=B.map(function(b,i){return !b?'<i class="s"></i>':b[0]==='sel'?'<select title="'+b[1]+'" data-i="'+i+'">'+b[3].map(function(o){return '<option value="'+o[0]+'">'+o[1]+'</option>'}).join('')+'</select>':'<button type="button" title="'+b[1]+'" data-i="'+i+'">'+b[0]+'</button>'}).join('');
+var rg=null;document.addEventListener('selectionchange',function(){var s=getSelection();if(s.rangeCount&&$('area').contains(s.anchorNode))rg=s.getRangeAt(0).cloneRange()});
+function esc(s){return s.replace(/&/g,'&amp;').replace(/</g,'&lt;')}
+function run(c,v){$('area').focus();if(rg){var s=getSelection();s.removeAllRanges();s.addRange(rg)}var X=function(a,b,css){document.execCommand('styleWithCSS',false,!!css);document.execCommand(a,false,b)},t=String(getSelection());
+ if(c==='block')X('formatBlock',v);else if(c==='quote')X('formatBlock','blockquote');else if(c==='fore')v&&X('foreColor',v,1);else if(c==='back')v&&X('hiliteColor',v,1);
+ else if(c==='size'){if(v){X('fontSize',7);$('area').querySelectorAll('font[size="7"]').forEach(function(f){var s=document.createElement('span');s.style.fontSize=v;while(f.firstChild)s.appendChild(f.firstChild);f.replaceWith(s)})}}
+ else if(c==='code')t&&X('insertHTML','<code>'+esc(t)+'</code>');else if(c==='todo')X('insertHTML','<div><input type="checkbox" disabled> '+(esc(t)||'待办')+'</div>');
+ else if(c==='link')t&&X('createLink','https://example.com/');else if(c==='img')X('insertHTML','<img src="'+IMG+'" alt="">');else X(c,null,/^justify/.test(c));save()}
+function save(){T[key()]=$('area').innerHTML;draw()}
+$('tb').addEventListener('mousedown',function(e){if(e.target.closest('button'))e.preventDefault()});
+$('tb').addEventListener('click',function(e){var b=e.target.closest('button');if(b)run(B[b.dataset.i][2])});
+$('tb').addEventListener('change',function(e){var s=e.target;run(B[s.dataset.i][2],s.value);if(B[s.dataset.i][2]!=='block')s.selectedIndex=0});
+$('area').addEventListener('input',save);
+$('reset').onclick=function(){T[key()]=key()==='card'?CARD:RULE;load()};
+document.addEventListener('click',function(e){var b=e.target.closest('.seg button');if(b){var g=b.parentNode;S[g.dataset.k]=b.dataset.v;[].forEach.call(g.children,function(x){x.classList.toggle('on',x===b)});if(g.dataset.k==='pos')load();else draw();return}
+ var t=e.target.closest('.nav button');if(t){[].forEach.call(t.parentNode.children,function(x){x.classList.toggle('on',x===t);$(x.dataset.tab).hidden=x!==t})}
+ var a=e.target.closest('#stage a');if(a)e.preventDefault()});
+load();
+</script>
+</body>
+</html>
