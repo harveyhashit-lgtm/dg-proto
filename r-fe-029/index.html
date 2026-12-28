@@ -17,6 +17,8 @@
 .card{background:#fff;border:1px solid #e4ded1;border-radius:10px;padding:16px 18px;margin-bottom:14px;line-height:1.7}.card h3{margin:0 0 8px;font-size:15px}
 .ph{display:grid;grid-template-columns:86px 78px 1fr;gap:0 10px;padding:8px 10px;border-radius:8px;border:1px solid transparent;font-size:13px;align-items:start}.ph b{font-weight:600}.ph i{font-style:normal;color:#8a8474}
 .ph.on{background:#fff3ea;border-color:#f0b48f}.ph.on b{color:var(--new)}
+.vb{display:inline-block;background:#2f6fed;color:#fff;font-size:11px;font-weight:600;border-radius:3px;padding:0 5px;margin:0 6px;line-height:17px;vertical-align:middle;cursor:help}
+.vc{background:#eef4ff;border:1px solid #c9dbff;border-radius:8px;padding:10px 16px;margin:0 0 14px;line-height:1.7;font-size:13.5px}.vc b{color:#2f6fed}
 .tag{display:inline-block;background:var(--new);color:#fff;font-size:11px;border-radius:3px;padding:0 5px;margin-right:6px;line-height:17px}
 .doc{max-width:1040px;background:#fff;border:1px solid #e4ded1;border-radius:10px;padding:22px 28px;line-height:1.75}.doc h2{font-size:17px;margin:24px 0 8px;border-left:3px solid var(--new);padding-left:8px}.doc h2:first-child{margin-top:0}
 .doc table{border-collapse:collapse;width:100%;font-size:13px;margin:6px 0 10px}.doc th,.doc td{border:1px solid #e4ded1;padding:7px 10px;text-align:left;vertical-align:top}.doc th{background:#faf7f0;white-space:nowrap}.doc td{min-width:5em}.tw{overflow-x:auto}.doc ol,.doc ul{padding-left:22px;margin:6px 0}.doc li{margin-bottom:4px}
@@ -124,17 +126,9 @@
 .res.o .box{width:327px;min-height:240px;padding:24px 20px;border-radius:20px;background:rgba(26,26,34,.8);border:1px solid rgba(255,255,255,.1);backdrop-filter:blur(30px);display:flex;flex-direction:column;align-items:center;justify-content:center;color:#fff}
 .res.o .rr,.res.o .rain{display:none}.res.o img{width:100px;height:100px;object-fit:contain;filter:drop-shadow(0 0 22px rgba(255,220,120,.6))}
 .res.o h4{margin:4px 0 0;font-size:18px;font-weight:400;color:rgba(255,255,255,.6)}.res.o .v{margin-top:24px;font-size:28px;font-weight:700;color:#e8c45a}
-.res.n{background:rgba(8,2,16,.82);animation:fade .2s}
-.res.n .rr{position:absolute;left:50%;top:50%;width:720px;height:720px;margin:-430px 0 0 -360px;background:repeating-conic-gradient(rgba(255,214,110,.34) 0 10deg,transparent 10deg 20deg);-webkit-mask:radial-gradient(circle,#000 8%,transparent 56%);mask:radial-gradient(circle,#000 8%,transparent 56%);animation:rot 9s linear infinite}
-.res.n .box{position:relative;display:flex;flex-direction:column;align-items:center;color:#fff;animation:pop .55s cubic-bezier(.2,1.7,.35,1)}
-.res.n img{width:132px;height:112px;object-fit:contain;filter:drop-shadow(0 8px 10px rgba(0,0,0,.5)) drop-shadow(0 0 26px rgba(255,220,120,.9));animation:icf 1.2s ease-in-out infinite alternate}
-.res.n h4{margin:10px 0 0;font-size:19px;font-weight:800;letter-spacing:.3px;color:#fff;text-shadow:0 0 14px #ff5ad0}
-.res.n .v{margin-top:8px;font:900 46px/1.1 Montserrat,sans-serif;background:linear-gradient(#fff7c9,#ffd24a 45%,#f08a1c);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 3px 0 #7a3b05) drop-shadow(0 0 16px rgba(255,190,60,.7))}
-.res.n .v.hit{animation:hit .4s cubic-bezier(.2,1.8,.4,1)}
-.res.n .rain i,.wdl.n .rain i{position:absolute;top:-30px;width:18px;height:18px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff7c9,#ffcf3f 50%,#b8791c);box-shadow:inset 0 0 0 2px rgba(150,90,10,.5);animation:fall linear infinite}
+.wdl.n .rain i{position:absolute;top:-30px;width:18px;height:18px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff7c9,#ffcf3f 50%,#b8791c);box-shadow:inset 0 0 0 2px rgba(150,90,10,.5);animation:fall linear infinite}
 @keyframes fade{from{opacity:0}}@keyframes pop{0%{transform:scale(.25);opacity:0}}@keyframes icf{to{transform:translateY(-6px) scale(1.04)}}@keyframes hit{40%{transform:scale(1.28)}}
 @keyframes fall{to{transform:translateY(860px) rotate(540deg)}}
-.rm .res.n .rr,.rm .res.n .rain{display:none}
 
 /* 下方卡片（不改，按现网） */
 .cc{margin:0 12px;padding:14px;border-radius:14px;background:#fff;box-shadow:0 2px 16px rgba(216,160,165,.25);position:relative;z-index:2}
@@ -256,7 +250,6 @@
 .new .dw .wedge{background:conic-gradient(from calc(var(--seg)/-2),transparent 0 var(--seg),rgba(0,0,0,.62) var(--seg) 360deg)}
 .new .dw .hub{color:#fff;text-shadow:0 2px 0 #7a0c2e;background:radial-gradient(circle at 50% 28%,#ffb0c8 0%,#ee2c66 42%,#8f0d35 100%);box-shadow:0 0 0 4px #fff3c0,0 0 0 8px #2a0d15,0 0 0 10px #ffd24a,0 8px 0 10px #3a0716,0 18px 20px 8px rgba(0,0,0,.5),inset 0 -10px 16px rgba(60,0,15,.45),inset 0 8px 12px rgba(255,255,255,.5)}
 .new .dw .hub.down{box-shadow:0 0 0 4px #fff3c0,0 0 0 8px #2a0d15,0 0 0 10px #ffd24a,0 2px 0 10px #3a0716,0 6px 10px 6px rgba(0,0,0,.5),inset 0 -10px 16px rgba(60,0,15,.45),inset 0 8px 12px rgba(255,255,255,.5)}
-#win.n .wbox{background:radial-gradient(ellipse 90% 50% at 50% 0%,rgba(255,211,93,.34),transparent 70%),linear-gradient(#3a0f1f,#0f0508)}
 
 /* 充值转盘中奖弹窗 */
 .wdl{position:absolute;inset:0;z-index:40;display:none;align-items:center;justify-content:center;overflow:hidden}
@@ -292,12 +285,15 @@
 .wdl.n .ok::after{content:"";position:absolute;top:0;bottom:0;left:-45%;width:32%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.75),transparent);transform:skew(-18deg);animation:shine 2.4s ease-in-out infinite}
 .wdl.n.out .wbox{animation:popout .24s ease-in forwards}@keyframes popout{to{transform:scale(.6);opacity:0}}
 .rm .wdl.n .wr1,.rm .wdl.n .wr2,.rm .wdl.n .rain{display:none}
+/* 免费转盘用同一个弹窗：只有标题和数值，没有 You won 和入账说明两行 */
+.wdl.fr #wL,.wdl.fr #wP{display:none}.wdl.n.fr .yw{margin-top:18px}.wdl.n.fr .ok{margin-top:22px}.wdl.n.fr #wImg{width:132px;height:112px;margin-left:-66px;top:-54px}
 </style></head><body>
 <div id="toast"></div>
-<div class="top"><h1>转盘 3D 改版（免费转盘 + 充值转盘）</h1><div class="sub">R-FE-029 ・ v1.0 ・ 2026-12-28 ・ 产品经理 Harvey</div>
+<div class="top"><h1>转盘 3D 改版（免费转盘 + 充值转盘）</h1><div class="sub">R-FE-029 ・ v1.1 ・ 2026-12-28 ・ 产品经理 Harvey</div>
 <button class="mtab on" data-p="p1">前台原型</button><button class="mtab" data-p="p2">需求说明</button><button class="mtab" data-p="p3">验收</button></div>
 
 <section class="pane on" id="p1">
+<div class="vc"><b>v1.1 本版改动</b>　两个转盘的中奖弹窗统一成同一个弹窗：免费转盘改用和充值转盘相同的金边弹窗，由自动关闭改为点 OK 关闭；弹窗底色统一为酒红。转盘区域和转动过程没有变化。详见「需求说明」里的「中奖弹窗（两个转盘共用）」。</div>
 <div class="note">先在「转盘」里选免费转盘或充值转盘，再点转盘上的 SPIN 抽奖，右侧会标出当前走到哪个阶段。「现网 / 改后」可以切换对比。本需求只改转盘区域的画面和动效，下方卡片、记录按现网原样，没有改动。免费转盘按正式站（只开了免费转盘）复刻，充值转盘按测试站（两个转盘都开）复刻。金额、次数和记录是示例。</div>
 <div class="sim">
  <span>转盘</span><span class="sg" id="sgW"><button data-v="free" class="on">免费转盘</button><button data-v="dep">充值转盘</button></span>
@@ -365,7 +361,7 @@
   <div class="flash" id="flash"></div>
   <div class="res" id="res"><div class="rr"></div><div class="rain" id="rain"></div><div class="box"><img id="rImg" alt=""><h4 id="rT"></h4><div class="v" id="rV"></div></div></div>
   <div class="wdl" id="win"><div class="wr1"></div><div class="wr2"></div><div class="rain"></div><div class="fwk" id="fwk"></div>
-   <div class="wbox"><img id="wImg" alt=""><div class="cs"><div class="mc"></div><div class="bc" id="bc"></div></div><div class="wrib">Congratulations!</div><div class="yw">You won <strong id="wV"></strong></div><p>Added to your bonus wallet</p><button class="ok" id="wOk" type="button">OK</button></div></div>
+   <div class="wbox"><img id="wImg" alt=""><div class="cs"><div class="mc"></div><div class="bc" id="bc"></div></div><div class="wrib" id="wT">Congratulations!</div><div class="yw"><span id="wL">You won </span><strong id="wV"></strong></div><p id="wP">Added to your bonus wallet</p><button class="ok" id="wOk" type="button">OK</button></div></div>
   <div class="fx" id="fx"></div><div class="ft" id="ft"></div>
  </div></div>
  <div class="side">
@@ -377,9 +373,9 @@
 
 <section class="pane" id="p2"><div class="doc">
 <h2>改什么</h2>
-<p>Spin 页的两个转盘，免费转盘（Free Spin）和充值转盘（Deposit Spin），换成立体转盘，转动和中奖过程做成更有冲击力的动效。两个转盘用同一套立体效果：免费转盘是玫红盘面配金色中心按钮，充值转盘是黑金盘面配红宝石色中心按钮。充值转盘是付费转盘，在这套效果上再加强一档。只改画面和动效，奖项、中奖概率、抽奖次数、充值档位、提现规则、接口、后台配置都不变。</p>
+<p>Spin 页的两个转盘，免费转盘（Free Spin）和充值转盘（Deposit Spin），换成立体转盘，转动和中奖过程做成更有冲击力的动效。两个转盘用同一套立体效果：免费转盘是玫红盘面配金色中心按钮，充值转盘是黑金盘面配红宝石色中心按钮。充值转盘是付费转盘，在这套效果上再加强一档。两个转盘的中奖弹窗是同一个弹窗。只改画面和动效，奖项、中奖概率、抽奖次数、充值档位、提现规则、接口、后台配置都不变。</p>
 <h2>范围</h2>
-<div class="tw"><table><tr><th>做</th><td>菲站新皮肤的 Spin 页。免费转盘：转盘区域（背景、转盘、指针、中心按钮、次数按钮）、转动过程、中奖结果弹窗、奖励入账动效。充值转盘：转盘区域（背景、转盘、指针、中心按钮、转盘下方的 SPIN 按钮）、转动过程、中奖弹窗、弹窗关闭后的次数和记录反馈。电脑端和手机端是同一个页面，一起生效。</td></tr>
+<div class="tw"><table><tr><th>做</th><td>菲站新皮肤的 Spin 页。免费转盘：转盘区域（背景、转盘、指针、中心按钮、次数按钮）、转动过程、中奖弹窗、奖励入账动效。充值转盘：转盘区域（背景、转盘、指针、中心按钮、转盘下方的 SPIN 按钮）、转动过程、中奖弹窗、弹窗关闭后的次数和记录反馈。电脑端和手机端是同一个页面，一起生效。</td></tr>
 <tr><th>不做</th><td>免费转盘的 Lucky Bonus 宝箱弹窗、My Amount 卡片布局、邀请按钮、Record / Helper、Rule 页；充值转盘的今日充值卡、档位进度、充值得次数的动效、My Record 列表布局、Rule 弹窗、Bonus 页入口卡片；顶部 Deposit Spin / Free Spin 页签；现有皮肤（深色）的转盘；音效和震动。</td></tr></table></div>
 <h2>免费转盘：立体盘面</h2>
 <p>尺寸按 375 宽设计稿，放大缩小的方式沿用现有页面。奖项的图标、文字、个数和顺序取现有配置。</p>
@@ -399,8 +395,8 @@
 <tr><td>3 蓄力</td><td>紧接按下</td><td>0.28 秒</td><td>转盘反方向回拉 16°</td></tr>
 <tr><td>4 转动</td><td>紧接蓄力</td><td>不少于 5.2 秒</td><td>0.5 秒内加速到最高速，之后一路减速到停，至少转 6 圈。灯珠改成跑马灯，0.45 秒一圈。放射光加速变亮，四周压暗，视线集中到转盘。高速时盘面有拖影和速度线，随速度下降逐渐消失。每颗挡钉经过指针时，指针被拨动一次。最后约 1.5 秒明显变慢，一格一格滑向结果</td></tr>
 <tr><td>5 停下</td><td>转盘停稳</td><td>0.9 秒</td><td>停在中奖扇区内的随机位置，离两边分隔线各留扇区宽度的 20% 以上（6 个奖项时是 12°）。转盘整体放大 7% 再回弹。全屏白光一闪。中奖扇区金光闪烁，其余扇区压暗。灯珠全部快闪。从转盘中心喷出金币和彩带</td></tr>
-<tr><td>6 结果弹窗</td><td>停下后 0.9 秒</td><td>停留 2.4 秒，自动关闭</td><td>背景压暗。弹窗由小到大弹入，带回弹。奖项图标放大显示，背后是旋转的光芒。数值从 0 滚动到中奖数值，0.9 秒滚完，滚完放大弹一下。背景有金币下落。标题和数值的内容沿用现有</td></tr>
-<tr><td>7 入账</td><td>结果弹窗关闭后</td><td>约 1 秒</td><td>金额类奖项：金币从转盘飞到 My Amount，金额滚动增加，进度条和百分比跟着增长。加次数类奖项：次数按钮上的数字放大弹一下</td></tr></table></div>
+<tr><td>6 中奖弹窗<span class="vb" tabindex="0" title="原：单独的结果弹窗，停留 2.4 秒自动关闭。现：和充值转盘共用同一个弹窗，点 OK 关闭。">v1.1</span></td><td>停下后 0.9 秒</td><td>玩家点 OK 关闭，不自动关闭</td><td>和充值转盘是同一个弹窗，见「中奖弹窗（两个转盘共用）」</td></tr>
+<tr><td>7 入账</td><td>玩家点 OK，弹窗关闭后</td><td>约 1 秒</td><td>金额类奖项：金币从转盘飞到 My Amount，金额滚动增加，进度条和百分比跟着增长。加次数类奖项：次数按钮上的数字放大弹一下</td></tr></table></div>
 <h2>充值转盘：立体盘面</h2>
 <p>在免费转盘的立体效果上加强。奖品的图标、文字、个数和顺序取后台配置；奖品个数是 2 到 12 个，扇区、分隔线、挡钉的数量跟着奖品个数走。</p>
 <div class="tw"><table><tr><th>部位</th><th>现网</th><th>改后</th></tr>
@@ -420,8 +416,15 @@
 <tr><td>3 蓄力</td><td>紧接按下</td><td>0.34 秒</td><td>灯珠全部点亮，转盘反方向回拉 22°</td></tr>
 <tr><td>4 转动</td><td>紧接蓄力</td><td>不少于 6.5 秒</td><td>0.65 秒内加速到最高速，之后一路减速到停，至少转 8 圈。灯珠跑马灯，0.5 秒一圈。追光灯加快到 0.8 秒一趟并变亮，放射光加速变亮，四周压暗。高速时盘面有拖影和速度线。每颗挡钉经过指针时，指针被拨动一次，并溅出几点火花。从转动的后半段起，转盘慢慢放大到 106%，像镜头推近。最后约 2 秒明显变慢，一格一格滑向结果</td></tr>
 <tr><td>5 停下</td><td>转盘停稳</td><td>1.2 秒</td><td>停位规则同免费转盘（离两边分隔线各留扇区宽度的 20% 以上）。转盘再放大到 114% 后回弹到原大小。转盘区域左右抖动 0.4 秒。全屏金色光一闪。从转盘中心扩散出两圈金色冲击波。中奖扇区金光闪烁，其余扇区压暗，中奖格的图标和文字放大 22%。灯珠全部快闪。转盘中心喷出金币和彩带，转盘区域左下角和右下角各喷出一束彩带</td></tr>
-<tr><td>6 中奖弹窗</td><td>停下后 1.2 秒</td><td>玩家点 OK 关闭，不自动关闭</td><td>背景压暗。黑酒红底、金色边框的弹窗由小到大弹入，带回弹。顶部是放大的奖品图标，上下浮动。标题放在金色绸带上。弹窗背后两层光芒反方向旋转。弹出时依次放 5 发烟花。金币持续下落。金额从 0 滚动到中奖金额，1.2 秒滚完，滚完放大弹一下。OK 是金色立体按钮，带扫光。四句文案沿用现有，其中金额单独一行放大显示。入账处理中的文案沿用现有，弹窗样式相同</td></tr>
-<tr><td>7 关闭</td><td>玩家点 OK</td><td>约 0.9 秒</td><td>弹窗缩小淡出。中心按钮、下方 SPIN 按钮、今日充值卡上的剩余次数数字放大弹一下。My Record 顶部这次的新记录金色高亮一次</td></tr></table></div>
+<tr><td>6 中奖弹窗</td><td>停下后 1.2 秒</td><td>玩家点 OK 关闭，不自动关闭</td><td>和免费转盘是同一个弹窗，见「中奖弹窗（两个转盘共用）」</td></tr>
+<tr><td>7 关闭</td><td>玩家点 OK，弹窗关闭后</td><td>约 0.9 秒</td><td>中心按钮、下方 SPIN 按钮、今日充值卡上的剩余次数数字放大弹一下。My Record 顶部这次的新记录金色高亮一次</td></tr></table></div>
+<h2>中奖弹窗（两个转盘共用）<span class="vb" tabindex="0" title="本版新增：两个转盘的中奖弹窗统一成同一个弹窗">v1.1</span></h2>
+<p>免费转盘和充值转盘用同一个中奖弹窗，外观、动效、关闭方式完全相同，只有图标和文案按转盘不同。</p>
+<div class="tw"><table><tr><th>外观</th><td>背景压暗。酒红底、金色边框的弹窗。顶部是放大的奖品图标，上下浮动。标题放在金色绸带上。数值是金色大字，单独一行。弹窗背后两层光芒反方向旋转。OK 是金色立体按钮，带扫光</td></tr>
+<tr><th>动效</th><td>弹窗由小到大弹入，带回弹。弹出时依次放 5 发烟花。金币持续下落。数值从 0 滚动到中奖数值，1.2 秒滚完，滚完放大弹一下</td></tr>
+<tr><th>关闭</th><td>玩家点 OK 关闭，不自动关闭。点 OK 后弹窗缩小淡出，0.24 秒；随后免费转盘播放入账动效，充值转盘播放关闭反馈</td></tr>
+<tr><th>免费转盘显示的内容</th><td>图标是中奖奖项的图标。标题和数值的内容沿用现有结果弹窗。按钮文案用充值转盘中奖弹窗现有的 OK，跟随站点语言</td></tr>
+<tr><th>充值转盘显示的内容</th><td>图标是中奖奖品的图标。四句文案沿用现有，其中金额单独一行放大显示。入账处理中的文案沿用现有，弹窗样式相同</td></tr></table></div>
 <h2>规则</h2>
 <p>两个转盘共用。</p>
 <ol>
@@ -429,13 +432,17 @@
 <li>接口报错时，转盘用 1 秒平稳减速停下，不高亮、不弹结果。报错提示和次数处理沿用现有。</li>
 <li>从触发抽奖到最后一段动效结束，不能再次触发抽奖。触发抽奖的方式沿用现有。</li>
 <li>次数为 0 时触发抽奖，处理沿用现有（充值转盘是提示并打开充值弹窗），不播放任何转动动效。充值转盘当天奖品全部中满时同样沿用现有：只提示，不转、不扣次数。</li>
-<li>手机开了「减少动态效果」时：不显示待机动效、拖影、速度线、火花、冲击波、烟花、追光灯、漂浮金币、喷出和下落的金币；转动缩短为 1.5 秒；中奖扇区高亮、结果弹窗、金额显示保留。</li>
+<li>手机开了「减少动态效果」时：不显示待机动效、拖影、速度线、火花、冲击波、烟花、追光灯、漂浮金币、喷出和下落的金币；转动缩短为 1.5 秒；中奖扇区高亮、中奖弹窗、金额显示保留。</li>
 <li>转动过程中页面切到后台、锁屏后再回来，直接显示结果并完成入账，不重新播放转动。</li>
 <li>转动全程要流畅，不卡顿、不跳帧，以测试用的中端安卓机为准。</li>
 <li>实现方式由开发决定，效果以原型为准。原型是用样式和脚本实现的，没有用图片序列，可以直接参考。</li>
 </ol>
 <h2>接口与后台</h2>
 <p>没有变化。</p>
+<h2>变更记录</h2>
+<div class="tw"><table><tr><th>版本</th><th>日期</th><th>内容</th></tr>
+<tr><td>v1.1</td><td>2026-12-28</td><td>两个转盘的中奖弹窗统一成同一个弹窗：免费转盘改用和充值转盘相同的金边弹窗，由停留 2.4 秒自动关闭改为点 OK 关闭；弹窗底色统一为酒红</td></tr>
+<tr><td>v1.0</td><td>2026-12-28</td><td>首次发布</td></tr></table></div>
 </div></section>
 
 <section class="pane" id="p3"><div class="doc"><h2>验收：免费转盘</h2><ol>
@@ -445,8 +452,8 @@
 <li>转动中：灯珠跑马灯，四周压暗，高速时有拖影和速度线，挡钉经过时指针被拨动，结尾明显变慢。</li>
 <li>停下的扇区与接口返回的奖项一致，指针不压在分隔线上。连续抽 10 次，每次停的位置都对。</li>
 <li>停下时转盘回弹、白光一闪、中奖扇区金光闪烁且其余扇区压暗、灯珠快闪、喷出金币和彩带。</li>
-<li>结果弹窗在停下约 0.9 秒后弹入，有旋转光芒和下落金币，数值从 0 滚到中奖数值，约 2.4 秒后自动关闭。标题和数值内容与改版前一致。</li>
-<li>金额类奖项：弹窗关闭后金币飞向 My Amount，金额、进度条、百分比同步增长，数值与接口一致。加次数类奖项：次数按钮数字弹跳，次数正确。</li>
+<li>中奖弹窗在停下约 0.9 秒后弹入，和充值转盘是同一个弹窗：金边弹窗、绸带标题、双层光芒、烟花、金币雨，数值从 0 滚到中奖数值。不点 OK 不会关闭。标题和数值内容与改版前一致。<span class="vb" tabindex="0" title="原：约 2.4 秒后自动关闭。现：和充值转盘同一个弹窗，点 OK 关闭。">v1.1</span></li>
+<li>金额类奖项：点 OK 弹窗关闭后金币飞向 My Amount，金额、进度条、百分比同步增长，数值与接口一致。加次数类奖项：次数按钮数字弹跳，次数正确。</li>
 <li>转动到入账结束前，再点中心按钮、转盘、次数按钮都不会重复抽奖，次数只扣一次。</li>
 <li>次数为 0 时触发抽奖，提示与改版前一致，转盘不转。</li>
 <li>断网或接口报错时，转盘平稳停下，不高亮、不弹结果，次数处理与改版前一致。</li>
@@ -463,7 +470,7 @@
 <li>转动中：灯珠跑马灯，追光灯加快，四周压暗，高速时有拖影，挡钉经过时指针被拨动并溅出火花，后半段转盘慢慢放大，结尾明显变慢。</li>
 <li>停下的扇区与接口返回的奖品一致，指针不压在分隔线上。连续抽 10 次，每次停的位置都对。</li>
 <li>停下时转盘回弹、画面抖动、金色光一闪、两圈冲击波、中奖扇区金光闪烁且其余扇区压暗、中奖格放大、灯珠快闪、中心喷出金币和彩带、左右下角各喷出一束彩带。</li>
-<li>中奖弹窗在停下约 1.2 秒后弹入：金边弹窗、绸带标题、双层光芒、烟花、金币雨，金额从 0 滚到中奖金额。不点 OK 不会关闭。四句文案与改版前一致，金额与接口一致。入账处理中时显示的文案与改版前一致。</li>
+<li>中奖弹窗在停下约 1.2 秒后弹入：金边弹窗、绸带标题、双层光芒、烟花、金币雨，金额从 0 滚到中奖金额。不点 OK 不会关闭。四句文案与改版前一致，金额与接口一致。入账处理中时显示的文案与改版前一致。弹窗的外观、动效和关闭方式与免费转盘的中奖弹窗一致，只有图标和文案不同。<span class="vb" tabindex="0" title="本版新增：两个转盘的中奖弹窗一致">v1.1</span></li>
 <li>点 OK 后弹窗缩小消失，三处剩余次数都减 1 并弹跳，My Record 顶部出现这次的记录并金色高亮一次。</li>
 <li>转动到弹窗关闭前，再点中心按钮、下方 SPIN 按钮都不会重复抽奖，次数只扣一次。</li>
 <li>次数为 0 时点 SPIN：提示并打开充值弹窗，与改版前一致，转盘不转。当天奖品全部中满时：只提示，不转、不扣次数。未登录时点 SPIN 打开登录，与改版前一致。</li>
@@ -504,12 +511,12 @@ $$('.rain').forEach(e=>e.innerHTML=Array.from({length:14},(_,i)=>`<i style="left
 dev.style.setProperty('--ext',Array.from({length:18},(_,i)=>`0 ${i+1}px 0 hsl(38 ${64-i}% ${44-i*1.6}%)`).join(','));
 
 /* 阶段说明 */
-const PH={free:{new:[['idle','待机','循环','灯珠交替闪烁，转盘轻浮，放射光慢转；有次数时中心按钮扩散光圈'],['press','按下 + 蓄力','0.4 秒','中心按钮下沉，光环外扩，转盘反向回拉 16°'],['run','转动','≥ 5.2 秒','加速到最高速后一路减速；跑马灯、四周压暗、拖影、指针被挡钉拨动，结尾变慢'],['stop','停下','0.9 秒','转盘回弹，白光一闪，中奖扇区金光闪烁，灯珠快闪，喷出金币和彩带'],['result','结果弹窗','2.4 秒','弹入带回弹，旋转光芒，数值滚动，金币下落，自动关闭'],['credit','入账','约 1 秒','金币飞向 My Amount，金额和进度条增长；加次数时数字弹跳']],
+const PH={free:{new:[['idle','待机','循环','灯珠交替闪烁，转盘轻浮，放射光慢转；有次数时中心按钮扩散光圈'],['press','按下 + 蓄力','0.4 秒','中心按钮下沉，光环外扩，转盘反向回拉 16°'],['run','转动','≥ 5.2 秒','加速到最高速后一路减速；跑马灯、四周压暗、拖影、指针被挡钉拨动，结尾变慢'],['stop','停下','0.9 秒','转盘回弹，白光一闪，中奖扇区金光闪烁，灯珠快闪，喷出金币和彩带'],['result','中奖弹窗','点 OK 关闭','和充值转盘同一个弹窗：金边弹窗弹入，双层光芒，5 发烟花，金币雨，数值 1.2 秒滚完'],['credit','入账','约 1 秒','弹窗缩小消失，金币飞向 My Amount，金额和进度条增长；加次数时数字弹跳']],
 old:[['idle','待机','—','静止，没有动效'],['run','转动','约 1.2 秒','匀减速转约 4 圈'],['result','停下 + 结果弹窗','约 2 秒','中奖格闪 2 次，结果弹窗淡入，自动关闭'],['credit','入账','约 1 秒','金币飞向 My Amount，金额更新']]},
 dep:{new:[['idle','待机','循环','灯珠流水灯，两束追光灯来回摆，盘面扫光，金币漂浮，转盘轻浮；有次数时中心按钮扩散光圈、SPIN 按钮呼吸扫光'],['press','按下 + 蓄力','0.46 秒','两个按钮一起下沉，灯珠全亮，转盘反向回拉 22°'],['run','转动','≥ 6.5 秒','至少 8 圈；跑马灯、追光灯快扫、四周压暗、拖影；挡钉拨动指针并溅出火花；结尾镜头慢慢推近'],['stop','停下','1.2 秒','画面一震，金光一闪，两圈金色冲击波；中奖格放大、金光闪烁；金币喷泉加两侧彩带'],['result','中奖弹窗','点 OK 关闭','金边弹窗弹入，双层光芒，5 发烟花，金币雨，金额 1.2 秒滚完'],['credit','关闭','约 0.9 秒','弹窗缩小消失，剩余次数数字弹跳，My Record 新记录金色高亮']],
 old:[['idle','待机','循环','灯珠闪烁，光晕旋转，转盘轻摆，中心按钮光圈，SPIN 按钮呼吸扫光'],['run','转动','4.2 秒','先加速后减速转 5 圈，停在扇区正中；灯珠加速，指针抖动'],['stop','停下','1.3 秒','中奖格闪 4 下'],['result','中奖弹窗','点 OK 关闭','弹入，光芒，金币翻转和迸发，金额 0.9 秒滚完'],['credit','关闭','—','剩余次数更新']]}};
-const CMP={free:{new:'<h3><span class="tag">修改</span>相对现网改了什么</h3>配色：扇区由紫色改为深酒红和亮玫红，中心按钮改为金色。<br>立体盘面：倾斜透视、金圈厚度、18 颗灯珠、分隔线和挡钉、固定高光、立体指针、凸起的中心按钮、地面光晕。<br>动效：待机、按下蓄力、5.2 秒转动、停下爆点、结果弹窗、入账六段。<br>详细参数见「需求说明」。',old:'<h3>现网</h3>平面转盘，没有待机动效。转动约 1.2 秒就停，结果弹窗淡入，约 2 秒后自动关闭。'},
-dep:{new:'<h3><span class="tag">修改</span>相对现网改了什么</h3>和免费转盘同一套立体效果，配色换成黑金，再加强一档：<br>配色：扇区由紫色改为黑色和深酒红，金字，中心按钮是红宝石色。<br>盘面：金圈更厚，灯珠嵌在凹槽里（24 颗、金粉两色），钻石挡钉，带皇冠的指针，更大的中心按钮，盘面扫光。<br>舞台：两束追光灯、漂浮的金币。<br>转动：6.5 秒、至少 8 圈，挡钉溅火花，结尾镜头推近。<br>停下：画面一震、冲击波、金币喷泉加两侧彩带。<br>中奖弹窗：金边弹窗、绸带标题、烟花、金币雨。<br>下方 SPIN 按钮改成玫红立体按钮。<br>详细参数见「需求说明」。',old:'<h3>现网</h3>平面转盘，紫色扇区。转动 4.2 秒、5 圈，停下后中奖格闪 4 下，1.3 秒后弹出中奖弹窗，点 OK 关闭。<br><span style="color:#8a8474">中奖弹窗按测试站代码里的样式还原（测试账号没有抽奖次数，没有实际抽过）。</span>'}};
+const CMP={free:{new:'<h3><span class="tag">修改</span>相对现网改了什么</h3>配色：扇区由紫色改为深酒红和亮玫红，中心按钮改为金色。<br>立体盘面：倾斜透视、金圈厚度、18 颗灯珠、分隔线和挡钉、固定高光、立体指针、凸起的中心按钮、地面光晕。<br>动效：待机、按下蓄力、5.2 秒转动、停下爆点、中奖弹窗、入账六段。<br>中奖弹窗<span class="vb" tabindex="0" title="原：免费转盘用单独的结果弹窗，约 2.4 秒自动关闭。现：和充值转盘共用同一个弹窗，点 OK 关闭。">v1.1</span>：和充值转盘共用同一个金边弹窗，点 OK 关闭。<br>详细参数见「需求说明」。',old:'<h3>现网</h3>平面转盘，没有待机动效。转动约 1.2 秒就停，结果弹窗淡入，约 2 秒后自动关闭。'},
+dep:{new:'<h3><span class="tag">修改</span>相对现网改了什么</h3>和免费转盘同一套立体效果，配色换成黑金，再加强一档：<br>配色：扇区由紫色改为黑色和深酒红，金字，中心按钮是红宝石色。<br>盘面：金圈更厚，灯珠嵌在凹槽里（24 颗、金粉两色），钻石挡钉，带皇冠的指针，更大的中心按钮，盘面扫光。<br>舞台：两束追光灯、漂浮的金币。<br>转动：6.5 秒、至少 8 圈，挡钉溅火花，结尾镜头推近。<br>停下：画面一震、冲击波、金币喷泉加两侧彩带。<br>中奖弹窗：金边弹窗、绸带标题、烟花、金币雨，和免费转盘共用同一个弹窗。<br>下方 SPIN 按钮改成玫红立体按钮。<br>详细参数见「需求说明」。',old:'<h3>现网</h3>平面转盘，紫色扇区。转动 4.2 秒、5 圈，停下后中奖格闪 4 下，1.3 秒后弹出中奖弹窗，点 OK 关闭。<br><span style="color:#8a8474">中奖弹窗按测试站代码里的样式还原（测试账号没有抽奖次数，没有实际抽过）。</span>'}};
 function drawPh(){$('#phs').innerHTML=PH[S.w][S.mode].map(p=>`<div class="ph" data-ph="${p[0]}"><b>${p[1]}</b><i>${p[2]}</i><span>${p[3]}</span></div>`).join('');$('#cmp').innerHTML=CMP[S.w][S.mode];phase('idle')}
 function phase(n){const m=S.mode=='old'&&S.w=='free'&&n=='stop'?'result':n;$$('.ph').forEach(e=>e.classList.toggle('on',e.dataset.ph==m))}
 
@@ -561,15 +568,15 @@ function run(from,to,ms,ease,fxOn){return new Promise(res=>{const t0=performance
 function pick(){if(S.w=='dep'){const L=DP[S.dep.n],i=S.pick=='first'?0:S.pick=='last'?L.length-1:Math.floor(Math.random()*L.length);return {i,p:L[i],amt:+L[i]}}
  let i=S.pick=='rand'?[0,1,2,5][Math.floor(Math.random()*4)]:+S.pick;if(i==1&&S.pick==1&&Math.random()<.5)i=5;const p=PR[i];
  return {i,p,amt:p.k=='rnd'?Math.round((.5+Math.random()*4.5)*100)/100:p.k=='fix'?.5:0}}
-/* 免费转盘：结果弹窗自动关闭，然后入账 */
-function showRes(r){const m=$('#res');m.className='res on '+(S.mode=='old'?'o':'n');$('#rImg').src=IMG[r.p.img];$('#rT').textContent=r.amt?'Random Bonus':'Extra Spin';const v=$('#rV');v.classList.remove('hit');
- if(S.mode=='old'){v.textContent=r.amt?'+'+money(r.amt):'+1';return}
- if(r.amt)countUp(v,0,r.amt,900,x=>'+'+money(x)).then(()=>v.classList.add('hit'));else{v.textContent='+1';setTimeout(()=>v.classList.add('hit'),300)}}
+/* 免费转盘现网：结果弹窗约 2 秒自动关闭（只用于「现网」对比） */
+function showRes(r){$('#res').className='res on o';$('#rImg').src=IMG[r.p.img];$('#rT').textContent=r.amt?'Random Bonus':'Extra Spin';$('#rV').textContent=r.amt?'+'+money(r.amt):'+1'}
 async function credit(r){const F=S.free;$('#res').className='res';phase('credit');F.spins--;
  if(r.amt){await fly();const a=F.amt;F.amt=Math.round((F.amt+r.amt)*100)/100;drawCard(1);await countUp($('#amt'),a,F.amt,800,money);drawSpins()}else{F.spins++;drawSpins(1);await sleep(600)}}
-/* 充值转盘：中奖弹窗点 OK 关闭 */
-function showWin(r){return new Promise(res=>{const m=$('#win'),v=$('#wV'),o=S.mode=='old';m.className='wdl on '+(o?'o':'n');v.classList.remove('hit');$('#wImg').src=IMG.dc;$('#bc').innerHTML='';
- if(S.rm)v.textContent=money(r.amt);else countUp(v,0,r.amt,o?900:1200,money).then(()=>{if(!o)v.classList.add('hit')});
+/* 中奖弹窗：两个转盘共用，点 OK 关闭。免费转盘显示奖项标题和数值，充值转盘显示四句现有文案 */
+function showWin(r){return new Promise(res=>{const F=S.w=='free',m=$('#win'),v=$('#wV'),o=S.mode=='old';m.className='wdl on '+(o?'o':'n')+(F?' fr':'');v.classList.remove('hit');$('#bc').innerHTML='';
+ $('#wImg').src=F?IMG[r.p.img]:IMG.dc;$('#wT').textContent=F?(r.amt?'Random Bonus':'Extra Spin'):'Congratulations!';const f=F?x=>'+'+money(x):money;
+ if(F&&!r.amt){v.textContent='+1';if(!S.rm)setTimeout(()=>v.classList.add('hit'),300)}
+ else if(S.rm)v.textContent=f(r.amt);else countUp(v,0,r.amt,o?900:1200,f).then(()=>{if(!o)v.classList.add('hit')});
  if(o&&!S.rm)$('#bc').innerHTML=Array.from({length:16},(_,i)=>{const a=i*Math.PI/8,d=90+Math.random()*60;return `<i style="--x:${Math.round(Math.cos(a)*d)}px;--y:${Math.round(Math.sin(a)*d)}px;--d:${Math.round(Math.random()*150)}ms"></i>`}).join('');
  if(!o&&!S.rm)fireworks();
  $('#wOk').onclick=async()=>{$('#wOk').onclick=null;if(!o){m.classList.add('out');await sleep(240)}m.className='wdl';res()}})}
@@ -582,7 +589,7 @@ async function spin(){if(S.busy)return;const F=S.w=='free',D=st();
  S.busy=true;W.stage.classList.remove('can');W.rim.classList.remove('win','is-winning','blink');const slots=[...W.disc.querySelectorAll('.slot')];slots.forEach(s=>s.classList.remove('is-winner','hit'));
  const r=pick(),a=r.i*W.seg,slot=slots[r.i],fl=$('#flash'),cta=$('#ctaD');
  const stopAt=k=>{const base=Math.ceil(D.rot/360)*360+k*360+((360-a)%360);return base+(S.mode=='old'?0:(Math.random()*.6-.3)*W.seg)},aim=()=>{W.wedge.style.transform=`rotate(${((D.rot+a)%360+540)%360-180}deg)`};
- const result=async()=>{if(F){showRes(r);await sleep(S.mode=='old'?2000:2400)}else await showWin(r)},done=()=>F?credit(r):creditDep(r);
+ const result=async()=>{if(F&&S.mode=='old'){showRes(r);await sleep(2000)}else await showWin(r)},done=()=>F?credit(r):creditDep(r);
  if(S.mode=='old'){
   if(F){phase('run');await run(D.rot,stopAt(3),1200,cub,0);phase('stop');W.rim.classList.add('is-winning');slot.classList.add('is-winner');await sleep(250);await result();W.rim.classList.remove('is-winning')}
   else{W.wedge.style.transform='';phase('run');W.stage.classList.add('turning');await run(D.rot,stopAt(5),4200,oldEase,0);W.stage.classList.remove('turning');phase('stop');W.rim.classList.add('is-winning');await sleep(1300);W.rim.classList.remove('is-winning');phase('result');await result()}
