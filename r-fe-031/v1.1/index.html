@@ -1,0 +1,1299 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,maximum-scale=1,user-scalable=no">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#000818">
+<title>SlotCEO</title>
+<!--
+  美国站新模版 · 复刻原型（给前端）第一批：全局框架、首页、登录注册、促销、钱包、全部游戏、我的。
+  - 只换界面：功能、字段、接口全部沿用现有；不做参考站的 ATM 奖金玩法。
+  - 手机端按 375 设计稿写 px，整体按 min(屏宽, 480) / 375 等比放大；屏宽 ≥ 1100 用电脑端布局（左侧菜单 + 顶栏）。
+  - 路由：#/home #/promos #/wallet #/games #/me；其余入口点了弹中文提示，后续批次补入。
+  - 登录状态存 sessionStorage；地址加 ?user 直接看已登录。左下角「说明」可切换游客 / 已登录，并看逐页对照。
+  - 游戏封面、LOGO、页脚标识引用现网图片；Banner、活动封面是示意底图，正式用运营后台配置的图。
+  - 参考站数字用 DIN、标题用 DIN Black，原型用 Barlow 代替。
+-->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow:ital,wght@0,500;0,700;0,900;1,700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#0A0D12;--header:#000818;--nav:#13161C;--panel:#13171E;--tile:#211B2C;--cover:#21152F;
+  --fill:rgba(255,246,215,.1);--chip:rgba(255,255,255,.1);--line:rgba(255,255,255,.2);
+  --gold:#E5B222;--gold-soft:#F5DFB8;--gold-pale:#FFF0CD;--link:#FFD779;--num:#FEDB74;
+  --t1:#FFFFFF;--t2:rgba(255,255,255,.8);--t3:rgba(255,255,255,.6);--t4:rgba(255,255,255,.4);--nav-off:#A8ACB2;
+  --green:#00BE36;--red:#EB3B20;
+  --g-btn:linear-gradient(#FEF9A5,#FFAA09);--g-btn2:linear-gradient(#FFFBA6,#FFAB0B);--g-badge:linear-gradient(#FCF96B,#FC9105);--g-num:linear-gradient(#FCF4A7,#FEAD36);
+  --on-gold:#5F2A00;
+  --r5:5px;--r7:7px;--r10:10px;
+  --font:"PingFang SC",Arial,-apple-system,"Helvetica Neue",sans-serif;
+  --din:"DIN","DIN Alternate","Barlow",Arial,sans-serif;--dinb:"DIN Black","Barlow",Arial,sans-serif;
+  color-scheme:dark;
+}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html,body{height:100%;background:#05070A;overflow:hidden}
+body{font-family:var(--font);color:var(--t1);font-size:12px;line-height:1.35}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+a{color:inherit;text-decoration:none;cursor:pointer}
+img{display:block}
+input{font:inherit;color:inherit;background:none;border:0;outline:0;width:100%}
+svg{display:block}
+.gt{background:var(--g-num);-webkit-background-clip:text;background-clip:text;color:transparent}
+
+/* ===== 外框 ===== */
+#app{position:relative;width:375px;margin:0 auto;background:var(--bg);overflow:hidden}
+#hd{position:absolute;left:0;right:0;top:0;height:50px;background:var(--header);box-shadow:inset 0 -1px 0 rgba(252,170,30,.2);z-index:20;display:flex;align-items:center;padding:0 12px 0 10px}
+#hd .logo{height:24px;max-width:96px;object-fit:contain}
+#hd .sp{flex:1}
+.pill{height:30px;min-width:110px;padding:0 4px 0 9px;border-radius:15px;background:rgba(255,255,255,.07);box-shadow:inset 0 0 0 1px rgba(255,255,255,.18);display:flex;align-items:center;gap:5px}
+.pill .fl{font-size:13px;line-height:1}
+.pill small{font-size:14px;color:#fff}
+.pill b{font:700 16px/20px var(--din);flex:1}
+.pill .add{width:23px;height:23px;border-radius:50%;background:var(--g-btn);color:var(--on-gold);font:900 18px/22px var(--dinb);text-align:center}
+.rbtn{width:30px;height:30px;border-radius:50%;background:rgba(255,255,255,.1);display:grid;place-items:center;margin-left:12px;position:relative}
+.rbtn i{position:absolute;right:5px;top:5px;width:6px;height:6px;border-radius:50%;background:#FF3B30}
+.ava{width:35px;height:35px;border-radius:50%;margin-left:15px;position:relative;background:#2a2233 center/cover;box-shadow:0 0 0 1.5px #E9B94A}
+.ava em{position:absolute;left:50%;bottom:-6px;transform:translateX(-50%);white-space:nowrap;font:italic 700 8px/11px var(--din);color:#FFF5E0;background:linear-gradient(#B4761A,#6B3D05);border-radius:6px;padding:0 6px;box-shadow:0 0 0 1px rgba(255,220,140,.6)}
+#sd{display:none}
+#app:not(.has-hd) #hd{display:none}
+#pg{position:absolute;left:0;right:0;top:0;bottom:0;overflow-y:auto;overflow-x:hidden;scrollbar-width:none}
+#pg::-webkit-scrollbar{display:none}
+#app.has-hd #pg{top:50px}
+#app.has-nv #pg{bottom:66px}
+#nv{position:absolute;left:0;right:0;bottom:0;height:66px;background:var(--nav);box-shadow:inset 0 1px 0 rgba(165,195,254,.4);z-index:20;display:none}
+#app.has-nv #nv{display:flex}
+#nv a{flex:1;display:flex;flex-direction:column;align-items:center;padding-top:6px;color:var(--nav-off);font-size:10px;font-weight:300;letter-spacing:.1px}
+#nv a svg{width:30px;height:30px;margin:2px 0 5px}
+#nv a.on{color:var(--gold);font-weight:400}
+#nv a.mid{position:relative}
+#nv a.mid span{position:absolute;top:-9px;width:55px;height:55px;border-radius:50%;background:radial-gradient(circle at 50% 35%,#2B3350,#141826 70%);box-shadow:0 0 0 1px rgba(165,195,254,.45),0 4px 10px rgba(0,0,0,.5);display:grid;place-items:center;color:#F7C84B}
+#nv a.mid span svg{margin:0;width:30px;height:30px}
+#nv a.mid b{margin-top:39px;font-weight:inherit}
+
+/* ===== 通用 ===== */
+.tt{display:flex;align-items:center;padding:0 16px;height:24px;margin:16px 0 10px}
+.tt h2{font-size:16px;font-weight:500;flex:1;display:flex;align-items:center;gap:4px}
+.tt h2 svg{width:22px;height:22px}
+.tt a{font-size:11px;font-weight:300;color:var(--t2);display:flex;align-items:center;gap:6px}
+.tt a::after{content:"›";font-size:17px;line-height:17px}
+.tt .ar{display:none}
+.row{display:flex;gap:7px;overflow-x:auto;padding:0 16px;scrollbar-width:none}
+.row::-webkit-scrollbar{display:none}
+.rows{display:grid;grid-template-rows:140px 140px;grid-auto-flow:column;grid-auto-columns:105px;gap:10px 7px}
+.gc{position:relative;width:105px;height:140px;border-radius:var(--r10);background:var(--cover);overflow:hidden;flex:none;cursor:pointer}
+.gc img{width:100%;height:100%;object-fit:cover}
+.gc .tg{position:absolute;left:5px;top:5px;height:17px;padding:0 7px 0 6px;border-radius:10px;background:rgba(0,0,0,.3);font-size:10px;font-weight:300;display:flex;align-items:center;gap:3px}
+.gc .tg svg{width:10px;height:10px}
+.gc .fv{position:absolute;right:5px;top:5px;width:20px;height:20px;border-radius:50%;background:rgba(0,0,0,.3);display:grid;place-items:center;color:#fff}
+.gc .fv svg{width:12px;height:12px}
+.gc .fv.on{color:#FF4D6A}
+.gbtn{background:var(--g-btn);color:var(--on-gold);border-radius:var(--r10);font:900 16px/45px var(--dinb);height:45px;width:100%;box-shadow:0 2px 10px rgba(255,186,39,.3);text-align:center}
+.obtn{height:44px;border-radius:22px;background:linear-gradient(#1C1405,#0D0800);box-shadow:inset 0 0 0 1.5px #E9B94A,0 0 10px rgba(233,185,74,.35);color:var(--gold-pale);font-size:14px;width:100%}
+.bar{height:50px;display:flex;align-items:center;padding:0 16px;position:sticky;top:0;z-index:5;background:linear-gradient(var(--bg),rgba(10,13,18,.92))}
+.bar .bk{display:flex;align-items:center;gap:6px;font-size:16px;font-weight:300}
+.bar .bk svg{width:18px;height:18px}
+.bar h1{font-size:16px;font-weight:400}
+.bar .sp{flex:1}
+.bar .ib{display:flex;flex-direction:column;align-items:center;font-size:9px;color:var(--t2);margin-left:22px;gap:1px}
+.bar .ib span{width:25px;height:25px;border-radius:50%;background:rgba(255,255,255,.12);display:grid;place-items:center}
+.bar .ib svg{width:14px;height:14px}
+.note{margin:8px 16px;padding:7px 10px;border:1px dashed rgba(255,215,121,.45);border-radius:6px;color:#FFD779;font-size:11px;line-height:1.5;background:rgba(255,215,121,.05)}
+#toast{position:fixed;left:50%;top:42%;transform:translate(-50%,-50%);max-width:300px;background:rgba(20,20,24,.96);border:1px solid rgba(255,238,183,.35);color:#fff;padding:11px 15px;border-radius:9px;font-size:13px;line-height:1.55;z-index:99;display:none;text-align:center;white-space:pre-line}
+
+/* ===== 首页 ===== */
+.bn{position:relative;height:215px;overflow:hidden}
+.bn .sl{position:absolute;inset:0;padding:41px 16px 0;opacity:0;transition:opacity .5s;pointer-events:none}
+.bn .sl.on{opacity:1;pointer-events:auto}
+.bn .sl p.a{font-size:15px;font-weight:900}
+.bn .sl p.b{font-size:22px;font-weight:900;color:var(--num);margin-top:10px;font-family:var(--dinb);max-width:230px;line-height:1.15}
+.bn .sl p.c{font-size:14px;font-weight:300;color:var(--gold-soft);margin-top:8px;max-width:210px}
+.bn .sl button{margin-top:13px;height:30px;padding:0 17px;border-radius:15px;background:rgba(255,255,255,.16);box-shadow:inset 0 0 0 1px rgba(255,255,255,.28);font:900 12px/30px var(--din)}
+.bn .dots{position:absolute;left:0;right:0;bottom:10px;display:flex;justify-content:center;gap:6px}
+.bn .dots i{width:7px;height:7px;border-radius:3.5px;background:rgba(255,255,255,.45);transition:width .3s}
+.bn .dots i.on{width:22px;background:#F7C84B}
+.bal{margin:5px 16px 0;height:160px;border-radius:14px;position:relative;padding:20px;overflow:hidden;background:radial-gradient(120% 90% at 85% 0%,#1E3A5C 0%,#0B1626 55%,#070C16 100%);box-shadow:inset 0 0 0 1.5px #D9B160,inset 0 0 0 3px rgba(0,0,0,.35),0 4px 0 #6D5320}
+.bal h1{font-size:16px;font-weight:400;color:var(--gold-soft)}
+.bal strong{display:block;margin-top:11px;font:700 30px/34px var(--din);color:var(--gold-soft)}
+.bal p{position:absolute;left:20px;bottom:22px;width:150px;font-size:11px;font-weight:300;color:var(--gold-soft)}
+.bal button{position:absolute;right:12px;bottom:19px;width:91px;height:38px;border-radius:19px;background:linear-gradient(#F6E3A6,#B98A2E);box-shadow:inset 0 0 0 1px #FFF3C8,0 2px 6px rgba(0,0,0,.5);color:#010100;font-size:10px;letter-spacing:.3px}
+.qk{display:flex;gap:9px;margin:15px 16px 0}
+.qk a{flex:1;height:70px;border-radius:10px;padding:6px 10px;background:linear-gradient(135deg,#1B2B4B,#0C1424);box-shadow:inset 0 0 0 1px rgba(165,195,254,.25);position:relative;overflow:hidden;transform:skewX(-6deg)}
+.qk a>*{transform:skewX(6deg)}
+.qk a strong{display:block;font:900 19px/25px var(--dinb);color:#EFBD60}
+.qk a span{display:block;margin-top:12px;font-size:11px;font-weight:300;color:var(--t2)}
+.qk a svg{position:absolute;right:12px;top:12px;width:40px;height:40px;color:#EFBD60;opacity:.9}
+.va{display:flex;justify-content:center;margin:20px 0 0}
+.va button{height:35px;padding:0 20px;border-radius:17.5px;background:#242426;box-shadow:inset 0 0 0 1px rgba(255,255,255,.2);font-size:12px;font-weight:300;color:var(--t2);display:flex;align-items:center;gap:5px}
+.va b{font-size:14px;font-weight:300;color:var(--gold)}
+.mq{overflow:hidden;padding:0 0 0 0}
+.mq>div{display:flex;gap:7px;width:max-content;animation:mq 40s linear infinite}
+@keyframes mq{to{transform:translateX(-50%)}}
+.win{width:150px;height:60px;border-radius:8px;background:linear-gradient(90deg,#2B2238,#17141F);box-shadow:inset 0 0 0 1px rgba(255,255,255,.08);position:relative;flex:none}
+.win img{position:absolute;left:4px;top:5px;width:50px;height:50px;border-radius:6px;object-fit:cover}
+.win i{position:absolute;left:62px;top:6px;width:23px;height:23px;border-radius:50%;background:#3a3148 center/cover}
+.win span{position:absolute;left:92px;top:9px;font-size:10.5px;font-weight:300;max-width:54px;overflow:hidden;white-space:nowrap}
+.win b{position:absolute;left:62px;top:35px;width:62px;height:20px;border-radius:10px;background:rgba(0,0,0,.45);font:700 12px/20px var(--din);text-align:center}
+.pv{width:100px;height:45px;border-radius:var(--r5);background:var(--tile);flex:none;display:grid;place-items:center;font:700 13px var(--din);color:rgba(255,255,255,.85);letter-spacing:.3px;cursor:pointer}
+.ft{padding:26px 16px 30px;text-align:center}
+.ft .ic{display:flex;justify-content:center;gap:30px}
+.ft .ic a{width:35px;height:35px;border-radius:50%;background:var(--tile);display:grid;place-items:center;color:#fff}
+.ft .ic svg{width:18px;height:18px}
+.ft .cap{font-size:12px;font-weight:300;color:var(--t2);margin:11px 0 26px}
+.ft .cert{display:flex;justify-content:center;gap:24px;align-items:center;margin-bottom:26px}
+.ft .cert img{height:42px}
+.ft p{font-size:11px;color:var(--t2);text-align:left;margin-bottom:12px;line-height:15px}
+.ft .lk{display:flex;flex-wrap:wrap;justify-content:center;gap:6px 14px}
+.ft .lk a{font-size:11px;color:var(--link)}
+.ft .cp{margin-top:14px;font-size:11px;color:var(--t4)}
+.ins{position:absolute;left:16px;right:16px;bottom:76px;height:58px;border-radius:var(--r10);background:linear-gradient(90deg,#403A26,#212120 18%);border:1px solid rgba(255,238,183,.4);box-shadow:0 4px 6px rgba(0,0,0,.6);z-index:15;display:flex;align-items:center;padding:0 9px 0 8px}
+.ins .cl{width:22px;height:22px;border-radius:50%;box-shadow:inset 0 0 0 1px rgba(255,255,255,.35);display:grid;place-items:center;margin-right:10px;color:#fff;font-size:15px}
+.ins .im{width:36px;height:36px;border-radius:8px;background:#151515;display:grid;place-items:center;margin-right:8px;overflow:hidden}
+.ins .im img{width:32px}
+.ins div{flex:1;font-size:11px}
+.ins div b{display:block;font-weight:500}
+.ins button{width:77px;height:30px;border-radius:var(--r5);background:var(--g-btn2);color:#321900;font-size:13px;font-weight:500}
+.cs{position:absolute;right:16px;bottom:146px;width:40px;height:40px;border-radius:50%;background:rgba(28,18,40,.6);box-shadow:inset 0 0 0 1px rgba(255,255,255,.2),0 2px 8px rgba(0,0,0,.18);z-index:15;display:grid;place-items:center;color:#F7C84B}
+.cs svg{width:22px;height:22px}
+#app:not(.has-nv) .ins,#app:not(.rt-home) .ins{display:none}
+#app:not(.rt-home) .cs{bottom:86px}
+#app:not(.has-nv) .cs{bottom:24px}
+
+/* ===== 弹窗 ===== */
+.mask{position:absolute;inset:0;background:rgba(0,0,0,.8);z-index:40;display:none}
+.mask.on{display:block}
+.lg{position:absolute;left:16px;right:16px;bottom:0;top:230px;border-radius:18px 18px 0 0;background:radial-gradient(120% 60% at 50% 0%,#3A2A0A 0%,#150F05 55%,#0B0803 100%);box-shadow:inset 0 0 0 1px rgba(233,185,74,.35);padding:13px 0 0;display:flex;flex-direction:column}
+.lg .tb{margin:0 22px;flex:none}
+.lgi{flex:1;overflow-y:auto;padding:0 22px;scrollbar-width:none}
+.lg .x{position:absolute;right:0;top:-30px;font-size:26px;line-height:20px;color:#fff}
+.mask .x2{position:absolute;right:16px;top:196px;font-size:26px;line-height:20px;color:#fff;z-index:2}
+.lg .tb{display:flex;height:26px;align-items:center}
+.lg .tb button{flex:1;font-size:14px;font-weight:300;color:var(--t2);position:relative}
+.lg .tb button.on{font-size:16px;font-weight:700;color:var(--gold-pale)}
+.lg .tb button u{position:absolute;right:20px;top:-43px;text-decoration:none;background:linear-gradient(#FFE48A,#F2A81D);color:var(--on-gold);border-radius:5px;padding:3px 9px 4px;font-size:10px;line-height:13px;font-weight:400}
+.lg .tb button u b{display:block;font:900 13px/14px var(--dinb)}
+.lg h3{text-align:center;font-size:23px;font-weight:700;color:var(--gold-pale);margin-top:28px}
+.lg .sb{text-align:center;font-size:11px;font-weight:300;color:rgba(255,240,205,.6);margin:2px 0 28px}
+.fd{height:45px;border-radius:var(--r7);background:#0D0800;border:1px solid rgba(255,255,255,.24);display:flex;align-items:center;padding:0 15px;margin-bottom:20px}
+.fd input{font-size:13px}
+.fd input::placeholder{color:var(--t3)}
+.lg .lk{display:flex;justify-content:space-between;font-size:11px;font-weight:300;color:var(--t3);margin:-2px 0 30px}
+.lg .lk a:last-child{color:var(--gold)}
+.lg .or{text-align:center;font-size:11px;font-weight:300;color:rgba(255,240,205,.5);margin:14px 0 10px;position:relative}
+.lg .or::before,.lg .or::after{content:"";position:absolute;top:50%;width:42%;height:1px;background:rgba(255,255,255,.12)}
+.lg .or::before{left:0}.lg .or::after{right:0}
+.lg .th{display:flex;gap:8px}
+.lg .th button{flex:1;height:44px;border-radius:22px;background:#140F05;border:1px solid rgba(229,178,34,.45);font-size:12px;font-weight:300;color:var(--gold-pale);display:flex;align-items:center;justify-content:center;gap:6px}
+.lg .th svg{width:18px;height:18px}
+.lg .ag{font-size:11px;font-weight:300;color:#EEE;text-align:center;margin:26px 0 14px;line-height:16px}
+.lg .ag a{color:var(--link);text-decoration:underline}
+.pop{position:absolute;left:50%;top:50%;transform:translate(-50%,-52%);width:260px}
+.pop .im{height:360px;border-radius:16px;background:radial-gradient(90% 60% at 50% 30%,#4A3608,#120D03 70%);box-shadow:inset 0 0 0 1px rgba(233,185,74,.5);display:flex;flex-direction:column;align-items:center;justify-content:flex-end;padding:0 15px 22px;text-align:center}
+.pop .im strong{font:900 20px/26px var(--dinb);color:#FFF4E5}
+.pop .im span{font-size:11px;color:rgba(255,244,229,.79);margin:10px 0 14px}
+.pop .im button{width:230px;height:41px;border-radius:30px;background:var(--g-btn2);color:var(--on-gold);font:900 14.5px var(--dinb)}
+.pop .cx{width:34px;height:34px;border-radius:50%;box-shadow:inset 0 0 0 1.5px #E9B94A;margin:0 auto 10px;display:grid;place-items:center;font-size:20px;color:#F7C84B;background:rgba(0,0,0,.4)}
+.pop label{display:flex;align-items:center;justify-content:center;gap:6px;margin-top:12px;font-size:12px;color:var(--t2)}
+.pop label i{width:13px;height:13px;border-radius:3px;box-shadow:inset 0 0 0 1px rgba(255,255,255,.6)}
+.pop label.on i{background:var(--gold)}
+
+/* ===== 促销 ===== */
+.pc{margin:0 16px 10px;height:140px;border-radius:var(--r10);position:relative;overflow:hidden;padding:26px 14px;cursor:pointer;box-shadow:inset 0 0 0 1px rgba(255,255,255,.1)}
+.pc strong{display:block;font:900 23px/27px var(--dinb);max-width:200px}
+.pc span{display:block;margin-top:6px;font-size:12px;font-weight:700;color:#FFDB84;max-width:210px}
+.pc i{position:absolute;right:15px;bottom:13px;width:21px;height:21px;border-radius:50%;background:rgba(255,255,255,.13);display:grid;place-items:center;font-style:normal;font-size:14px}
+.ent{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:0 16px 12px}
+.ent a{height:62px;border-radius:var(--r7);background:var(--panel);box-shadow:inset 0 0 0 1px rgba(255,238,183,.16);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;font-size:11px;font-weight:300;color:var(--t2)}
+.ent a svg{width:24px;height:24px;color:#F7C84B}
+
+/* ===== 钱包 ===== */
+.wl{min-height:100%;background:radial-gradient(297px 70px at 50% 0,rgba(252,194,53,.16),transparent 72%),var(--bg);padding-bottom:20px}
+.md{margin:20px 16px 0;height:50px;border-radius:25px;background:#12141A;box-shadow:inset 0 0 0 1px rgba(255,255,255,.1);display:flex}
+.md button{flex:1;border-radius:25px;font-size:16px;font-weight:300;color:#E1E0FF;display:flex;align-items:center;justify-content:center;gap:8px}
+.md button svg{width:26px;height:26px}
+.md button.on{background:linear-gradient(#211804,#0E0A02);box-shadow:inset 0 0 0 1.5px #E9B94A,0 0 10px rgba(233,185,74,.35);color:var(--gold-pale);font-weight:400}
+.md button.on.w{box-shadow:inset 0 0 0 1.5px #8E9BFF,0 0 10px rgba(142,155,255,.4);color:#E1E0FF;background:linear-gradient(#141833,#0A0C1C)}
+.cur{display:flex;align-items:center;margin:15px 16px 0;gap:6px}
+.cur button{height:35px;padding:0 12px;border-radius:var(--r7);background:var(--chip);border:1px solid var(--line);font-size:12px;display:flex;align-items:center;gap:6px;position:relative}
+.cur button.on{background:linear-gradient(90deg,rgba(252,244,167,.3),rgba(254,173,54,.3));border:2px solid #F5C249}
+.cur button u{position:absolute;right:-6px;top:-9px;text-decoration:none}
+.bdg{height:17px;padding:0 6px;background:var(--g-badge);color:#1A0F00;font-size:9px;font-weight:700;line-height:17px;border-radius:0 7px 0 7px;box-shadow:0 2px 4px rgba(252,154,13,.2)}
+.cur .sp{flex:1}
+.cur b{font:700 18px var(--din)}
+.cur .rf{width:24px;height:24px;display:grid;place-items:center;color:var(--t2)}
+.cur .rf svg{width:15px;height:15px}
+.vb{margin:15px 16px 0;height:50px;border-radius:var(--r7);background:linear-gradient(90deg,rgba(233,185,74,.22),rgba(233,185,74,.05));box-shadow:inset 0 0 0 1px rgba(255,238,183,.22);display:flex;align-items:center;padding:0 10px 0 8px;gap:8px}
+.vb svg{width:32px;height:32px;color:#C8CCD6}
+.vb strong{font:italic 700 13px var(--din)}
+.vb div{flex:1}
+.vb div p{font-size:9px;font-weight:300;color:var(--t3)}
+.vb div i{display:block;height:3px;border-radius:2px;background:rgba(0,0,0,.45);margin-top:5px}
+.vb button{height:24px;padding:0 10px;border-radius:5px;background:linear-gradient(#5B4315,#2E2008);box-shadow:inset 0 0 0 1px rgba(255,220,140,.5);font-size:10px;color:#FFEBCE}
+.st{margin:17px 16px 9px;font-size:14px;font-weight:400;display:flex;align-items:center}
+.st span{flex:1}
+.st a{font-size:11px;font-weight:300;color:var(--gold)}
+.mt{display:flex;gap:5px;overflow-x:auto;padding:0 16px;scrollbar-width:none}
+.mt::-webkit-scrollbar{display:none}
+.mt button{flex:none;min-width:100px;height:50px;border-radius:var(--r7);background:var(--tile);padding:0 12px;text-align:left;position:relative;border:2px solid transparent}
+.mt button b{display:block;font-size:13px;font-weight:500}
+.mt button small{font-size:9px;font-weight:300;color:var(--t3)}
+.mt button.on,.gr button.on{background:linear-gradient(90deg,rgba(252,244,167,.3),rgba(254,173,54,.3));border:2px solid #F5C249}
+.mt button.on::after,.gr button.on::after{content:"✓";position:absolute;right:-2px;bottom:-2px;width:19px;height:16px;border-radius:7px 0 5px 0;background:var(--g-badge);color:#1A0F00;font-size:10px;line-height:16px;text-align:center;font-weight:700}
+.gr{display:grid;grid-template-columns:repeat(3,1fr);gap:18px 21px;margin:0 16px;padding-top:3px}
+.gr.ch{gap:8px 10px}
+.gr button{height:50px;border-radius:var(--r7);background:var(--fill);position:relative;border:2px solid transparent}
+.gr button strong{font:700 16px var(--din)}
+.gr button small{display:block;font-size:9px;font-weight:300;color:var(--t3)}
+.gr button.ch1 strong{font:500 12px var(--font)}
+.gr button u{position:absolute;right:-2px;top:-5px;text-decoration:none}
+.tip{margin:10px 16px 0;font-size:11px;font-weight:300;color:var(--t3)}
+.db{margin:0 16px;border-radius:var(--r7);background:var(--panel);box-shadow:inset 0 0 0 1px rgba(255,238,183,.16);padding:12px}
+.db h4{font-size:13px;font-weight:500;color:var(--gold-pale)}
+.db p{font-size:11px;font-weight:300;color:var(--t2);margin-top:4px}
+.db a{float:right;font-size:11px;color:var(--gold)}
+.db table{width:100%;border-collapse:collapse;margin-top:10px;font-size:11px}
+.db th,.db td{padding:6px 4px;text-align:left;border-top:1px solid rgba(255,255,255,.08);font-weight:300}
+.db th{color:var(--t3)}
+.db td:last-child{color:var(--num);font:700 12px var(--din)}
+.sm{margin:16px 16px 0}
+.sm .l1{font-size:14px;font-weight:300}
+.sm .l1 b{font:700 14px var(--din);color:var(--green)}
+.sm .l2{font-size:11px;font-weight:300;color:rgba(255,255,255,.65);margin:2px 0 8px}
+.sm .l2 b{font:700 12px var(--din);color:var(--green)}
+.wb{margin:15px 16px 0;border-radius:var(--r7);background:rgba(38,33,21,.4);border:1px solid rgba(255,247,224,.25);padding:8px 10px 12px;position:relative}
+.wb span{font-size:12px;font-weight:300;color:var(--t2)}
+.wb strong{display:block;font:900 26px/32px var(--dinb);margin-top:4px}
+.wb a{position:absolute;right:10px;top:9px;font-size:11px;font-weight:300;color:var(--t2)}
+.amt{margin:0 16px;height:45px;border-radius:var(--r7);background:#0D0800;border:1px solid rgba(255,255,255,.24);display:flex;align-items:center;padding:0 8px 0 14px;gap:8px}
+.amt b{font:700 18px var(--din)}
+.amt input{font:700 16px var(--din)}
+.amt button{height:28px;padding:0 12px;border-radius:5px;background:var(--chip);font-size:11px;color:var(--t2)}
+.kv{margin:10px 16px 0;font-size:11px;font-weight:300;color:var(--t2);line-height:19px}
+.kv b{font:700 11px var(--din);color:var(--gold)}
+.bk2{margin:10px 16px 0;border-radius:var(--r7);background:var(--panel);padding:4px 12px}
+.bk2 p{display:flex;justify-content:space-between;font-size:11px;font-weight:300;color:var(--t2);padding:7px 0;border-top:1px solid rgba(255,255,255,.06)}
+.bk2 p:first-child{border:0}
+.bk2 small{display:block;font-size:10px;color:var(--t4);padding:2px 0 8px}
+.er{margin:12px 16px 0;padding:8px 10px;border-radius:var(--r7);background:rgba(235,59,32,.1);border:1px solid rgba(235,59,32,.3);color:#FF6B55;font-size:11px}
+.cen{text-align:center;font-size:11px;font-weight:300;color:var(--t2);margin:10px 0 14px}
+.adr{margin:10px 16px 0;border-radius:var(--r7);background:var(--panel);padding:12px;display:flex;gap:12px;box-shadow:inset 0 0 0 1px rgba(255,238,183,.16)}
+.adr .qr{width:86px;height:86px;border-radius:6px;background:#fff;flex:none;background-image:repeating-linear-gradient(0deg,#000 0 4px,transparent 4px 8px),repeating-linear-gradient(90deg,#000 0 4px,transparent 4px 9px);background-blend-mode:difference;border:6px solid #fff}
+.adr div{flex:1;min-width:0;font-size:11px;font-weight:300;color:var(--t2)}
+.adr code{display:block;margin:5px 0 8px;padding:7px 8px;border-radius:5px;background:#0D0800;font:11px ui-monospace,monospace;color:#fff;word-break:break-all}
+.adr button{height:26px;padding:0 10px;border-radius:5px;background:var(--chip);border:1px solid var(--line);font-size:11px}
+.wrn{margin:8px 16px 0;font-size:11px;color:#FFA247;line-height:16px}
+
+/* ===== 全部游戏 ===== */
+.gp{min-height:100%;background:radial-gradient(297px 8px at 50% 0,rgba(252,205,48,.22),transparent 72%),var(--bg)}
+.sr{margin:10px 16px 0;height:40px;border-radius:var(--r7);background:var(--chip);border:1px solid var(--line);display:flex;align-items:center;padding:0 10px;gap:8px}
+.sr svg{width:18px;height:18px;color:var(--t3);flex:none}
+.sr input{font-size:12px}
+.sr a{font-size:14px;color:#FCBD2D;display:none}
+.sr.ty a{display:block}
+.cp2{display:flex;gap:10px;margin:10px 16px 0;overflow-x:auto;scrollbar-width:none}
+.cp2::-webkit-scrollbar{display:none}
+.cp2 button{flex:none;height:35px;padding:0 9px 0 8px;border-radius:var(--r7);background:var(--chip);border:1px solid var(--line);font-size:12px;color:var(--t2);display:flex;align-items:center;gap:5px}
+.cp2 button svg{width:16px;height:16px}
+.cp2 button.dd{color:#fff}
+.cp2 button.dd::after{content:"";width:6px;height:6px;border-right:1.5px solid #fff;border-bottom:1.5px solid #fff;transform:rotate(45deg) translateY(-2px);margin-left:5px}
+.cp2 button.on{border-color:#F5C249;color:var(--gold-pale);background:linear-gradient(90deg,rgba(252,244,167,.2),rgba(254,173,54,.2))}
+.gg{display:grid;grid-template-columns:repeat(3,1fr);gap:10px 9.5px;margin:15px 16px 0;padding-bottom:24px}
+.gg .gc{width:auto;height:144px;border-radius:var(--r7)}
+.emp{text-align:center;color:var(--t4);font-size:12px;padding:60px 0}
+.sh{position:absolute;left:0;right:0;bottom:0;border-radius:16px 16px 0 0;background:#14161C;box-shadow:inset 0 1px 0 rgba(255,238,183,.3);padding:16px 16px 26px;max-height:70%;overflow-y:auto}
+.sh h3{font-size:15px;font-weight:500;margin-bottom:12px;display:flex}
+.sh h3 span{flex:1}
+.sh .op{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.sh .op button{height:40px;border-radius:var(--r7);background:var(--chip);border:1px solid var(--line);font-size:12px}
+.sh .op button.on{border-color:#F5C249;color:var(--gold-pale)}
+
+/* ===== 我的 ===== */
+.me{background:radial-gradient(260px 200px at 90% 60px,rgba(233,185,74,.2),transparent 70%),linear-gradient(#10141C,var(--bg) 250px);padding-bottom:26px}
+.u{display:flex;align-items:center;padding:30px 16px 0;gap:14px}
+.u .ava{width:50px;height:50px;margin:0;flex:none}
+.u .ava em{font-size:10px;line-height:14px;bottom:-4px}
+.u strong{font-size:14px;font-weight:400;display:flex;align-items:center;gap:6px}
+.u span{font-size:11px;font-weight:300;color:var(--t2);display:flex;align-items:center;gap:6px;margin-top:6px}
+.u i{width:17px;height:17px;border-radius:5px;background:rgba(255,255,255,.14);display:grid;place-items:center;font-style:normal}
+.u i svg{width:10px;height:10px}
+.mc{margin:30px 16px 0;border-radius:var(--r7);background:rgba(46,49,59,.28);border:1px solid rgba(255,243,218,.2);box-shadow:inset 0 1px 0 rgba(255,255,255,.08);overflow:hidden}
+.mc .t{display:flex;align-items:center;padding:9px 4px 8px 10px;height:58px}
+.mc .t div{flex:1}
+.mc .t p{font-size:10px;font-weight:300;color:var(--t2);display:flex;align-items:center;gap:4px}
+.mc .t p svg{width:12px;height:12px}
+.mc .t b{font-size:18px;font-weight:700}
+.mc .t b small{font-size:14px;margin-right:4px}
+.mc .t button{width:84px;height:38px;border-radius:19px;font-size:11px;margin-right:6px}
+.mc .t .w{background:linear-gradient(#141833,#0A0C1C);box-shadow:inset 0 0 0 1.5px #5E6BE0,0 0 8px rgba(94,107,224,.5);color:#D6D8F1}
+.mc .t .d{background:linear-gradient(#211804,#0E0A02);box-shadow:inset 0 0 0 1.5px #E9B94A,0 0 8px rgba(233,185,74,.45);color:var(--gold-pale)}
+.mc .vb{margin:0;border-radius:0;height:56px;box-shadow:none;background:linear-gradient(90deg,rgba(233,185,74,.28),rgba(233,185,74,.06))}
+.mc .vb strong{color:#FDAE36}
+.mc .vb div p{color:#fff}
+.ls{margin:14px 16px 0;border-radius:var(--r7);background:var(--panel)}
+.ls a{display:flex;align-items:center;height:50px;padding:0 13px 0 10px;border-top:1px solid rgba(255,255,255,.05);font-size:12px;font-weight:300;color:var(--t2)}
+.ls a:first-child{border:0}
+.ls a svg{width:20px;height:20px;color:#F7C84B;margin-right:15px}
+.ls a span{flex:1}
+.ls a em{font-style:normal;color:var(--gold);margin-right:8px}
+.ls a::after{content:"›";font-size:19px;color:var(--t4)}
+.h2{margin:12px 16px 11px;font-size:16px;font-weight:400}
+.bs{margin:0 16px;height:75px;border-radius:var(--r7);background:#0E0900;border:1px solid rgba(255,222,111,.3);display:flex}
+.bs div{flex:1;text-align:center;padding-top:16px;border-left:1px solid rgba(255,222,111,.12)}
+.bs div:first-child{border:0}
+.bs span{font-size:11px;font-weight:300;color:var(--t2)}
+.bs b{display:block;font-size:16px;font-weight:700;margin-top:4px}
+.bs b small{font-size:12px;margin-right:3px}
+.tw{display:flex;gap:27px;margin:15px 16px 0}
+.tw>div{flex:1;min-width:0}
+.tw h4{font-size:14px;font-weight:400;display:flex;cursor:pointer}
+.tw h4 span{flex:1}
+.tw h4::after{content:"›";font-size:19px;line-height:19px;color:var(--t4)}
+.tw .em{height:65px;display:grid;place-items:center;font-size:9px;font-weight:300;color:rgba(255,255,255,.35)}
+.tw .mini{display:flex;gap:6px;margin-top:8px;overflow:hidden}
+.tw .mini img{width:48px;height:64px;border-radius:5px;object-fit:cover;background:var(--cover)}
+.fo{margin:14px 16px 0;text-align:center;font-size:14px;font-weight:700;color:#FCA51C;position:relative}
+.fo::before,.fo::after{content:"";position:absolute;top:50%;width:26%;height:1px;background:linear-gradient(90deg,transparent,#FCA51C)}
+.fo::before{left:6%}.fo::after{right:6%;transform:scaleX(-1)}
+.so{margin:15px 16px 0;height:40px;border-radius:var(--r5);display:flex;align-items:center;padding:0 12px 0 10px;font-size:11px;font-weight:300}
+.so i{width:25px;height:25px;border-radius:50%;background:var(--tile);display:grid;place-items:center;margin-right:13px}
+.so i svg{width:13px;height:13px}
+.so span{flex:1}
+.so::after{content:"›";font-size:19px;color:var(--t4)}
+.so.tg{background:linear-gradient(rgba(12,41,142,.6),rgba(3,16,56,.6));border:1px solid rgba(41,194,253,.35);box-shadow:0 2px 6px rgba(6,62,255,.3)}
+.so.ig{background:linear-gradient(rgba(74,49,8,.6),rgba(35,23,0,.6));border:1px solid rgba(252,170,30,.35);box-shadow:0 2px 6px rgba(252,145,5,.3)}
+.so.fb{background:linear-gradient(rgba(10,45,110,.6),rgba(4,18,48,.6));border:1px solid rgba(80,150,255,.35);box-shadow:0 2px 6px rgba(20,90,255,.3)}
+.out{margin:20px 16px 0;height:40px;width:calc(100% - 32px);border-radius:var(--r5);background:linear-gradient(rgba(58,28,26,.6),rgba(18,14,14,.6));border:1px solid rgba(255,68,39,.3);box-shadow:0 2px 6px rgba(165,23,0,.3);color:var(--red);font-size:13px;display:flex;align-items:center;justify-content:center;gap:8px}
+.out svg{width:18px;height:18px}
+
+/* ===== 第二批：Refer & Earn、VIP、Bonus、记录、站内信、账户 ===== */
+.sub{min-height:100%;padding-bottom:26px;background:radial-gradient(297px 60px at 50% 0,rgba(252,194,53,.14),transparent 72%),var(--bg)}
+.tb2{display:flex;gap:20px;overflow-x:auto;padding:0 16px;height:40px;align-items:center;border-bottom:1px solid rgba(255,255,255,.08);scrollbar-width:none}
+.tb2::-webkit-scrollbar{display:none}
+.tb2 button{flex:none;font-size:13px;font-weight:300;color:var(--t2);height:40px;position:relative;white-space:nowrap}
+.tb2 button.on{color:var(--gold-pale);font-weight:700}
+.tb2 button.on::after{content:"";position:absolute;left:0;right:0;bottom:0;height:2px;border-radius:1px;background:var(--g-btn)}
+.seg{display:flex;gap:8px;margin:12px 16px 0;overflow-x:auto;scrollbar-width:none}
+.seg::-webkit-scrollbar{display:none}
+.seg button{flex:1 0 auto;min-width:70px;height:35px;padding:0 12px;border-radius:var(--r7);background:var(--chip);border:1px solid var(--line);font-size:12px;color:var(--t2);white-space:nowrap}
+.seg button.on{border:2px solid #F5C249;color:var(--gold-pale);background:linear-gradient(90deg,rgba(252,244,167,.3),rgba(254,173,54,.3))}
+.dr{display:flex;align-items:center;margin:12px 16px 0;font-size:11px;font-weight:300;color:var(--t2)}
+.dr .sp{flex:1}
+.am{margin:14px 16px 0;height:70px;border-radius:var(--r7);background:rgba(38,33,21,.4);border:1px solid rgba(255,247,224,.25);display:flex;align-items:center;padding:0 12px}
+.am div{flex:1}
+.am span{display:block;font-size:12px;font-weight:300;color:var(--t2)}
+.am b{font:900 22px/28px var(--dinb)}
+.am button{width:96px;height:38px;border-radius:19px;background:var(--g-btn);color:var(--on-gold);font:900 14px var(--dinb)}
+.lvc{margin:16px 16px 0;display:flex;align-items:center;text-align:center}
+.lvc>a{width:28px;height:28px;border-radius:50%;background:var(--chip);display:grid;place-items:center;font-size:18px;color:#F7C84B;flex:none}
+.lvc>div{flex:1}
+.lvc i{display:grid;place-items:center;width:58px;height:58px;margin:0 auto 6px;border-radius:50%;background:radial-gradient(circle at 50% 30%,#5B4315,#1A1204);box-shadow:inset 0 0 0 1.5px #E9B94A,0 0 12px rgba(233,185,74,.35);font:900 24px var(--dinb);font-style:normal;color:#FEDB74}
+.lvc strong{font-size:14px;font-weight:500}
+.lvc strong u{text-decoration:none;margin-left:6px;font-size:9px;font-weight:700;padding:1px 6px;border-radius:4px;background:var(--g-badge);color:#1A0F00;vertical-align:2px}
+.lvc p{font-size:11px;font-weight:300;color:var(--t3);margin-top:3px}
+.pg2{display:block;height:4px;border-radius:2px;background:rgba(255,255,255,.12);margin:6px auto 0;max-width:180px;overflow:hidden}
+.pg2 em{display:block;height:4px;border-radius:2px;background:var(--g-btn)}
+.tri{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:16px 16px 0}
+.tri div{border-radius:var(--r7);background:var(--panel);box-shadow:inset 0 0 0 1px rgba(255,238,183,.16);padding:12px 6px;text-align:center;font-size:10px;font-weight:300;color:var(--t2)}
+.tri svg{width:26px;height:26px;margin:0 auto 6px;color:#F7C84B}
+.sub2{margin:-6px 16px 10px;font-size:11px;font-weight:300;color:var(--t3);line-height:16px}
+.sub .db{margin-bottom:0}
+.sub .db p{line-height:17px}
+.acc{margin:0 16px;border-radius:var(--r7);background:var(--panel)}
+.acc div{border-top:1px solid rgba(255,255,255,.06);padding:12px;cursor:pointer}
+.acc div:first-child{border:0}
+.acc h5{font-size:12px;font-weight:400;display:flex;gap:8px}
+.acc h5 span{flex:1}
+.acc h5::after{content:"+";color:var(--gold);font-size:15px;line-height:15px}
+.acc div.on h5::after{content:"–"}
+.acc p{display:none;font-size:11px;font-weight:300;color:var(--t3);line-height:16px;margin-top:8px}
+.acc div.on p{display:block}
+.kg{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:0 16px}
+.kg div{border-radius:var(--r7);background:#0E0900;border:1px solid rgba(255,222,111,.3);padding:10px 4px;text-align:center}
+.kg span{display:block;font-size:10px;font-weight:300;color:var(--t2)}
+.kg b{display:block;font:700 15px var(--din);margin-top:4px}
+.rc{margin:10px 16px 0;border-radius:var(--r7);background:var(--panel);box-shadow:inset 0 0 0 1px rgba(255,238,183,.12);padding:11px 12px}
+.rc p{display:flex;justify-content:space-between;font-size:11px;font-weight:300;color:var(--t3);margin-top:5px}
+.rc p:first-child{margin:0;font-size:13px;font-weight:500;color:#fff}
+.rc .up{font:700 14px var(--din);color:var(--green)}
+.rc .dn{font:700 14px var(--din);color:var(--red)}
+.emp svg{width:44px;height:44px;margin:0 auto 10px;color:rgba(255,255,255,.2)}
+.vh{height:200px;position:relative;text-align:center;padding-top:22px;background:radial-gradient(200px 150px at 50% 40%,rgba(233,185,74,.22),transparent 70%)}
+.vh>a{position:absolute;top:80px;width:30px;height:30px;border-radius:50%;background:var(--chip);display:grid;place-items:center;font-size:19px;color:#F7C84B}
+.vh>a.l{left:16px}.vh>a.r{right:16px}
+.vh i{display:grid;place-items:center;width:104px;height:104px;margin:0 auto;border-radius:50%;background:radial-gradient(circle at 50% 30%,#3a3220,#0D0A04);box-shadow:inset 0 0 0 2px currentColor,0 0 22px rgba(233,185,74,.3)}
+.vh i svg{width:52px;height:52px}
+.vh strong{display:block;margin-top:10px;font:900 20px var(--dinb)}
+.vh span{font-size:11px;font-weight:300;color:var(--t3)}
+.vl{margin:14px 16px 0}
+.vl h4{display:flex;align-items:center;font:italic 700 16px var(--din);color:var(--gold-pale)}
+.vl h4 span{flex:1}
+.vl h4 button{height:26px;padding:0 10px;border-radius:5px;background:var(--chip);border:1px solid var(--line);font:300 11px var(--font);color:var(--t3)}
+.vl .ex{font-size:10px;font-weight:300;color:var(--t2);margin:6px 0 0}
+.vl .cd{margin-top:8px;border-radius:var(--r7);background:var(--panel);box-shadow:inset 0 0 0 1px rgba(255,238,183,.16);padding:12px;display:flex;align-items:center;gap:14px}
+.vl .cd b{width:64px;height:64px;border-radius:8px;background:var(--fill);display:grid;place-items:center;font:700 14px var(--din);color:var(--num);flex:none}
+.vl .cd div{font-size:11px;font-weight:300;color:var(--t2);line-height:18px}
+.vl .cd em{font-style:normal;color:var(--green);font-weight:700}
+.mp{margin:10px 16px 0;border-radius:var(--r7);background:var(--panel);box-shadow:inset 0 0 0 1px rgba(255,238,183,.16);padding:12px;display:flex;align-items:center;gap:12px}
+.mp svg{width:30px;height:30px;color:#F7C84B;flex:none}
+.mp div{flex:1}
+.mp b{display:block;font-size:13px;font-weight:500}
+.mp span{font-size:11px;font-weight:300;color:var(--t3)}
+.mp u{text-decoration:none;font-size:10px;color:var(--t3);padding:3px 8px;border-radius:4px;background:var(--chip);white-space:nowrap}
+.mp button{height:30px;padding:0 14px;border-radius:15px;background:var(--g-btn);color:var(--on-gold);font-size:12px;font-weight:700;white-space:nowrap}
+.mp button.o{background:none;box-shadow:inset 0 0 0 1.5px #E9B94A;color:var(--gold-pale);font-weight:400}
+.mp .pl{font:700 13px var(--din);color:var(--green)}
+.f5{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin-top:10px}
+.f5 div{border-radius:6px;background:var(--fill);padding:8px 0;text-align:center;font-size:10px;color:var(--t2)}
+.f5 b{display:block;font:700 12px var(--din);color:var(--num);margin-top:3px}
+.bh{margin:10px 16px 0;height:120px;border-radius:var(--r10);padding:26px 14px;background:linear-gradient(120deg,#2A1458,#3B1B7A 45%,#150B33);box-shadow:inset 0 0 0 1px rgba(255,255,255,.1)}
+.bh strong{display:block;font:900 20px var(--dinb)}
+.bh span{display:block;font-size:12px;color:var(--gold-soft);margin:4px 0 8px}
+.bh button{height:26px;padding:0 14px;border-radius:13px;background:rgba(255,255,255,.16);box-shadow:inset 0 0 0 1px rgba(255,255,255,.28);font-size:11px;font-weight:700}
+.rw{margin:12px 16px 0;border-radius:var(--r7);background:var(--panel);padding:12px}
+.rw h4{font-size:13px;font-weight:500}
+.rw p{font-size:11px;font-weight:300;color:var(--t3);margin:4px 0 10px;line-height:16px}
+.rw div{display:flex;align-items:center;height:40px;border-radius:var(--r7);background:#0D0800;border:1px solid rgba(255,255,255,.24);padding:0 6px 0 12px;font-size:12px}
+.rw div span{flex:1}
+.rw div em{font-style:normal;font-size:11px;color:var(--green);margin-right:6px}
+.rw div button{height:28px;padding:0 14px;border-radius:5px;background:var(--g-btn);color:var(--on-gold);font-size:12px;font-weight:700}
+#app.dk .wrap.mid{max-width:720px}
+
+/* ===== 第三批：Spin、Jackpot、活动详情、条款 ===== */
+.chipb{position:absolute;right:16px;top:8px;height:28px;padding:0 12px;border-radius:14px;background:rgba(0,0,0,.45);box-shadow:inset 0 0 0 1px rgba(255,238,183,.35);font-size:11px;display:flex;align-items:center;gap:4px;z-index:2}
+.spw{position:relative;height:330px;background:radial-gradient(200px 180px at 50% 45%,rgba(233,185,74,.25),transparent 72%)}
+.wh{position:absolute;left:50%;top:24px;width:250px;height:250px;margin-left:-125px;border-radius:50%;background:conic-gradient(from -30deg,#2E220A 0 60deg,#17110A 0 120deg,#2E220A 0 180deg,#17110A 0 240deg,#2E220A 0 300deg,#17110A 0);box-shadow:0 0 0 6px #6D5320,0 0 0 8px #E9B94A,0 0 26px rgba(233,185,74,.45),inset 0 0 0 2px rgba(255,238,183,.35)}
+.wh span{position:absolute;left:50%;top:50%;width:70px;margin:-9px 0 0 -35px;text-align:center;font:700 12px/18px var(--din);color:var(--num)}
+.wh b{position:absolute;left:50%;top:50%;width:66px;height:66px;margin:-33px 0 0 -33px;border-radius:50%;background:radial-gradient(circle at 50% 30%,#FEF9A5,#FFAA09);box-shadow:0 0 0 3px #6D5320,0 2px 8px rgba(0,0,0,.6);display:grid;place-items:center;color:var(--on-gold)}
+.wh b svg{width:30px;height:30px}
+.spw>i{position:absolute;left:50%;top:10px;margin-left:-9px;border:9px solid transparent;border-top:16px solid #FEDB74;z-index:1}
+.spw>button{position:absolute;left:50%;bottom:8px;width:190px;height:44px;margin-left:-95px;border-radius:22px;background:var(--g-btn);color:var(--on-gold);font:900 18px var(--dinb);box-shadow:0 0 0 2px #6D5320,0 4px 14px rgba(255,186,39,.4)}
+.spc{margin:12px 16px 0;border-radius:var(--r10);background:rgba(38,33,21,.4);border:1px solid rgba(255,247,224,.25);padding:12px}
+.spc .t{display:flex;align-items:center}
+.spc .t div{flex:1;font-size:12px;font-weight:300;color:var(--t2)}
+.spc .t b{display:block;font:900 24px/30px var(--dinb)}
+.spc .t button{height:32px;padding:0 14px;border-radius:16px;background:var(--chip);border:1px solid var(--line);font-size:13px;color:var(--t2)}
+.spc .pg2{max-width:none;height:5px;margin-top:10px}
+.spc p{font-size:12px;margin:10px 0 12px}
+.spc p em{font-style:normal;font-weight:700;color:var(--green)}
+.spc p u{text-decoration:none;font-weight:700;color:var(--num)}
+.jk{margin:12px 16px 0;border-radius:var(--r10);overflow:hidden;background:var(--panel);box-shadow:inset 0 0 0 1px rgba(255,238,183,.16);cursor:pointer}
+.jk .a{height:110px;padding:16px 14px}
+.jk .a strong{display:block;font-size:15px;font-weight:500}
+.pp{display:inline-block;margin-top:16px;padding:3px 14px 4px 10px;border-radius:5px;background:rgba(0,0,0,.4);box-shadow:inset 0 0 0 1px rgba(233,185,74,.6);font-size:8px;color:var(--gold-soft);letter-spacing:.3px}
+.pp b{display:block;font:900 16px/20px var(--dinb)}
+.jk .b{display:flex;align-items:center;padding:9px 12px;border-top:1px solid rgba(255,255,255,.08)}
+.jk .b div{flex:1;font-size:13px}
+.jk .b small{display:block;font-size:9px;font-weight:300;color:var(--t3);margin-top:2px}
+.cd2{display:flex;gap:4px}
+.cd2 span{width:34px;border-radius:5px;background:#0D0800;box-shadow:inset 0 0 0 1px rgba(255,255,255,.2);text-align:center;padding:4px 0 3px;font:700 14px/16px var(--din)}
+.cd2 small{display:block;font:300 7px/9px var(--font);color:var(--t3);margin:0}
+.jh{margin:10px 16px 0;border-radius:var(--r10);padding:14px;position:relative;background:linear-gradient(120deg,#3A2A08,#6B4A10 45%,#1A1204);box-shadow:inset 0 0 0 1px rgba(255,238,183,.3)}
+.jh strong{display:block;font-size:14px;font-weight:500;margin-bottom:8px}
+.jh>small{display:block;font-size:9px;font-weight:300;color:var(--t2);margin-top:6px}
+.jh>em{position:absolute;right:12px;top:12px;font-style:normal;font-size:10px;color:var(--t2)}
+.jh .pp{display:block;text-align:center;margin-top:12px;padding:6px 0}
+.jh .pp b{font-size:22px;line-height:28px}
+.pod{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:14px 16px 0;align-items:end}
+.pod div{border-radius:var(--r7);background:var(--panel);box-shadow:inset 0 0 0 1px rgba(255,238,183,.2);text-align:center;padding:10px 4px;font-size:10px;font-weight:300;color:var(--t2)}
+.pod div.f{padding:18px 4px;box-shadow:inset 0 0 0 1.5px #E9B94A,0 0 10px rgba(233,185,74,.3)}
+.pod i{display:grid;place-items:center;width:26px;height:26px;margin:0 auto 6px;border-radius:50%;background:var(--g-badge);color:#1A0F00;font:900 13px var(--dinb);font-style:normal}
+.pod b{display:block;font-size:11px;font-weight:400;color:#fff;overflow:hidden;text-overflow:ellipsis}
+.pod em{display:block;font-style:normal;color:var(--num);font:700 12px var(--din);margin-top:2px}
+.rk{margin:8px 16px 0;height:50px;border-radius:var(--r7);background:var(--panel);display:flex;align-items:center;padding:0 12px;gap:10px}
+.rk>i{font:700 14px var(--din);font-style:normal;color:var(--gold);width:14px}
+.rk div{flex:1;font-size:12px}
+.rk div small{display:block;font-size:10px;font-weight:300;color:var(--t3)}
+.rk>span{text-align:right;font:700 13px var(--din);color:var(--num)}
+.rk>span small{display:block;font:300 10px var(--font);color:var(--t3)}
+.txt{margin:0 16px}
+.txt h4{font-size:14px;font-weight:500;margin:14px 0 6px}
+.txt p{font-size:11px;font-weight:300;color:var(--t2);line-height:17px;margin-bottom:6px}
+.as{position:absolute;left:0;right:0;top:110px;bottom:0;border-radius:16px 16px 0 0;background:#14161C;box-shadow:inset 0 1px 0 rgba(255,238,183,.3);display:flex;flex-direction:column}
+.as>h3{flex:none;height:46px;line-height:46px;text-align:center;font-size:15px;font-weight:500;position:relative}
+.as>h3 a{position:absolute;right:14px;top:0;font-size:18px}
+.asb{flex:1;overflow-y:auto;scrollbar-width:none;padding-bottom:16px}
+.asb::-webkit-scrollbar{display:none}
+.asf{flex:none;padding:10px 16px 16px;background:#14161C}
+.ab{margin:0 16px;height:110px;border-radius:var(--r10);padding:26px 14px;box-shadow:inset 0 0 0 1px rgba(255,255,255,.1)}
+.ab strong{font:900 22px/26px var(--dinb);display:block;max-width:220px}
+.as .f5 div{cursor:pointer;border:2px solid transparent}
+.as .f5 div.on{border-color:#F5C249;background:linear-gradient(90deg,rgba(252,244,167,.3),rgba(254,173,54,.3))}
+.kv2{display:flex;justify-content:space-between;font-size:11px;font-weight:300;color:var(--t2);margin:8px 16px 0}
+.kv2 b{font:700 12px var(--din);color:#fff}
+.lt{display:flex;margin:14px 16px 0;position:relative}
+.lt::before{content:"";position:absolute;left:8%;right:8%;top:6px;height:2px;background:rgba(255,255,255,.15)}
+.lt span{flex:1;text-align:center;font-size:9px;font-weight:300;color:var(--t3);position:relative}
+.lt span::before{content:"";display:block;width:12px;height:12px;border-radius:50%;margin:0 auto 5px;background:#3a3a40;box-shadow:0 0 0 2px #14161C}
+.lt span.on{color:var(--gold)}
+.lt span.on::before{background:var(--g-btn)}
+.dy{margin:8px 16px 0;height:42px;border-radius:var(--r7);background:var(--fill);display:flex;align-items:center;padding:0 12px;gap:10px;font-size:11px;color:var(--t3)}
+.dy i{font:700 12px var(--din);font-style:normal;width:22px;height:22px;border-radius:5px;background:var(--g-badge);color:#1A0F00;display:grid;place-items:center}
+.dy b{flex:1;font:700 14px var(--din);color:var(--num)}
+.g6{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:0 16px}
+.g6 .gc{width:auto;height:130px;border-radius:var(--r7)}
+#app.dk .mask .as{left:50%;right:auto;width:440px;transform:translateX(-50%);top:60px;bottom:60px;border-radius:16px;overflow:hidden}
+
+/* ===== 电脑端（屏宽 ≥ 1100） ===== */
+#app.dk{width:100%;--sw:140px}
+@media(min-width:1500px){#app.dk{--sw:210px}#app.dk #sd{padding:16px 18px}#app.dk #hd .logo{height:28px}}
+#app.dk #hd{height:55px;padding:0 0 0 14px;display:flex}
+#app.dk #hd .mn{width:36px;height:36px;border-radius:50%;background:rgba(255,255,255,.1);display:grid;place-items:center;margin-right:10px}
+#app.dk #hd .mn svg{width:18px;height:18px}
+#app.dk #hd .logo{height:22px;max-width:120px}
+#app.dk #hd .in{position:absolute;left:var(--sw);right:0;top:0;height:55px}
+#app.dk #hd .in>div{max-width:1100px;margin:0 auto;height:55px;display:flex;align-items:center;justify-content:flex-end;padding:0 1px}
+#app.dk #hd .srh{width:220px;height:36px;border-radius:18px;background:rgba(255,255,255,.08);box-shadow:inset 0 0 0 1px rgba(255,255,255,.14);display:flex;align-items:center;gap:10px;padding:0 14px;font-size:13px;color:var(--t3);cursor:pointer;margin-right:14px}
+#app.dk #hd .srh svg{width:17px;height:17px}
+#app.dk .pill{height:36px;min-width:134px;border-radius:18px;padding:0 5px 0 12px}
+#app.dk .pill .add{width:26px;height:26px;line-height:25px}
+#app.dk .rbtn{width:36px;height:36px;margin-left:14px}
+#app.dk .ava{width:36px;height:36px;margin-left:14px}
+#app.dk #sd{display:block;position:absolute;left:0;top:55px;bottom:0;width:var(--sw);border-right:1px solid rgba(255,255,255,.1);padding:14px 5px;z-index:10;background:var(--bg)}
+#sd a{display:flex;align-items:center;height:33px;padding:0 8px;border-radius:6px;font-size:12px;color:#fff;gap:9px;margin-bottom:7px}
+#sd a svg{width:22px;height:22px;padding:3px;border-radius:6px;color:var(--ci,#F7C84B);background:color-mix(in srgb,var(--ci,#F7C84B) 20%,transparent);flex:none}
+#sd a:nth-of-type(1){--ci:#F7C84B}#sd a:nth-of-type(2){--ci:#FF5C8A}#sd a:nth-of-type(3){--ci:#2ED3A0}#sd a:nth-of-type(4){--ci:#5AA9FF}#sd a:nth-of-type(5){--ci:#B58CFF}#sd a:nth-of-type(6){--ci:#FF8A3C}#sd a:nth-of-type(7){--ci:#3CCBFF}#sd a:nth-of-type(8){--ci:#FFD24A}#sd a:nth-of-type(9){--ci:#FF6B6B}#sd a:nth-of-type(10){--ci:#C77DFF}#sd a:nth-of-type(11){--ci:#F5B301}#sd a:nth-of-type(12){--ci:#34D399}#sd a:nth-of-type(13){--ci:#FF4D6A}#sd a:nth-of-type(14){--ci:#60A5FA}#sd a:nth-of-type(15){--ci:#4ADE80}#sd a:nth-of-type(16){--ci:#FBBF24}#sd a:nth-of-type(17){--ci:#38BDF8}#sd a:nth-of-type(18){--ci:#A78BFA}#sd a:nth-of-type(19){--ci:#22D3EE}
+#sd a.on{background:rgba(229,178,34,.16);color:var(--gold)}
+#sd hr{border:0;border-top:1px solid rgba(255,255,255,.12);margin:10px 0 16px}
+#sd a.lo{font-size:13px;font-weight:300}
+#app.dk #pg{left:var(--sw);top:55px;bottom:0}
+#app.dk #pg>div>.wrap,#app.dk #pg>.wrap{padding-left:20px;padding-right:20px;box-sizing:content-box}
+#app.dk #nv{display:none}
+#app.dk .wrap{max-width:1100px;margin:0 auto}
+#app.dk .wrap.nar{max-width:440px}
+#app.dk .ins{display:none}
+#app.dk .cs{position:fixed;right:20px;bottom:20px}
+#app.dk .dh{display:grid;grid-template-columns:1fr 380px;gap:20px;padding-top:18px}
+#app.dk .bn{height:245px;border-radius:12px}
+#app.dk .bn .sl{padding:32px 28px 0}
+#app.dk .bn .sl p.a{font-size:24px}
+#app.dk .bn .sl p.b{font-size:34px;max-width:360px}
+#app.dk .bn .sl p.c{font-size:18px;max-width:340px}
+#app.dk .bn .sl button{height:40px;padding:0 24px;border-radius:20px;font-size:15px;line-height:40px;margin-top:18px}
+#app.dk .bal{margin:0}
+#app.dk .qk{margin:12px 0 0}
+#app.dk .tt{padding:0;margin:22px 0 12px}
+#app.dk .tt h2{font-size:18px;font-weight:700}
+#app.dk .tt a{height:28px;padding:0 12px;border-radius:14px;background:rgba(255,255,255,.08);box-shadow:inset 0 0 0 1px rgba(255,255,255,.14)}
+#app.dk .tt .ar{display:grid;place-items:center;width:30px;height:28px;border-radius:7px;background:rgba(255,255,255,.08);box-shadow:inset 0 0 0 1px rgba(255,255,255,.14);margin-left:8px;font-size:16px}
+#app.dk .row{padding:0;gap:8px;scroll-behavior:smooth}
+#app.dk .rows{grid-template-rows:167px;grid-auto-columns:125px;gap:8px}
+#app.dk .gc{width:125px;height:167px}
+#app.dk .va{margin-top:26px}
+#app.dk .ft{max-width:1100px;margin:0 auto;padding:40px 0 50px}
+#app.dk .ft p{text-align:center}
+#app.dk .bar{padding:0;background:none;position:static}
+#app.dk .pc,#app.dk .ent{margin-left:0;margin-right:0}
+#app.dk .pcs{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+#app.dk .pcs .pc{margin:0;height:142px}
+#app.dk .gg{grid-template-columns:repeat(auto-fill,minmax(125px,1fr));margin:15px 0 0;gap:10px 8px}
+#app.dk .gg .gc{height:167px}
+#app.dk .sr,#app.dk .cp2{margin-left:0;margin-right:0}
+#app.dk .wl,#app.dk .gp,#app.dk .me{background:none}
+#app.dk .mask .lg{left:50%;right:auto;width:400px;transform:translateX(-50%);top:50%;bottom:auto;margin-top:-290px;height:580px;border-radius:18px}
+#app.dk .mask .x2{left:50%;right:auto;margin-left:176px;top:50%;margin-top:-322px}
+#app.dk .sh{left:50%;right:auto;width:440px;transform:translateX(-50%);bottom:50%;margin-bottom:-160px;border-radius:16px}
+#app.dk .dm{display:grid;grid-template-columns:1fr 1fr;gap:24px;align-items:start}
+#app.dk .dm>div>:first-child{margin-top:0}
+
+#app.dk .wd{grid-template-columns:1fr 360px;gap:20px}
+#app.dk .wd>div>*{margin-left:0!important;margin-right:0!important}
+#app.dk .wd .pn{background:radial-gradient(120% 50% at 50% 0%,#2A1F08,#120D04 60%);box-shadow:inset 0 0 0 1px rgba(233,185,74,.3);border-radius:12px;padding:16px}
+#app.dk .wd .pn .mt{flex-wrap:wrap;overflow:visible}
+#app.dk .wd .pn .mt button{flex:1 1 44%}
+#app.dk .wd .gr{grid-template-columns:repeat(3,1fr)}
+#app.dk .wd .pn .gr{grid-template-columns:1fr 1fr}
+#app.dk .me .dm{gap:20px;padding-top:18px}
+#app.dk .me .dm>div>.u{margin-top:0;padding-top:0}
+#app.dk .wrap.mid.wide{max-width:1056px;background:var(--panel);border-radius:12px;padding:6px 22px 24px!important;margin-top:16px;box-sizing:content-box;min-height:520px}
+#app.dk .wide .bar{border-bottom:1px solid rgba(255,255,255,.08);height:56px;margin:0 -22px 16px!important;padding:0 22px}
+#app.dk .wide .seg{display:flex;justify-content:flex-start;gap:8px;background:none;padding:0}
+#app.dk .wide .seg button{flex:0 0 auto;min-width:0;padding:0 18px;border-radius:18px}
+#app.dk .sub .out{width:100%}
+
+/* ===== 第四批：登录注册字段、小弹窗、Sitemap ===== */
+.lg{top:120px}
+.mask .x2{top:86px}
+.lg .seg{margin:20px 0 18px}
+.lg .seg button{min-width:0;flex:1}
+.fd .cc{font-size:13px;padding-right:10px;margin-right:10px;border-right:1px solid rgba(255,255,255,.24);white-space:nowrap}
+.fd .eye{color:var(--t3);font-size:12px}
+.fd .eye svg{width:18px;height:18px}
+.guest{width:100%;height:44px;border-radius:22px;background:var(--chip);border:1px solid var(--line);font-size:14px;position:relative}
+.guest u{position:absolute;right:12px;top:11px;text-decoration:none;font-size:10px;line-height:16px;color:var(--green);background:rgba(0,190,54,.15);padding:2px 8px;border-radius:5px}
+.dlg{position:absolute;left:16px;right:16px;top:50%;transform:translateY(-50%);border-radius:14px;background:radial-gradient(120% 60% at 50% 0%,#3A2A0A,#150F05 55%,#0B0803);box-shadow:inset 0 0 0 1px rgba(233,185,74,.35);padding:16px 18px 20px}
+.dlg h3{text-align:center;font-size:16px;font-weight:700;color:var(--gold-pale);height:30px;line-height:30px;position:relative;margin-bottom:12px}
+.dlg h3 a{position:absolute;top:0;font-size:18px;font-weight:300;color:#fff}
+.dlg h3 a.l{left:0}.dlg h3 a.r{right:0}
+.dlg h3 a svg{width:18px;height:18px;margin-top:6px}
+.dlg>p{font-size:12px;font-weight:300;color:var(--t2);line-height:18px;margin-bottom:14px}
+.dlg .li{height:44px;border-radius:7px;background:var(--fill);display:flex;align-items:center;padding:0 12px;font-size:13px;margin-bottom:14px}
+.dlg .li span{flex:1}
+.dlg .li em{color:var(--green);font-style:normal}
+.dlg .note{margin:0}
+.smp h4{font-size:15px;font-weight:500;margin:18px 16px 8px}
+.smp a{display:block;font-size:12px;font-weight:300;color:var(--t3);margin:0 16px 8px}
+
+/* ===== 电脑端：二级页排版 ===== */
+#app.dk .wrap.mid{max-width:800px}
+#app.dk .sub .wrap.mid>*{margin-left:0!important;margin-right:0!important}
+#app.dk .tb2{padding:0}
+#app.dk .bar h1{font-size:18px;font-weight:700}
+#app.dk .g2{display:grid;grid-template-columns:1fr 1fr;gap:0 12px;align-items:start}
+#app.dk .g3{display:grid;grid-template-columns:repeat(3,1fr);gap:0 12px}
+#app.dk .g2>*,#app.dk .g3>*{margin-left:0;margin-right:0}
+#app.dk .g3 .mp{flex-direction:column;align-items:flex-start;gap:8px}
+#app.dk .sub .g6{grid-template-columns:repeat(6,1fr)}
+#app.dk .sub .g6 .gc{height:165px}
+#app.dk .spl{display:grid;grid-template-columns:1fr 1fr;gap:24px;align-items:start}
+#app.dk .spl .spc,#app.dk .spl .seg{margin-left:0;margin-right:0}
+#app.dk .pcs .pc:first-child{grid-column:1/-1;height:230px;padding:64px 40px}
+#app.dk .pcs .pc:first-child strong{font-size:38px;line-height:44px;max-width:520px}
+#app.dk .pcs .pc:first-child span{font-size:17px;max-width:520px;margin-top:10px}
+#app.dk .mask .as{width:560px}
+#app.dk .mask .lg{margin-top:-320px;height:640px}
+#app.dk .mask .x2{margin-top:-352px}
+#app.dk .mask .dlg{left:50%;right:auto;width:400px;margin-left:-200px}
+#app.dk .jh{display:grid;grid-template-columns:1fr 260px;gap:0 20px;align-items:center}
+#app.dk .jh strong{grid-column:1/-1}
+#app.dk .jh .pp{grid-column:2;grid-row:2/4;margin:0}
+#app.dk .smp{display:grid;grid-template-columns:repeat(3,1fr)}
+
+/* ===== 现网功能补齐 ===== */
+.adj{margin:12px 16px 0;height:48px;border-radius:10px;display:flex;align-items:center;gap:8px;padding:0 14px;background:linear-gradient(90deg,#3A2A08,#15100A);box-shadow:inset 0 0 0 1px rgba(233,185,74,.35);font-size:13px;cursor:pointer}
+.adj svg{width:18px;height:18px;color:#F7C84B}
+.adj b{flex:1;font-weight:500}
+.adj strong{font:700 16px var(--din);color:var(--gold-pale)}
+.onl{font-size:11px;font-weight:300;color:var(--t2);margin-left:auto}
+.onl::before{content:'';display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--green);margin-right:5px}
+.fx{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:14px 0}
+.fx a{border-radius:7px;background:var(--panel);padding:10px 6px;font-size:10px;font-weight:300;color:var(--t2);text-align:center;cursor:pointer}
+.fx a b{display:block;color:#fff;font-size:12px;font-weight:500;margin-bottom:3px}
+.vc{display:flex;justify-content:center;gap:8px;margin:6px 0 14px}
+.vc span{padding:3px 10px;border-radius:10px;background:var(--chip);font-size:10px}
+.fh{margin:0 16px 10px;border-radius:10px;padding:16px;background:linear-gradient(110deg,#1B1040,#4A2A8A 60%,#2A1458);box-shadow:inset 0 0 0 1px rgba(255,255,255,.1)}
+.fh strong{display:block;font-size:18px;font-weight:700;color:#fff;margin-bottom:10px}
+.fh strong em{font-style:normal;color:#C89BFF}
+.fh .t{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin-top:12px}
+.fh .t div{border-radius:7px;background:rgba(0,0,0,.3);text-align:center;font-size:10px;padding:8px 0}
+.fh .t b{display:block;font-size:12px;color:var(--gold-pale);margin-top:3px}
+.fh .gbtn{height:38px}
+#app.dk .adj{margin:12px 0 0}
+#app.dk .fh{margin:0 0 12px;padding:24px 28px;display:grid;grid-template-columns:260px 1fr;gap:28px;align-items:center}
+#app.dk .fh .t{margin:0}
+#app.dk .fh .t div{padding:16px 0;font-size:12px}
+#app.dk #sd{overflow-y:auto}
+#app.dk .fx{max-width:640px;margin:14px auto}
+
+.gm{margin:10px 16px 0;border-radius:10px;background:#000;aspect-ratio:9/14;display:grid;place-items:center;color:var(--t4);font-size:12px;text-align:center;line-height:20px;box-shadow:inset 0 0 0 1px rgba(255,238,183,.18)}
+.gi{margin:10px 16px 0;display:flex;align-items:center;gap:10px;font-size:12px;color:var(--t2)}
+.gi b{color:#fff;font-size:14px;font-weight:500}
+.gi span.sp{flex:1}
+.gi .fv{cursor:pointer;display:flex}
+.gi .fv svg{width:16px;height:16px}
+.gi .fv.on{color:#FF4D6A}
+.avs{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:14px 16px 20px}
+.avs i{aspect-ratio:1;border-radius:50%;background:var(--chip) center/cover;box-shadow:inset 0 0 0 1px var(--line);cursor:pointer}
+.avs i.on{box-shadow:0 0 0 2px #F5C249}
+.avh{margin:10px 16px 0;height:120px;border-radius:12px;background:radial-gradient(80% 120% at 50% 0%,#3A2A08,#0D0800);display:grid;place-items:center}
+.avh span{width:72px;height:72px;border-radius:50%;background:var(--chip) center/cover;box-shadow:0 0 0 2px #E9B94A}
+.dlp{margin:24px 16px 0;border-radius:14px;background:var(--panel);padding:28px 20px;text-align:center;box-shadow:inset 0 0 0 1px rgba(255,238,183,.18)}
+.dlp img{width:84px;height:84px;border-radius:18px;object-fit:contain;background:#000}
+.dlp h2{font-size:20px;font-weight:500;margin:14px 0 6px}
+.dlp p{font-size:12px;color:var(--t2);margin-bottom:18px}
+.dlp .obtn{margin-top:10px}
+.fl2{margin:12px 16px 0}
+.fl2 label{display:block;font-size:12px;color:var(--t2);margin:0 0 6px}
+.fl2 .fd{margin-bottom:14px}
+.fl2 .fd input{flex:1;background:none;border:0;color:#fff;font-size:13px;min-width:0}
+#app.dk .gm{margin:10px 0 0;aspect-ratio:16/9}
+#app.dk .gi,#app.dk .avs,#app.dk .avh,#app.dk .dlp,#app.dk .fl2{margin-left:0;margin-right:0}
+#app.dk .dlp{max-width:420px;margin:24px auto 0}
+#app.dk .avs{grid-template-columns:repeat(8,1fr)}
+
+/* ===== 说明面板（给开发，不属于前台页面） ===== */
+#docb{position:fixed;left:0;top:44%;z-index:200;height:auto;width:26px;padding:10px 0;line-height:16px;border-radius:0 8px 8px 0;background:#2D6CDF;color:#fff;font:600 13px "PingFang SC",sans-serif;box-shadow:0 4px 14px rgba(0,0,0,.4)}
+#doc{position:fixed;left:0;top:0;bottom:0;width:min(560px,100vw);background:#fff;color:#222;z-index:210;transform:translateX(-102%);transition:transform .25s;overflow-y:auto;padding:18px 20px 40px;font:13px/1.6 "PingFang SC","Microsoft YaHei",sans-serif;box-shadow:6px 0 30px rgba(0,0,0,.4)}
+#doc.on{transform:none}
+#doc h2{font-size:17px;margin-bottom:4px}
+#doc h3{font-size:14px;margin:18px 0 6px;color:#2D6CDF}
+#doc p{margin:4px 0;color:#444}
+#doc table{width:100%;border-collapse:collapse;font-size:12px}
+#doc th,#doc td{border:1px solid #DDE1E8;padding:5px 7px;text-align:left;vertical-align:top}
+#doc th{background:#F3F5F9;white-space:nowrap}
+#doc .x{position:absolute;right:14px;top:10px;font-size:22px;color:#666}
+#doc .sw{display:flex;gap:8px;margin:10px 0}
+#doc .sw button{height:30px;padding:0 12px;border-radius:6px;border:1px solid #C9CFDA;color:#333;font-size:12px}
+#doc .sw button.on{background:#2D6CDF;border-color:#2D6CDF;color:#fff}
+</style></head>
+<body>
+<div id="app">
+  <header id="hd"></header>
+  <aside id="sd"></aside>
+  <main id="pg"></main>
+  <a class="cs" onclick="hint('原型示意：打开在线客服（沿用现有 Live Support）')"></a>
+  <div class="ins" id="ins"></div>
+  <nav id="nv"></nav>
+  <div class="mask" id="mk"></div>
+</div>
+<div id="toast"></div>
+<button id="docb" onclick="document.getElementById('doc').classList.add('on')">说明</button>
+<div id="doc"></div>
+
+<script>
+/* ---------- 图标 ---------- */
+var P={
+home:'<path d="M3 11.5 12 4l9 7.5"/><path d="M5.5 10v9.5h13V10"/><path d="M10 19.5v-5h4v5"/>',
+gift:'<rect x="3.5" y="9" width="17" height="4"/><path d="M5 13v7h14v-7M12 9v11"/><path d="M12 9c-1-4-6-4-5-1 .5 1.2 3 1 5 1zm0 0c1-4 6-4 5-1-.5 1.2-3 1-5 1z"/>',
+wallet:'<path d="M3.5 7.5h15a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2h-13a2 2 0 0 1-2-2z"/><path d="M3.5 7.5V6a2 2 0 0 1 2-2h11v3.5"/><circle cx="16.5" cy="13.5" r="1.3"/>',
+share:'<circle cx="9" cy="8.5" r="3.2"/><path d="M3 19.5c.5-3.5 3-5.3 6-5.3s5.500 1.800 6 5.300"/><path d="M17 7.500v5M14.500 10h5"/>',
+user:'<circle cx="12" cy="8.500" r="3.800"/><path d="M4.500 20c.800-4 3.800-6 7.500-6s6.700 2 7.500 6"/>',
+bell:'<path d="M6 16.500V11a6 6 0 0 1 12 0v5.500l1.500 1.500h-15z"/><path d="M10 20.500h4"/>',
+search:'<circle cx="10.500" cy="10.500" r="6"/><path d="m15 15 5 5"/>',
+back:'<path d="M15 4.500 7.500 12l7.500 7.500"/>',
+head:'<path d="M5 14v-2a7 7 0 0 1 14 0v2"/><rect x="3.500" y="13" width="4" height="6" rx="1.500"/><rect x="16.500" y="13" width="4" height="6" rx="1.500"/><path d="M18.500 19c0 1.500-2 2.300-5 2.300"/>',
+hist:'<circle cx="12" cy="12" r="8"/><path d="M12 7.500V12l3 2"/>',
+mail:'<rect x="3.500" y="5.500" width="17" height="13" rx="2"/><path d="m4 7 8 6 8-6"/>',
+shield:'<path d="M12 3.500 5 6v5.500c0 4.500 3 7.500 7 9 4-1.500 7-4.500 7-9V6z"/><path d="m9 12 2.200 2.200L15 10.300"/>',
+list:'<rect x="4.500" y="3.500" width="15" height="17" rx="2"/><path d="M8 8h8M8 12h8M8 16h5"/>',
+dev:'<rect x="3.500" y="5" width="12" height="9" rx="1.500"/><rect x="14" y="9" width="6.500" height="11" rx="1.500"/><path d="M6 18h6"/>',
+globe:'<circle cx="12" cy="12" r="8.500"/><path d="M3.500 12h17M12 3.500c3 3 3 14 0 17M12 3.500c-3 3-3 14 0 17"/>',
+doc:'<path d="M6.500 3.500h8l4 4v13h-12z"/><path d="M14.500 3.500v4h4M9 12h6M9 16h6"/>',
+map:'<rect x="9.500" y="3.500" width="5" height="4"/><rect x="3.500" y="16.500" width="5" height="4"/><rect x="15.500" y="16.500" width="5" height="4"/><path d="M12 7.500v4.500M6 16.500V12h12v4.500"/>',
+down:'<path d="M12 4v11M7.500 10.500 12 15l4.500-4.500M5 19.500h14"/>',
+heart:'<path d="M12 20S4 15 4 9.300A4.300 4.300 0 0 1 12 7a4.300 4.300 0 0 1 8 2.300C20 15 12 20 12 20z"/>',
+fire:'<path d="M12 3c1 4 5 5 5 10a5 5 0 0 1-10 0c0-2 1-3 1.500-4.500C10 10 11.500 8 12 3z"/>',
+eye:'<path d="M2.500 12S6 6 12 6s9.500 6 9.500 6-3.500 6-9.500 6-9.500-6-9.500-6z"/><circle cx="12" cy="12" r="2.500"/>',
+copy:'<rect x="8" y="8" width="11" height="11" rx="2"/><path d="M5 15V6a1 1 0 0 1 1-1h9"/>',
+edit:'<path d="M5 19h3l10-10-3-3L5 16z"/>',
+out:'<path d="M10 4.500H5.500v15H10M14 8l4 4-4 4M9 12h9"/>',
+menu:'<circle cx="7.500" cy="7.500" r="2.500"/><circle cx="16.500" cy="7.500" r="2.500"/><circle cx="7.500" cy="16.500" r="2.500"/><circle cx="16.500" cy="16.500" r="2.500"/>',
+crown:'<path d="M4 18.500h16M4.500 15.500 3 7.500l5 3.500 4-6 4 6 5-3.500-1.500 8z"/>',
+spin:'<circle cx="12" cy="12" r="8.500"/><path d="M12 3.500v17M3.500 12h17M6 6l12 12M18 6 6 18"/>',
+cal:'<rect x="3.500" y="5.500" width="17" height="15" rx="2"/><path d="M3.500 10h17M8 3.500v4M16 3.500v4m-7.500 7.500 2.500 2.500 4.500-4.500"/>',
+trophy:'<path d="M7.500 4.500h9v5a4.500 4.500 0 0 1-9 0zM7.500 6H4.500c0 3 1.500 4.500 3.500 4.500M16.500 6h3c0 3-1.500 4.500-3.500 4.500M12 14v3.500M8.500 20h7"/>',
+refresh:'<path d="M19 12a7 7 0 1 1-2.500-5.400M19 4.500v4.500h-4.500"/>',
+game:'<rect x="3" y="7.500" width="18" height="10" rx="5"/><path d="M7.500 10.500v4M5.500 12.500h4"/><circle cx="15.500" cy="11.500" r="1"/><circle cx="17.500" cy="14" r="1"/>',
+tg:'<path d="M20.500 4.500 3.500 11l5 2 2 6 3-4 4.500 3.500z"/>',
+ig:'<rect x="4" y="4" width="16" height="16" rx="4.500"/><circle cx="12" cy="12" r="3.700"/><circle cx="16.800" cy="7.200" r=".8"/>',
+fb:'<path d="M14 8.500V7c0-1 .5-1.500 1.500-1.500H17V3h-2.500C12 3 11 4.500 11 6.500v2H9V11h2v9.500h3V11h2.500l.5-2.500z"/>',
+x:'<path d="m5 4.500 14 15M19 4.500 5 19.500"/>',
+yt:'<rect x="3" y="6" width="18" height="12" rx="3.500"/><path d="m10.500 9.500 4 2.500-4 2.500z"/>',
+goog:'<path d="M20 12.200c0 4.500-3.200 7.800-8 7.800a8 8 0 1 1 5.500-13.800l-2.300 2.200A4.800 4.800 0 1 0 16.700 13.500H12v-2.800h7.800c.1.500.2 1 .2 1.500z"/>',
+phone:'<rect x="7" y="3.500" width="10" height="17" rx="2"/><path d="M10.500 17.500h3"/>'
+};
+function ic(n){return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.600" stroke-linecap="round" stroke-linejoin="round">'+P[n]+'</svg>'}
+
+/* ---------- 示例数据（游戏封面引用现网） ---------- */
+var CDN='https://global-s3.vpbet1.us/';
+var G=[['Gates of Olympus','pragmatic','pp-6/PP-6_20001.jpg',1],['Buffalo King Megaways','pragmatic','pp-6/PP-6_20111.jpg',1],['Wolf Gold','pragmatic','pp-6/PP-6_20121.jpg',1],['Treasures of Aztec','pgsoft','pg-6/PG-6_87.jpg',1],['Wild Bounty Showdown','pgsoft','pg-6/PG-6_135.jpg',1],['Lucky Neko','pgsoft','pg-6/PG-6_89.jpg',1],['Fortune Coins','tada','tada-6/TADA-6_40523.jpg',1],['Fortune Garuda 500','tada','tada-6/TADA-6_40696.jpg',0],['Devil Fire 2','tada','tada-6/TADA-6_40258.jpg',0],['Hand of Anubis','hacksaw','hacksaw-6/HACKSAW-6_31164.jpg',0],['Le Bandit','hacksaw','hacksaw-6/HACKSAW-6_31309.jpg',1],['Wanted Dead or a Wild','hacksaw','hacksaw-6/HACKSAW-6_31067.jpg',0],['Sun of Egypt 4','3oaks','3oaks-6/3OAKS-6_160004.jpg',0],['Magic Apple 2','3oaks','3oaks-6/3OAKS-6_160052.webp',0],['Chilli Heat Megaways','pragmatic','pp-6/PP-6_20152.jpg',0],['Sugar rush 1000','pragmatic','pp-6/PP-6_20009.jpg',1],['Sweet Bonanza 1000','pragmatic','pp-6/PP-6_20005.jpg',1],['Dragon Hatch 2','pgsoft','pg-6/PG-6_1451122.jpg',0],['Fortune Tiger','pgsoft','pg-6/PG-6_126.jpg',1],['Mahjong Ways 2','pgsoft','pg-6/PG-6_74.jpg',0],['Fortune Gems 3','tada','tada-6/TADA-6_40300.jpg',0],['Super Ace','tada','tada-6/TADA-6_40049.jpg',1],['Money Coming','tada','tada-6/TADA-6_40051.jpg',0],['WILD ACE','tada','tada-6/TADA-6_40181.jpg',0],['Mega Ace','tada','tada-6/TADA-6_40134.jpg',0],['3 Hot Chillies','3oaks','top3oaks/TOP3OAKS_3_hot_chillies.jpg',0],['NIGHT MARKET','fc','fc-6/FC-6_122018.jpg',0],['Gates of Olympus 1000','pragmatic','pp-6/PP-6_20003.jpg',0],['BoxingKing','tada','tada-6/TADA-6_40077.jpg',0],['CHINESE NEW YEAR','fc','fc-6/FC-6_122020.jpg',0],['Butterfly Blossom','pgsoft','pg-6/PG-6_125.jpg',0],['The Dog House Megaways','pragmatic','pp-6/PP-6_20025.jpg',0]];
+var CNT=[3855,11502,4460,5751,4023,9001,7468,3662,9421,1563,10422,6550];
+var PV=['pragmatic','pgsoft','tada','hacksaw','3oaks','fc','spribe','inout','evoplay','habanero','nolimitcity','bg'];
+var PVN={pragmatic:'Pragmatic Play',pgsoft:'PG Soft',tada:'TaDa',hacksaw:'Hacksaw',"3oaks":'3 Oaks',fc:'FC',spribe:'Spribe',inout:'InOut',evoplay:'Evoplay',habanero:'Habanero',nolimitcity:'Nolimit City',bg:'BG'};
+var TY=['All','Slot','Fishing','Crash','Mini Game','Table Game','Live Casino','Scratch-Offs'];
+var WINS=[['userAb12Cd34','6.96',11],['lucky_player','1.80',9],['userAb12Cd34','0.80',11],['lucky_player','7.20',9],['userAb12Cd34','2.03',11],['lucky_player','4.50',31],['userAb12Cd34','14.24',11],['userAb12Cd34','1.12',31]];
+var BN=[['Free Spin','Easy Spin Easy $50 Win!','','View Details','linear-gradient(120deg,#2A1458 0%,#3B1B7A 45%,#150B33 100%)','spin'],['Betting leaderboard','Daily and weekly betting participation','','View Details','linear-gradient(120deg,#3A2A08 0%,#6B4A10 45%,#1A1204 100%)','jackpot'],['First Deposit Bonus','FTD 1st Get 150%','Deposit More, Get More','Deposit Now!','linear-gradient(120deg,#0B2A4A 0%,#12508A 45%,#06162B 100%)','wallet']];
+var PR=[['850% Extra First 5 Deposits','Get up to 200% extra on each of your first 5 deposits.','linear-gradient(110deg,#2A1458,#4B1F8A 55%,#170B36)','first5'],['Daily Login Bonus','Daily rewards – don’t miss out! Earn up to $925 every week','linear-gradient(110deg,#3A2A08,#7A5510 55%,#1A1204)','login'],['Free Spin','Easy Spin Easy Win $50 Win!','linear-gradient(110deg,#4A0B2E,#8A1452 55%,#2B061A)','spin'],['Loss Rescue 50%','New user Cashback on slot losses','linear-gradient(110deg,#0B2A4A,#14609C 55%,#06162B)','loss']];
+var AMT=[['9.99',25],['14.99',25],['19.99',50],['29.99',50],['39.99',50],['59.99',100],['99.99',120],['149.99',120],['199.99',150],['299.99',150],['399.99',150],['499.99',150]];
+var DM=[['Apple Pay','9.99-500.00',['ApplePay','ApplePay-1','ApplePay-2','ApplePay-3','ApplePay-4','ApplePay-5','ApplePay-6']],['Google Pay','9.99-500.00',['GooglePay','GooglePay-1','GooglePay-2']],['Cash App','9.99-5000.00',['CashApp','CashApp-2','CashApp-4']],['PayPal','9.99-499.00',['PayPal','PayPal-1']]];
+var WM=[['Apple Pay','50.00-399.00'],['PayPal','199.00-3999.00']];
+var AV='https://slotceo.com/avator/bc.webp',LOGO='logo.png';
+
+/* ---------- 状态 ---------- */
+var S={mode:'deposit',cur:'USD',dm:0,ch:0,amt:5,net:0,wm:0,pv:'',ty:'All',chip:'',q:'',fav:{0:1,5:1,18:1},bi:0,ins:1,pop:0,rt:0,rd:1,lv:0,vg:0,vt:0,ht:0,bt:0,nt:0,st:0,sp:0,jk:0,jt:0,ct:3,ak:'',at:0,a5:0,lm:0};
+if(/[?&]user\b/.test(location.search))sessionStorage.us_login='1';
+function logged(){return sessionStorage.us_login==='1'}
+var $=function(s){return document.querySelector(s)};
+function hint(t){var e=$('#toast');e.textContent=t;e.style.display='block';clearTimeout(hint.t);hint.t=setTimeout(function(){e.style.display='none'},2600)}
+function need(fn){if(logged())return fn(),true;openLogin('in');return false}
+function go(r){location.hash='#/'+r}
+function cur(){return (location.hash.replace(/^#\/?/,'').split('?')[0])||'home'}
+var LOGIN=['game','avatar','wallet','me','history','bets','notice','account','security','sessions','bonusdetail'];
+var STUB={'Refer & Earn':'refer','Refer &amp; Earn':'refer','VIP':'vip','Bonus':'bonus','Bets 投注记录':'bets','History 充提记录':'history','History 提现记录':'history','Messages 站内信':'notice','Account 账户信息':'account','Security':'security','Sessions':'sessions','Spin':'spin','Jackpot':'jackpot','Sitemap':'sitemap','Sports':'sports','Promotion':'promos','Compliance Policy':'compliance','Privacy Policy':'compliance','AML Policy':'compliance','Terms of Service':'compliance','Responsible':'compliance','Gamble Aware':'compliance'};
+var CT={'AML Policy':0,'Privacy Policy':1,'Terms of Service':2};
+function stub(n){if(n==='Language')return openLang();if(n==='Daily Login 每日登录')return act('login');if(n==='Favourites'||n==='Recent')return need(function(){S.chip=n==='Recent'?'rec':'fav';S.pv='';go('games')});var m=STUB[n];if(m){if(m==='compliance')S.ct=CT[n]!=null?CT[n]:3;if(m==='history')S.ht=/提现/.test(n)?1:0;return LOGIN.indexOf(m)>=0?need(function(){go(m)}):go(m)}hint('原型示意：进入「'+n+'」页（沿用现有功能，换肤页面在后续批次补入）')}
+function play(i){need(function(){S.gi=i;go('game')})}
+
+/* ---------- 游戏卡 ---------- */
+function card(i,num){var g=G[i];
+  var tg=num?'<span class="tg">'+ic('eye')+num.toLocaleString('en-US')+'</span>':(g[3]?'<span class="tg" style="color:#FF8A3C">'+ic('fire')+'HOT</span>':'');
+  return '<article class="gc" onclick="play('+i+')"><img loading="lazy" src="'+CDN+g[2]+'" alt="'+g[0]+'">'+tg+'<span class="fv'+(S.fav[i]?' on':'')+'" onclick="event.stopPropagation();fav('+i+',this)">'+ic('heart')+'</span></article>'}
+function fav(i,el){need(function(){S.fav[i]=!S.fav[i];el.classList.toggle('on');hint(S.fav[i]?'Added to favourites':'Removed from favourites')})}
+
+/* ---------- 框架 ---------- */
+function frame(){
+  var dk=$('#app').classList.contains('dk'),u=logged();
+  var right='<a class="pill" onclick="openCur()"><span class="fl">🇺🇸</span><small>$</small><b>'+(u?'128.40':'0.00')+'</b><span class="add" onclick="event.stopPropagation();need(function(){S.mode=\'deposit\';go(\'wallet\')})">+</span></a>'+
+    '<a class="rbtn" onclick="need(function(){stub(\'Messages 站内信\')})">'+ic('bell')+(u?'<i></i>':'')+'</a>'+
+    '<a class="ava" style="background-image:url('+AV+')" onclick="need(function(){go(\'me\')})"><em>'+(u?'VIP1':'Log In')+'</em></a>';
+  $('#hd').innerHTML=dk?
+    '<a class="mn" onclick="hint(\'原型示意：收起 / 展开左侧菜单\')">'+ic('menu')+'</a><img class="logo" src="'+LOGO+'" alt="logo" onclick="go(\'home\')"><div class="in"><div><a class="srh" onclick="S.chip=\'\';go(\'games\')">'+ic('search')+'Search games</a>'+right+'</div></div>':
+    '<img class="logo" src="'+LOGO+'" alt="logo"><span class="sp"></span>'+right;
+  var r=cur();
+  function it(k,ico,t,cls,fn){return '<a class="'+(r===k?'on ':'')+(cls||'')+'" onclick="'+fn+'">'+ic(ico)+t+'</a>'}
+  $('#sd').innerHTML=it('home','home','HOME','','go(\'home\')')+it('promos','gift','PROMOTIONS','','go(\'promos\')')+it('wallet','wallet','WALLET','','need(function(){go(\'wallet\')})')+it('games','search','All Games','lo','go(\'games\')')+it('me','user','ACCOUNT','','need(function(){go(\'me\')})')+'<hr>'+
+    it('refer','share','Refer & Earn','lo','go(\'refer\')')+it('-','cal','Check-In','lo','stub(\'Daily Login 每日登录\')')+it('vip','crown','VIP','lo','go(\'vip\')')+it('bonus','gift','Bonus','lo','go(\'bonus\')')+it('spin','spin','Spin','lo','go(\'spin\')')+it('jackpot','trophy','Jackpot','lo','go(\'jackpot\')')+it('sports','game','Sports','lo','go(\'sports\')')+'<hr>'+
+    it('-','heart','Favourites','lo','stub(\'Favourites\')')+it('-','hist','Recent','lo','stub(\'Recent\')')+it('compliance','doc','Compliance Policy','lo','go(\'compliance\')')+it('sitemap','map','Sitemap','lo','go(\'sitemap\')')+it('-','down','Download The APP','lo','go(\'download\')')+it('-','globe','Language','lo','openLang()')+it('-','head','Live Support','lo','hint(\'原型示意：打开在线客服（沿用现有）\')');
+  function nv(k,ico,t,fn){return '<a class="'+(r===k?'on':'')+'" onclick="'+fn+'">'+ic(ico)+t+'</a>'}
+  $('#nv').innerHTML=nv('home','home','HOME','go(\'home\')')+nv('promos','gift','PROMOTIONS','go(\'promos\')')+
+    '<a class="mid'+(r==='wallet'?' on':'')+'" onclick="need(function(){S.mode=\'deposit\';go(\'wallet\')})"><span>'+ic('wallet')+'</span><b>WALLET</b></a>'+
+    nv('refer','share','REFER &amp; EARN','stub(\'Refer & Earn\')')+nv('me','user','ACCOUNT','need(function(){go(\'me\')})');
+  $('.cs').innerHTML=ic('head');
+  $('#ins').innerHTML=S.ins?'<a class="cl" onclick="S.ins=0;frame()">›</a><span class="im"><img src="'+LOGO+'" alt=""></span><div><b>Install App</b>Download The APP</div><button onclick="go(\'download\')">Download</button>':'';
+  $('#ins').style.display=S.ins?'':'none';
+}
+
+/* ---------- 首页 ---------- */
+function home(){
+  var u=logged();
+  var bn='<section class="bn">'+BN.map(function(b,i){return '<div class="sl'+(i===S.bi?' on':'')+'" style="background:'+b[4]+'"><p class="a">'+b[0]+'</p><p class="b">'+b[1]+'</p><p class="c">'+b[2]+'</p><button onclick="bnGo('+i+')">'+b[3]+'</button></div>'}).join('')+'<div class="dots">'+BN.map(function(b,i){return '<i class="'+(i===S.bi?'on':'')+'" onclick="S.bi='+i+';route()"></i>'}).join('')+'</div></section>';
+  var bal=u?'<section class="bal"><h1>My Balance</h1><strong>$ 128.40</strong><p>≈ 128.40 USD</p><button onclick="S.mode=\'withdraw\';go(\'wallet\')">WITHDRAW</button></section>':
+    '<section class="bal"><h1>Register &amp; Get Up to</h1><strong>$ 2,000,000.00</strong><p>In Casino or Sports</p><button onclick="openLogin(\'up\')">REGISTER</button></section>';
+  var qk='<section class="qk"><a onclick="S.chip=\'\';go(\'games\')">'+ic('search')+'<strong>Search</strong><span>All Games</span></a><a onclick="S.chip=\'hot\';go(\'games\')">'+ic('game')+'<strong>Quick Play</strong><span>Popular Games</span></a></section>';
+  function sec(id,icon,title,list,nums){return '<div class="tt"><h2>'+(icon?'<span style="color:#FF7A2F">'+ic(icon)+'</span>':'')+title+'</h2><a onclick="S.sec=\''+title.replace(/'/g,'')+'\';S.pv=\'\';S.q=\'\';go(\'section\')">All</a><span class="ar" onclick="sc(\''+id+'\',-1)">‹</span><span class="ar" onclick="sc(\''+id+'\',1)">›</span></div><div class="row" id="r-'+id+'"><div class="rows">'+list.map(function(i,k){return card(i,nums?CNT[k%CNT.length]:0)}).join('')+'</div></div>'}
+  var pop=sec('pop','fire','Most Popular',[0,1,2,3,4,5,6,7,8,9,10,11,15,16,18,21],0);
+  var fea=sec('fea','','Featured Slot',[16,17,18,19,20,21,22,23,24,25,26,27],1);
+  var MORE=[['Hold &amp; Win',52],['Feature Buyin',247],['Live Casino Picks',12],['Cascading Reels',231],['Scatter Symbols',243],['Fishing',5],['Expanding Symbols',105],['Random Feature',80]];
+  var more=MORE.map(function(m,k){var l=[];for(var j=0;j<12;j++)l.push((k*5+j*3+4)%G.length);return sec('m'+k,'',m[0],l,1).replace('>All<','>All '+m[1]+'<')}).join('')+'<p class="note" style="margin-top:14px">原型示意：游戏分区的名称、顺序、数量和每个分区的游戏读现有大厅配置；点 All 进该分区的完整列表（沿用现有）。</p>';
+  fea=fea.replace('>All<','>All 24<');
+  var adj='<a class="adj" onclick="stub(\'Jackpot\')">'+ic('trophy')+'<b>Airdrop Jackpot</b><strong>$484,539.73</strong><span>›</span></a>';
+  var va='<div class="va"><button onclick="S.chip=\'\';go(\'games\')">View all <b>8000+</b> games <span style="font-size:17px">›</span></button></div>';
+  var w=WINS.concat(WINS).map(function(x){return '<div class="win"><img src="'+CDN+G[x[2]][2]+'" alt=""><i style="background-image:url('+AV+')"></i><span>'+x[0].slice(0,5)+'...</span><b><em class="gt" style="font-style:normal;background:var(--g-badge);-webkit-background-clip:text;background-clip:text">$'+x[1]+'</em></b></div>'}).join('');
+  var wins='<div class="tt"><h2>Recent Wins</h2><span class="onl">6.5K Online</span></div><div class="mq" style="padding-left:16px"><div>'+w+'</div></div>';
+  var pv=PV.concat(PV).map(function(p){return '<a class="pv" onclick="S.pv=\''+p+'\';S.chip=\'\';go(\'games\')">'+PVN[p]+'</a>'}).join('');
+  var prov='<div class="tt"><h2><span style="color:#F7C84B">'+ic('game')+'</span>Game Providers</h2></div><div class="mq"><div style="animation-duration:50s">'+pv+'</div></div><div class="mq" style="margin-top:10px"><div style="animation-duration:62s;animation-direction:reverse">'+pv+'</div></div>';
+  var ft='<footer class="ft"><div class="ic"><a onclick="soc(\'Telegram\')">'+ic('tg')+'</a><a onclick="soc(\'Facebook\')">'+ic('fb')+'</a><a onclick="soc(\'X\')">'+ic('x')+'</a><a onclick="soc(\'Instagram\')">'+ic('ig')+'</a><a onclick="soc(\'YouTube\')">'+ic('yt')+'</a></div><p class="cap" style="text-align:center">Join Our Community</p>'+
+    '<div class="cert"><img src="https://slotceo.com/assets/ton-vFYlJlrh.webp" alt="TOP GAMBLING"><img src="https://slotceo.com/assets/footer_info1-DL7C3mgn.webp" alt="CRYPTO GAMBLING"><img src="https://slotceo.com/assets/footer_info2-BiA3HGA6.webp" alt="GCB"></div>'+
+    '<p>SlotCEO is a SiGMA award-winning casino operator offering exciting fishing games, slots, and more. Proudly regulated by PAGCOR, we are committed to providing a safe, secure, and enjoyable gaming experience.</p><p>As a SiGMA award-winning operator, SlotCEO promotes responsible gaming and is dedicated to delivering a trusted and enjoyable experience for all eligible players.</p>'+
+    '<div class="fx"><a onclick="hint(\'原型示意：打开在线客服（沿用现有）\')"><b>Support 24/7</b>Contact support</a><a onclick="go(\'download\')"><b>Install</b>Desktop / APP</a><a onclick="need(function(){S.mode=\'deposit\';S.cur=\'USDC\';go(\'wallet\')})"><b>Buy Crypto</b>Quickly and easily</a></div><p class="cap" style="text-align:center">Supported Virtual Currency</p><div class="vc"><span>USDT</span><span>USDC</span></div>'+
+    '<div class="lk">'+['Gamble Aware','Privacy Policy','AML Policy','Responsible','Terms of Service','Bonus','Promotion','VIP','Refer & Earn','Sports','Sitemap','Language'].map(function(t){return '<a onclick="stub(\''+t.replace('&','&amp;')+'\')">'+t+'</a>'}).join('')+'</div><div class="cp">All Rights Reserved. 18+</div></footer>';
+  return '<div class="wrap"><div class="dh">'+bn+'<div>'+bal+qk+'</div></div>'+adj+($('#app').classList.contains('dk')?wins+pop+fea+more+va:pop+fea+more+va+wins)+prov+'</div>'+ft;
+}
+function sc(id,d){var e=$('#r-'+id);e.scrollLeft+=d*532}
+function bnGo(i){var k=BN[i][5];if(k==='wallet')need(function(){S.mode='deposit';go('wallet')});else stub(k==='spin'?'Spin':'Jackpot')}
+function soc(n){hint('原型示意：打开 '+n+' 链接（读后台站点配置「底部媒体」，没填的不显示）')}
+setInterval(function(){if(cur()==='home'&&!$('#mk').classList.contains('on')){S.bi=(S.bi+1)%BN.length;var s=document.querySelectorAll('.bn .sl'),d=document.querySelectorAll('.bn .dots i');s.forEach(function(e,i){e.classList.toggle('on',i===S.bi)});d.forEach(function(e,i){e.classList.toggle('on',i===S.bi)})}},4000);
+
+/* ---------- 促销 ---------- */
+function promos(){
+  return '<div class="wrap"><div class="bar"><h1>Promotions</h1><span class="sp"></span><a class="ib" onclick="need(function(){stub(\'Bonus\')})"><span>'+ic('gift')+'</span>Bonus</a></div>'+
+  '<div class="ent"><a onclick="stub(\'Bonus\')">'+ic('gift')+'Bonus</a><a onclick="stub(\'VIP\')">'+ic('crown')+'VIP</a><a onclick="stub(\'Spin\')">'+ic('spin')+'Spin</a><a onclick="stub(\'Jackpot\')">'+ic('trophy')+'Jackpot</a></div>'+
+  '<article class="fh"><div><strong>FIRST 5 DEPOSITS <em>+150%</em></strong><button class="gbtn" onclick="need(function(){S.mode=\'deposit\';go(\'wallet\')})">Deposit</button></div><div class="t">'+NTH.map(function(x,i){return '<div>'+x+'<b>+'+F5[4][i]+'%</b></div>'}).join('')+'</div></article>'+
+  '<div class="pcs">'+PR.map(function(p){return '<article class="pc" style="background:'+p[2]+'" onclick="act(\''+p[3]+'\')"><strong class="gt" style="background:linear-gradient(#FCF5C4,#FDAC1A);-webkit-background-clip:text;background-clip:text">'+p[0]+'</strong><span>'+p[1]+'</span><i>›</i></article>'}).join('')+'</div>'+
+  '<p class="note">原型示意：活动卡读现有活动列表（封面图 + 标题），顺序同现有促销页；这里的底图是示意，正式用后台活动封面。</p></div>';
+}
+
+/* ---------- 钱包 ---------- */
+function wallet(){
+  var d=S.mode==='deposit',dk=$('#app').classList.contains('dk'),L='',R='',after='';
+  var bar='<div class="bar"><a class="bk" onclick="history.length>1?history.back():go(\'home\')">'+ic('back')+'Back</a><span class="sp"></span><a class="ib" onclick="stub(\'History 充提记录\')"><span>'+ic('list')+'</span>History</a><a class="ib" onclick="hint(\'原型示意：打开在线客服（沿用现有）\')"><span>'+ic('head')+'</span>Help</a></div>';
+  var top='<div class="md"><button class="'+(d?'on':'')+'" onclick="S.mode=\'deposit\';route()"><span style="color:#F7C84B">'+ic('wallet')+'</span>Deposit</button><button class="'+(d?'':'on w')+'" onclick="S.mode=\'withdraw\';S.cur=\'USD\';route()"><span style="color:#8E9BFF">'+ic('globe')+'</span>Withdrawal</button></div>'+
+  '<div class="cur"><button class="'+(S.cur==='USD'?'on':'')+'" onclick="S.cur=\'USD\';route()">🇺🇸 USD</button>'+(d?'<button class="'+(S.cur==='USDC'?'on':'')+'" onclick="S.cur=\'USDC\';route()"><span style="color:#4C9BFF">●</span> USDC ▾<u class="bdg">+150%</u></button>':'')+'<span class="sp"></span><b>$128.40</b><a class="rf" onclick="hint(\'Balance refreshed\')">'+ic('refresh')+'</a></div>';
+  if(d&&S.cur==='USD'){
+    var m=DM[S.dm],a=AMT[S.amt],bonus=(a[0]*a[1]/100).toFixed(2),tot=(+a[0]+ +bonus).toFixed(2);
+    var M='<div class="st"><span>Deposit Method</span></div><div class="mt">'+DM.map(function(x,i){return '<button class="'+(i===S.dm?'on':'')+'" onclick="S.dm='+i+';S.ch=0;route()"><b>'+x[0]+'</b><small>'+x[1]+'</small></button>'}).join('')+'</div>'+
+    '<div class="st"><span>Payment Channel</span></div><div class="gr ch">'+m[2].map(function(c,i){return '<button class="ch1'+(i===S.ch?' on':'')+'" onclick="S.ch='+i+';route()"><strong>'+c+'</strong><small>'+m[1]+'</small></button>'}).join('')+'</div>';
+    var A='<div class="st"><span>Deposit Amount</span></div><div class="gr">'+AMT.map(function(x,i){return '<button class="'+(i===S.amt?'on':'')+'" onclick="S.amt='+i+';route()"><strong>$'+x[0]+'</strong><u class="bdg">+'+x[1]+'%</u></button>'}).join('')+'</div>'+
+    '<p class="tip">Select a listed amount for this payment method.</p>';
+    var P='<div class="sm"><p class="l1">Total Credit: <b>$'+tot+'</b></p><p class="l2"><b>$'+a[0]+'</b> + <b>$'+bonus+'</b> Deposit Bonus = <b>$'+tot+'</b> Total Credit</p><button class="gbtn" onclick="hint(\'原型示意：提交充值，跳转第三方支付页（沿用现有流程和按钮文案）\')">Pay $'+a[0]+'</button></div>';
+    if(dk){L=A+depBonus();R=M+P}else{L=M;R=A+P;after=depBonus()}
+  }else if(d){
+    var nets=['Ethereum (USDC)','Polygon (USDC)','Solana (USDC)'];
+    L='<div class="st"><span>Select network</span></div><div class="mt">'+nets.map(function(n,i){return '<button class="'+(i===S.net?'on':'')+'" style="height:40px" onclick="S.net='+i+';route()"><b style="font-weight:400;font-size:12px">'+n+'</b></button>'}).join('')+'</div>'+
+    '<p class="kv">Minimum Deposit: <b>9.90 USDC</b></p><p class="wrn">Minimum deposit: 9.90 USDC. Transfers below this amount are not credited or refunded.</p>'+
+    '<div class="adr"><span class="qr"></span><div>Deposit address<code>0xa02d…示例地址…4028</code><button onclick="hint(\'Copied\')">Copy address</button></div></div>'+
+    '<p class="wrn">Only send USDC on '+nets[S.net]+'. Other assets may be lost.</p>';
+    R=depBonus();
+  }else{
+    var W1='<div class="wb"><span>Withdrawable Balance</span><strong class="gt">$0.00</strong><a onclick="stub(\'History 提现记录\')">Withdrawal History ›</a></div>',
+    W2='<div class="st"><span>Withdrawal To</span></div><div class="mt">'+WM.map(function(x,i){return '<button class="'+(i===S.wm?'on':'')+'" onclick="S.wm='+i+';route()"><b>'+x[0]+'</b><small>'+x[1]+'</small></button>'}).join('')+'</div>',
+    W3='<div class="st"><span>Withdrawal Amount</span><a style="color:var(--t3)">Available: $0.00</a></div><div class="amt"><b>$</b><input inputmode="decimal" placeholder=""><button onclick="hint(\'原型示意：填入可提现金额上限（沿用现有 Max）\')">Max</button></div>'+
+    '<p class="kv">Minimum withdrawal: <b>$50.00</b><br>Withdrawable: <b>$0.00</b></p>',
+    W4='<div class="bk2"><p><span>Withdrawal amount</span><span>—</span></p><p><span>Fee</span><span>—</span></p><p><span>Deducted from balance</span><span>—</span></p><p><span>Estimated to receive</span><span>—</span></p><small>Final amount is subject to the payment provider.</small></div>',
+    W5='<p class="er">Current balance is below the minimum withdrawal amount: $50.00</p>',
+    W6='<div style="margin:18px 16px 0"><button class="obtn" onclick="hint(\'原型示意：提交提现（沿用现有校验和流程）\')">Submit Withdrawal</button></div><p class="cen">Expected to be completed in 1 to 30 minutes.</p>';
+    if(dk){L=W1+W3+W5;R=W2+W4+W6}else{L=W1+W2+W3+W4+W5+W6}
+  }
+  var body=dk?'<div class="dm wd"><div>'+top+L+'</div><div class="pn">'+R+'</div></div>':top+(d&&S.cur==='USD'?'<div class="dm"><div>'+L+'</div><div>'+R+'</div></div>'+after:L+R);
+  return '<div class="wl"><div class="wrap nar" style="max-width:'+(dk?'1100px':'none')+'">'+bar+body+'</div></div>';
+}
+function depBonus(){return '<div class="st"><span>Deposit Bonus</span></div><div class="db"><a onclick="stub(\'Bonus\')">1 More ›</a><h4>FTD 1st Get 150%</h4><p>A single deposit of ≥ $30.00 activates loss compensation.</p><table><tr><th>Deposit Amount ($)</th><th>Rebate Ratio</th></tr><tr><td>≥ $9 &lt; $19</td><td>25%</td></tr><tr><td>≥ $19 &lt; $49</td><td>50%</td></tr><tr><td>≥ $49 &lt; $99</td><td>100%</td></tr><tr><td>≥ $99 &lt; $199</td><td>120%</td></tr><tr><td>≥ $199 ≤ $99,999</td><td>150%</td></tr></table></div>'}
+
+/* ---------- 全部游戏 ---------- */
+function games(){
+  var q=S.q.trim().toLowerCase();
+  var list=G.map(function(g,i){return i}).filter(function(i){var g=G[i];
+    if(S.pv&&g[1]!==S.pv)return false;
+    if(S.chip==='fav'&&!S.fav[i])return false;
+    if(S.chip==='hot'&&!g[3])return false;
+    if(S.chip==='rec'&&[3,18,0,21].indexOf(i)<0)return false;
+    if(q&&(g[0]+' '+PVN[g[1]]).toLowerCase().indexOf(q)<0)return false;
+    return true});
+  function chip(k,ico,t,col){return '<button class="'+(S.chip===k?'on':'')+'" onclick="chipGo(\''+k+'\')"><span style="color:'+col+'">'+ic(ico)+'</span>'+t+'</button>'}
+  return '<div class="gp"><div class="wrap"><div class="bar"><a class="bk" onclick="go(\'home\')">'+ic('back')+'<h1>All Games</h1></a><span class="sp"></span></div>'+
+  '<form class="sr'+(S.q?' ty':'')+'" onsubmit="return false">'+ic('search')+'<input id="q" placeholder="Search Game" value="'+S.q.replace(/"/g,'&quot;')+'" oninput="S.q=this.value;gridOnly()"><a onclick="S.q=\'\';route()">Cancel</a></form>'+
+  '<div class="cp2"><button class="dd'+(S.pv?' on':'')+'" onclick="sheet(\'pv\')">'+(S.pv?PVN[S.pv]:'Providers')+'</button><button class="dd'+(S.ty!=='All'?' on':'')+'" onclick="sheet(\'ty\')">'+(S.ty==='All'?'Type':S.ty)+'</button>'+chip('fav','heart','Favourites','#FF4D6A')+chip('hot','fire','Hot','#FF7A2F')+chip('rec','hist','Recent','#F7C84B')+'</div>'+
+  '<div class="gg" id="gg">'+grid(list)+'</div></div></div>';
+}
+function grid(list){return list.length?list.map(function(i){return card(i,0)}).join(''):'<p class="emp" style="grid-column:1/-1">No games found</p>'}
+function gridOnly(){var q=S.q.trim().toLowerCase();var l=G.map(function(g,i){return i}).filter(function(i){var g=G[i];return (!S.pv||g[1]===S.pv)&&(!q||(g[0]+' '+PVN[g[1]]).toLowerCase().indexOf(q)>=0)&&(S.chip!=='fav'||S.fav[i])&&(S.chip!=='hot'||g[3])});$('#gg').innerHTML=grid(l);$('.sr').classList.toggle('ty',!!S.q)}
+function chipGo(k){if((k==='fav'||k==='rec')&&!logged())return openLogin('in');S.chip=S.chip===k?'':k;route()}
+function sheet(t){var pv=t==='pv',opts=pv?[''].concat(PV):TY;
+  $('#mk').innerHTML='<div class="sh"><h3><span>'+(pv?'Providers':'Type')+'</span><a onclick="closeMask()">✕</a></h3><div class="op">'+opts.map(function(o){var on=pv?S.pv===o:S.ty===o;return '<button class="'+(on?'on':'')+'" onclick="'+(pv?'S.pv':'S.ty')+'=\''+o+'\';closeMask();route()">'+(pv?(o?PVN[o]:'All'):o)+'</button>'}).join('')+'</div>'+(pv?'':'<p class="note" style="margin:12px 0 0">原型示意：类型沿用现有类型子标签；示例数据没有按类型分，选了不过滤。</p>')+'</div>';
+  $('#mk').classList.add('on')}
+
+/* ---------- 我的 ---------- */
+function me(){
+  var dk=$('#app').classList.contains('dk');
+  var FO='<h3 class="fo">Follow Us</h3><a class="so tg" onclick="soc(\'Telegram\')"><i>'+ic('tg')+'</i><span>Telegram</span></a><a class="so fb" onclick="soc(\'Facebook\')"><i>'+ic('fb')+'</i><span>Facebook</span></a><a class="so ig" onclick="soc(\'Instagram\')"><i>'+ic('ig')+'</i><span>Instagram</span></a>';
+  function li(ico,t,fn,em){return '<a onclick="'+fn+'">'+ic(ico)+'<span>'+t+'</span>'+(em?'<em>'+em+'</em>':'')+'</a>'}
+  var mini=function(a){return '<div class="mini">'+a.map(function(i){return '<img src="'+CDN+G[i][2]+'" alt="" onclick="play('+i+')">'}).join('')+'</div>'};
+  var favs=Object.keys(S.fav).filter(function(k){return S.fav[k]}).slice(0,3).map(Number);
+  return '<div class="me"><div class="wrap nar" style="max-width:'+($('#app').classList.contains('dk')?'1100px':'none')+'"><div class="dm"><div>'+
+  '<div class="u"><span class="ava" style="background-image:url('+AV+');cursor:pointer" onclick="go(\'avatar\')"><em>VIP1</em></span><div><strong>Player01 <i onclick="openName()">'+ic('edit')+'</i></strong><span>ID: 10000001 <i onclick="hint(\'Copied\')">'+ic('copy')+'</i></span></div></div>'+
+  '<div class="mc"><div class="t"><div><p>'+ic('wallet')+'My Balance</p><b><small>$</small>128.40</b></div><button class="w" onclick="S.mode=\'withdraw\';S.cur=\'USD\';go(\'wallet\')">Withdrawal</button><button class="d" onclick="S.mode=\'deposit\';go(\'wallet\')">Deposit</button></div>'+
+  '<div class="vb"><span style="color:#C8CCD6">'+ic('crown')+'</span><strong>VIP 1</strong><div><p>120 more EXP to reach VIP 2</p><i><b style="display:block;width:40%;height:3px;border-radius:2px;background:var(--g-btn)"></b></i></div><button onclick="stub(\'VIP\')">Level Up</button></div></div>'+
+  '<h3 class="h2" style="margin-top:16px">Statistics</h3><div class="bs"><div><span>Total Wins</span><b>36</b></div><div><span>Total Bets</span><b>214</b></div><div><span>Total Turnover</span><b><small>$</small>1,820.50</b></div></div>'+
+  '<div class="tw"><div><h4 onclick="stub(\'Recent\')"><span>Most Played Games</span></h4>'+mini([3,18,0])+'</div><div><h4 onclick="stub(\'Favourites\')"><span>Favourites</span></h4>'+(favs.length?mini(favs):'<p class="em">No games yet</p>')+'</div></div>'+(dk?FO:'')+
+  '</div><div>'+
+  '<div class="ls">'+li('user','Account','stub(\'Account 账户信息\')')+li('shield','Security','stub(\'Security\')')+li('list','Bets','stub(\'Bets 投注记录\')')+li('dev','Sessions','stub(\'Sessions\')')+li('hist','History','stub(\'History 充提记录\')')+li('mail','Notifications','stub(\'Messages 站内信\')','2')+'</div>'+
+  '<div class="ls">'+li('globe','Language','stub(\'Language\')','EN')+li('doc','Compliance Policy','stub(\'Compliance Policy\')')+li('map','Sitemap','stub(\'Sitemap\')')+li('head','Live Support','hint(\'原型示意：打开在线客服（沿用现有）\')')+li('down','Download The APP','go(\'download\')')+'</div>'+
+  (dk?'':FO)+
+  '<button class="out" onclick="sessionStorage.removeItem(\'us_login\');hint(\'Logged out\');go(\'home\');route()">'+ic('out')+'Log Out</button></div></div></div></div>';
+}
+
+/* ---------- 第二批：通用 ---------- */
+function back(){history.length>1?history.back():go('home')}
+function sbar(t,r){return '<div class="bar"><a class="bk" onclick="back()">'+ic('back')+'<h1>'+t+'</h1></a><span class="sp"></span>'+(r||'')+'</div>'}
+function tabs(cls,key,list){return '<div class="'+cls+'">'+list.map(function(t,i){return '<button class="'+(S[key]===i?'on':'')+'" onclick="S.'+key+'='+i+';route()">'+t+'</button>'}).join('')+'</div>'}
+function drow(r){return '<div class="dr"><a onclick="hint(\'原型示意：打开日期范围选择（沿用现有）\')">12/01/2026-12/31/2026 ▾</a><span class="sp"></span>'+(r||'')+'</div>'}
+function emp(t){return '<div class="emp">'+ic('mail')+(t||'Oops! There is no data yet!')+'</div>'}
+function sub(h,w){return '<div class="sub"><div class="wrap mid'+(w?' wide':'')+'">'+h+'</div></div>'}
+function acc(list){return '<div class="acc">'+list.map(function(q){return '<div onclick="this.classList.toggle(\'on\')"><h5><span>'+q[0]+'</span></h5><p>'+(q[1]||'原型示意：答案沿用现有内容。')+'</p></div>'}).join('')+'</div>'}
+function tbl(head,rows){return '<div class="db" style="padding-top:2px"><table><tr>'+head.map(function(h){return '<th>'+h+'</th>'}).join('')+'</tr>'+rows.map(function(r){return '<tr>'+r.map(function(c){return '<td>'+c+'</td>'}).join('')+'</tr>'}).join('')+'</table></div>'}
+
+/* ---------- Refer & Earn ---------- */
+function refer(){
+  var T=['Invitation','My Data','All Data','Direct Referral Data','Referral Bonus','Deposit Bonus','Commission','Record'],t=S.rt;
+  var claim='<div class="am"><div><span>Available Amount</span><b class="gt">$0.00</b></div><button onclick="need(function(){hint(\'原型示意：领取可领金额（沿用现有 Claim）\')})">Claim</button></div>';
+  var h=sbar('Refer &amp; Earn','<a class="ib" onclick="go(\'calc\')"><span>'+ic('doc')+'</span>Calculator</a>')+tabs('tb2','rt',T);
+  if(t===0){
+    var n=S.lv+1;
+    h+=claim+'<div class="lvc"><a onclick="S.lv=Math.max(0,S.lv-1);route()">‹</a><div><i>'+n+'</i><strong>Level '+n+(S.lv===0?'<u>Current</u>':'')+'</strong><p>Lv '+n+(n<9?' → Lv '+(n+1):'')+'</p><span class="pg2"><em style="width:0"></em></span><p>$0.00/$0.00 EXP</p></div><a onclick="S.lv=Math.min(8,S.lv+1);route()">›</a></div>'+
+    '<div class="tri"><div>'+ic('share')+'Invite friends to earn</div><div>'+ic('wallet')+'Earn Up to on referral deposits</div><div>'+ic('trophy')+'per 10k referral bets</div></div>'+
+    '<div style="margin:16px 16px 0"><button class="gbtn" onclick="need(function(){hint(\'原型示意：打开邀请链接 / 分享面板（沿用现有 INVITE NOW）\')})">INVITE NOW</button></div>'+
+    '<h3 class="h2" style="margin-top:20px">Referral Team</h3><p class="sub2">Earn more rewards as your referral network expands.</p>'+
+    '<div class="db"><h4>YOU · Agent Level: Lv 1</h4><p>Team A, B, C, D Rebates based on game type.</p><p>Slot (per 10k) (40、30、20、10)</p><p>Fish (per 10k) (50、30、15、10)</p></div>'+
+    '<p class="note">原型示意：团队层级图（Team A–D、Infinite Team 的示例算式）和下方说明文字沿用现有内容，换成本页的卡片样式。</p>'+
+    '<h3 class="h2">Deposit Bonus</h3><p class="sub2">Earn a percentage of every deposit made by your referrals. The higher your Agent Level, the higher your earning percentage.</p>'+tbl(['Agent Level','Bonus Ratio'],[['Lv 1 – Lv 9','读现有接口']])+
+    '<h3 class="h2">Bet Commission</h3><p class="sub2">Grow your referral network and unlock higher reward rates. The higher your Agent Level, the more referral rewards you can earn.</p>'+tbl(['Agent Level','Team A (/10k)','Team B (/10k)','Team C (/10k)','Team D (/10k)'],[['Lv 1 – Lv 9','读现有接口','','','']])+
+    '<h3 class="h2">FAQ</h3>'+acc([['How does the referral system work','Share your referral link with friends, family, and others. Anyone who registers through your link becomes part of your referral network. As your referral network grows and generates eligible bets, you\'ll earn referral bonuses and commissions.'],['What\'s my referral team?'],['What does Reward consist of?'],['Why didn\'t my friends (direct subordinate) I invited become valid users?'],['I have a large audience. How can I access special offers?'],['How can I upgrade my agent level?'],['What is a locked bonus']]);
+  }else if(t===1){
+    var D=['Yesterday','Today','This Week','Last Week','This Month','Last Month'];
+    h+=tabs('seg','rd',D)+'<h3 class="h2">Team A Data:</h3><div class="kg">'+[['Members','0'],['New Depositors','0'],['Depositors','0'],['Deposit Amount','$0.00'],['Withdrawals','$0.00'],['Referral Bonus','$0.00'],['Deposit Bonus','$0.00'],['Bet Amounts','$0.00'],['Commission','$0.00']].map(function(x){return '<div><span>'+x[0]+'</span><b>'+x[1]+'</b></div>'}).join('')+'</div>'+
+    '<h3 class="h2">Data Dashboard:</h3><p class="note">原型示意：Data Dashboard 的内容沿用现有，换成上面同样的数据格样式。</p>';
+  }else if(t===2){
+    h+=drow()+'<div style="height:10px"></div>'+tbl(['Metric','Value'],[['Agent Level','1'],['Agent EXP','0.00'],['Next Level EXP','100.00'],['Direct Members','0'],['Team Members','0'],['Available','$0.00'],['Claimed Total','$0.00'],['Deposit Bonus','$0.00'],['Bet Commission','$0.00'],['Total Bet','$0.00']]);
+  }else if(t===3){h+=claim+emp()}
+  else if(t===4){h+=claim+drow()+emp()}
+  else{h+=drow()+emp()+'<p class="note">原型示意：本页签的筛选项和列表字段沿用现有，列表用「记录卡」样式（见 History 页）。</p>'}
+  return sub(h);
+}
+
+/* ---------- VIP ---------- */
+var TIER=[['Bronze','VIP 1-5','#C98A4B'],['Silver','VIP 6-10','#C8CCD6'],['Gold','VIP 11-15','#F7C84B'],['Platinum','VIP 16-20','#9FE8F0'],['Master','VIP 21-25','#C79BFF']];
+var VLV=[['1.00'],['3.00'],['6.00'],['18.00','0/1','+10%'],['28.00','0/2','+30%']];
+function vip(){
+  var g=TIER[S.vg],h=sbar('VIP')+
+  '<div class="vh"><a class="l" onclick="S.vg=(S.vg+4)%5;route()">‹</a><a class="r" onclick="S.vg=(S.vg+1)%5;route()">›</a><i style="color:'+g[2]+'">'+ic('crown')+'</i><strong style="color:'+g[2]+'">'+g[0]+'</strong><span>'+g[1]+'</span></div>'+
+  tabs('seg','vt',['Level Bonus','Monthly Perks','FAQ']);
+  if(S.vt===0){
+    h+='<div class="g2">'+VLV.map(function(v,i){var n=S.vg*5+i+1,b=S.vg===0;
+      return '<div class="vl"><h4><span>VIP '+n+'</span><button onclick="hint(\'原型示意：未达到等级不可领；达到后按钮变为可领取（沿用现有状态）\')">🔒 Upgrade</button></h4>'+(n===1?'<p class="ex">48.00 EXP until VIP 1</p><span class="pg2" style="max-width:none"><em style="width:4%"></em></span>':'')+
+      '<div class="cd"><b>$ '+(b?v[0]:'—')+'</b><div>Level Bonus'+(b&&v[1]?'<br>'+v[1]+' · Deposit Bonus: <em>'+v[2]+'</em>':'')+'</div></div></div>'}).join('')+'</div>'+
+      (S.vg?'<p class="note">原型示意：示例只填了 Bronze 各级的现网数值，其余段位读现有接口。</p>':'');
+  }else if(S.vt===1){
+    h+='<h3 class="h2">Monthly Benefits</h3><div class="g3">'+
+    '<div class="mp">'+ic('wallet')+'<div><b>Deposit Bonus</b><span>Single deposit bonus 0%</span></div><u>Unlock at VIP 1</u></div>'+
+    '<div class="mp">'+ic('refresh')+'<div><b>Monthly Rebate</b><span></span></div><u>Unlock at VIP 1</u></div>'+
+    '<div class="mp">'+ic('fire')+'<div><b>Accelerated upgrade</b><span>Deposit to get up to 10000 EXP</span></div><u>Unlock at VIP 1</u></div></div>'+
+    '<h3 class="h2">Bonus Details</h3><div class="db"><p>Benefits are distributed on day 1 of every month, don’t miss it!</p><p>Monthly Rebate: This month’s bets after bonuses at a fixed rate. Bonuses are automatically calculated and distributed.</p><p>Accelerated upgrade: Earn extra EXP on cumulative deposits, credited instantly.</p></div>';
+  }else{
+    h+='<div class="mp" style="margin-top:14px">'+ic('crown')+'<div><b>VIP Concierge</b><span>24H VIP Concierge</span></div><button onclick="hint(\'原型示意：打开 VIP 专属客服（沿用现有 Start consultation）\')">Start consultation</button></div>'+
+    '<h3 class="h2">FAQ</h3>'+acc([['How do I upgrade VIP','VIP level rises with cumulative EXP earned from valid wagers, cumulative deposit milestones, and other EXP rewards.'],['What is Level Bonus'],['What are Monthly Perks'],['Bet turnover vs deposit EXP']])+
+    '<h3 class="h2">Cumulative Deposit EXP</h3>'+tbl(['Tier','Level'],TIER.map(function(x){return [x[0],x[1]]}))+
+    '<p class="note">原型示意：Cumulative Deposit EXP、Free Quota 两张表的列和数值沿用现有，表格用本页样式。</p>';
+  }
+  return sub(h);
+}
+
+/* ---------- Bonus ---------- */
+function bonus(){
+  function fb(n,v,b,fn,o){return '<div class="mp">'+ic('gift')+'<div><b>'+n+'</b><span class="pl">'+v+'</span></div><button class="'+(o?'o':'')+'" onclick="'+fn+'">'+b+'</button></div>'}
+  var h=sbar('Bonus','<a class="ib" onclick="need(function(){go(\'bonusdetail\')})"><span>'+ic('list')+'</span>Details</a>')+
+  '<div class="bh"><strong>Free Spin</strong><span>Easy Spin Easy $50 Win!</span><button onclick="stub(\'Spin\')">Spin Now</button></div>'+
+  '<div class="mp">'+ic('refresh')+'<div><b>Daily Rebate</b><span>2% of Your Wager!</span></div><button onclick="act(\'rebate\')">Claim now</button></div>'+
+  '<h3 class="h2">Deposit bonus</h3><div class="db"><a onclick="hint(\'原型示意：打开首充五档说明（沿用现有）\')" style="font-size:14px">ⓘ</a><h4>850% Extra First 5 Deposits</h4><p>Get up to 200% extra on each of your first 5 deposits. The bigger your deposit, the bigger your bonus.</p><div class="f5">'+NTH.map(function(x,i){return '<div>'+x+'<b>+'+F5[4][i]+'%</b></div>'}).join('')+'</div><div style="margin-top:12px"><button class="gbtn" style="height:38px;line-height:38px;font-size:14px" onclick="need(function(){S.mode=\'deposit\';go(\'wallet\')})">Deposit</button></div></div>'+
+  '<h3 class="h2">Free Bonus</h3><div class="g2">'+
+  fb('Register Bonus','+$7.00','Claim','need(function(){hint(\'原型示意：领取注册奖励（沿用现有）\')})')+
+  fb('Bind Email','+$1.50','Deposit','need(function(){S.mode=\'deposit\';go(\'wallet\')})')+
+  fb('Bind Phone','+$1.50','Verify','need(function(){go(\'account\')})')+
+  fb('APP Download','+$2.00','View','go(\'download\')',1)+
+  fb('Refer &amp; Earn','+$1499.00','View','go(\'refer\')',1)+
+  '<div class="mp">'+ic('cal')+'<div><b>Daily Login Bonus</b><span>Daily rewards – don’t miss out! Earn up to $925 every week</span></div><button onclick="stub(\'Daily Login 每日登录\')">Play</button></div>'+
+  fb('Free Spin','+$50.00','View','stub(\'Spin\')',1)+
+  '<div class="mp">'+ic('shield')+'<div><b>Loss Rescue 50%</b><span>New user Cashback on slot losses</span></div><button onclick="need(function(){S.mode=\'deposit\';go(\'wallet\')})">Deposit</button></div>'+
+  fb('VIP Bonus','+$1.00','View','go(\'vip\')',1)+
+  '</div><p class="note">原型示意：各项的名称、金额、按钮文案和按钮状态都读现有接口，这里是 12-31 现网看到的示例。</p>';
+  return sub(h);
+}
+function bonusdetail(){
+  return sub(sbar('Bonus Detail')+'<div class="wb"><span>Total bonus claimed:</span><strong class="gt">$0.00</strong><a>Locked Bonus: $0.00</a></div>'+
+  drow().replace('<div class="dr">','<div class="dr"><a style="margin-right:14px" onclick="hint(\'原型示意：打开奖金类型筛选（沿用现有）\')">All Bonus Type ▾</a>').replace('<span class="sp"></span>','').replace('<a onclick','<span class="sp"></span><a onclick')+emp());
+}
+
+/* ---------- 记录、站内信 ---------- */
+function historyPg(){
+  var R=[['Deposit','+$2.00','up','Dec 17, 2026, 5:03 AM','Cash $2.00 · Bonus $0.00','1000000000000000001'],null,['Treasures of Aztec','-$2.00','dn','Dec 17, 2026, 5:05 AM','','100000000000000002'],null][S.ht];
+  return sub(sbar('History')+tabs('seg','ht',['Deposit','Withdraw','Bets','Bonus'])+drow('<a onclick="hint(\'原型示意：打开状态筛选（沿用现有）\')">All ▾</a>')+
+  (R?'<div class="rc"><p><span>'+R[0]+'</span><span class="'+R[2]+'">'+R[1]+'</span></p><p><span>'+R[3]+'</span><span>'+R[4]+'</span></p><p><span>'+R[5]+'</span></p></div>':emp()),1);
+}
+function bets(){
+  return sub(sbar('Bets')+tabs('tb2','bt',['Casino','Sports'])+drow()+
+  (S.bt===0?'<div class="rc"><p><span>Treasures of Aztec</span><span class="dn">-$2.00</span></p><p><span>Dec 17, 2026, 5:05 AM</span></p><p><span>100000000000000002</span></p></div>':emp()),1);
+}
+function notice(){
+  return sub(sbar('Notifications','<a class="ib" onclick="hint(\'原型示意：全部标为已读（沿用现有）\')"><span>'+ic('mail')+'</span>Read all</a>')+tabs('tb2','nt',['Notice','Messages'])+
+  (S.nt===0?'<div class="rc"><p><span>Deposit successful</span><span style="font-size:11px;font-weight:300;color:var(--t3)">Dec 17, 5:03 AM</span></p><p><span>Your deposit of $2.00 has been credited.</span></p></div><p class="note">原型示意：通知的标题、正文、时间、已读状态读现有接口；这一条是样式示例。</p>':emp('No notices yet')),1);
+}
+
+/* ---------- 账户、安全、设备 ---------- */
+function account(){
+  return sub(sbar('Account')+
+  '<div class="rw"><h4>Profile info</h4><p></p><div><span>Player01 · ID:10000001</span><button onclick="go(\'me\')">Edit</button></div></div>'+
+  '<div class="g2"><div class="rw"><h4>Email</h4><p>Verify your email address is valid and accessible by you.</p><div><span>use***@example.com</span><em>Verified</em></div></div>'+
+  '<div class="rw"><h4>Phone</h4><p>Verify your phone number and you can use the phone as your second login method.</p><div><span style="color:var(--t3)">Not Bound</span><button onclick="hint(\'原型示意：打开绑定手机流程（沿用现有）\')">Add</button></div></div></div>'+
+  '<button class="out" onclick="sessionStorage.removeItem(\'us_login\');hint(\'Logged out\');go(\'home\')">'+ic('out')+'Logout</button>');
+}
+function security(){
+  return sub(sbar('Security')+'<div class="rw"><h4>Password</h4><p></p><label class="fd" style="margin:0"><input type="password" placeholder="Password"></label></div>'+
+  '<p class="note">原型示意：修改密码的输入项和校验沿用现有，这里只定输入框和按钮样式。</p>'+
+  '<div style="margin:16px 16px 0"><button class="gbtn" onclick="hint(\'原型示意：提交修改密码（沿用现有校验）\')">Submit</button></div>');
+}
+function sessions(){
+  var L=[['Chrome','1 minute ago',1],['Chrome','16 hours ago',1],['Safari','2 days ago',0]].filter(function(x,i){return S.st===0||(S.st===1)===!!x[2]});
+  return sub(sbar('Sessions')+tabs('seg','st',['All','Active','Inactive'])+
+  L.map(function(x,i){return '<div class="mp">'+ic('dev')+'<div><b>'+x[0]+'</b><span>'+x[1]+' · United States · 203.0.113.'+(10+i)+'</span></div>'+(i===0&&S.st<2?'<u style="color:var(--green)">Current</u>':'<button class="o" onclick="hint(\'原型示意：下线该设备（沿用现有 Revoke）\')">Revoke</button>')+'</div>'}).join(''));
+}
+
+/* ---------- Spin ---------- */
+function spin(){
+  var L=['$8888','$0-5','1xSpin','$0.5','1xSpin','Cash Out'];
+  return sub(sbar('Get $50.00 Free Spin','<a class="ib" onclick="hint(\'原型示意：打开活动规则（沿用现有 Rule）\')"><span>?</span>Rule</a><a class="ib" onclick="hint(\'原型示意：打开抽奖记录（沿用现有 Record）\')"><span>'+ic('list')+'</span>Record</a>')+
+  '<div class="spl"><div><div class="spw"><a class="chipb" onclick="go(\'bonus\')">'+'More Bonus ›</a><i></i><div class="wh">'+L.map(function(t,i){var a=i*60;return '<span style="transform:rotate('+a+'deg) translateY(-88px) rotate(-'+a+'deg)">'+t+'</span>'}).join('')+'<b>'+ic('spin')+'</b></div>'+
+  '<button onclick="need(function(){hint(\'原型示意：开始转动（抽奖结果、次数、动效沿用现有）\')})">1 X Spin</button></div></div><div>'+
+  '<div class="spc"><div class="t"><div>My Amount:<b class="gt">$0.00</b></div><button onclick="hint(\'原型示意：未达到金额不可提取（沿用现有 Cash Out 规则）\')">Cash Out</button></div><span class="pg2"><em style="width:0"></em></span>'+
+  '<p>Only <em>$50.00</em> to cash out <u>$50.00</u></p><button class="gbtn" onclick="need(function(){hint(\'原型示意：打开邀请 / 分享面板（沿用现有）\')})">Invite Friends To Get Spin</button></div>'+
+  tabs('seg','sp',['Record','Helper'])+emp(S.sp===0?'No spin records yet.':'Invite friends to increase the number of spins.')+
+  '</div></div><p class="note">原型示意：转盘盘面用现有转盘画面，这里是占位示意；首次进入的 Lucky Bonus 选宝箱弹层沿用现有。本页只定页头、金额卡、按钮、页签的样式。</p>');
+}
+
+/* ---------- Jackpot ---------- */
+var JK=[['Betting Rank Jackpot (Daily)','594.06','12/31/2026',['00','HOURS','00','MINS','25','SECS'],'linear-gradient(120deg,#3A2A08,#6B4A10 45%,#1A1204)'],['Live Casino Battle (Weekly)','2063.55','01/04/2027',['04','DAYS','00','HOURS','00','MINS','25','SECS'],'linear-gradient(120deg,#0B3A32,#12706A 45%,#06201C)']];
+function cd2(a){var h='';for(var i=0;i<a.length;i+=2)h+='<span>'+a[i]+'<small>'+a[i+1]+'</small></span>';return '<div class="cd2">'+h+'</div>'}
+function jackpot(){
+  return sub(sbar('Jackpot','<a class="ib" onclick="go(\'bonus\')"><span>'+ic('gift')+'</span>Bonus</a>')+
+  '<div class="g2">'+JK.map(function(j,i){return '<article class="jk" onclick="S.jk='+i+';S.jt=0;go(\'jackpotdetail\')"><div class="a" style="background:'+j[4]+'"><strong>'+j[0]+'</strong><span class="pp">PRIZE POOL<b class="gt">$'+j[1]+'</b></span></div><div class="b"><div>This Round<small>FINISH IN: '+j[2]+'</small></div>'+cd2(j[3])+'</div></article>'}).join('')+'</div>');
+}
+function jackpotdetail(){
+  var j=JK[S.jk],h=sbar('Jackpot','<a class="ib" onclick="go(\'bonus\')"><span>'+ic('gift')+'</span>Bonus</a>')+
+  '<div class="jh" style="background:'+j[4]+'"><em><a onclick="S.jk=(S.jk+1)%2;route()">‹</a> '+(S.jk+1)+'/2 <a onclick="S.jk=(S.jk+1)%2;route()">›</a></em><strong>'+j[0]+'</strong>'+cd2(j[3])+'<small>FINISH IN: '+j[2]+'</small><span class="pp">PRIZE POOL<b class="gt">$'+j[1]+'</b></span></div>'+
+  tabs('seg','jt',['Rankings','Games (2652)','Rules']);
+  if(S.jt===0){
+    var P=[['2','usergU7g…','2555.03','--','10.00%'],['1','userFbhC…','2555.04','--','15.00%'],['3','uservCid…','2555.02','--','8.00%']];
+    h+='<div class="dr"><span class="sp"></span><a onclick="hint(\'原型示意：打开往期记录（沿用现有 History）\')">History ›</a></div>'+
+    '<div class="pod">'+P.map(function(p){return '<div class="'+(p[0]==='1'?'f':'')+'"><i>'+p[0]+'</i><b>'+p[1]+'</b>'+p[2]+'<em>'+p[3]+'</em>'+p[4]+'</div>'}).join('')+'</div>'+
+    [['4','userC6wB…','2555.01','$32.67','5.50%'],['5','userRzYh…','2555.00','$8.91','1.50%'],['6','userEodc…','2554.99','$8.91','1.50%'],['7','userXc7t…','2554.98','$8.91','1.50%']].map(function(r){return '<div class="rk"><i>'+r[0]+'</i><div>'+r[1]+'<small>'+r[2]+'</small></div><span>'+r[3]+'<small>'+r[4]+'</small></span></div>'}).join('')+
+    '<div class="va"><button onclick="hint(\'原型示意：打开完整榜单（沿用现有 Full Table）\')">Full Table ›</button></div>';
+  }else if(S.jt===1){
+    h+='<h3 class="h2">Jackpot Games</h3><div class="g6">'+[0,3,6,18,21,16].map(function(i){return card(i,0)}).join('')+'</div><div class="va"><button onclick="S.chip=\'\';go(\'games\')">View All <b>2652</b> Games ›</button></div>';
+  }else{
+    h+='<div class="txt"><h4>Daily Leaderboard</h4><p>1st place: 15% of the prize pool</p><p>2nd place: 10% of the prize pool</p><p>3rd place: 8% of the prize pool</p><p>4th place: 5.5% of the prize pool</p><p>5th - 20th places: 4.35% - 0.9% of the prize pool</p><p>21st - 50th places: 0.8% - 0.55% of the prize pool</p><p>51st - 100th places: 0.5% - 0.1% of the prize pool</p><h4>Daily Ranking Rewards</h4><p>5% of the platform\'s daily gross revenue is added to the daily prize pool. The prize pool is distributed based on players\' daily rankings and is updated daily.</p><h4>Event Rules</h4><p>Players\' rankings are determined by their total betting amount for the day.</p></div><p class="note">原型示意：规则全文读现有活动配置，这里只截了前几段。</p>';
+  }
+  return sub(h);
+}
+
+/* ---------- 活动详情（底部弹层） ---------- */
+var F5=[[25,30,35,50,50],[50,60,70,100,100],[100,100,100,120,120],[120,120,120,150,150],[150,170,180,190,200]],NTH=['1st','2nd','3rd','4th','5th'];
+var ACT={
+ first5:{t:'850% Extra First 5 Deposits',bg:'linear-gradient(110deg,#2A1458,#4B1F8A 55%,#170B36)',hd:'FIRST 5 DEPOSITS',tabs:['Bonus','Rules'],btn:'Deposit'},
+ loss:{t:'Loss Rescue 50%',bg:'linear-gradient(110deg,#0B2A4A,#14609C 55%,#06162B)',hd:'Loss Rescue 50%',tabs:['Bonus','Games(2652)','Rules'],btn:'Deposit'},
+ rebate:{t:'Daily Rebate',bg:'linear-gradient(110deg,#3A2A08,#7A5510 55%,#1A1204)',hd:'Daily Rebate · 2% of Your Wager!',tabs:['Bonus','Rules'],btn:'Claim now'},
+ login:{t:'Daily Login Bonus',bg:'linear-gradient(110deg,#3A2A08,#7A5510 55%,#1A1204)',hd:'Daily Login Bonus',tabs:['Level','Bonus','Rules'],btn:'Play'}
+};
+function act(k){if(k==='spin')return go('spin');S.ak=k;S.at=0;S.a5=0;drawAct()}
+function drawAct(){
+  var k=S.ak,A=ACT[k],t=S.at,h='';
+  function rules(a){return '<div class="txt">'+a.map(function(x){return '<p>'+x+'</p>'}).join('')+'</div>'}
+  if(k==='first5'){
+    if(t===0)h='<h3 class="h2">Bonus for 5 consecutive deposits</h3><div class="f5" style="margin:0 16px">'+NTH.map(function(x,i){return '<div class="'+(i===S.a5?'on':'')+'" onclick="S.a5='+i+';drawAct()">'+x+'<b>+'+F5[4][i]+'%</b></div>'}).join('')+'</div>'+
+      '<p class="kv2" style="font-size:13px;color:#fff">'+NTH[S.a5]+' bonus <b style="color:var(--green)">+'+F5[4][S.a5]+'%</b></p><p class="kv2"><span>Bonus Limit:</span><b>'+(S.a5===0?'1,000.00':'—')+'</b></p><p class="kv2"><span>Turnover:</span><b>X8</b></p><div style="height:10px"></div>'+
+      tbl(['Deposit Amount','Rebate Ratio'],['≥ 9','≥ 19','≥ 49','≥ 99','≥ 199'].map(function(x,i){return [x,F5[i][S.a5]+'%']}))+'<p class="note">原型示意：切换 1st–5th，比例表跟着变；Bonus Limit 沿用现有算法，示例只填了 1st 的现网数值。</p>';
+    else h=rules(['1. The bonus applies to your first 5 deposits. The rate depends on the deposit amount and which deposit it is.','2. Bonus rates (1st / 2nd / 3rd / 4th / 5th deposit):','9–19: 25% / 30% / 35% / 50% / 50%','19–49: 50% / 60% / 70% / 100% / 100%','49–99: 100% / 100% / 100% / 120% / 120%','99–199: 120% / 120% / 120% / 150% / 150%','199+: 150% / 170% / 180% / 190% / 200%','3. Minimum deposit: 9.','4. Claim your bonus manually after each deposit.','5. Wagering requirement: 8x (deposit + bonus) before withdrawal.','6. Applies to both fiat and crypto deposits.']);
+  }else if(k==='rebate'){
+    h='<p class="note">原型示意：Daily Rebate 详情的页签、返水比例表、规则和可领金额沿用现有活动详情内容，这里只定弹层样式。</p>';
+  }else if(k==='loss'){
+    if(t===0)h='<h3 class="h2">Event Details</h3><p class="sub2" style="color:#FFA247">We will compensate you for your losses in the specified games, as long as the single deposit reaches $30.00</p>'+tbl(['Amount of Loss(USD)','Rebate Ratio','Turnover'],[['5-49','5%','x5'],['49-99','10%','x5'],['99-499','15%','x5'],['499-2000','20%','x5'],['2000-5000','30%','x5'],['5000+','50%','x5']])+'<p class="kv2"><span>Currency:</span><b>USD</b></p><p class="kv2"><span>Loss Amount:</span><b>0.00</b></p>';
+    else if(t===1)h='<h3 class="h2">Promotional Games</h3><div class="g6">'+[0,3,6,18,21,16].map(function(i){return card(i,0)}).join('')+'</div><div class="va"><button onclick="closeMask();S.chip=\'\';go(\'games\')">View all <b>2652</b> games ›</button></div>';
+    else h=rules(['The currency used to participate in the activity must be the same as the deposit currency.','The bonus will be settled 24 hours after the deposit reaches $5.00.']);
+  }else{
+    if(t===0)h='<div class="spc" style="margin-top:0"><div class="t"><div>Current Level<b class="gt">Lv 0</b></div><div style="text-align:right">Bet amount in the last 7 days<b style="font-size:16px">0.00 USD</b></div></div></div><div class="lt">'+['0.00','100.00','1000.00','10000.00','100000.00','1000000.00'].map(function(x,i){return '<span class="'+(i===0?'on':'')+'">'+x+'</span>'}).join('')+'</div>';
+    else if(t===1)h='<p class="sub2" style="margin-top:0;color:#FFA247">Higher levels, better daily rewards.</p>'+[100,100,100,100,100,100,500].map(function(v,i){return '<div class="dy"><i>'+(i+1)+'</i><b>$'+v+'.00</b>No Bonus</div>'}).join('');
+    else h=rules(['• This event is a 7-day rolling registration event. You can get the corresponding bonus if you bet a certain amount.','• Higher levels, better daily rewards.','• If the check-in is interrupted, you will need to check-in again from the first day to claim the bonus.','• The bonus needs 1x turnover to be withdrawn.','• A new day begins at 13:00.']);
+  }
+  var fn=k==='rebate'?'need(function(){hint(\'原型示意：领取返水（沿用现有 Claim now）\')})':A.btn==='Deposit'?'closeMask();need(function(){S.mode=\'deposit\';go(\'wallet\')})':'closeMask();S.chip=\'\';go(\'games\')';
+  $('#mk').innerHTML='<div class="as"><h3>'+A.t+'<a onclick="closeMask()">✕</a></h3><div class="asb"><div class="ab" style="background:'+A.bg+'"><strong class="gt" style="background:linear-gradient(#FCF5C4,#FDAC1A);-webkit-background-clip:text;background-clip:text">'+A.hd+'</strong></div>'+
+  '<div class="seg">'+A.tabs.map(function(x,i){return '<button class="'+(i===t?'on':'')+'" onclick="S.at='+i+';drawAct()">'+x+'</button>'}).join('')+'</div><div style="height:12px"></div>'+h+'</div><div class="asf"><button class="gbtn" onclick="'+fn+'">'+A.btn+'</button></div></div>';
+  $('#mk').classList.add('on');
+}
+
+/* ---------- 条款 ---------- */
+function compliance(){
+  var T=['AML Policy','Privacy Policy','Terms of Service','Responsible'],H=['AML Policy','Privacy Policy','Terms of Service','Gambling with responsibility'];
+  return sub(sbar('Policies&amp;Responsible Gambling')+tabs('tb2','ct',T)+'<div class="txt"><h4 style="font-size:16px">'+H[S.ct]+'</h4><p style="color:var(--t3)">Last updated: 08/07/2024</p>'+
+  (S.ct===3?'<p>Please read this information carefully for your own benefit.</p><h4>Interpretation and Definitions</h4><p>The words of which the initial letter is capitalized have meanings defined under the following conditions.</p><h4>Responsible Gambling</h4><p>Gambling means for the majority of our Users, entertainment, fun, and excitement.</p>':'')+
+  '</div><p class="note">原型示意：四个页签的正文读现有条款内容，这里只定标题、小标题、正文的字号和间距。</p>');
+}
+
+/* ---------- 登录 / 注册 ---------- */
+/* ---------- 登录 / 注册（字段按现网） ---------- */
+function openLogin(t){
+  var up=t==='up',em=S.lm===1;
+  $('#mk').innerHTML='<a class="x2" onclick="closeMask()">✕</a><div class="lg"><div class="tb"><button class="'+(up?'':'on')+'" onclick="openLogin(\'in\')">Sign In</button><button class="'+(up?'on':'')+'" onclick="openLogin(\'up\')">Register<u><b>+$12.00</b>Bonus</u></button></div><div class="lgi">'+
+  '<div class="seg"><button class="'+(em?'':'on')+'" onclick="S.lm=0;openLogin(\''+t+'\')">Phone</button><button class="'+(em?'on':'')+'" onclick="S.lm=1;openLogin(\''+t+'\')">Email</button></div>'+
+  (em?'<label class="fd"><input placeholder="Email"></label>':'<label class="fd"><span class="cc">+1 ▾</span><input inputmode="tel" placeholder="Phone"></label>')+
+  '<label class="fd"><input type="password" placeholder="Password"><span class="eye">'+ic('eye')+'</span></label>'+
+  (up?'<label class="fd"><span class="cc" style="border:0;margin:0">🇺🇸</span><input value="America" readonly><span class="eye">▾</span></label><p class="lk" style="margin:-6px 0 18px"><a onclick="hint(\'原型示意：展开推荐码输入框（沿用现有）\')">Referral Code (Optional) ▾</a><a></a></p>':
+      '<p class="lk" style="margin:-6px 0 18px"><a></a><a onclick="openForgot()">Forgot password?</a></p>')+
+  '<button class="obtn" style="height:48px;border-radius:24px" onclick="doLogin()">'+(up?'Register':'Sign In')+'</button>'+
+  '<p class="ag" style="margin:14px 0;text-align:left">☑ I have read and agree to the <a onclick="closeMask();stub(\'Terms of Service\')">Terms &amp; Conditions</a> and <a onclick="closeMask();stub(\'Privacy Policy\')">Privacy Policy</a> confirm I am at least 18 years old.</p>'+
+  '<button class="guest" onclick="doLogin()">Guest<u>Last Used</u></button><p class="or">OR</p>'+
+  '<div class="th"><button onclick="doLogin()"><span style="color:#2AABEE">'+ic('tg')+'</span></button><button onclick="doLogin()"><span style="color:#EA4335">'+ic('goog')+'</span></button></div>'+
+  '<p class="note" style="margin:16px 0">原型示意：字段和登录方式按现网；校验、验证码、国家列表、注册奖励金额沿用现有。点任意登录按钮即视为已登录。</p></div></div>';
+  $('#mk').classList.add('on');
+}
+function openForgot(){
+  $('#mk').innerHTML='<div class="dlg"><h3><a class="l" onclick="openLogin(\'in\')">'+ic('back')+'</a>Forgot password<a class="r" onclick="hint(\'原型示意：打开在线客服（沿用现有）\')">'+ic('head')+'</a></h3><p>Forgot your password? Simply verify your identity via your Email or Phone Number to reset it.</p><label class="fd"><input placeholder="Email Or Phone Number"></label><button class="gbtn" onclick="hint(\'原型示意：提交后进入现有的身份验证和重置密码流程\')">Reset Password</button></div>';
+  $('#mk').classList.add('on');
+}
+function openName(){
+  $('#mk').innerHTML='<div class="dlg"><h3>Edit Username<a class="r" onclick="closeMask()">✕</a></h3><p>Username can only be changed once, please proceed with caution.</p><label class="fd"><input placeholder="Username"></label><button class="gbtn" onclick="closeMask();hint(\'原型示意：提交修改用户名（沿用现有校验，只能改一次）\')">Confirm</button></div>';
+  $('#mk').classList.add('on');
+}
+function openLang(){
+  $('#mk').innerHTML='<div class="dlg"><h3>Select A Language<a class="r" onclick="closeMask()">✕</a></h3><div class="li" onclick="closeMask()"><span>English</span><em>✓</em></div><p class="note">原型示意：语言列表读现有站点配置，当前语言打勾；选中后切换并关闭。</p></div>';
+  $('#mk').classList.add('on');
+}
+
+/* ---------- 分区列表、游戏页、换头像、下载页、返佣计算器 ---------- */
+function section(){
+  var q=S.q.trim().toLowerCase(),t=S.sec||'Hold &amp; Win';
+  var l=G.map(function(g,i){return i}).filter(function(i){var g=G[i];return (!S.pv||g[1]===S.pv)&&(!q||g[0].toLowerCase().indexOf(q)>=0)});
+  return '<div class="gp"><div class="wrap">'+sbar(t)+
+  '<div class="cp2"><button class="dd'+(S.pv?' on':'')+'" onclick="sheet(\'pv\')">'+(S.pv?PVN[S.pv]:'Provider')+'</button></div>'+
+  '<form class="sr" onsubmit="return false">'+ic('search')+'<input placeholder="Search Game" value="'+S.q.replace(/"/g,'&quot;')+'" onchange="S.q=this.value;route()"></form>'+
+  '<div class="gg">'+(l.length?l.map(function(i,k){return card(i,CNT[k%CNT.length])}).join(''):'<p class="emp" style="grid-column:1/-1">No games found</p>')+'</div>'+
+  '<p class="note">原型示意：分区列表页照现网——返回 + 分区名、Provider 筛选（多选弹窗，Reset / Confirm）、Search Game、游戏卡带在玩人数，滚到底继续加载。游戏和排序读现有分区接口。</p></div></div>';
+}
+function game(){
+  var g=G[S.gi||0];
+  return sub(sbar(g[0],'<a class="ib" onclick="hint(\'原型示意：全屏（沿用现有）\')"><span>'+ic('game')+'</span>Full</a>')+
+  '<div class="gm">游戏画面<br>三方游戏内嵌区域</div>'+
+  '<div class="gi"><b>'+g[0]+'</b><span>'+PVN[g[1]]+'</span><span class="sp"></span><span>RTP：97.00%</span><span class="fv'+(S.fav[S.gi||0]?' on':'')+'" style="position:static" onclick="fav('+(S.gi||0)+',this)">'+ic('heart')+'</span></div>'+
+  '<p class="note">原型示意：游戏页只定外框——返回 + 游戏名、全屏、收藏、厂商和 RTP。进游戏流程、余额不足和未登录的处理沿用现有。余额为 0 时点游戏卡不进本页，直接打开钱包充值（现网如此）。页面内的其他内容和交互按现有游戏页处理。</p>',1);
+}
+function avatar(){
+  var n=S.av==null?5:S.av;
+  return sub(sbar('Edit Avatar')+'<div class="avh"><span style="background-image:url('+AV+')"></span></div><h3 class="h2" style="margin:16px 16px 0">Default Avatar</h3>'+
+  '<div class="avs">'+Array.apply(0,Array(17)).map(function(_,i){return '<i class="'+(i===n?'on':'')+'" style="background-image:url('+AV+')" onclick="S.av='+i+';route()"></i>'}).join('')+'</div>'+
+  '<div style="margin:0 16px"><button class="gbtn" onclick="hint(\'原型示意：提交头像（沿用现有接口）\');back()">Submit</button></div>'+
+  '<p class="note">原型示意：头像列表读现有默认头像（现网 17 个），选中的加金色圈；这里的头像图是占位。</p>');
+}
+function download(){
+  return sub('<div class="dlp"><img src="'+LOGO+'" alt=""><h2>Download SlotCEO</h2><p>Install SlotCEO for faster access wherever you play.</p><button class="gbtn" onclick="hint(\'原型示意：按设备走现有 APP 下载 / 安装引导\')">Install App</button><button class="obtn" onclick="go(\'home\')">Play on Web</button></div>');
+}
+function calc(){
+  function f(l,v,sel){return '<label>'+l+'</label><div class="fd">'+(sel?'<span style="flex:1;font-size:13px">'+v+'</span><span>▾</span>':'<span style="color:var(--t3);font-size:12px;margin-right:8px">USDT</span><input placeholder="0.00">')+'</div>'}
+  return sub(sbar('Referral Reward Calculator')+'<div class="fl2">'+f('My Agent Level','Level 9',1)+f('Currency','USDT',1)+f("Friend's Deposit Amount")+f("Friend's Game Category",'Slot',1)+f("Friend's Bet Amount")+'<button class="gbtn" onclick="hint(\'原型示意：计算结果的展示沿用现有\')">Start Calculation</button></div>'+
+  '<p class="note">原型示意：字段、下拉选项和计算都沿用现有返佣计算器，这里只换样式。</p>');
+}
+
+/* ---------- Sports、币种切换 ---------- */
+function sports(){return sub(sbar('Sports')+emp('No sports games available')+'<p class="note">原型示意：Sports 沿用现有体育页（三方内嵌），这里只定页头和空状态；现网当前显示的就是这句空状态。</p>')}
+function openCur(){
+  var u=logged();
+  $('#mk').innerHTML='<div class="dlg"><h3>Currency<a class="r" onclick="closeMask()">✕</a></h3>'+[['USDC','0.00'],['USDT','0.00'],['USD',u?'128.40':'0.00']].map(function(c){return '<div class="li" onclick="closeMask()"><span>'+c[0]+'</span><b style="font:700 13px var(--din)">≈ '+c[1]+'</b>'+(c[0]==='USD'?'<em style="margin-left:10px">✓</em>':'')+'</div>'}).join('')+'<button class="obtn" style="height:40px" onclick="closeMask();hint(\'Balance refreshed\')">Refresh balance</button><p class="note" style="margin-top:12px">原型示意：币种列表、各币种余额、切换和刷新沿用现有顶栏余额条。</p></div>';
+  $('#mk').classList.add('on');
+}
+
+/* ---------- Sitemap ---------- */
+function sitemap(){
+  var G2=[['Core Pages',[['Homepage','go(\'home\')'],['User','need(function(){go(\'me\')})']]],['Casino',[['slots','S.chip=\'\';go(\'games\')']]],['Sports Betting',[['Sports','hint(\'原型示意：进现有 Sports 页\')']]],['Promotions &amp; Bonuses',[['All bonuses','go(\'bonus\')']]],['Refer &amp; Earn',[['Refer &amp; Earn Center','go(\'refer\')']]],['My VIP',[['Vip Center','go(\'vip\')']]],['Legal &amp; Policy',[['Terms and Conditions','stub(\'Terms of Service\')']]],['About Us &amp; Resources',[['About Us','go(\'home\')']]],['Other Site Links',[['Download App','go(\'download\')']]]];
+  return sub(sbar('Sitemap')+'<div class="smp">'+G2.map(function(g){return '<div><h4>'+g[0]+'</h4>'+g[1].map(function(l){return '<a onclick="'+l[1]+'">'+l[0]+'</a>'}).join('')+'</div>'}).join('')+'</div>');
+}
+
+function doLogin(){sessionStorage.us_login='1';closeMask();hint('Logged in');route()}
+function closeMask(){$('#mk').classList.remove('on');$('#mk').innerHTML=''}
+function popup(){
+  if(S.pop||sessionStorage.us_pop)return;S.pop=1;
+  $('#mk').innerHTML='<div class="pop"><a class="cx" onclick="closePop()">✕</a><div class="im" onclick="closePop();go(\'promos\')"><strong>INDUSTRY-LEADING <em class="gt" style="font-style:normal;font-size:30px">3%</em> REBATE</strong><span>$2 daily and $1 monthly for every $100 wagered</span><button>View Details</button></div><label onclick="this.classList.toggle(\'on\')"><i></i>Don\'t Show Today</label></div>';
+  $('#mk').classList.add('on');
+}
+function closePop(){var l=$('#mk label');if(l&&l.classList.contains('on'))sessionStorage.us_pop='1';closeMask()}
+
+/* ---------- 路由 ---------- */
+var PAGES={home:home,promos:promos,wallet:wallet,games:games,me:me,refer:refer,vip:vip,bonus:bonus,bonusdetail:bonusdetail,history:historyPg,bets:bets,notice:notice,account:account,security:security,sessions:sessions,spin:spin,jackpot:jackpot,jackpotdetail:jackpotdetail,compliance:compliance,sitemap:sitemap,sports:sports,section:section,game:game,avatar:avatar,download:download,calc:calc};
+function route(){
+  var r=cur();if(!PAGES[r])r='home';
+  if(LOGIN.indexOf(r)>=0&&!logged()){location.hash='#/home';setTimeout(function(){openLogin('in')},50);return}
+  var app=$('#app');
+  app.className=app.className.replace(/\b(rt-\w+|has-hd|has-nv)\b/g,'').trim();
+  app.classList.add('rt-'+r);
+  if(r==='home')app.classList.add('has-hd');
+  if(['home','promos','wallet','me','refer','bonus'].indexOf(r)>=0)app.classList.add('has-nv');
+  if(app.classList.contains('dk'))app.classList.add('has-hd');
+  frame();
+  var keep=r===route.last?$('#pg').scrollTop:0;
+  $('#pg').innerHTML=PAGES[r]();
+  $('#pg').scrollTop=keep;route.last=r;
+  if(r==='home')popup();
+}
+function fit(){
+  var app=$('#app'),w=innerWidth,dk=w>=1100;
+  app.classList.toggle('dk',dk);
+  var z=dk?1:Math.min(w,480)/375;
+  app.style.zoom=z;app.style.height=(innerHeight/z)+'px';
+  $('#toast').style.zoom=1;
+}
+addEventListener('resize',function(){fit();route()});
+addEventListener('hashchange',route);
+
+/* ---------- 说明面板 ---------- */
+function docDraw(){
+  var u=logged();
+  $('#doc').innerHTML='<a class="x" onclick="document.getElementById(\'doc\').classList.remove(\'on\')">✕</a><h2>美国站新模版 · 复刻原型（手机端 + 电脑端）</h2><p>只换界面，功能、字段、接口全部沿用现有；不做参考站的 ATM 奖金玩法。电脑端（屏宽 ≥ 1100）和手机端同一套页面，两种布局。</p>'+
+  '<div class="sw"><button class="'+(u?'':'on')+'" onclick="sessionStorage.removeItem(\'us_login\');docDraw();go(\'home\');route()">游客</button><button class="'+(u?'on':'')+'" onclick="sessionStorage.us_login=\'1\';docDraw();route()">已登录</button></div>'+
+  '<h3>页面对照</h3><table><tr><th>页面</th><th>界面照参考站</th><th>内容沿用现有</th></tr>'+
+  '<tr><td>全局框架</td><td>顶栏（LOGO、余额条、站内信、头像）；手机端底部导航 HOME / PROMOTIONS / WALLET（中间凸起）/ REFER &amp; EARN / ACCOUNT；电脑端左侧菜单 + 顶部搜索；右下在线客服悬浮；底部安装条</td><td>LOGO 读站点配置；余额条的币种选择、刷新、充值；未登录点钱包、我的、站内信、收藏打开登录弹窗；安装条走现有 APP 下载流程</td></tr>'+
+  '<tr><td>首页</td><td>轮播图、余额卡、Search / Quick Play 两个入口、游戏分区（手机端两行横滑，电脑端单行带左右箭头）、View all 按钮、中奖播报、厂商墙、页脚、进站弹窗</td><td>轮播图读现有广告图配置（图、标题、副标题、按钮）；余额卡：已登录显示钱包余额和 WITHDRAW，游客显示现有注册引导文案和 REGISTER；分区用现有 Popular、Featured Slot；中奖播报用现有 Recent Big Wins；厂商读现有厂商列表；页脚文案、标识、社群链接照现有</td></tr>'+
+  '<tr><td>登录 / 注册</td><td>底部弹出的面板样式（电脑端居中），Log In / Sign Up 两个页签</td><td>登录注册方式、字段、校验、注册奖励标记</td></tr>'+
+  '<tr><td>促销</td><td>整图活动卡列表（电脑端两列）</td><td>现有活动列表和顺序；顶部四个入口 Bonus、VIP、Spin、Jackpot 进现有页面</td></tr>'+
+  '<tr><td>钱包</td><td>Deposit / Withdrawal 切换条、金额格和加赠角标、选中态、主按钮</td><td>币种、充值方式、支付通道、金额档和加赠、Deposit Bonus；提现方式、金额输入、Max、费用明细、提示</td></tr>'+
+  '<tr><td>全部游戏</td><td>搜索框、筛选条、三列游戏卡（电脑端自适应列数）</td><td>搜索、厂商、类型、收藏、最近玩过；Hot 取游戏的热门标记</td></tr>'+
+  '<tr><td>我的</td><td>头像区、余额卡 + VIP 条、列表卡、Follow Us、退出按钮</td><td>Account、Security、Bets、Sessions、History、Messages、Language、Compliance Policy、Sitemap、Live Support、Download The APP；Statistics、玩得最多、收藏的数据</td></tr><tr><td>Refer &amp; Earn</td><td>顶部横滑页签、可领金额卡、等级轮播、三个卖点格、主按钮、表格、折叠问答、数据格</td><td>八个页签 Invitation、My Data、All Data、Direct Referral Data、Referral Bonus、Deposit Bonus、Commission、Record 的内容和字段；Claim、INVITE NOW</td></tr><tr><td>VIP</td><td>段位轮播、三个分段页签、等级奖励卡、月度福利卡、专属客服卡、折叠问答、表格</td><td>五个段位和各级奖励、领取状态、EXP 进度；Monthly Perks 三项和说明；FAQ、Cumulative Deposit EXP、Free Quota</td></tr><tr><td>Bonus、Bonus Detail</td><td>头图、奖励行（名称 + 金额 + 按钮）、首充五档卡；明细页的汇总卡、筛选行</td><td>各奖励项的名称、金额、按钮文案和状态；明细的奖金类型、日期筛选和列表</td></tr><tr><td>History、Bets</td><td>分段页签、日期行、记录卡（标题、金额、时间、单号）</td><td>Deposit / Withdraw / Bets / Bonus 四类记录及筛选；Bets 的 Casino / Sports</td></tr><tr><td>Notifications</td><td>两个页签、通知卡、空状态</td><td>Notice / Messages、未读数、一键已读</td></tr><tr><td>Account、Security、Sessions</td><td>信息卡、输入框、主按钮、设备行</td><td>邮箱和手机绑定、修改密码、设备列表和 Revoke</td></tr><tr><td>Spin</td><td>页头（Rule、Record）、金额卡、进度条、主按钮、Record / Helper 页签</td><td>转盘盘面和动效、抽奖结果、次数、Cash Out 规则、邀请、首次进入的 Lucky Bonus 弹层</td></tr><tr><td>Jackpot</td><td>列表卡（标题、奖池牌、倒计时格）；详情的头卡、Rankings / Games / Rules 页签、前三名台、排名行</td><td>各期活动、奖池、倒计时、榜单、参与游戏、规则、History、Full Table</td></tr><tr><td>活动详情</td><td>手机端底部弹层、电脑端居中：标题 + 关闭、头图、分段页签、表格、底部固定主按钮</td><td>首充五档、Loss Rescue、Daily Login Bonus 的页签、数值、规则和按钮跳转；Free Spin 卡直接进 Spin 页</td></tr><tr><td>条款</td><td>四个横排页签、标题、小标题、正文</td><td>AML Policy、Privacy Policy、Terms of Service、Responsible 的正文</td></tr><tr><td>小弹窗、Sitemap</td><td>居中金边弹窗：标题、说明、输入框、主按钮；Sitemap 分组链接</td><td>Forgot password、Edit Username、Select A Language 的流程和校验；Daily Rebate 详情；Sitemap 的分组和链接</td></tr></table><h3>电脑端排版（屏宽 ≥ 1100）</h3><table><tr><th>页面</th><th>排版</th></tr><tr><td>框架</td><td>左侧菜单屏宽 1500 以下 140 宽、1500 及以上 210 宽，顶栏 55 高；内容区在菜单右侧居中，左右留 20，一级页最宽 1100，二级页最宽 800</td></tr><tr><td>首页</td><td>轮播图和余额卡并排，余额卡 380 宽、间距 20；分区单行带左右箭头；中奖播报排在分区上面</td></tr><tr><td>促销</td><td>第一张活动卡通栏加高，其余两列</td></tr><tr><td>钱包</td><td>左栏放 Deposit / Withdrawal 切换、币种、金额（三列）、Deposit Bonus；右栏 360 宽金边面板放支付方式、通道、合计和支付按钮。提现：左栏余额和金额，右栏提现方式、费用明细和提交按钮</td></tr><tr><td>全部游戏</td><td>搜索框通栏，游戏卡按宽度自动排列</td></tr><tr><td>我的</td><td>左栏头像、余额、统计、常玩和收藏、Follow Us，右栏列表和 Log Out</td></tr><tr><td>VIP、Bonus、Account、Jackpot 列表</td><td>卡片改两列；VIP 月度福利三列</td></tr><tr><td>Spin</td><td>左栏转盘，右栏金额卡和记录</td></tr><tr><td>Jackpot 详情</td><td>头卡左边倒计时、右边奖池；参与游戏六列</td></tr><tr><td>Refer &amp; Earn、条款</td><td>单栏居中，最宽 800，页签和表格拉通</td></tr><tr><td>History、Bets、Notifications</td><td>整块面板最宽 1100，标题栏在面板内带分隔线；History 的类型页签改成左对齐的胶囊筛选；记录卡通栏</td></tr><tr><td>弹窗</td><td>登录注册 400 宽居中；活动详情 560 宽居中；小弹窗 400 宽居中</td></tr></table>'+
+  '<h3>参考站有、本期不做</h3><p>ATM 奖金玩法（首页余额卡的 ATM 文案、ATM 页、活动页 ATM 入口）；促销页的分类页签和 Ended 列表；高级签到；救济金；提现页的快捷金额和实时提现播报；我的页的 My Items、Redeem Code、Sound Settings；游戏卡上的浏览人数（现有分区有人数的照常显示）；圣诞节日装饰。</p>'+
+  '<h3>v1.1 改动</h3><p>电脑端左侧菜单的图标改成一组彩色图标：每个菜单项一个颜色，图标带同色浅底。只改颜色，图标形状、菜单项和顺序不变；选中项的金色底不变。</p><h3>现网功能都要有</h3><p>现网前台的每个功能入口在新皮肤里都要能进到，逐项对照表在需求说明第三节。首页游戏分区、Airdrop Jackpot、多币种余额切换、Sports、促销页首充头卡、页脚的客服 / 安装 / Buy Crypto / 支持币种都已放入口。Favourites、Recent 进全部游戏并选中对应筛选。游戏分区列表页、游戏页外框、换头像页（我的页点头像进）、下载页、返佣计算器（Refer &amp; Earn 页头右侧进）已补。现网没有 About Us 页面，Sitemap 里的 About Us 链接回首页，新皮肤保持一致。VIP 专属客服进现有页面。</p>'+
+  '<h3>主题取值</h3><table><tr><th>用途</th><th>取值</th></tr><tr><td>页面底 / 顶栏 / 底栏</td><td>#0A0D12 / #000818 / #13161C</td></tr><tr><td>面板 / 方块 / 封面占位</td><td>#13171E / #211B2C / #21152F</td></tr><tr><td>金色文字、选中</td><td>#E5B222；浅金 #F5DFB8、#FFF0CD；链接 #FFD779</td></tr><tr><td>主按钮</td><td>渐变 #FEF9A5 → #FFAA09，字 #5F2A00，圆角 10</td></tr><tr><td>加赠角标</td><td>渐变 #FCF96B → #FC9105，字 #1A0F00</td></tr><tr><td>选中格</td><td>金色渐变 30% 透明 + 2px #F5C249 边，右下角对勾</td></tr><tr><td>文字</td><td>白 100% / 80% / 60% / 40%；底栏未选中 #A8ACB2</td></tr><tr><td>圆角</td><td>5 / 7 / 10</td></tr><tr><td>字体</td><td>正文 PingFang SC、Arial；数字 DIN；标题 DIN Black（原型用 Barlow 代替）</td></tr><tr><td>尺寸</td><td>手机端 375 稿等比放大，最宽 480；顶栏 50，底栏 66；游戏卡 105 × 140（电脑端 125 × 167）</td></tr></table>'+
+  '<h3>验收</h3><table><tr><th>#</th><th>检查</th></tr><tr><td>1</td><td>手机 H5、电脑端、PWA 三端页面和本原型一致，无横向溢出</td></tr><tr><td>2</td><td>游客点 WALLET、ACCOUNT、站内信、收藏打开登录弹窗；登录后回到原页面</td></tr><tr><td>3</td><td>首页轮播、分区、中奖播报、厂商、页脚的数据都来自现有配置和接口，后台改了前台跟着变</td></tr><tr><td>4</td><td>充值走到第三方支付页；提现的校验、费用、提示和现有一致</td></tr><tr><td>5</td><td>全站没有 ATM 相关入口和文案</td></tr><tr><td>6</td><td>现有皮肤和菲站皮肤不受影响</td></tr></table>';
+}
+
+fit();docDraw();route();
+</script>
+</body></html>

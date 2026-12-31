@@ -805,7 +805,7 @@ function hint(t){var e=$('#toast');e.textContent=t;e.style.display='block';clear
 function need(fn){if(logged())return fn(),true;openLogin('in');return false}
 function go(r){location.hash='#/'+r}
 function cur(){return (location.hash.replace(/^#\/?/,'').split('?')[0])||'home'}
-var LOGIN=['game','avatar','wallet','me','history','bets','notice','account','security','sessions','bonusdetail'];
+var LOGIN=['mybonus','game','avatar','wallet','me','history','bets','notice','account','security','sessions','bonusdetail'];
 var STUB={'Refer & Earn':'refer','Refer &amp; Earn':'refer','VIP':'vip','Bonus':'bonus','Bets 投注记录':'bets','History 充提记录':'history','History 提现记录':'history','Messages 站内信':'notice','Account 账户信息':'account','Security':'security','Sessions':'sessions','Spin':'spin','Jackpot':'jackpot','Sitemap':'sitemap','Sports':'sports','Promotion':'promos','Compliance Policy':'compliance','Privacy Policy':'compliance','AML Policy':'compliance','Terms of Service':'compliance','Responsible':'compliance','Gamble Aware':'compliance'};
 var CT={'AML Policy':0,'Privacy Policy':1,'Terms of Service':2};
 function stub(n){if(n==='Language')return openLang();if(n==='Daily Login 每日登录')return act('login');if(n==='Favourites'||n==='Recent')return need(function(){S.chip=n==='Recent'?'rec':'fav';S.pv='';go('games')});var m=STUB[n];if(m){if(m==='compliance')S.ct=CT[n]!=null?CT[n]:3;if(m==='history')S.ht=/提现/.test(n)?1:0;return LOGIN.indexOf(m)>=0?need(function(){go(m)}):go(m)}hint('原型示意：进入「'+n+'」页（沿用现有功能，换肤页面在后续批次补入）')}
@@ -1099,11 +1099,11 @@ function spin(){
 var JK=[['Betting Rank Jackpot (Daily)','594.06','12/31/2026',['00','HOURS','00','MINS','25','SECS'],'linear-gradient(120deg,#3A2A08,#6B4A10 45%,#1A1204)'],['Live Casino Battle (Weekly)','2063.55','01/04/2027',['04','DAYS','00','HOURS','00','MINS','25','SECS'],'linear-gradient(120deg,#0B3A32,#12706A 45%,#06201C)']];
 function cd2(a){var h='';for(var i=0;i<a.length;i+=2)h+='<span>'+a[i]+'<small>'+a[i+1]+'</small></span>';return '<div class="cd2">'+h+'</div>'}
 function jackpot(){
-  return sub(sbar('Jackpot','<a class="ib" onclick="go(\'bonus\')"><span>'+ic('gift')+'</span>Bonus</a>')+
+  return sub(sbar('Jackpot','<a class="ib" onclick="need(openMyBonus)"><span>'+ic('gift')+'</span>Bonus</a>')+
   '<div class="g2">'+JK.map(function(j,i){return '<article class="jk" onclick="S.jk='+i+';S.jt=0;go(\'jackpotdetail\')"><div class="a" style="background:'+j[4]+'"><strong>'+j[0]+'</strong><span class="pp">PRIZE POOL<b class="gt">$'+j[1]+'</b></span></div><div class="b"><div>This Round<small>FINISH IN: '+j[2]+'</small></div>'+cd2(j[3])+'</div></article>'}).join('')+'</div>');
 }
 function jackpotdetail(){
-  var j=JK[S.jk],h=sbar('Jackpot','<a class="ib" onclick="go(\'bonus\')"><span>'+ic('gift')+'</span>Bonus</a>')+
+  var j=JK[S.jk],h=sbar('Jackpot','<a class="ib" onclick="need(openMyBonus)"><span>'+ic('gift')+'</span>Bonus</a>')+
   '<div class="jh" style="background:'+j[4]+'"><em><a onclick="S.jk=(S.jk+1)%2;route()">‹</a> '+(S.jk+1)+'/2 <a onclick="S.jk=(S.jk+1)%2;route()">›</a></em><strong>'+j[0]+'</strong>'+cd2(j[3])+'<small>FINISH IN: '+j[2]+'</small><span class="pp">PRIZE POOL<b class="gt">$'+j[1]+'</b></span></div>'+
   tabs('seg','jt',['Rankings','Games (2652)','Rules']);
   if(S.jt===0){
@@ -1225,6 +1225,13 @@ function calc(){
   '<p class="note">原型示意：字段、下拉选项和计算都沿用现有返佣计算器，这里只换样式。</p>');
 }
 
+function mybonus(){return sub(sbar('My Bonus')+emp()+'<p class="note">原型示意：Jackpot 的 My Bonus。手机端是单独一页，电脑端是弹窗；有数据时的列表按现有页面处理。</p>')}
+function openMyBonus(){
+  if(!$('#app').classList.contains('dk'))return go('mybonus');
+  $('#mk').innerHTML='<div class="dlg"><h3>My Bonus<a class="r" onclick="closeMask()">✕</a></h3>'+emp()+'<p class="note">原型示意：有数据时的列表按现有弹窗处理。</p></div>';
+  $('#mk').classList.add('on');
+}
+
 /* ---------- Sports、币种切换 ---------- */
 function sports(){return sub(sbar('Sports')+emp('No sports games available')+'<p class="note">原型示意：Sports 沿用现有体育页（三方内嵌），这里只定页头和空状态；现网当前显示的就是这句空状态。</p>')}
 function openCur(){
@@ -1249,7 +1256,7 @@ function popup(){
 function closePop(){var l=$('#mk label');if(l&&l.classList.contains('on'))sessionStorage.us_pop='1';closeMask()}
 
 /* ---------- 路由 ---------- */
-var PAGES={home:home,promos:promos,wallet:wallet,games:games,me:me,refer:refer,vip:vip,bonus:bonus,bonusdetail:bonusdetail,history:historyPg,bets:bets,notice:notice,account:account,security:security,sessions:sessions,spin:spin,jackpot:jackpot,jackpotdetail:jackpotdetail,compliance:compliance,sitemap:sitemap,sports:sports,section:section,game:game,avatar:avatar,download:download,calc:calc};
+var PAGES={home:home,promos:promos,wallet:wallet,games:games,me:me,refer:refer,vip:vip,bonus:bonus,bonusdetail:bonusdetail,history:historyPg,bets:bets,notice:notice,account:account,security:security,sessions:sessions,spin:spin,jackpot:jackpot,jackpotdetail:jackpotdetail,compliance:compliance,sitemap:sitemap,sports:sports,section:section,game:game,avatar:avatar,download:download,calc:calc,mybonus:mybonus};
 function route(){
   var r=cur();if(!PAGES[r])r='home';
   if(LOGIN.indexOf(r)>=0&&!logged()){location.hash='#/home';setTimeout(function(){openLogin('in')},50);return}
@@ -1289,7 +1296,7 @@ function docDraw(){
   '<tr><td>全部游戏</td><td>搜索框、筛选条、三列游戏卡（电脑端自适应列数）</td><td>搜索、厂商、类型、收藏、最近玩过；Hot 取游戏的热门标记</td></tr>'+
   '<tr><td>我的</td><td>头像区、余额卡 + VIP 条、列表卡、Follow Us、退出按钮</td><td>Account、Security、Bets、Sessions、History、Messages、Language、Compliance Policy、Sitemap、Live Support、Download The APP；Statistics、玩得最多、收藏的数据</td></tr><tr><td>Refer &amp; Earn</td><td>顶部横滑页签、可领金额卡、等级轮播、三个卖点格、主按钮、表格、折叠问答、数据格</td><td>八个页签 Invitation、My Data、All Data、Direct Referral Data、Referral Bonus、Deposit Bonus、Commission、Record 的内容和字段；Claim、INVITE NOW</td></tr><tr><td>VIP</td><td>段位轮播、三个分段页签、等级奖励卡、月度福利卡、专属客服卡、折叠问答、表格</td><td>五个段位和各级奖励、领取状态、EXP 进度；Monthly Perks 三项和说明；FAQ、Cumulative Deposit EXP、Free Quota</td></tr><tr><td>Bonus、Bonus Detail</td><td>头图、奖励行（名称 + 金额 + 按钮）、首充五档卡；明细页的汇总卡、筛选行</td><td>各奖励项的名称、金额、按钮文案和状态；明细的奖金类型、日期筛选和列表</td></tr><tr><td>History、Bets</td><td>分段页签、日期行、记录卡（标题、金额、时间、单号）</td><td>Deposit / Withdraw / Bets / Bonus 四类记录及筛选；Bets 的 Casino / Sports</td></tr><tr><td>Notifications</td><td>两个页签、通知卡、空状态</td><td>Notice / Messages、未读数、一键已读</td></tr><tr><td>Account、Security、Sessions</td><td>信息卡、输入框、主按钮、设备行</td><td>邮箱和手机绑定、修改密码、设备列表和 Revoke</td></tr><tr><td>Spin</td><td>页头（Rule、Record）、金额卡、进度条、主按钮、Record / Helper 页签</td><td>转盘盘面和动效、抽奖结果、次数、Cash Out 规则、邀请、首次进入的 Lucky Bonus 弹层</td></tr><tr><td>Jackpot</td><td>列表卡（标题、奖池牌、倒计时格）；详情的头卡、Rankings / Games / Rules 页签、前三名台、排名行</td><td>各期活动、奖池、倒计时、榜单、参与游戏、规则、History、Full Table</td></tr><tr><td>活动详情</td><td>手机端底部弹层、电脑端居中：标题 + 关闭、头图、分段页签、表格、底部固定主按钮</td><td>首充五档、Loss Rescue、Daily Login Bonus 的页签、数值、规则和按钮跳转；Free Spin 卡直接进 Spin 页</td></tr><tr><td>条款</td><td>四个横排页签、标题、小标题、正文</td><td>AML Policy、Privacy Policy、Terms of Service、Responsible 的正文</td></tr><tr><td>小弹窗、Sitemap</td><td>居中金边弹窗：标题、说明、输入框、主按钮；Sitemap 分组链接</td><td>Forgot password、Edit Username、Select A Language 的流程和校验；Daily Rebate 详情；Sitemap 的分组和链接</td></tr></table><h3>电脑端排版（屏宽 ≥ 1100）</h3><table><tr><th>页面</th><th>排版</th></tr><tr><td>框架</td><td>左侧菜单屏宽 1500 以下 140 宽、1500 及以上 210 宽，顶栏 55 高；内容区在菜单右侧居中，左右留 20，一级页最宽 1100，二级页最宽 800</td></tr><tr><td>首页</td><td>轮播图和余额卡并排，余额卡 380 宽、间距 20；分区单行带左右箭头；中奖播报排在分区上面</td></tr><tr><td>促销</td><td>第一张活动卡通栏加高，其余两列</td></tr><tr><td>钱包</td><td>左栏放 Deposit / Withdrawal 切换、币种、金额（三列）、Deposit Bonus；右栏 360 宽金边面板放支付方式、通道、合计和支付按钮。提现：左栏余额和金额，右栏提现方式、费用明细和提交按钮</td></tr><tr><td>全部游戏</td><td>搜索框通栏，游戏卡按宽度自动排列</td></tr><tr><td>我的</td><td>左栏头像、余额、统计、常玩和收藏、Follow Us，右栏列表和 Log Out</td></tr><tr><td>VIP、Bonus、Account、Jackpot 列表</td><td>卡片改两列；VIP 月度福利三列</td></tr><tr><td>Spin</td><td>左栏转盘，右栏金额卡和记录</td></tr><tr><td>Jackpot 详情</td><td>头卡左边倒计时、右边奖池；参与游戏六列</td></tr><tr><td>Refer &amp; Earn、条款</td><td>单栏居中，最宽 800，页签和表格拉通</td></tr><tr><td>History、Bets、Notifications</td><td>整块面板最宽 1100，标题栏在面板内带分隔线；History 的类型页签改成左对齐的胶囊筛选；记录卡通栏</td></tr><tr><td>弹窗</td><td>登录注册 400 宽居中；活动详情 560 宽居中；小弹窗 400 宽居中</td></tr></table>'+
   '<h3>参考站有、本期不做</h3><p>ATM 奖金玩法（首页余额卡的 ATM 文案、ATM 页、活动页 ATM 入口）；促销页的分类页签和 Ended 列表；高级签到；救济金；提现页的快捷金额和实时提现播报；我的页的 My Items、Redeem Code、Sound Settings；游戏卡上的浏览人数（现有分区有人数的照常显示）；圣诞节日装饰。</p>'+
-  '<h3>v1.1 改动</h3><p>电脑端左侧菜单的图标改成一组彩色图标：每个菜单项一个颜色，图标带同色浅底。只改颜色，图标形状、菜单项和顺序不变；选中项的金色底不变。</p><h3>现网功能都要有</h3><p>现网前台的每个功能入口在新皮肤里都要能进到，逐项对照表在需求说明第三节。首页游戏分区、Airdrop Jackpot、多币种余额切换、Sports、促销页首充头卡、页脚的客服 / 安装 / Buy Crypto / 支持币种都已放入口。Favourites、Recent 进全部游戏并选中对应筛选。游戏分区列表页、游戏页外框、换头像页（我的页点头像进）、下载页、返佣计算器（Refer &amp; Earn 页头右侧进）已补。现网没有 About Us 页面，Sitemap 里的 About Us 链接回首页，新皮肤保持一致。VIP 专属客服进现有页面。</p>'+
+  '<h3>v1.2 改动</h3><p>Jackpot 页右上角的 Bonus 按钮改为打开 My Bonus（手机端单独一页，电脑端弹窗），不再进 Bonus 页。Jackpot 另有分享页（My Share / My Support 两个页签），新皮肤也要有：现网页面上没找到入口，入口和页面内容由开发按现有代码确定，样式跟随新皮肤的二级页和空状态。推荐游戏列表同样按现有处理。</p><h3>v1.1 改动</h3><p>电脑端左侧菜单的图标改成一组彩色图标：每个菜单项一个颜色，图标带同色浅底。只改颜色，图标形状、菜单项和顺序不变；选中项的金色底不变。</p><h3>现网功能都要有</h3><p>现网前台的每个功能入口在新皮肤里都要能进到，逐项对照表在需求说明第三节。首页游戏分区、Airdrop Jackpot、多币种余额切换、Sports、促销页首充头卡、页脚的客服 / 安装 / Buy Crypto / 支持币种都已放入口。Favourites、Recent 进全部游戏并选中对应筛选。游戏分区列表页、游戏页外框、换头像页（我的页点头像进）、下载页、返佣计算器（Refer &amp; Earn 页头右侧进）已补。现网没有 About Us 页面，Sitemap 里的 About Us 链接回首页，新皮肤保持一致。VIP 专属客服进现有页面。</p>'+
   '<h3>主题取值</h3><table><tr><th>用途</th><th>取值</th></tr><tr><td>页面底 / 顶栏 / 底栏</td><td>#0A0D12 / #000818 / #13161C</td></tr><tr><td>面板 / 方块 / 封面占位</td><td>#13171E / #211B2C / #21152F</td></tr><tr><td>金色文字、选中</td><td>#E5B222；浅金 #F5DFB8、#FFF0CD；链接 #FFD779</td></tr><tr><td>主按钮</td><td>渐变 #FEF9A5 → #FFAA09，字 #5F2A00，圆角 10</td></tr><tr><td>加赠角标</td><td>渐变 #FCF96B → #FC9105，字 #1A0F00</td></tr><tr><td>选中格</td><td>金色渐变 30% 透明 + 2px #F5C249 边，右下角对勾</td></tr><tr><td>文字</td><td>白 100% / 80% / 60% / 40%；底栏未选中 #A8ACB2</td></tr><tr><td>圆角</td><td>5 / 7 / 10</td></tr><tr><td>字体</td><td>正文 PingFang SC、Arial；数字 DIN；标题 DIN Black（原型用 Barlow 代替）</td></tr><tr><td>尺寸</td><td>手机端 375 稿等比放大，最宽 480；顶栏 50，底栏 66；游戏卡 105 × 140（电脑端 125 × 167）</td></tr></table>'+
   '<h3>验收</h3><table><tr><th>#</th><th>检查</th></tr><tr><td>1</td><td>手机 H5、电脑端、PWA 三端页面和本原型一致，无横向溢出</td></tr><tr><td>2</td><td>游客点 WALLET、ACCOUNT、站内信、收藏打开登录弹窗；登录后回到原页面</td></tr><tr><td>3</td><td>首页轮播、分区、中奖播报、厂商、页脚的数据都来自现有配置和接口，后台改了前台跟着变</td></tr><tr><td>4</td><td>充值走到第三方支付页；提现的校验、费用、提示和现有一致</td></tr><tr><td>5</td><td>全站没有 ATM 相关入口和文案</td></tr><tr><td>6</td><td>现有皮肤和菲站皮肤不受影响</td></tr></table>';
 }
