@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="robots" content="noindex,nofollow"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>提现页流水进度条</title>
+<style>
+:root{--pri:#0d9488;--ink:#15202b;--red:#f56c6c;--new:#a8481f;--f:"Plus Jakarta Sans","Segoe UI","PingFang SC","Microsoft YaHei",sans-serif}
+*{box-sizing:border-box}body{margin:0;font-family:var(--f);background:#f7f5f0;color:var(--ink);font-size:14px}button,input{font:inherit}
+.top{background:#fff;border-bottom:1px solid #e4ded1;padding:16px 24px 0}.top h1{font-size:20px;margin:0 0 4px}.top .sub{color:#5c584e;font-size:13px;margin-bottom:10px}
+.mtab{padding:9px 16px;border:0;background:none;cursor:pointer;color:#5c584e;border-bottom:2px solid transparent}.mtab.on{color:#211f1a;font-weight:600;border-color:var(--new)}
+.pane{display:none;padding:18px 24px 60px}.pane.on{display:block}
+.tip{display:inline-block;background:var(--new);color:#fff;font-size:11px;border-radius:3px;padding:0 5px;margin-left:6px;line-height:17px;font-weight:400;cursor:help;font-family:var(--f)}
+.note{background:#fffbea;border:1px dashed #d9b84a;color:#6b5a1d;border-radius:6px;padding:8px 12px;font-size:13px;margin-bottom:12px;line-height:1.7}
+.chg{background:#fff;border:1px solid #e4ded1;border-radius:8px;padding:12px 16px;margin-bottom:12px}.chg b.h1{display:block;margin-bottom:6px}.chg table{border-collapse:collapse;width:100%;font-size:13px}.chg th,.chg td{text-align:left;padding:7px 10px;border:1px solid #e4ded1}.chg th{background:#f7f3ea}.chg .btn{height:26px;padding:0 10px;font-size:12px}
+.demo{background:#fff;border:1px dashed #d9b84a;border-radius:8px;padding:12px 14px;margin-bottom:12px;display:flex;gap:10px 14px;align-items:center;flex-wrap:wrap;font-size:13px}
+.seg{display:inline-flex;background:#efeadf;border-radius:8px;padding:3px}.seg span{padding:4px 12px;border-radius:6px;cursor:pointer;color:#5c584e}.seg span.on{background:#fff;color:#211f1a;font-weight:600;box-shadow:0 1px 3px rgba(0,0,0,.12)}
+.btn{white-space:nowrap;height:32px;padding:0 15px;border-radius:4px;border:1px solid #dcdfe6;background:#fff;color:#606266;cursor:pointer}.btn.p{background:var(--pri);border-color:var(--pri);color:#fff;font-weight:600}
+.toast{position:fixed;top:24px;left:50%;transform:translateX(-50%);background:#f0f9eb;color:#529b2e;border:1px solid #e1f3d8;border-radius:4px;padding:10px 16px;display:none;z-index:99;max-width:90vw;line-height:1.6}
+.flash{animation:fl 1s ease-in-out 3}@keyframes fl{50%{box-shadow:0 0 0 4px #e0713c}}
+/* 文档 */
+.doc{max-width:980px;background:#fff;border:1px solid #e4ded1;border-radius:10px;padding:22px 28px;line-height:1.75}.doc h2{font-size:17px;margin:24px 0 8px;border-left:3px solid var(--new);padding-left:8px}.doc h2:first-child{margin-top:0}.doc h3{font-size:14.5px;margin:16px 0 6px}.doc table{border-collapse:collapse;width:100%;margin:6px 0 12px}.doc th,.doc td{text-align:left;padding:8px 10px;border:1px solid #e4ded1;vertical-align:top}.doc th{background:#f7f3ea}.doc code{background:#f3efe6;border-radius:3px;font-size:12.5px;padding:0 4px}
+.doc .pend{background:#fffbea;border:1px dashed #d9b84a;border-radius:8px;padding:4px 14px 8px;margin-top:10px}
+/* 前台：现有皮肤钱包弹窗 Withdraw */
+.stage{background:#0f1013;border:1px solid #e4ded1;border-radius:10px;padding:28px 16px;display:flex;justify-content:center;gap:28px;flex-wrap:wrap;align-items:flex-start}
+.stage>div{min-width:0;max-width:100%}
+.cap{color:#8f929c;font-size:12px;text-align:center;margin-top:8px}
+.fe{--bg:#18191D;--panel:#24252A;--card:#282933;--card2:#2D2E32;--line:rgba(255,255,255,.08);--line2:rgba(255,255,255,.14);--green:#05F26A;--green-txt:#49F47D;--green-btn:#65F59A;--tx:#fff;--tx2:#E5E5E7;--tx3:#8F929C;--tx4:#5F626C;color:var(--tx);font-size:14px;line-height:1.4;font-family:proxima-nova,"SF Pro","PingFang SC",Arial,sans-serif}
+.fe button{font-family:inherit}
+.fe.pc{width:704px;max-width:100%;background:linear-gradient(180deg,#22232a 0,#1b1c21 160px);border-radius:16px;padding:16px;box-shadow:0 20px 60px rgba(0,0,0,.6);border:1px solid var(--line)}
+.fe.h5{width:390px;max-width:100%;height:844px;background:var(--bg);border-radius:36px;border:8px solid #2a2b30;overflow:hidden;display:flex;flex-direction:column;box-shadow:0 20px 60px rgba(0,0,0,.6)}
+.fe .w-hd{display:flex;align-items:center;gap:8px;margin-bottom:12px}.fe .w-hd h3{font-size:20px;font-weight:700;margin:0;flex:1}
+.fe.h5 .w-hd{padding:14px 14px 8px;margin:0}.fe.h5 .w-hd h3{font-size:18px}
+.fe .back{width:28px;height:28px;display:flex;align-items:center;justify-content:center;font-size:22px}
+.fe .pill{display:inline-flex;align-items:center;background:var(--card2);border-radius:100px;padding:6px 12px;font-size:13px;color:var(--tx2)}
+.fe .xbtn{appearance:none;background:none;border:0;color:var(--tx);font-size:22px;padding:0 4px}
+.fe .w-tabs{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:12px}.fe.h5 .w-tabs{padding:0 14px}
+.fe .w-tab{appearance:none;border:1px solid transparent;background:var(--card);color:var(--tx3);border-radius:10px;height:46px;display:flex;align-items:center;justify-content:center;gap:8px;font-size:15px}
+.fe.h5 .w-tab{flex-direction:column;height:58px;gap:2px;font-size:13px}.fe .w-tab.on{background:#3a3b43;color:var(--tx);border-color:var(--line2)}
+.fe .w-body{background:var(--panel);border-radius:14px;padding:14px;border:1px solid var(--line)}
+.fe.h5 .w-scroll{flex:1;overflow:auto;padding:0 14px}.fe.h5 .w-body{border-radius:14px 14px 0 0}
+.fe .ic{width:20px;height:20px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;font-size:11px;font-weight:800;color:#fff;flex:none;background:#26A17B}
+.fe .cur-row{display:flex;align-items:center;gap:8px;padding-bottom:12px;border-bottom:1px solid var(--line);margin-bottom:12px;flex-wrap:wrap}
+.fe .cur-row.mk{outline:2px dashed #e0713c;outline-offset:5px;border-radius:6px}
+.fe .cur{appearance:none;border:1px solid var(--line2);background:transparent;color:var(--tx3);border-radius:8px;height:38px;padding:0 12px;display:inline-flex;align-items:center;gap:6px;font-size:13px;cursor:pointer}
+.fe .cur.on{border-color:var(--green);color:var(--tx)}
+.fe .flag-us{width:18px;height:12px;border-radius:2px;background:repeating-linear-gradient(180deg,#b22234 0 1.7px,#fff 1.7px 3.4px);position:relative;overflow:hidden;flex:none}
+.fe .flag-us::before{content:"";position:absolute;left:0;top:0;width:8px;height:6.8px;background:#3c3b6e}
+.fe .bal{margin-left:auto;text-align:right}.fe .bal b{font-size:18px;font-weight:700}.fe .bal small{display:block;color:var(--tx3);font-size:11.5px}
+.fe .sec-t{font-size:13px;color:var(--tx2);font-weight:700;margin:14px 0 8px}
+.fe .m-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.fe .mcard{appearance:none;border:1px solid var(--line2);background:#2b2c33;border-radius:10px;padding:0;cursor:pointer;text-align:center;color:var(--tx);position:relative;overflow:hidden}
+.fe .mcard .lg{height:46px;display:flex;align-items:center;justify-content:center;gap:6px;font-weight:800;font-size:17px;background:#23242a}
+.fe .mcard .lg .s{width:24px;height:24px;border-radius:6px;background:#0BD34B;color:#fff;display:inline-flex;align-items:center;justify-content:center;font-size:15px}.fe .mcard .lg .s.pp{background:#003087}
+.fe.h5 .mcard .lg{font-size:14px;white-space:nowrap}.fe.h5 .mcard .lg .s{width:20px;height:20px;font-size:13px}
+.fe .mcard .nm{font-size:12px;font-weight:700;padding:5px 4px 0}.fe .mcard .lm{font-size:10.5px;color:var(--tx3);padding:0 4px 6px}
+.fe .mcard.on{border-color:var(--green)}
+.fe .mcard.on::after{content:"✓";position:absolute;right:0;bottom:0;width:18px;height:18px;background:var(--green);color:#0b0b0b;font-size:11px;font-weight:900;border-radius:8px 0 0 0;display:flex;align-items:center;justify-content:center}
+.fe .fin{display:flex;align-items:center;background:#1c1d22;border:1px solid var(--line2);border-radius:10px;height:48px;padding:0 6px 0 12px;gap:8px}
+.fe .fin .pre{color:var(--tx2);font-weight:700;font-size:16px}
+.fe .fin input{flex:1;min-width:0;background:none;border:0;outline:0;color:var(--tx);font-size:17px;font-weight:700;font-family:inherit}.fe .fin.txt input{font-size:14px;font-weight:500}
+.fe .fin .max{appearance:none;border:0;background:#3a3b43;color:var(--tx2);border-radius:7px;padding:7px 12px;font-size:13px}
+.fe .lim{display:flex;justify-content:space-between;gap:8px;font-size:12px;color:var(--tx3);margin-top:8px;flex-wrap:wrap}.fe .lim b{color:var(--tx2)}
+.fe .bd{background:#1c1d22;border:1px solid var(--line);border-radius:10px;padding:8px 12px;margin-top:10px}
+.fe .bd .row{display:flex;align-items:center;font-size:13px;color:var(--tx3);padding:5px 0}.fe .bd .row .v{margin-left:auto;color:var(--tx2);font-weight:600;text-align:right}
+.fe .bd .row .sub{display:block;font-size:11px;color:var(--tx4);font-weight:400}
+.fe .bd .row.t{border-top:1px solid var(--line);margin-top:4px;padding-top:8px}.fe .bd .row.t span{color:var(--tx2);font-weight:700}.fe .bd .row.t .v{font-size:20px;color:var(--green-txt);font-weight:800}
+.fe .w-foot{border-top:1px solid var(--line);margin-top:14px;padding-top:12px}.fe.h5 .w-foot{margin:0;padding:10px 14px 18px;background:var(--panel)}
+.fe .sub-row{display:flex;align-items:center;gap:12px}.fe .sub-row .eta{font-size:12px;color:var(--tx3);flex:1}
+.fe .submit{appearance:none;border:0;background:var(--green-btn);color:#0f1a12;font-weight:800;border-radius:10px;height:46px;padding:0 28px;font-size:15px;cursor:pointer}
+.sidenote{width:320px;max-width:100%;font-size:12.5px;color:#7a4a2f;line-height:1.75;background:#fff;border:1px dashed #e0a27f;border-radius:8px;padding:10px 12px}
+.sidenote table{border-collapse:collapse;width:100%;margin-top:6px}.sidenote td,.sidenote th{border:1px solid #ecd3c3;padding:4px 6px;text-align:left}.sidenote tr.cur td{background:#fbe9dc;font-weight:600}
+@media(max-width:640px){.pane{padding:18px 12px 60px}}
+
+.fe .lim.col{flex-direction:column;gap:6px}.fe .sec-r{display:flex;align-items:center;justify-content:space-between}.fe .sec-r .av0{font-size:12px;color:var(--tx3)}
+.fe .err{background:#2f2f38;border-radius:8px;color:#e5405e;font-size:13px;padding:10px 12px;margin-bottom:10px;line-height:1.5}
+.fe .wg{background:#1c1d22;border:1px solid var(--line2);border-radius:10px;padding:11px 12px;margin-top:10px}.fe .wg .r{display:flex;justify-content:space-between;gap:8px;font-size:13px;color:var(--tx2);font-weight:700}
+.fe .wg .r span{white-space:nowrap}.fe .wg{position:relative}.fe .wg .tip{position:absolute;right:10px;top:-10px;margin:0}.fe .wg .bar{height:8px;border-radius:8px;background:#3a3b43;overflow:hidden;margin:9px 0}.fe .wg .bar i{display:block;height:100%;border-radius:8px;background:var(--green);transition:width .3s}.fe .wg p{margin:0;font-size:12.5px;color:var(--tx3);line-height:1.5}.fe .wg p b{color:var(--tx2)}
+.mk{outline:2px dashed #e0713c;outline-offset:3px}.fe .tip{flex:none}.fe .rf{background:none;border:0;color:var(--tx3);cursor:pointer;font-size:17px;padding:0 0 0 6px}
+.fe .mcard .lg .s.dc{background:#2f6fed}.sidenote p{margin:6px 0}
+</style></head><body>
+<div class="toast" id="toast"></div>
+<div class="top"><h1>提现页流水进度条</h1><div class="sub">R-FE-033 ・ v1.0 ・ 2026-12-31 ・ 产品经理 Harvey</div>
+<button class="mtab on" data-p="p1">前台原型</button><button class="mtab" data-p="p2">需求说明</button><button class="mtab" data-p="p3">验收</button></div>
+<section class="pane on" id="p1">
+<div class="note">提现页按现网复刻，金额为示例。橙色虚线框和角标是本次改动，悬停角标可看原来和现在的区别。角标和右侧说明是给开发的，不属于页面。</div>
+<div class="chg"><b class="h1">本次改动一览（不属于页面）</b><div style="overflow-x:auto"><table><tr><th>位置</th><th>改动</th><th></th></tr>
+<tr><td>Withdrawable 下方</td><td>新增流水进度块：本轮已完成 / 本轮总量、进度条、还差多少</td><td><button class="btn" data-j="wg">去看</button></td></tr>
+<tr><td>金额框右上角</td><td>去掉 Available，右上角余额保留</td><td><button class="btn" data-j="amt">去看</button></td></tr>
+<tr><td>提交按钮上方红字</td><td>流水没完成时提示还差多少流水，不再提示余额低于最低提现额</td><td><button class="btn" data-j="err">去看</button></td></tr></table></div></div>
+<div class="demo"><b>演示（不属于页面）</b><span class="seg" id="sgV"><span data-v="new">改后</span><span data-v="old">现网</span></span><span>玩家情况：</span><span class="seg" id="sgC" style="flex-wrap:wrap"><span data-v="a">流水没完成</span><span data-v="b">余额低于最低提现额</span><span data-v="c">没充值过</span><span data-v="d">流水已完成</span><span data-v="e">流水接口失败</span></span><span>端：</span><span class="seg" id="sgD"><span data-v="pc">PC</span><span data-v="h5">H5 / PWA</span></span><button class="btn" id="bet">模拟投注 20</button><button class="btn" id="add">模拟领奖，流水 +50</button></div>
+<div class="stage"><div><div class="fe pc" id="fe"></div><div class="cap" id="cap"></div></div><div class="sidenote" id="side"></div></div>
+</section>
+<section class="pane" id="p2"><div class="doc"><h2>一、现状</h2>
+<ul><li>流水没完成时可提现金额为 0，页面不说明原因，也看不到还差多少流水。</li><li>页面同时显示 Available（余额）和 Withdrawable（可提现），玩家容易把余额当成可提现金额。</li><li>余额够最低提现额、只是流水没完成时，红字仍提示 <code>Current balance is below the minimum withdrawal amount</code>，与实际不符。</li></ul>
+<h2>二、改什么</h2>
+<p>范围：全站，钱包提现页，法币和虚拟币页签，PC / H5 / PWA。</p>
+<div style="overflow-x:auto"><table><tr><th>#</th><th>位置</th><th>改动</th></tr><tr><td>1</td><td>Withdrawable 下方、金额明细卡上方</td><td>新增流水进度块</td></tr><tr><td>2</td><td>金额框右上角</td><td>去掉 <code>Available: xx</code>。页面右上角的余额保留</td></tr><tr><td>3</td><td>提交按钮上方红字</td><td>流水没完成时提示还差多少流水，不再提示余额低于最低提现额</td></tr></table></div>
+<h3>1. 流水进度块</h3>
+<div style="overflow-x:auto"><table><tr><th>内容</th><th>显示</th></tr><tr><td>标题</td><td><code>Wagering progress</code></td></tr><tr><td>数值</td><td>本轮已完成 / 本轮总量，例 <code>$40.00 / $200.00</code></td></tr><tr><td>进度条</td><td>本轮已完成 ÷ 本轮总量</td></tr><tr><td>说明（做完流水就能提现）</td><td><code>Bet $160.00 more to withdraw your current balance of $44.71.</code></td></tr><tr><td>说明（做完流水仍不能提现）</td><td><code>Bet $160.00 more to complete your wagering requirement.</code></td></tr></table></div>
+<ul><li>剩余流水 &gt; 0 时显示；剩余为 0 时整块不显示。</li><li>说明里的余额取页面右上角的当前余额，随余额变化。</li><li>「做完流水仍不能提现」指：余额低于最低提现额、没有充值过、联系方式未验证、有提现正在处理。</li><li>流水没完成前不能提现，做完才能提，不按进度分批放开。VIP 免流水提现额度照现有规则，不受影响。</li></ul>
+<h3>2. 本轮流水</h3>
+<p>现有接口的 <code>required</code>、<code>progressed</code> 是历史累计，直接用会让老玩家的进度条一直接近满格，所以按本轮计算：</p>
+<ul><li>剩余流水为 0 后（打满或被清零），再产生新的流水要求时，开始新的一轮。</li><li>本轮已完成 = 本轮开始后计入的流水进度。</li><li>本轮总量 = 本轮已完成 + 当前剩余流水。本轮中又增加流水要求，总量随之增加，已完成不清零。</li><li>以前多打的流水照常抵扣，抵扣后的剩余才计入本轮。</li></ul>
+<p>例：上一轮已打满；充值后剩余 200，显示 0 / 200；投注 40，显示 40 / 200；又领取奖励增加 50，显示 40 / 250。</p>
+<h3>3. 红字提示</h3>
+<p>剩余流水 &gt; 0 时，按顺序只显示第一条符合的，文案沿用现有：</p>
+<ol><li>有提现正在处理：<code>Please wait for your previous withdrawal request to be completed.</code></li><li>联系方式未验证：<code>Please verify either your phone number or email address.</code></li><li>没有充值过：<code>You must complete at least one deposit transaction.</code></li><li>可提现低于最低提现额：<code>You have unmet wagering requirements. Remaining turnover: $160.00.</code></li></ol>
+<p>剩余流水为 0 时，和现在一样。</p>
+<h2>三、规则</h2>
+<ul><li>打开提现页、点余额旁的刷新时，更新进度。</li><li>金额的币种和换算，沿用提现页现有「剩余流水」提示的做法。</li><li>流水接口失败：不显示进度块，保留现有提示 <code>Unable to check balance and wagering requirements. Retry before withdrawing.</code></li><li>新文案加入语言包，各站点按站点语言显示。</li></ul>
+<h2>四、接口</h2>
+<div style="overflow-x:auto"><table><tr><th>接口</th><th>改动</th></tr><tr><td><code>GET /api/v1/bonus/wagering</code>（现有）</td><td>出参新增本轮总量 <code>roundRequired</code>、本轮已完成 <code>roundProgressed</code>（字段名后端可调）。<code>required</code>、<code>progressed</code>、<code>remaining</code>、<code>complete</code> 不变</td></tr><tr><td>提现明细、提交提现</td><td>不改</td></tr></table></div>
+<p>上线时还有剩余流水的玩家：能算出本轮的按本轮；算不出的从 0 开始，总量 = 当前剩余流水。</p>
+<h2>五、不做</h2>
+<p>不改流水倍数、计入游戏和清零规则；不改可提现金额的算法和提交校验；不改后台；其他页面不加进度条。</p>
+<h2>变更记录</h2>
+<div style="overflow-x:auto"><table><tr><th>版本</th><th>日期</th><th>说明</th></tr><tr><td>v1.0</td><td>2026-12-31</td><td>定稿，规则与 v0.1 一致</td></tr><tr><td>v0.1</td><td>2026-12-31</td><td>首版</td></tr></table></div></div></section>
+<section class="pane" id="p3"><div class="doc"><h2>验收</h2>
+<div style="overflow-x:auto"><table><tr><th>#</th><th>操作</th><th>期望</th></tr><tr><td>1</td><td>余额 44.71、最低提现 40、本轮总量 200、已完成 40，打开提现页</td><td>显示 40.00 / 200.00，进度 20%，说明为还差 160、余额 44.71；红字为剩余流水 160</td></tr><tr><td>2</td><td>再投注 20 后刷新</td><td>显示 60.00 / 200.00，还差 140</td></tr><tr><td>3</td><td>本轮中领取奖励，增加 50 流水要求</td><td>总量增加 50，已完成不变</td></tr><tr><td>4</td><td>流水打满</td><td>进度块消失，可提现恢复，能正常提交</td></tr><tr><td>5</td><td>历史累计很多流水、已打满的玩家再充值</td><td>从 0 开始显示新一轮，不是接近满格</td></tr><tr><td>6</td><td>以前多打的流水足够抵扣新要求</td><td>剩余为 0，不显示进度块</td></tr><tr><td>7</td><td>流水没完成，余额低于最低提现额</td><td>说明不写余额；红字为剩余流水</td></tr><tr><td>8</td><td>只领过奖励、没充值过的玩家</td><td>说明不写余额；红字提示需要先充值</td></tr><tr><td>9</td><td>流水已完成，余额低于最低提现额</td><td>不显示进度块；红字为低于最低提现额，和现在一样</td></tr><tr><td>10</td><td>流水接口失败</td><td>不显示进度块，显示现有检查失败提示</td></tr><tr><td>11</td><td>看金额框右上角</td><td>不显示 Available，右上角余额正常</td></tr><tr><td>12</td><td>切到虚拟币页签</td><td>进度块和红字规则一致</td></tr><tr><td>13</td><td>各站点、各皮肤，PC / H5 / PWA</td><td>显示一致，按站点语言显示，无横向滚动</td></tr></table></div></div></section>
+<script>
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)],m2=n=>'$'+n.toFixed(2);
+function toast(t){const x=$('#toast');x.textContent=t;x.style.display='block';clearTimeout(x.t);x.t=setTimeout(()=>x.style.display='none',3600)}
+function show(e){if(!e)return;e.scrollIntoView({block:'center'});e.classList.remove('flash');void e.offsetWidth;e.classList.add('flash')}
+const tip=(k,t)=>`<span class="tip" title="${t}">${k}</span>`;
+const MIN=40,C={a:{bal:44.71,done:40,req:200,n:'余额够最低提现额，流水没完成'},b:{bal:12.5,done:30,req:80,n:'余额低于最低提现额，流水也没完成'},c:{bal:19.98,done:0,req:160,nodep:1,n:'只领过奖励、没有充值过，流水没完成'},d:{bal:44.71,done:0,req:0,n:'流水已完成'},e:{bal:44.71,done:40,req:200,fail:1,n:'流水接口失败'}};
+const S={v:'new',c:'a',dev:'pc',m:'paypal'};let P={...C.a};
+const M={cashapp:['Cash App','$','','20.00-10000.00','Cashtag','$slotsfan88'],paypal:['PayPal','P','pp','10.00-2000.00','PayPal email','player@example.com'],debit:['DebitCard','▭','dc','10.00-1000.00','Card number','•••• •••• •••• 4242']};
+function draw(){const N=S.v=='new',left=Math.max(0,P.req-P.done),can=left?0:P.bal,ok=!P.nodep&&P.bal>=MIN,x=M[S.m];
+let err='';if(P.fail)err='Unable to check balance and wagering requirements. Retry before withdrawing.';
+else if(!N){if(can<MIN)err=`Current balance is below the minimum withdrawal amount: ${m2(MIN)}`;else if(P.nodep)err='You must complete at least one deposit transaction.'}
+else if(left)err=P.nodep?'You must complete at least one deposit transaction.':`You have unmet wagering requirements. Remaining turnover: ${m2(left)}.`;
+else if(can<MIN)err=`Current balance is below the minimum withdrawal amount: ${m2(MIN)}`;else if(P.nodep)err='You must complete at least one deposit transaction.';
+const wg=N&&left&&!P.fail?`<div class="wg mk" id="wg"><div class="r"><span>Wagering progress${tip('新增','原：没有。&#10;现：剩余流水大于 0 时显示，为 0 时整块不显示。数值为本轮已完成 / 本轮总量。')}</span><span>${m2(P.done)} / ${m2(P.req)}</span></div><div class="bar"><i style="width:${P.done/P.req*100}%"></i></div><p>${ok?`Bet <b>${m2(left)}</b> more to withdraw your current balance of <b>${m2(P.bal)}</b>.`:`Bet <b>${m2(left)}</b> more to complete your wagering requirement.`}</p></div>`:'';
+const h5=S.dev=='h5',hd=`<div class="w-hd">${h5?'<span class="back">‹</span>':''}<h3>Wallet</h3><span class="pill">History</span>${h5?'':'<button class="xbtn">×</button>'}</div><div class="w-tabs"><button class="w-tab">Deposit</button><button class="w-tab on">Withdrawal</button></div>`;
+const wd=P.fail?'—':m2(can);
+const body=`<div class="cur-row"><button class="cur on"><span class="flag-us"></span>USD</button><div class="bal"><b>${m2(P.bal)}</b><button class="rf" id="rf" aria-label="Refresh balance">↻</button></div></div><div class="sec-t">Withdrawal To</div><div class="m-grid">${Object.entries(M).map(([k,q])=>`<button class="mcard${S.m==k?' on':''}" data-m="${k}"><div class="lg"><span class="s ${q[2]}">${q[1]}</span></div><div class="nm">${q[0]}</div><div class="lm">${q[3]}</div></button>`).join('')}</div>
+<div class="sec-t sec-r" id="amt"><span>Withdrawal Amount</span>${N?tip('修改','原：右侧显示 Available（余额）。&#10;现：去掉 Available，避免和 Withdrawable 混淆。页面右上角余额保留。'):`<span class="av0">Available: ${m2(P.bal)}</span>`}</div><div class="fin"><span class="pre">$</span><input value="" aria-label="Withdrawal Amount" readonly><button class="max">Max</button></div>
+<div class="lim col"><span>Minimum withdrawal: <b>${m2(MIN)}</b></span><span>Withdrawable: <b>${wd}</b></span></div>${wg}
+<div class="bd"><div class="row"><span>Withdrawal amount</span><span class="v">—</span></div><div class="row"><span>Fee</span><span class="v">—</span></div><div class="row"><span>Deducted from balance</span><span class="v">—</span></div><div class="row t"><span>Estimated to receive</span><span class="v">—</span></div></div><div class="sec-t">Withdrawal info</div><div class="fin txt"><input placeholder="${x[4]}" value="${x[5]}" readonly></div>`;
+const chg=N&&left&&!P.fail;
+const foot=`<div class="w-foot">${err?`<div class="err${chg?' mk':''}" id="err">${err}${chg?tip('修改','原：Current balance is below the minimum withdrawal amount。&#10;现：流水没完成时不再提示这一句，按说明里的顺序显示现有提示。'):''}</div>`:''}<div class="sub-row"><span class="eta">Expected to be completed in 1 to 30 minutes.</span><button class="submit" id="sb">Submit Withdrawal</button></div></div>`;
+const f=$('#fe');f.className='fe '+S.dev;f.innerHTML=h5?hd+`<div class="w-scroll"><div class="w-body">${body}</div></div>`+foot:hd+`<div class="w-body">${body}${foot}</div>`;
+$('#cap').textContent=h5?'H5 / PWA · 钱包 · Withdrawal':'PC · 钱包弹窗 · Withdrawal';
+$$('#fe [data-m]').forEach(b=>b.onclick=()=>{S.m=b.dataset.m;draw()});$('#sb').onclick=()=>toast('原型示意：提交提现沿用现有流程，本需求不改');$('#rf').onclick=()=>toast('原型示意：刷新余额，同时更新流水进度');
+[['sgV',S.v],['sgC',S.c],['sgD',S.dev]].forEach(([i,v])=>$$(`#${i} span`).forEach(s=>s.classList.toggle('on',s.dataset.v==v)));
+const dis=!N||P.fail;$('#bet').disabled=dis||!left;$('#add').disabled=dis;[$('#bet'),$('#add')].forEach(b=>b.style.opacity=b.disabled?.45:1);
+$('#side').innerHTML=`<b>给开发的说明（不属于页面）</b><p><b>当前演示：</b>${S.c=='a'||S.c=='b'||S.c=='c'?(left?P.n:'流水已打满，进度块消失'):P.n}。</p>`+(N?`<p>· 进度按本轮算：剩余为 0 后再产生新的流水要求，从 0 开始。现有接口的 required、progressed 是历史累计，不能直接用。</p><p>· 本轮中增加流水要求，总量增加，已完成不清零。</p><p>· 余额低于最低提现额、没充值过、联系方式未验证、有提现处理中时，说明不写余额。</p><p>· 流水没完成时红字顺序：提现处理中 → 联系方式未验证 → 没充值过 → 剩余流水。</p><p>· 所有站点和皮肤规则一致，文案走语言包。</p>`:'<p>现网没有流水进度。流水没完成时可提现为 0，红字提示余额低于最低提现额。</p>')}
+$$('.mtab').forEach(t=>t.onclick=()=>{$$('.mtab,.pane').forEach(x=>x.classList.remove('on'));t.classList.add('on');$('#'+t.dataset.p).classList.add('on')});
+const bind=(id,k)=>$$(`#${id} span`).forEach(s=>s.onclick=()=>{S[k]=s.dataset.v;if(k=='c')P={...C[S.c]};draw()});bind('sgV','v');bind('sgC','c');bind('sgD','dev');
+$('#bet').onclick=()=>{P.done=Math.min(P.req,P.done+20);if(P.done>=P.req)P.done=P.req=0;draw()};$('#add').onclick=()=>{P.req+=50;draw()};
+$$('[data-j]').forEach(b=>b.onclick=()=>{S.v='new';S.c='a';P={...C.a};draw();show($('#'+b.dataset.j))});draw();
+</script></body></html>
